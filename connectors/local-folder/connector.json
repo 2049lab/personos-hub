@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "local-folder",
+  "name": "Local folders",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "folder"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "agent-sessions",
+  "name": "Agent sessions",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync",
+    "import"
+  ],
+  "permissions": [
+    "session-files",
+    "selected-files"
+  ],
+  "sources": [
+    "codex",
+    "claude",
+    "dsh",
+    "hermes",
+    "openclaw",
+    "chatgpt"
+  ]
+}

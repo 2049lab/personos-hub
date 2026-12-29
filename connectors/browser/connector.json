@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "browser",
+  "name": "Browser clipper",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "clip",
+    "sync"
+  ],
+  "permissions": [
+    "browser-page",
+    "local-bridge"
+  ],
+  "sources": [
+    "chrome",
+    "dia"
+  ]
+}

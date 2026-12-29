@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "sayver",
+  "name": "Sayver",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "preview",
+    "query"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "sources": [
+    "sayver"
+  ]
+}

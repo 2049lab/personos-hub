@@ -1,0 +1,205 @@
+{
+  "connectors": [
+    {
+      "capabilities": [
+        "notify",
+        "request-read"
+      ],
+      "format": 1,
+      "id": "agent-access",
+      "manifest": "connectors/agent-access/connector.json",
+      "name": "Agent access",
+      "permissions": [
+        "local-bridge",
+        "approved-excerpts"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "codex",
+        "claude",
+        "mcp",
+        "a2a",
+        "cli"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync",
+        "import"
+      ],
+      "format": 1,
+      "id": "agent-sessions",
+      "manifest": "connectors/agent-sessions/connector.json",
+      "name": "Agent sessions",
+      "permissions": [
+        "session-files",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "codex",
+        "claude",
+        "dsh",
+        "hermes",
+        "openclaw",
+        "chatgpt"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "format": 1,
+      "id": "apple-health",
+      "manifest": "connectors/apple-health/connector.json",
+      "name": "Apple Health",
+      "permissions": [
+        "healthkit"
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "sources": [
+        "apple-health"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "clip",
+        "sync"
+      ],
+      "format": 1,
+      "id": "browser",
+      "manifest": "connectors/browser/connector.json",
+      "name": "Browser clipper",
+      "permissions": [
+        "browser-page",
+        "local-bridge"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "chrome",
+        "dia"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "preview",
+        "query"
+      ],
+      "format": 1,
+      "id": "cloud-apps",
+      "manifest": "connectors/cloud-apps/connector.json",
+      "name": "Cloud apps",
+      "permissions": [
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "composio",
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "import"
+      ],
+      "format": 1,
+      "id": "file-import",
+      "manifest": "connectors/file-import/connector.json",
+      "name": "File import",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "mail",
+        "sms",
+        "notes",
+        "bookmarks",
+        "calendar",
+        "contacts",
+        "transcript",
+        "health",
+        "table"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "format": 1,
+      "id": "local-folder",
+      "manifest": "connectors/local-folder/connector.json",
+      "name": "Local folders",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "folder"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "preview",
+        "query"
+      ],
+      "format": 1,
+      "id": "sayver",
+      "manifest": "connectors/sayver/connector.json",
+      "name": "Sayver",
+      "permissions": [
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "sayver"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync",
+        "import"
+      ],
+      "format": 1,
+      "id": "weflow",
+      "manifest": "connectors/weflow/connector.json",
+      "name": "WeFlow",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "wechat"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "format": 1
+}

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "file-import",
+  "name": "File import",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "import"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "mail",
+    "sms",
+    "notes",
+    "bookmarks",
+    "calendar",
+    "contacts",
+    "transcript",
+    "health",
+    "table"
+  ]
+}

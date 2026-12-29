@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "personos_local": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "-IB",
+        "${CLAUDE_PLUGIN_ROOT}/personos.py",
+        "mcp",
+        "--plugin",
+        "claude"
+      ]
+    }
+  }
+}

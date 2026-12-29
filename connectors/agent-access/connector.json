@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "agent-access",
+  "name": "Agent access",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "notify",
+    "request-read"
+  ],
+  "permissions": [
+    "local-bridge",
+    "approved-excerpts"
+  ],
+  "sources": [
+    "codex",
+    "claude",
+    "mcp",
+    "a2a",
+    "cli"
+  ]
+}

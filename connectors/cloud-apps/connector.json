@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "cloud-apps",
+  "name": "Cloud apps",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "preview",
+    "query"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "sources": [
+    "composio",
+    "mcp"
+  ]
+}

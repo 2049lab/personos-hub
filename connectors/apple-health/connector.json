@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "apple-health",
+  "name": "Apple Health",
+  "version": "0.1.0",
+  "platforms": [
+    "ios"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "healthkit"
+  ],
+  "sources": [
+    "apple-health"
+  ]
+}

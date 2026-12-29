@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "weflow",
+  "name": "WeFlow",
+  "version": "0.1.0",
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync",
+    "import"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "wechat"
+  ]
+}
