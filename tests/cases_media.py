@@ -73,17 +73,28 @@ def work_cases():
         "github": dict(
             job={}, replies=[
                 ("api.github.com", "GET /user", user),
-                ("api.github.com", "GET /issues", [dict(issue, title="Garden tracker", state="open",
-                    body="Review seed index", html_url="https://github.com/demo/garden/issues/1")]),
+                ("api.github.com", "GET /issues?filter=assigned&state=all", [
+                    dict(issue, user=dict(id=315), title="Garden tracker", state="open",
+                         body="Review seed index", html_url="https://github.com/demo/garden/issues/1")]),
+                ("api.github.com", "GET /issues?filter=created&state=all", [
+                    dict(id=118, updated_at=WHEN, assignees=[], user=user, title="Add soil chart", state="closed",
+                         pull_request={}, html_url="https://github.com/demo/garden/pull/2")]),
             ],
-            expected="Review seed index"),
+            expected=["Review seed index", "Add soil chart", "PR · closed"]),
         "gitlab": dict(
             job={}, replies=[
                 ("gitlab.com", "GET /api/v4/user", user),
-                ("gitlab.com", "GET /api/v4/issues", [dict(issue, title="Verify rainfall sensor", state="opened",
+                ("gitlab.com", "GET /api/v4/issues?scope=assigned_to_me", [dict(issue,
+                    title="Verify rainfall sensor", state="opened",
                     web_url="https://gitlab.com/demo/garden/-/issues/3")]),
+                ("gitlab.com", "GET /api/v4/merge_requests?scope=created_by_me", [
+                    dict(id=117, title="Calibrate the sensor", state="merged", author=user, reviewers=[],
+                         updated_at=WHEN, merged_at="2026-04-02T09:00:00Z")]),
+                ("gitlab.com", "GET /api/v4/merge_requests?scope=reviews_for_me", [
+                    dict(id=118, title="Review irrigation logic", state="opened", author=dict(id=72),
+                         reviewers=[user], updated_at=WHEN, merged_at=None)]),
             ],
-            expected="Verify rainfall sensor"),
+            expected=["Verify rainfall sensor", "Calibrate the sensor", "Review irrigation logic", "Merged at"]),
         "linear": dict(
             job={}, replies=[
                 ("api.linear.app", "POST /graphql", dict(data=dict(viewer=dict(

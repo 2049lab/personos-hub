@@ -70,7 +70,7 @@ Sharing excerpts with an agent requires [separate approval](connectors/agent-acc
 
 ### Local Git repositories
 
-[Git Activity](connectors/git-activity/README.md) checks up to 12 selected repositories every 15 minutes. It saves recent commits matching your author email, including work you have yet to push. No hosting account or file export is required. See the guide for history limits and supported working copies.
+On Mac, open **GitHub**, **GitLab** or **Bitbucket** to choose cloud activity and local commits independently. Search for **Git** to use only the local reader. Each entry points to the same repository selection. [Git Activity](connectors/git-activity/README.md) checks up to 12 selected repositories every 15 minutes. It saves recent commits matching your author email, including work you have yet to push. No hosting account or file export is required. See the guide for history limits and supported working copies.
 
 ### Scheduled account connections
 

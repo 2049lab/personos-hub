@@ -34,8 +34,8 @@
 | [Exist](../connectors/cloud-apps/providers/exist.json) | 我的资料 | [Exist](../connectors/exist/README.md) · 近期个人指标 |
 | [Fathom](../connectors/cloud-apps/providers/fathom.json) | 会议 | [Fathom](../connectors/fathom/README.md) · 本人录制的会议摘要 |
 | [Figma](../connectors/cloud-apps/providers/figma.json) | 我的资料 | [Figma](../connectors/figma/README.md) · 指定文件评论 |
-| [GitHub](../connectors/cloud-apps/providers/github.json) | 仓库 | [GitHub](../connectors/github/README.md) · 分配给本人的 Issue 和 PR |
-| [GitLab](../connectors/cloud-apps/providers/gitlab.json) | 项目 | [GitLab](../connectors/gitlab/README.md) · 分配给本人的 Issue |
+| [GitHub](../connectors/cloud-apps/providers/github.json) | 仓库 | [GitHub](../connectors/github/README.md) · 本人创建或被分配的 Issue 和 PR |
+| [GitLab](../connectors/cloud-apps/providers/gitlab.json) | 项目 | [GitLab](../connectors/gitlab/README.md) · 本人负责的 Issue、发起或需评审的合并请求 |
 | [Gmail](../connectors/cloud-apps/providers/gmail.json) | 收件箱邮件标题 | [Gmail](../connectors/gmail/README.md) · 收件箱主题、发件人和时间 |
 | [Google Classroom](../connectors/cloud-apps/providers/google_classroom.json) | 课程 | [Google Classroom](../connectors/googleclassroom/README.md) · 指定课程的已发布作业 |
 | [Google Calendar](../connectors/cloud-apps/providers/googlecalendar.json) | 日程 | [Google Calendar](../connectors/googlecalendar/README.md) · 未来两周主日历 |

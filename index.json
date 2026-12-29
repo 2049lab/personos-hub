@@ -1113,8 +1113,8 @@
       ],
       "runtime": {
         "files": {
+          "connectors/github/collect.py": "4bf8036323dbb412685490cb70823a0ea4170a195b294a5ecc46d2efe2e15303",
           "shared/snapshots/apps.py": "776fa1c06d720b55ac5e4131a7f4814d523b31fdcbce3ab41b93dca6589b1596",
-          "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1122,7 +1122,7 @@
       "sources": [
         "github"
       ],
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "capabilities": [
@@ -1177,8 +1177,8 @@
       ],
       "runtime": {
         "files": {
+          "connectors/gitlab/collect.py": "8c7384c8d6975dc7b5d53deb3c9f21db262199946dfb55548034d6c02a9394b0",
           "shared/snapshots/apps.py": "776fa1c06d720b55ac5e4131a7f4814d523b31fdcbce3ab41b93dca6589b1596",
-          "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1186,7 +1186,7 @@
       "sources": [
         "gitlab"
       ],
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "capabilities": [
