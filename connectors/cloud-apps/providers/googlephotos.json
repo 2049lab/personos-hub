@@ -1,0 +1,10 @@
+{
+  "slug": "googlephotos",
+  "category": "creative",
+  "name": "Google Photos",
+  "preview": "相册",
+  "tool": "GOOGLEPHOTOS_LIST_ALBUMS",
+  "args": {
+    "pageSize": 5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_mail",
+  "category": "communication",
+  "name": "Zoho Mail",
+  "preview": "书签",
+  "tool": "ZOHO_MAIL_LIST_BOOKMARKS",
+  "args": {
+    "limit": 5
+  }
+}

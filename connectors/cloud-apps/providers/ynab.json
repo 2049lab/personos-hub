@@ -1,0 +1,8 @@
+{
+  "slug": "ynab",
+  "category": "finance",
+  "name": "YNAB",
+  "preview": "预算名称",
+  "tool": "YNAB_LIST_BUDGETS",
+  "args": {}
+}

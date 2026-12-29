@@ -1,0 +1,10 @@
+{
+  "slug": "greenhouse",
+  "category": "operations",
+  "name": "Greenhouse",
+  "preview": "职位",
+  "tool": "GREENHOUSE_LIST_JOBS",
+  "args": {
+    "per_page": 5
+  }
+}

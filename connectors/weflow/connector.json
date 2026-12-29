@@ -3,6 +3,11 @@
   "id": "weflow",
   "name": "WeFlow",
   "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "triggered",
+    "scheduled"
+  ],
   "platforms": [
     "macos"
   ],

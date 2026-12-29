@@ -1,0 +1,10 @@
+{
+  "slug": "googlesheets",
+  "category": "documents",
+  "name": "Google Sheets",
+  "preview": "电子表格",
+  "tool": "GOOGLESHEETS_SEARCH_SPREADSHEETS",
+  "args": {
+    "max_results": 5
+  }
+}

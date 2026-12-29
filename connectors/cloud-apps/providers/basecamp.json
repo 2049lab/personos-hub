@@ -1,0 +1,8 @@
+{
+  "slug": "basecamp",
+  "category": "planning",
+  "name": "Basecamp",
+  "preview": "聊天室",
+  "tool": "BASECAMP_GET_CHATS",
+  "args": {}
+}

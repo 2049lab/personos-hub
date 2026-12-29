@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_sheet",
+  "category": "documents",
+  "name": "Zoho Sheet",
+  "preview": "工作簿",
+  "tool": "ZOHO_SHEET_LIST_ALL_WORKBOOKS",
+  "args": {
+    "count": 5
+  }
+}

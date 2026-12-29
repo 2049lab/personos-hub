@@ -1,0 +1,8 @@
+{
+  "slug": "box",
+  "category": "documents",
+  "name": "Box",
+  "preview": "我的资料",
+  "tool": "BOX_GET_CURRENT_USER",
+  "args": {}
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "share_point",
+  "category": "documents",
+  "name": "SharePoint",
+  "preview": "我的资料",
+  "tool": "SHARE_POINT_GET_CURRENT_USER",
+  "args": {}
+}

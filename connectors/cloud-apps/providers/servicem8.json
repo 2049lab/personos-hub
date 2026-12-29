@@ -1,0 +1,8 @@
+{
+  "slug": "servicem8",
+  "category": "operations",
+  "name": "Servicem8",
+  "preview": "工作单",
+  "tool": "SERVICEM8_LIST_ALL_JOBS",
+  "args": {}
+}

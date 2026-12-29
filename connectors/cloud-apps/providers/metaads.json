@@ -1,0 +1,10 @@
+{
+  "slug": "metaads",
+  "category": "marketing",
+  "name": "Meta Ads",
+  "preview": "广告账号",
+  "tool": "METAADS_GET_AD_ACCOUNTS",
+  "args": {
+    "limit": 5
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_bigin",
+  "category": "customers",
+  "name": "Zoho Bigin",
+  "preview": "组织",
+  "tool": "ZOHO_BIGIN_GET_ORGANIZATION",
+  "args": {}
+}

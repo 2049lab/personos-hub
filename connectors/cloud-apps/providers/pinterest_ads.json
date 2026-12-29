@@ -1,0 +1,10 @@
+{
+  "slug": "pinterest_ads",
+  "category": "marketing",
+  "name": "Pinterest Ads",
+  "preview": "广告账号",
+  "tool": "PINTEREST_ADS_LIST_AD_ACCOUNTS",
+  "args": {
+    "page_size": 5
+  }
+}

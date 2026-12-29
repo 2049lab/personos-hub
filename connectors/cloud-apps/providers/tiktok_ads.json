@@ -1,0 +1,8 @@
+{
+  "slug": "tiktok_ads",
+  "category": "marketing",
+  "name": "TikTok Ads",
+  "preview": "广告账号",
+  "tool": "TIKTOK_ADS_GET_ADVERTISER_ACCOUNTS",
+  "args": {}
+}

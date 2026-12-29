@@ -1,0 +1,15 @@
+{
+  "slug": "sayver",
+  "category": "planning",
+  "name": "Sayver",
+  "preview": "未完成的录音待办",
+  "tool": "list_todos",
+  "args": {
+    "status": "open"
+  },
+  "direct": "sayver.example.invalid",
+  "path": "/v1/mcp",
+  "scope": "events:read todos:read",
+  "callbackPort": 51892,
+  "consentName": "Codex"
+}

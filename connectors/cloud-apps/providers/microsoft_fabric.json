@@ -1,0 +1,8 @@
+{
+  "slug": "microsoft_fabric",
+  "category": "data",
+  "name": "Microsoft Fabric",
+  "preview": "工作区",
+  "tool": "MICROSOFT_FABRIC_LIST_WORKSPACES",
+  "args": {}
+}

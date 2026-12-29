@@ -3,6 +3,11 @@
   "id": "local-folder",
   "name": "Local folders",
   "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "continuous",
+    "scheduled"
+  ],
   "platforms": [
     "macos"
   ],

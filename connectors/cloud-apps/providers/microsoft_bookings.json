@@ -1,0 +1,8 @@
+{
+  "slug": "microsoft_bookings",
+  "category": "planning",
+  "name": "Microsoft Bookings",
+  "preview": "预约业务",
+  "tool": "MICROSOFT_BOOKINGS_LIST_BOOKING_BUSINESSES",
+  "args": {}
+}

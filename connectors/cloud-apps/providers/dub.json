@@ -1,0 +1,10 @@
+{
+  "slug": "dub",
+  "category": "marketing",
+  "name": "Dub",
+  "preview": "链接",
+  "tool": "DUB_GET_LINKS",
+  "args": {
+    "pageSize": 5
+  }
+}

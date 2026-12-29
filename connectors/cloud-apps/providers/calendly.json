@@ -1,0 +1,22 @@
+{
+  "slug": "calendly",
+  "category": "planning",
+  "name": "Calendly",
+  "hosted": {
+    "preview": "我的资料",
+    "tool": "CALENDLY_GET_USER",
+    "args": {
+      "uuid": "me"
+    }
+  },
+  "preview": "可预约的会议类型",
+  "tool": "event_types-list_event_types",
+  "args": {
+    "count": "5"
+  },
+  "direct": "mcp.calendly.com",
+  "path": "/",
+  "oauthHost": "calendly.com",
+  "codeOnly": true,
+  "scope": "mcp:scheduling:read"
+}

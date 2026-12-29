@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_sign",
+  "category": "operations",
+  "name": "Zoho Sign",
+  "preview": "文件夹",
+  "tool": "ZOHO_SIGN_LIST_FOLDERS",
+  "args": {}
+}

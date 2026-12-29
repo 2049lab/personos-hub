@@ -1,0 +1,14 @@
+{
+  "slug": "outlook",
+  "category": "communication",
+  "name": "Outlook",
+  "preview": "收件箱邮件标题",
+  "tool": "OUTLOOK_LIST_MESSAGES",
+  "args": {
+    "top": 5,
+    "select": [
+      "subject",
+      "receivedDateTime"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "whatsapp",
+  "category": "communication",
+  "name": "WhatsApp",
+  "preview": "商务账号消息模板",
+  "tool": "WHATSAPP_GET_MESSAGE_TEMPLATES",
+  "args": {
+    "fields": "name",
+    "limit": 5
+  }
+}

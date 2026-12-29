@@ -1,0 +1,10 @@
+{
+  "slug": "google_analytics",
+  "category": "data",
+  "name": "Google Analytics",
+  "preview": "账号",
+  "tool": "GOOGLE_ANALYTICS_LIST_ACCOUNTS_V1_BETA",
+  "args": {
+    "pageSize": 5
+  }
+}

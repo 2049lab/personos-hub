@@ -1,0 +1,20 @@
+{
+  "slug": "trello",
+  "category": "planning",
+  "name": "Trello",
+  "hosted": {
+    "preview": "我的资料",
+    "tool": "TRELLO_GET_MEMBERS_ME",
+    "args": {}
+  },
+  "preview": "看板",
+  "tool": "trello_read_board",
+  "args": {
+    "action": "list",
+    "limit": 5
+  },
+  "direct": "mcp.trello.com",
+  "path": "/v1",
+  "oauthHost": "auth.atlassian.com",
+  "scope": "read:me read:account offline_access read:board:trello read:member:trello"
+}

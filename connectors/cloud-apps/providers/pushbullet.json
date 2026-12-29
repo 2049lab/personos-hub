@@ -1,0 +1,10 @@
+{
+  "slug": "pushbullet",
+  "category": "communication",
+  "name": "Pushbullet",
+  "preview": "会话",
+  "tool": "PUSHBULLET_LIST_CHATS",
+  "args": {
+    "limit": 5
+  }
+}

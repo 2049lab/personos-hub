@@ -1,0 +1,8 @@
+{
+  "slug": "notebook_lm",
+  "category": "documents",
+  "name": "NotebookLM",
+  "preview": "企业版最近的笔记本",
+  "tool": "NOTEBOOK_LM_LIST_RECENT_NOTEBOOKS",
+  "args": {}
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_campaigns",
+  "category": "marketing",
+  "name": "Zoho Campaigns",
+  "preview": "邮件列表",
+  "tool": "ZOHO_CAMPAIGNS_LIST_MAILING_LISTS",
+  "args": {
+    "page_size": 5
+  }
+}

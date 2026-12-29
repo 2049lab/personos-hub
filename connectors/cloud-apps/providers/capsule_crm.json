@@ -1,0 +1,8 @@
+{
+  "slug": "capsule_crm",
+  "category": "customers",
+  "name": "Capsule CRM",
+  "preview": "我的资料",
+  "tool": "CAPSULE_CRM_GET_CURRENT_USER",
+  "args": {}
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "exist",
+  "category": "lifestyle",
+  "name": "Exist",
+  "preview": "我的资料",
+  "tool": "EXIST_GET_USER_PROFILE",
+  "args": {}
+}

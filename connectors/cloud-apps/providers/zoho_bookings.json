@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_bookings",
+  "category": "planning",
+  "name": "Zoho Bookings",
+  "preview": "工作区",
+  "tool": "ZOHO_BOOKINGS_LIST_WORKSPACES",
+  "args": {}
+}

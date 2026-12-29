@@ -1,0 +1,11 @@
+{
+  "slug": "googlecalendar",
+  "category": "planning",
+  "name": "Google Calendar",
+  "preview": "日程",
+  "tool": "GOOGLECALENDAR_EVENTS_LIST",
+  "args": {
+    "maxResults": 5,
+    "fields": "items(summary,start,end)"
+  }
+}

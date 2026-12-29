@@ -1,0 +1,10 @@
+{
+  "slug": "google_adsense",
+  "category": "marketing",
+  "name": "Google AdSense",
+  "preview": "账号",
+  "tool": "GOOGLE_ADSENSE_LIST_ACCOUNTS",
+  "args": {
+    "page_size": 5
+  }
+}

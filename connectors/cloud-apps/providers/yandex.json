@@ -1,0 +1,8 @@
+{
+  "slug": "yandex",
+  "category": "social",
+  "name": "Yandex",
+  "preview": "音乐类型",
+  "tool": "YANDEX_GET_GENRES",
+  "args": {}
+}

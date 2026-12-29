@@ -1,0 +1,10 @@
+{
+  "slug": "hubspot",
+  "category": "customers",
+  "name": "HubSpot",
+  "preview": "联系人",
+  "tool": "HUBSPOT_LIST_CONTACTS",
+  "args": {
+    "limit": 5
+  }
+}

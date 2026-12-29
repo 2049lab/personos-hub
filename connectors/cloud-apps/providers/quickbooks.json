@@ -1,0 +1,8 @@
+{
+  "slug": "quickbooks",
+  "category": "finance",
+  "name": "QuickBooks",
+  "preview": "公司",
+  "tool": "QUICKBOOKS_GET_COMPANY_INFO",
+  "args": {}
+}

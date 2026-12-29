@@ -3,6 +3,11 @@
   "id": "browser",
   "name": "Browser clipper",
   "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "triggered",
+    "continuous"
+  ],
   "platforms": [
     "macos"
   ],

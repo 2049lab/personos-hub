@@ -1,0 +1,20 @@
+{
+  "slug": "clickup",
+  "category": "planning",
+  "name": "ClickUp",
+  "hosted": {
+    "preview": "工作区",
+    "tool": "CLICKUP_GET_AUTHORIZED_TEAMS_WORKSPACES",
+    "args": {}
+  },
+  "preview": "空间",
+  "tool": "clickup_get_workspace_hierarchy",
+  "args": {
+    "max_depth": "0",
+    "limit": 5
+  },
+  "direct": "mcp.clickup.com",
+  "path": "/mcp",
+  "scope": "read",
+  "codeOnly": true
+}

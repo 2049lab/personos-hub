@@ -1,0 +1,10 @@
+{
+  "slug": "excel",
+  "category": "documents",
+  "name": "Excel",
+  "preview": "文件",
+  "tool": "EXCEL_LIST_FILES",
+  "args": {
+    "top": 5
+  }
+}

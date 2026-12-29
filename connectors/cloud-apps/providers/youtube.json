@@ -1,0 +1,11 @@
+{
+  "slug": "youtube",
+  "category": "social",
+  "name": "YouTube",
+  "preview": "我的频道",
+  "tool": "YOUTUBE_LIST_CHANNELS",
+  "args": {
+    "mine": true,
+    "maxResults": 5
+  }
+}

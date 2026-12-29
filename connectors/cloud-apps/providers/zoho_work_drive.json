@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_work_drive",
+  "category": "documents",
+  "name": "Zoho WorkDrive",
+  "preview": "团队",
+  "tool": "ZOHO_WORK_DRIVE_LIST_MY_TEAMS",
+  "args": {}
+}

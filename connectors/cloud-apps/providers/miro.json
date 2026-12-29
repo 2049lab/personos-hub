@@ -1,0 +1,10 @@
+{
+  "slug": "miro",
+  "category": "creative",
+  "name": "Miro",
+  "preview": "看板",
+  "tool": "MIRO_GET_BOARDS2",
+  "args": {
+    "limit": 5
+  }
+}

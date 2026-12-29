@@ -1,0 +1,8 @@
+{
+  "slug": "microsoft_365",
+  "category": "documents",
+  "name": "Microsoft 365",
+  "preview": "我的资料",
+  "tool": "MICROSOFT_365_GET_MY_PROFILE",
+  "args": {}
+}

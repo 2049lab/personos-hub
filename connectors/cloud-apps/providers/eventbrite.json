@@ -1,0 +1,8 @@
+{
+  "slug": "eventbrite",
+  "category": "lifestyle",
+  "name": "Eventbrite",
+  "preview": "组织",
+  "tool": "EVENTBRITE_LIST_USER_ORGANIZATIONS",
+  "args": {}
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "stack_exchange",
+  "category": "development",
+  "name": "Stack Exchange",
+  "preview": "关联账号",
+  "tool": "STACK_EXCHANGE_GET_MY_ASSOCIATED_ACCOUNTS",
+  "args": {}
+}

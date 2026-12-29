@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_billing",
+  "category": "finance",
+  "name": "Zoho Billing",
+  "preview": "附加服务",
+  "tool": "ZOHO_BILLING_LIST_ADDONS",
+  "args": {
+    "per_page": 5
+  }
+}

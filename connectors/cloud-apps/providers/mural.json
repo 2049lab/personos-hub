@@ -1,0 +1,10 @@
+{
+  "slug": "mural",
+  "category": "creative",
+  "name": "Mural",
+  "preview": "工作区",
+  "tool": "MURAL_GET_WORKSPACES",
+  "args": {
+    "limit": 5
+  }
+}

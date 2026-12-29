@@ -1,0 +1,8 @@
+{
+  "slug": "gong",
+  "category": "customers",
+  "name": "Gong",
+  "preview": "工作区",
+  "tool": "GONG_LIST_ALL_COMPANY_WORKSPACES_V2_WORKSPACES",
+  "args": {}
+}

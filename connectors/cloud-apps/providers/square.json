@@ -1,0 +1,8 @@
+{
+  "slug": "square",
+  "category": "finance",
+  "name": "Square",
+  "preview": "商家",
+  "tool": "SQUARE_GET_CURRENT_MERCHANT",
+  "args": {}
+}

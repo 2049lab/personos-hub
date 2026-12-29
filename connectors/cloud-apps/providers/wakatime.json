@@ -1,0 +1,8 @@
+{
+  "slug": "wakatime",
+  "category": "development",
+  "name": "WakaTime",
+  "preview": "目标",
+  "tool": "WAKATIME_GET_GOALS",
+  "args": {}
+}

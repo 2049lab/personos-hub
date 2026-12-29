@@ -1,0 +1,10 @@
+{
+  "slug": "ticketmaster",
+  "category": "lifestyle",
+  "name": "Ticketmaster",
+  "preview": "活动",
+  "tool": "TICKETMASTER_GET_EVENTS",
+  "args": {
+    "size": 5
+  }
+}

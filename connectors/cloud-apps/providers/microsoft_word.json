@@ -1,0 +1,10 @@
+{
+  "slug": "microsoft_word",
+  "category": "documents",
+  "name": "Microsoft Word",
+  "preview": "云盘",
+  "tool": "MICROSOFT_WORD_LIST_ONEDRIVES",
+  "args": {
+    "page_size": 5
+  }
+}

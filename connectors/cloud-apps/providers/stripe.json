@@ -1,0 +1,19 @@
+{
+  "slug": "stripe",
+  "category": "finance",
+  "name": "Stripe",
+  "hosted": {
+    "preview": "商品",
+    "tool": "STRIPE_LIST_PRODUCTS",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "账户与组织",
+  "tool": "list_available_accounts_or_orgs",
+  "args": {},
+  "direct": "mcp.stripe.com",
+  "path": "/",
+  "oauthHost": "access.stripe.com",
+  "scope": "mcp"
+}

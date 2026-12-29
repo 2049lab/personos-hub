@@ -45,11 +45,13 @@ def main() -> None:
         raise SystemExit("Run these checks with Python 3.11 or newer.")
     check_sources()
     subprocess.run([*PYTHON, "scripts/catalog.py"], cwd=ROOT, check=True, timeout=15)
+    subprocess.run([*PYTHON, "connectors/cloud-apps/providers.py"], cwd=ROOT, check=True, timeout=15)
     subprocess.run([*PYTHON, "connectors/cloud-apps/check-icons.py", "--check"],
                    cwd=ROOT, check=True, timeout=15)
     for folder, pattern in [
         ("tests", "test_catalog.py"),
         ("connectors/agent-access/tests", "test_connectors.py"),
+        ("connectors/cloud-apps/tests", "test_providers.py"),
         ("connectors/weflow/tests", "test_wechat_*.py"),
     ]:
         print(f"Testing {folder}", flush=True)

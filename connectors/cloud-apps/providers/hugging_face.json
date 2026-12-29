@@ -1,0 +1,10 @@
+{
+  "slug": "hugging_face",
+  "category": "development",
+  "name": "Hugging Face",
+  "preview": "每日论文",
+  "tool": "HUGGING_FACE_GET_DAILY_PAPERS",
+  "args": {
+    "limit": 5
+  }
+}

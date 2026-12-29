@@ -1,0 +1,8 @@
+{
+  "slug": "twitch",
+  "category": "social",
+  "name": "Twitch",
+  "preview": "我的资料",
+  "tool": "TWITCH_GET_USERS",
+  "args": {}
+}

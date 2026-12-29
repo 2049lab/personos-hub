@@ -1,0 +1,20 @@
+{
+  "slug": "monday",
+  "category": "planning",
+  "name": "Monday",
+  "hosted": {
+    "preview": "看板",
+    "tool": "MONDAY_BOARDS",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "工作区",
+  "tool": "list_workspaces",
+  "args": {
+    "limit": 5
+  },
+  "direct": "mcp.monday.com",
+  "path": "/mcp",
+  "oauthHost": "auth.monday.com"
+}

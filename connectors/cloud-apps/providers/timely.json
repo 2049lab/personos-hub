@@ -1,0 +1,8 @@
+{
+  "slug": "timely",
+  "category": "planning",
+  "name": "Timely",
+  "preview": "账号",
+  "tool": "TIMELY_LIST_ACCOUNTS",
+  "args": {}
+}

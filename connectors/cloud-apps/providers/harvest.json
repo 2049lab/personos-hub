@@ -1,0 +1,10 @@
+{
+  "slug": "harvest",
+  "category": "planning",
+  "name": "Harvest",
+  "preview": "项目",
+  "tool": "HARVEST_LIST_PROJECTS",
+  "args": {
+    "per_page": 5
+  }
+}

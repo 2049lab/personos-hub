@@ -1,0 +1,8 @@
+{
+  "slug": "bitbucket",
+  "category": "development",
+  "name": "Bitbucket",
+  "preview": "工作区",
+  "tool": "BITBUCKET_GET_USER_WORKSPACES",
+  "args": {}
+}

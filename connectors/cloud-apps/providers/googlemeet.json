@@ -1,0 +1,10 @@
+{
+  "slug": "googlemeet",
+  "category": "communication",
+  "name": "Google Meet",
+  "preview": "会议",
+  "tool": "GOOGLEMEET_LIST_CONFERENCE_RECORDS",
+  "args": {
+    "page_size": 5
+  }
+}

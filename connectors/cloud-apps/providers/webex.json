@@ -1,0 +1,8 @@
+{
+  "slug": "webex",
+  "category": "communication",
+  "name": "Webex",
+  "preview": "团队",
+  "tool": "WEBEX_LIST_TEAMS",
+  "args": {}
+}

@@ -2,36 +2,16 @@
   "connectors": [
     {
       "capabilities": [
-        "notify",
-        "request-read"
-      ],
-      "format": 1,
-      "id": "agent-access",
-      "manifest": "connectors/agent-access/connector.json",
-      "name": "Agent access",
-      "permissions": [
-        "local-bridge",
-        "approved-excerpts"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "sources": [
-        "codex",
-        "claude",
-        "mcp",
-        "a2a",
-        "cli"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
         "sync",
         "import"
       ],
+      "collection": [
+        "triggered",
+        "scheduled"
+      ],
       "format": 1,
       "id": "agent-sessions",
+      "kind": "collector",
       "manifest": "connectors/agent-sessions/connector.json",
       "name": "Agent sessions",
       "permissions": [
@@ -55,8 +35,12 @@
       "capabilities": [
         "sync"
       ],
+      "collection": [
+        "scheduled"
+      ],
       "format": 1,
       "id": "apple-health",
+      "kind": "collector",
       "manifest": "connectors/apple-health/connector.json",
       "name": "Apple Health",
       "permissions": [
@@ -75,8 +59,13 @@
         "clip",
         "sync"
       ],
+      "collection": [
+        "triggered",
+        "continuous"
+      ],
       "format": 1,
       "id": "browser",
+      "kind": "collector",
       "manifest": "connectors/browser/connector.json",
       "name": "Browser clipper",
       "permissions": [
@@ -94,31 +83,14 @@
     },
     {
       "capabilities": [
-        "preview",
-        "query"
-      ],
-      "format": 1,
-      "id": "cloud-apps",
-      "manifest": "connectors/cloud-apps/connector.json",
-      "name": "Cloud apps",
-      "permissions": [
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "sources": [
-        "composio",
-        "mcp"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
         "import"
+      ],
+      "collection": [
+        "triggered"
       ],
       "format": 1,
       "id": "file-import",
+      "kind": "collector",
       "manifest": "connectors/file-import/connector.json",
       "name": "File import",
       "permissions": [
@@ -144,8 +116,13 @@
       "capabilities": [
         "sync"
       ],
+      "collection": [
+        "continuous",
+        "scheduled"
+      ],
       "format": 1,
       "id": "local-folder",
+      "kind": "collector",
       "manifest": "connectors/local-folder/connector.json",
       "name": "Local folders",
       "permissions": [
@@ -161,31 +138,16 @@
     },
     {
       "capabilities": [
-        "preview",
-        "query"
-      ],
-      "format": 1,
-      "id": "sayver",
-      "manifest": "connectors/sayver/connector.json",
-      "name": "Sayver",
-      "permissions": [
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "sources": [
-        "sayver"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
         "sync",
         "import"
       ],
+      "collection": [
+        "triggered",
+        "scheduled"
+      ],
       "format": 1,
       "id": "weflow",
+      "kind": "collector",
       "manifest": "connectors/weflow/connector.json",
       "name": "WeFlow",
       "permissions": [
@@ -201,5 +163,73 @@
       "version": "0.1.0"
     }
   ],
-  "format": 1
+  "format": 1,
+  "support": [
+    {
+      "capabilities": [
+        "notify",
+        "request-read"
+      ],
+      "collection": [],
+      "format": 1,
+      "id": "agent-access",
+      "kind": "access",
+      "manifest": "connectors/agent-access/connector.json",
+      "name": "Agent access",
+      "permissions": [
+        "local-bridge",
+        "approved-excerpts"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "codex",
+        "claude",
+        "mcp",
+        "a2a",
+        "cli"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [],
+      "collection": [],
+      "format": 1,
+      "id": "cloud-apps",
+      "kind": "adapter",
+      "manifest": "connectors/cloud-apps/connector.json",
+      "name": "Cloud apps",
+      "permissions": [
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "composio",
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [],
+      "collection": [],
+      "format": 1,
+      "id": "sayver",
+      "kind": "adapter",
+      "manifest": "connectors/sayver/connector.json",
+      "name": "Sayver",
+      "permissions": [
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "sayver"
+      ],
+      "version": "0.1.0"
+    }
+  ]
 }

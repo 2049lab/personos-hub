@@ -1,0 +1,8 @@
+{
+  "slug": "cal",
+  "category": "planning",
+  "name": "Cal",
+  "preview": "日程类型",
+  "tool": "CAL_LIST_EVENT_TYPES",
+  "args": {}
+}

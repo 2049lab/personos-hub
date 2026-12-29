@@ -1,0 +1,10 @@
+{
+  "slug": "omnisend",
+  "category": "marketing",
+  "name": "Omnisend",
+  "preview": "营销活动",
+  "tool": "OMNISEND_LIST_CAMPAIGNS",
+  "args": {
+    "limit": 5
+  }
+}

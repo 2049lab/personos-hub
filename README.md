@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Catalog](index.json) · [Format v1](docs/format.md) · [Contribute](CONTRIBUTING.md)
 
-Source connectors for [PersonOS](https://github.com/2049lab/PersonOS). Choose a package by the data you want to bring in or the access you need. PersonOS handles consent, storage, scheduling and revocation. Each build pins a reviewed Hub revision.
+Source connectors for [PersonOS](https://github.com/2049lab/PersonOS). Collectors run on events, on a schedule or while observing an authorized source. PersonOS handles consent, storage, scheduling and revocation. Each build pins a reviewed Hub revision.
+
+## Collectors
 
 | Package | What it does |
 | --- | --- |
@@ -12,15 +14,16 @@ Source connectors for [PersonOS](https://github.com/2049lab/PersonOS). Choose a 
 | [File import](connectors/file-import) | Parse mail, messages, notes, contacts, calendars, health exports and tables |
 | [Apple Health](connectors/apple-health) | Map HealthKit types and read authorized changes on iPhone |
 | [WeFlow](connectors/weflow) | Read a local client or import selected WeChat exports |
-| [Cloud apps](connectors/cloud-apps) | Preview or query connected services through scoped tools |
-| [Sayver](connectors/sayver) | Read-only adapter for a configured endpoint. The example endpoint is a test fixture |
-| [Agent access](connectors/agent-access) | Notify PersonOS after a turn or ask for approved excerpts through Codex, Claude Code, MCP, A2A or the CLI |
+
+## Companion packages
+
+[Agent access](connectors/agent-access) sends an end-of-turn notification and lets an approved client request excerpts. [Cloud apps](connectors/cloud-apps) and [Sayver](connectors/sayver) preserve existing clients and fixtures. Only packages in `index.json.connectors` count as collectors.
 
 ## Use a connector
 
 Open **Connectors** in PersonOS to choose a source and review its scope. For browser setup, follow the [extension guide](connectors/browser/README.md). For agent clients, follow the [access guide](connectors/agent-access/README.md). Collecting sessions and sharing excerpts have separate permissions.
 
-The catalog lists source packages. Some packages compile into the app. Adding an entry does not install software or grant access. A particular build may expose fewer sources than the catalog.
+The [catalog](index.json) separates collectors from support packages. Some packages compile into the app. Adding an entry does not install software or grant access. A particular build may expose fewer sources than the catalog.
 
 ## Develop
 

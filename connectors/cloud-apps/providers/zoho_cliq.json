@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_cliq",
+  "category": "communication",
+  "name": "Zoho Cliq",
+  "preview": "频道",
+  "tool": "ZOHO_CLIQ_LIST_CHANNELS",
+  "args": {
+    "limit": 5
+  }
+}

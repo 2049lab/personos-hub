@@ -1,0 +1,19 @@
+{
+  "slug": "contentful",
+  "category": "creative",
+  "name": "Contentful",
+  "hosted": {
+    "preview": "空间",
+    "tool": "CONTENTFUL_LIST_SPACES",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "空间",
+  "tool": "list_spaces",
+  "args": {
+    "limit": 5
+  },
+  "direct": "mcp.contentful.com",
+  "path": "/mcp"
+}

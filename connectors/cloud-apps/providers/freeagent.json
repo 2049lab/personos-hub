@@ -1,0 +1,8 @@
+{
+  "slug": "freeagent",
+  "category": "finance",
+  "name": "Freeagent",
+  "preview": "我的资料",
+  "tool": "FREEAGENT_GET_PERSONAL_PROFILE",
+  "args": {}
+}

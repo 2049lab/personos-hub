@@ -1,0 +1,10 @@
+{
+  "slug": "microsoft_power_bi",
+  "category": "data",
+  "name": "Microsoft Power Bi",
+  "preview": "数据集",
+  "tool": "MICROSOFT_POWER_BI_GET_DATASETS",
+  "args": {
+    "top": 5
+  }
+}

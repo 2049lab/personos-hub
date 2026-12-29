@@ -1,0 +1,10 @@
+{
+  "slug": "prisma",
+  "category": "development",
+  "name": "Prisma",
+  "preview": "项目",
+  "tool": "PRISMA_LIST_PROJECTS",
+  "args": {
+    "limit": 5
+  }
+}

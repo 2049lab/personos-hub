@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_bugtracker",
+  "category": "development",
+  "name": "Zoho BugTracker",
+  "preview": "门户",
+  "tool": "ZOHO_BUGTRACKER_LIST_PORTALS",
+  "args": {}
+}

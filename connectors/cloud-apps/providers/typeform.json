@@ -1,0 +1,20 @@
+{
+  "slug": "typeform",
+  "category": "data",
+  "name": "Typeform",
+  "hosted": {
+    "preview": "表单",
+    "tool": "TYPEFORM_LIST_FORMS",
+    "args": {
+      "page_size": 5
+    }
+  },
+  "preview": "表单",
+  "tool": "forms-public_list_forms",
+  "args": {
+    "page_size": "5"
+  },
+  "direct": "api.typeform.com",
+  "path": "/mcp",
+  "scope": "accounts:read forms:read offline_access"
+}

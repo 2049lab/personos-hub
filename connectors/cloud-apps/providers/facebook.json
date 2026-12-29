@@ -1,0 +1,8 @@
+{
+  "slug": "facebook",
+  "category": "social",
+  "name": "Facebook",
+  "preview": "我的资料",
+  "tool": "FACEBOOK_GET_CURRENT_USER",
+  "args": {}
+}

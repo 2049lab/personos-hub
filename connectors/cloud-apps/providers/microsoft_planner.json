@@ -1,0 +1,10 @@
+{
+  "slug": "microsoft_planner",
+  "category": "planning",
+  "name": "Microsoft Planner",
+  "preview": "我的计划",
+  "tool": "MICROSOFT_PLANNER_LIST_MY_PLANS",
+  "args": {
+    "page_size": 5
+  }
+}

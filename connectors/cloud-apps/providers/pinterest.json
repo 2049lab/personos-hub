@@ -1,0 +1,10 @@
+{
+  "slug": "pinterest",
+  "category": "social",
+  "name": "Pinterest",
+  "preview": "图板",
+  "tool": "PINTEREST_LIST_BOARDS",
+  "args": {
+    "page_size": 5
+  }
+}

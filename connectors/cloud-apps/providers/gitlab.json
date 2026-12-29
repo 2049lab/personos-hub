@@ -1,0 +1,10 @@
+{
+  "slug": "gitlab",
+  "category": "development",
+  "name": "GitLab",
+  "preview": "项目",
+  "tool": "GITLAB_GET_PROJECTS",
+  "args": {
+    "per_page": 5
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_people",
+  "category": "operations",
+  "name": "Zoho People",
+  "preview": "组织",
+  "tool": "ZOHO_PEOPLE_GET_ORGANIZATION",
+  "args": {}
+}

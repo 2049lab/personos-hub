@@ -1,0 +1,12 @@
+{
+  "slug": "slackbot",
+  "category": "communication",
+  "name": "Slackbot",
+  "preview": "公开频道",
+  "tool": "SLACKBOT_LIST_ALL_CHANNELS",
+  "args": {
+    "types": "public_channel",
+    "limit": 10,
+    "exclude_archived": true
+  }
+}

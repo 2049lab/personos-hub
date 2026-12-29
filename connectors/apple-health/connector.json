@@ -3,6 +3,10 @@
   "id": "apple-health",
   "name": "Apple Health",
   "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
   "platforms": [
     "ios"
   ],

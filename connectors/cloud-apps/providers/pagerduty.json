@@ -1,0 +1,10 @@
+{
+  "slug": "pagerduty",
+  "category": "development",
+  "name": "PagerDuty",
+  "preview": "事件",
+  "tool": "PAGERDUTY_FETCH_INCIDENT_LIST",
+  "args": {
+    "limit": 5
+  }
+}

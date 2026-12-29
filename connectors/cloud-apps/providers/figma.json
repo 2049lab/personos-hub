@@ -1,0 +1,8 @@
+{
+  "slug": "figma",
+  "category": "creative",
+  "name": "Figma",
+  "preview": "我的资料",
+  "tool": "FIGMA_GET_CURRENT_USER",
+  "args": {}
+}

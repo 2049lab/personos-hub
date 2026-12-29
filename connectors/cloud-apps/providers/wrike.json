@@ -1,0 +1,8 @@
+{
+  "slug": "wrike",
+  "category": "planning",
+  "name": "Wrike",
+  "preview": "账号",
+  "tool": "WRIKE_GET_ACCOUNT_INFORMATION",
+  "args": {}
+}

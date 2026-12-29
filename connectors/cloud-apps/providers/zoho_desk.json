@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_desk",
+  "category": "customers",
+  "name": "Zoho Desk",
+  "preview": "部门",
+  "tool": "ZOHO_DESK_LIST_DEPARTMENTS",
+  "args": {}
+}

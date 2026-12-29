@@ -1,0 +1,10 @@
+{
+  "slug": "microsoft_todo",
+  "category": "planning",
+  "name": "Microsoft To Do",
+  "preview": "任务清单",
+  "tool": "MICROSOFT_TODO_LIST_TASK_LISTS",
+  "args": {
+    "top": 5
+  }
+}

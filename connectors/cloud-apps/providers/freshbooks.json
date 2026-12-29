@@ -1,0 +1,8 @@
+{
+  "slug": "freshbooks",
+  "category": "finance",
+  "name": "FreshBooks",
+  "preview": "企业",
+  "tool": "FRESHBOOKS_LIST_BUSINESSES",
+  "args": {}
+}

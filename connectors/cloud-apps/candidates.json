@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "candidates": [
+    {
+      "id": "gmail",
+      "collection": [],
+      "records": "Messages in a mailbox and labels explicitly selected by the owner.",
+      "missing": "Incremental change tracking per account and label, gap recovery, deletion policy and revocation tests."
+    },
+    {
+      "id": "googlecalendar",
+      "collection": [],
+      "records": "Events on calendars explicitly selected by the owner.",
+      "missing": "Stable event and occurrence IDs, incremental revisions, reschedules, cancellation handling and replay tests."
+    }
+  ]
+}

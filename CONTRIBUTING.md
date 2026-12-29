@@ -9,6 +9,10 @@ Start with the smallest useful operation. For example, an importer reads one use
 
 A manifest is descriptive. A new integration needs an explicit host binding. A PersonOS change can adopt the reviewed Hub commit by updating its `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
 
+## Admission
+
+A collector must identify the personal record, owner, time and minimum authorized scope. Show how a new event or interval leads to a stored record without a model or chat prompt. Imports and clips require an explicit user action. For a recurring source, document how a retry, account switch, edit, cancellation and permission loss affect the next batch. Persist progress only after acceptance. A listing, login or sample response alone stays outside the collector index.
+
 ## Where to test
 
 | Surface | Check |

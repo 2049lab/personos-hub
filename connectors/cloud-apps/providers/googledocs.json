@@ -1,0 +1,10 @@
+{
+  "slug": "googledocs",
+  "category": "documents",
+  "name": "Google Docs",
+  "preview": "文档标题",
+  "tool": "GOOGLEDOCS_SEARCH_DOCUMENTS",
+  "args": {
+    "max_results": 5
+  }
+}

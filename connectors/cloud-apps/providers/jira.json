@@ -1,0 +1,21 @@
+{
+  "slug": "jira",
+  "category": "planning",
+  "name": "Jira",
+  "hosted": {
+    "preview": "项目",
+    "tool": "JIRA_GET_ALL_PROJECTS",
+    "args": {
+      "maxResults": 5
+    }
+  },
+  "preview": "项目",
+  "tool": "listJiraProjects",
+  "args": {
+    "maxResults": 5
+  },
+  "direct": "mcp.atlassian.com",
+  "path": "/v1/mcp/authv2",
+  "oauthHost": "auth.atlassian.com",
+  "scope": "read:me read:account offline_access read:jira-work read:space:confluence"
+}

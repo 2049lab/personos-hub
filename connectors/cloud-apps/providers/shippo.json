@@ -1,0 +1,8 @@
+{
+  "slug": "shippo",
+  "category": "operations",
+  "name": "Shippo",
+  "preview": "物流账号",
+  "tool": "SHIPPO_LIST_CARRIER_ACCOUNTS",
+  "args": {}
+}

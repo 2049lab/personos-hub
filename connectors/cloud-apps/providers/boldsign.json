@@ -1,0 +1,10 @@
+{
+  "slug": "boldsign",
+  "category": "operations",
+  "name": "Boldsign",
+  "preview": "文档",
+  "tool": "BOLDSIGN_DOCUMENT_LIST",
+  "args": {
+    "pageSize": 5
+  }
+}

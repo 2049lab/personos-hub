@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_calendar",
+  "category": "planning",
+  "name": "Zoho Calendar",
+  "preview": "日历",
+  "tool": "ZOHO_CALENDAR_LIST_CALENDARS",
+  "args": {}
+}

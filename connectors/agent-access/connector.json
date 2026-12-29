@@ -3,6 +3,8 @@
   "id": "agent-access",
   "name": "Agent access",
   "version": "0.1.0",
+  "kind": "access",
+  "collection": [],
   "platforms": [
     "macos"
   ],

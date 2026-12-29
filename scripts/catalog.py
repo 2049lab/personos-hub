@@ -7,12 +7,19 @@ from pathlib import Path
 import re
 import sys
 
-FIELDS = {"format", "id", "name", "version", "platforms", "capabilities", "permissions", "sources"}
+FIELDS = {"kind", "collection", "format", "id", "name", "version", "platforms", "capabilities", "permissions", "sources"}
 VOCAB = {
     "platforms": {"macos", "ios"},
-    "capabilities": {"import", "sync", "clip", "preview", "query", "notify", "request-read"},
+    "collection": {"triggered", "scheduled", "continuous"},
     "permissions": {"selected-files", "session-files", "local-client", "local-bridge",
                     "network", "healthkit", "browser-page", "approved-excerpts"},
+}
+
+
+CAPABILITIES = {
+    "collector": {"import", "sync", "clip"},
+    "access": {"notify", "request-read"},
+    "adapter": set(),
 }
 
 
@@ -40,14 +47,23 @@ def manifest(path: Path) -> dict:
         raise ValueError("Invalid name")
     if not isinstance(data["version"], str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", data["version"]):
         raise ValueError("Expected a numeric major.minor.patch version")
-    for field in (*VOCAB, "sources"):
+    kind = data["kind"]
+    if not isinstance(kind, str) or kind not in CAPABILITIES:
+        raise ValueError("Unknown package kind")
+    for field in (*VOCAB, "sources", "capabilities"):
         values = data[field]
-        if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
-            raise ValueError(f"{field} must be a nonempty string list")
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            raise ValueError(f"{field} must be a string list")
+        if field == "collection" and bool(values) != (kind == "collector"):
+            raise ValueError("Only collectors declare collection modes and at least one is required")
+        if not values and field != "collection" and not (kind == "adapter" and field == "capabilities"):
+            raise ValueError(f"Empty {field}")
         if len(set(values)) != len(values):
             raise ValueError(f"Duplicate {field}")
         if field in VOCAB and not set(values) <= VOCAB[field]:
             raise ValueError(f"Unknown {field}")
+    if not set(data["capabilities"]) <= CAPABILITIES[kind]:
+        raise ValueError(f"Invalid capabilities for {kind}")
     if any(not re.fullmatch("[a-z0-9][a-z0-9_-]*", v) for v in data["sources"]):
         raise ValueError("Invalid source")
     if ("request-read" in data["capabilities"]) != ("approved-excerpts" in data["permissions"]):
@@ -73,7 +89,9 @@ def catalog(root: Path) -> bytes:
         rows.append(dict(row, manifest=path.relative_to(root).as_posix()))
     if not rows:
         raise ValueError("No connectors found")
-    index = {"format": 1, "connectors": rows}
+    # Keep assistive clients and compatibility adapters out of the collector listing.
+    index = {"format": 1, "connectors": [row for row in rows if row["kind"] == "collector"],
+             "support": [row for row in rows if row["kind"] != "collector"]}
     return (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
 
 
@@ -87,7 +105,8 @@ def main() -> None:
     path = args.root / "index.json"
     try:
         expected = catalog(args.root)
-        rows = json.loads(expected)["connectors"]
+        index = json.loads(expected)
+        rows = index["connectors"] + index["support"]
         missing = set(args.require) - {row["id"] for row in rows}
         if missing:
             raise ValueError("Missing required packages: " + ", ".join(sorted(missing)))

@@ -1,0 +1,10 @@
+{
+  "slug": "daytona",
+  "category": "development",
+  "name": "Daytona",
+  "preview": "沙箱",
+  "tool": "DAYTONA_LIST_SANDBOXES",
+  "args": {
+    "limit": 5
+  }
+}

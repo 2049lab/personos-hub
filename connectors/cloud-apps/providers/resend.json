@@ -1,0 +1,10 @@
+{
+  "slug": "resend",
+  "category": "communication",
+  "name": "Resend",
+  "preview": "受众",
+  "tool": "RESEND_LIST_AUDIENCES",
+  "args": {
+    "limit": 5
+  }
+}

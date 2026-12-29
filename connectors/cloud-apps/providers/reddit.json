@@ -1,0 +1,10 @@
+{
+  "slug": "reddit",
+  "category": "social",
+  "name": "Reddit",
+  "preview": "通知",
+  "tool": "REDDIT_LIST_INBOX_NOTIFICATIONS",
+  "args": {
+    "limit": 5
+  }
+}

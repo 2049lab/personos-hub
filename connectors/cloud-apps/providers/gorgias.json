@@ -1,0 +1,10 @@
+{
+  "slug": "gorgias",
+  "category": "customers",
+  "name": "Gorgias",
+  "preview": "团队",
+  "tool": "GORGIAS_LIST_TEAMS",
+  "args": {
+    "limit": 5
+  }
+}

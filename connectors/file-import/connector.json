@@ -3,6 +3,10 @@
   "id": "file-import",
   "name": "File import",
   "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "triggered"
+  ],
   "platforms": [
     "macos"
   ],

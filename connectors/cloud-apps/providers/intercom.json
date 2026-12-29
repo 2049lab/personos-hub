@@ -1,0 +1,10 @@
+{
+  "slug": "intercom",
+  "category": "customers",
+  "name": "Intercom",
+  "preview": "常用回复",
+  "tool": "INTERCOM_LIST_ALL_MACROS",
+  "args": {
+    "per_page": 5
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "linkedin",
+  "category": "social",
+  "name": "LinkedIn",
+  "preview": "我的资料",
+  "tool": "LINKEDIN_GET_MY_INFO",
+  "args": {}
+}

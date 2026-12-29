@@ -1,0 +1,8 @@
+{
+  "slug": "ticktick",
+  "category": "planning",
+  "name": "Ticktick",
+  "preview": "项目",
+  "tool": "TICKTICK_GET_USER_PROJECT",
+  "args": {}
+}

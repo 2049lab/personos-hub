@@ -1,0 +1,10 @@
+{
+  "slug": "mailchimp",
+  "category": "marketing",
+  "name": "Mailchimp",
+  "preview": "邮件列表",
+  "tool": "MAILCHIMP_GET_LISTS_INFO",
+  "args": {
+    "count": 5
+  }
+}

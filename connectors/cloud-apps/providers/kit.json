@@ -1,0 +1,10 @@
+{
+  "slug": "kit",
+  "category": "marketing",
+  "name": "Kit",
+  "preview": "广播",
+  "tool": "KIT_LIST_BROADCASTS",
+  "args": {
+    "per_page": 5
+  }
+}

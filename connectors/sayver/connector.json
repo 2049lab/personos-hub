@@ -3,13 +3,12 @@
   "id": "sayver",
   "name": "Sayver",
   "version": "0.1.0",
+  "kind": "adapter",
+  "collection": [],
   "platforms": [
     "macos"
   ],
-  "capabilities": [
-    "preview",
-    "query"
-  ],
+  "capabilities": [],
   "permissions": [
     "network"
   ],

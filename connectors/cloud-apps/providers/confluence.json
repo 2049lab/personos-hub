@@ -1,0 +1,21 @@
+{
+  "slug": "confluence",
+  "category": "documents",
+  "name": "Confluence",
+  "hosted": {
+    "preview": "空间",
+    "tool": "CONFLUENCE_GET_SPACES",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "空间",
+  "tool": "listConfluenceSpaces",
+  "args": {
+    "limit": 5
+  },
+  "direct": "mcp.atlassian.com",
+  "path": "/v1/mcp/authv2",
+  "oauthHost": "auth.atlassian.com",
+  "scope": "read:me read:account offline_access read:jira-work read:space:confluence"
+}

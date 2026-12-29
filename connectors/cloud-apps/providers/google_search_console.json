@@ -1,0 +1,8 @@
+{
+  "slug": "google_search_console",
+  "category": "data",
+  "name": "Google Search Console",
+  "preview": "站点",
+  "tool": "GOOGLE_SEARCH_CONSOLE_LIST_SITES",
+  "args": {}
+}

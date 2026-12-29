@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_inventory",
+  "category": "operations",
+  "name": "Zoho Inventory",
+  "preview": "我的资料",
+  "tool": "ZOHO_INVENTORY_GET_CURRENT_USER",
+  "args": {}
+}

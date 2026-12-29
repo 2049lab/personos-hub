@@ -1,0 +1,13 @@
+{
+  "slug": "gmail",
+  "category": "communication",
+  "name": "Gmail",
+  "preview": "收件箱邮件标题",
+  "tool": "GMAIL_FETCH_EMAILS",
+  "args": {
+    "query": "in:inbox",
+    "include_payload": false,
+    "verbose": false,
+    "max_results": 5
+  }
+}

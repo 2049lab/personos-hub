@@ -1,0 +1,8 @@
+{
+  "slug": "zendesk",
+  "category": "customers",
+  "name": "Zendesk",
+  "preview": "我的资料",
+  "tool": "ZENDESK_GET_ABOUT_ME",
+  "args": {}
+}

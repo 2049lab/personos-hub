@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_analytics",
+  "category": "data",
+  "name": "Zoho Analytics",
+  "preview": "工作区",
+  "tool": "ZOHO_ANALYTICS_GET_ORG_WORKSPACES",
+  "args": {}
+}

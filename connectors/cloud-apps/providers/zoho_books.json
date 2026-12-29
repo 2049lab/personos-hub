@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_books",
+  "category": "finance",
+  "name": "Zoho Books",
+  "preview": "组织",
+  "tool": "ZOHO_BOOKS_LIST_ORGANIZATIONS",
+  "args": {}
+}

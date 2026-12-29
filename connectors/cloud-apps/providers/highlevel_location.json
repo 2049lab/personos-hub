@@ -1,0 +1,8 @@
+{
+  "slug": "highlevel_location",
+  "category": "marketing",
+  "name": "HighLevel Location",
+  "preview": "日历",
+  "tool": "HIGHLEVEL_LOCATION_CALENDARS_GET_CALENDARS",
+  "args": {}
+}

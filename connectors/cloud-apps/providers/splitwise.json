@@ -1,0 +1,8 @@
+{
+  "slug": "splitwise",
+  "category": "finance",
+  "name": "Splitwise",
+  "preview": "支出分类",
+  "tool": "SPLITWISE_GET_CATEGORIES",
+  "args": {}
+}

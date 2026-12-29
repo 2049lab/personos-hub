@@ -1,0 +1,8 @@
+{
+  "slug": "discordbot",
+  "category": "communication",
+  "name": "Discord Bot",
+  "preview": "服务器",
+  "tool": "DISCORDBOT_GET_CONNECTED_GUILD",
+  "args": {}
+}

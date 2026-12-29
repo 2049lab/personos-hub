@@ -1,0 +1,10 @@
+{
+  "slug": "crowdin",
+  "category": "development",
+  "name": "Crowdin",
+  "preview": "项目",
+  "tool": "CROWDIN_LIST_PROJECTS2",
+  "args": {
+    "limit": 5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "dropbox",
+  "category": "documents",
+  "name": "Dropbox",
+  "preview": "文件名",
+  "tool": "DROPBOX_LIST_FILES_IN_FOLDER",
+  "args": {
+    "limit": 5
+  }
+}

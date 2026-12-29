@@ -1,0 +1,10 @@
+{
+  "slug": "one_drive",
+  "category": "documents",
+  "name": "OneDrive",
+  "preview": "云盘",
+  "tool": "ONE_DRIVE_LIST_DRIVES",
+  "args": {
+    "top": 5
+  }
+}

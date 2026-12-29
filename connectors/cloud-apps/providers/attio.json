@@ -1,0 +1,21 @@
+{
+  "slug": "attio",
+  "category": "customers",
+  "name": "Attio",
+  "hosted": {
+    "preview": "任务",
+    "tool": "ATTIO_GET_V2_TASKS",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "对象类型",
+  "tool": "list_objects",
+  "args": {
+    "limit": 5
+  },
+  "direct": "mcp.attio.com",
+  "path": "/mcp",
+  "oauthHost": "app.attio.com",
+  "scope": "openid offline_access mcp"
+}

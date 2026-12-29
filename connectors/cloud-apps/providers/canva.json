@@ -1,0 +1,10 @@
+{
+  "slug": "canva",
+  "category": "creative",
+  "name": "Canva",
+  "preview": "设计文件",
+  "tool": "CANVA_LIST_USER_DESIGNS",
+  "args": {
+    "limit": 5
+  }
+}

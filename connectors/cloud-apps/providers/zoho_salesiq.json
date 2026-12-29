@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_salesiq",
+  "category": "customers",
+  "name": "Zoho SalesIQ",
+  "preview": "门户",
+  "tool": "ZOHO_SALESIQ_LIST_PORTALS",
+  "args": {}
+}

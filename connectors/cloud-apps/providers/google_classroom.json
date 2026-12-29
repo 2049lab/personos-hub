@@ -1,0 +1,10 @@
+{
+  "slug": "google_classroom",
+  "category": "lifestyle",
+  "name": "Google Classroom",
+  "preview": "课程",
+  "tool": "GOOGLE_CLASSROOM_COURSES_LIST",
+  "args": {
+    "pageSize": 5
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "supabase",
+  "category": "development",
+  "name": "Supabase",
+  "preview": "组织",
+  "tool": "SUPABASE_LIST_ALL_ORGANIZATIONS",
+  "args": {}
+}

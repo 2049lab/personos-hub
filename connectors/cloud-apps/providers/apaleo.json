@@ -1,0 +1,10 @@
+{
+  "slug": "apaleo",
+  "category": "operations",
+  "name": "Apaleo",
+  "preview": "酒店",
+  "tool": "APALEO_GET_A_PROPERTIES_LIST",
+  "args": {
+    "pageSize": 5
+  }
+}

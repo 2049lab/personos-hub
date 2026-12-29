@@ -1,0 +1,10 @@
+{
+  "slug": "dynamics365",
+  "category": "operations",
+  "name": "Dynamics 365",
+  "preview": "预约",
+  "tool": "DYNAMICS365_LIST_APPOINTMENTS",
+  "args": {
+    "page_size": 5
+  }
+}

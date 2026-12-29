@@ -1,0 +1,10 @@
+{
+  "slug": "github",
+  "category": "development",
+  "name": "GitHub",
+  "preview": "仓库",
+  "tool": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
+  "args": {
+    "per_page": 5
+  }
+}

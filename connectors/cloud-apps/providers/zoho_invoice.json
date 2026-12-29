@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_invoice",
+  "category": "finance",
+  "name": "Zoho Invoice",
+  "preview": "组织",
+  "tool": "ZOHO_INVOICE_LIST_ORGANIZATIONS",
+  "args": {}
+}

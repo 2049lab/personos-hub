@@ -1,0 +1,21 @@
+{
+  "slug": "todoist",
+  "category": "planning",
+  "name": "Todoist",
+  "hosted": {
+    "preview": "项目",
+    "tool": "TODOIST_GET_ALL_PROJECTS",
+    "args": {
+      "limit": 5
+    }
+  },
+  "preview": "项目",
+  "tool": "find-projects",
+  "args": {
+    "limit": 5
+  },
+  "direct": "ai.todoist.net",
+  "path": "/mcp",
+  "oauthHost": "todoist.com",
+  "scope": "data:read_write"
+}

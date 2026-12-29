@@ -1,0 +1,11 @@
+{
+  "slug": "zoom",
+  "category": "communication",
+  "name": "Zoom",
+  "preview": "会议",
+  "tool": "ZOOM_LIST_MEETINGS",
+  "args": {
+    "user_id": "me",
+    "page_size": 5
+  }
+}

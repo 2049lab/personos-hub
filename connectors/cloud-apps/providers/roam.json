@@ -1,0 +1,10 @@
+{
+  "slug": "roam",
+  "category": "documents",
+  "name": "Roam",
+  "preview": "会议",
+  "tool": "ROAM_LIST_MEETINGS",
+  "args": {
+    "limit": 5
+  }
+}

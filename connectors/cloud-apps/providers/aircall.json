@@ -1,0 +1,10 @@
+{
+  "slug": "aircall",
+  "category": "communication",
+  "name": "Aircall",
+  "preview": "团队",
+  "tool": "AIRCALL_LIST_TEAMS",
+  "args": {
+    "per_page": 5
+  }
+}

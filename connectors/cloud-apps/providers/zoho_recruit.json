@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_recruit",
+  "category": "operations",
+  "name": "Zoho Recruit",
+  "preview": "组织",
+  "tool": "ZOHO_RECRUIT_GET_ORGANIZATION",
+  "args": {}
+}

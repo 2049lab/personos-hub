@@ -19,7 +19,7 @@ class CatalogTest(unittest.TestCase):
         self.package = self.root / "connectors" / "sample-1"
         self.package.mkdir(parents=True)
         self.manifest = self.package / "connector.json"
-        self.row = dict(format=1, id=self.package.name, name="Sample", version="1.0.2",
+        self.row = dict(format=1, kind="collector", collection=["triggered"], id=self.package.name, name="Sample", version="1.0.2",
                         platforms=["macos"], capabilities=["import"],
                         permissions=["selected-files"], sources=["sample_data"])
         self.write(self.row)
@@ -42,13 +42,12 @@ class CatalogTest(unittest.TestCase):
     def test_sorted_index_preserves_shared_sources_and_relative_paths(self):
         other = self.package.with_name("agent")
         other.mkdir()
-        row = dict(self.row, id=other.name, name="Agent", capabilities=["request-read"],
+        row = dict(self.row, id=other.name, name="Agent", kind="access", collection=[], capabilities=["request-read"],
                    permissions=["approved-excerpts"])
         (other / "connector.json").write_text(json.dumps(row), encoding="utf-8")
         expected = {"format": 1, "connectors": [
-            dict(row, manifest="connectors/agent/connector.json"),
             dict(self.row, manifest="connectors/sample-1/connector.json"),
-        ]}
+        ], "support": [dict(row, manifest="connectors/agent/connector.json")]}
         self.assertEqual(json.loads(catalog(self.root)), expected)
 
     def test_index_requires_explicit_refresh(self):
@@ -72,6 +71,9 @@ class CatalogTest(unittest.TestCase):
             {"name": "Hidden\nline"}, {"version": "01.2.3"}, {"platforms": []},
             {"platforms": ["desktop"]}, {"capabilities": ["execute"]}, {"permissions": ["all"]},
             {"sources": ["same", "same"]}, {"sources": ["../path"]}, {"sources": [42]},
+            {"kind": "bogus"}, {"kind": "access"}, {"kind": "adapter"},
+            {"collection": []}, {"collection": ["on-demand"]}, {"collection": ["scheduled", "scheduled"]},
+            {"capabilities": ["query"]}, {"capabilities": ["preview"]},
             {"capabilities": ["request-read"]}, {"permissions": ["approved-excerpts"]},
         ):
             with self.subTest(changes=changes), self.assertRaises(ValueError):

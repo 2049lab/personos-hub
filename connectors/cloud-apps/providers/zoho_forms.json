@@ -1,0 +1,10 @@
+{
+  "slug": "zoho_forms",
+  "category": "data",
+  "name": "Zoho Forms",
+  "preview": "表单",
+  "tool": "ZOHO_FORMS_LIST_FORMS",
+  "args": {
+    "limit": 5
+  }
+}

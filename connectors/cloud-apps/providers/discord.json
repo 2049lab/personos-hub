@@ -1,0 +1,10 @@
+{
+  "slug": "discord",
+  "category": "communication",
+  "name": "Discord",
+  "preview": "服务器",
+  "tool": "DISCORD_LIST_MY_GUILDS",
+  "args": {
+    "limit": 5
+  }
+}

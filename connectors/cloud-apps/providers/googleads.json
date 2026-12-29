@@ -1,0 +1,8 @@
+{
+  "slug": "googleads",
+  "category": "marketing",
+  "name": "Google Ads",
+  "preview": "广告账号",
+  "tool": "GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS",
+  "args": {}
+}

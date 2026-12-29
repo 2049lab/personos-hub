@@ -1,0 +1,13 @@
+{
+  "slug": "linear",
+  "category": "planning",
+  "name": "Linear",
+  "preview": "任务",
+  "tool": "list_issues",
+  "args": {
+    "limit": 5
+  },
+  "direct": "mcp.linear.app",
+  "path": "/mcp",
+  "scope": "read"
+}

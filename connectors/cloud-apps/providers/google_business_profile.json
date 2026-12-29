@@ -1,0 +1,10 @@
+{
+  "slug": "google_business_profile",
+  "category": "marketing",
+  "name": "Google Business Profile",
+  "preview": "账号",
+  "tool": "GOOGLE_BUSINESS_PROFILE_GET_ACCOUNTS",
+  "args": {
+    "page_size": 5
+  }
+}

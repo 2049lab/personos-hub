@@ -1,0 +1,15 @@
+{
+  "slug": "productboard",
+  "category": "planning",
+  "name": "Productboard",
+  "hosted": {
+    "preview": "公司",
+    "tool": "PRODUCTBOARD_LIST_COMPANIES",
+    "args": {}
+  },
+  "preview": "产品门户",
+  "tool": "entities_list_portals",
+  "args": {},
+  "direct": "mcp.productboard.com",
+  "path": "/"
+}

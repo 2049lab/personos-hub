@@ -1,0 +1,10 @@
+{
+  "slug": "microsoft_powerpoint",
+  "category": "documents",
+  "name": "Microsoft PowerPoint",
+  "preview": "演示文稿",
+  "tool": "MICROSOFT_POWERPOINT_FIND_PRESENTATIONS",
+  "args": {
+    "limit": 5
+  }
+}

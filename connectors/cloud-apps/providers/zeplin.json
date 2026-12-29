@@ -1,0 +1,10 @@
+{
+  "slug": "zeplin",
+  "category": "creative",
+  "name": "Zeplin",
+  "preview": "项目",
+  "tool": "ZEPLIN_GET_PROJECTS",
+  "args": {
+    "limit": 5
+  }
+}

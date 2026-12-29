@@ -1,0 +1,8 @@
+{
+  "slug": "zoho_meeting",
+  "category": "communication",
+  "name": "Zoho Meeting",
+  "preview": "我的资料",
+  "tool": "ZOHO_MEETING_GET_CURRENT_USER",
+  "args": {}
+}

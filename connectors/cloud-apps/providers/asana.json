@@ -1,0 +1,10 @@
+{
+  "slug": "asana",
+  "category": "planning",
+  "name": "Asana",
+  "preview": "工作区",
+  "tool": "ASANA_GET_MULTIPLE_WORKSPACES",
+  "args": {
+    "limit": 5
+  }
+}

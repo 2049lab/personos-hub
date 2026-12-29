@@ -1,0 +1,8 @@
+{
+  "slug": "salesforce",
+  "category": "customers",
+  "name": "Salesforce",
+  "preview": "应用",
+  "tool": "SALESFORCE_GET_APPS",
+  "args": {}
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "moneybird",
+  "category": "finance",
+  "name": "Moneybird",
+  "preview": "账套",
+  "tool": "MONEYBIRD_LIST_ADMINISTRATIONS",
+  "args": {}
+}

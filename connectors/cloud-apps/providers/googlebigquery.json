@@ -1,0 +1,10 @@
+{
+  "slug": "googlebigquery",
+  "category": "data",
+  "name": "Google BigQuery",
+  "preview": "项目",
+  "tool": "GOOGLEBIGQUERY_LIST_PROJECTS",
+  "args": {
+    "max_results": 5
+  }
+}

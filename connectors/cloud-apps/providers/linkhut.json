@@ -1,0 +1,8 @@
+{
+  "slug": "linkhut",
+  "category": "documents",
+  "name": "Linkhut",
+  "preview": "书签",
+  "tool": "LINKHUT_GET_BOOKMARKS",
+  "args": {}
+}

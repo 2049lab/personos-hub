@@ -1,0 +1,17 @@
+{
+  "slug": "airtable",
+  "category": "planning",
+  "name": "Airtable",
+  "hosted": {
+    "preview": "数据库",
+    "tool": "AIRTABLE_LIST_BASES",
+    "args": {}
+  },
+  "preview": "数据库",
+  "tool": "list_bases",
+  "args": {},
+  "direct": "mcp.airtable.com",
+  "path": "/mcp",
+  "oauthHost": "airtable.com",
+  "scope": "schema.bases:read workspacesAndBases:read"
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "microsoft_teams",
+  "category": "communication",
+  "name": "Microsoft Teams",
+  "preview": "我的资料",
+  "tool": "MICROSOFT_TEAMS_GET_MY_PROFILE",
+  "args": {}
+}

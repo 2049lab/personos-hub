@@ -1,0 +1,11 @@
+{
+  "slug": "googledrive",
+  "category": "documents",
+  "name": "Google Drive",
+  "preview": "文件名",
+  "tool": "GOOGLEDRIVE_LIST_FILES",
+  "args": {
+    "fields": "files(id,name)",
+    "pageSize": 5
+  }
+}

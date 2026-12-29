@@ -1,0 +1,8 @@
+{
+  "slug": "pipedrive",
+  "category": "customers",
+  "name": "Pipedrive",
+  "preview": "销售流程",
+  "tool": "PIPEDRIVE_GET_ALL_PIPELINES",
+  "args": {}
+}

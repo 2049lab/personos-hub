@@ -1,0 +1,8 @@
+{
+  "slug": "fathom",
+  "category": "communication",
+  "name": "Fathom",
+  "preview": "会议",
+  "tool": "FATHOM_LIST_MEETINGS",
+  "args": {}
+}

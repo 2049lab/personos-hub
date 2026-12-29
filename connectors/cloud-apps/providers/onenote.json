@@ -1,0 +1,10 @@
+{
+  "slug": "onenote",
+  "category": "documents",
+  "name": "Microsoft OneNote",
+  "preview": "笔记页面",
+  "tool": "ONENOTE_LIST_USER_PAGES",
+  "args": {
+    "top": 5
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "notion",
+  "category": "documents",
+  "name": "Notion",
+  "preview": "最近查看的页面",
+  "tool": "notion-list-pages",
+  "args": {
+    "source": "recent",
+    "limit": 5
+  },
+  "direct": "mcp.notion.com",
+  "path": "/mcp",
+  "scope": "default"
+}

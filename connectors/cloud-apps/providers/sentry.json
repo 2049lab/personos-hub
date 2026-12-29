@@ -1,0 +1,16 @@
+{
+  "slug": "sentry",
+  "category": "development",
+  "name": "Sentry",
+  "hosted": {
+    "preview": "组织",
+    "tool": "SENTRY_LIST_ORGANIZATIONS",
+    "args": {}
+  },
+  "preview": "组织",
+  "tool": "find_organizations",
+  "args": {},
+  "direct": "mcp.sentry.dev",
+  "path": "/mcp",
+  "scope": "org:read"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "googletasks",
+  "category": "planning",
+  "name": "Google Tasks",
+  "preview": "任务清单",
+  "tool": "GOOGLETASKS_LIST_TASK_LISTS",
+  "args": {
+    "maxResults": 5
+  }
+}

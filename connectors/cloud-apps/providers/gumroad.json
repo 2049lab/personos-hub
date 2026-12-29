@@ -1,0 +1,18 @@
+{
+  "slug": "gumroad",
+  "category": "operations",
+  "name": "Gumroad",
+  "hosted": {
+    "preview": "商品",
+    "tool": "GUMROAD_LIST_PRODUCTS",
+    "args": {}
+  },
+  "preview": "商品",
+  "tool": "list_products",
+  "args": {
+    "limit": 5
+  },
+  "direct": "gumroad.com",
+  "path": "/muse/v1/mcp",
+  "scope": "view_public view_profile"
+}

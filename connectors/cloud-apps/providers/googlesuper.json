@@ -1,0 +1,11 @@
+{
+  "slug": "googlesuper",
+  "category": "communication",
+  "name": "Google Super",
+  "preview": "Google Contacts 联系人姓名",
+  "tool": "GOOGLESUPER_GET_CONTACTS",
+  "args": {
+    "person_fields": "names",
+    "include_other_contacts": false
+  }
+}
