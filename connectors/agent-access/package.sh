@@ -1,8 +1,10 @@
 #!/bin/bash
 # Preserve the marketplace path registered by v1 and the CLI path used by generic MCP clients.
 set -euo pipefail
-cd "$(dirname "$0")"
 resources="${1:?Expected staging Resources directory}"
+mkdir -p "$resources"
+resources=$(cd "$resources" && pwd -P)
+cd "$(dirname "$0")"
 market="$resources/AgentPlugins"
 generic="$resources/Connectors"
 mkdir -p "$market" "$generic/plugins/personos-local"

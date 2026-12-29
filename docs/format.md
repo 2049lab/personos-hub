@@ -11,9 +11,9 @@ A Hub is a Git repository. Each immediate child of `connectors/` is one source p
 | `platforms` | Nonempty subset of `macos`, `ios` |
 | `capabilities` | Nonempty subset of `import`, `sync`, `clip`, `preview`, `query`, `notify`, `request-read` |
 | `permissions` | Nonempty subset of `selected-files`, `session-files`, `local-client`, `local-bridge`, `network`, `healthkit`, `browser-page`, `approved-excerpts` |
-| `sources` | Nonempty list of upstream identifiers. Use lowercase letters, digits, underscore or hyphen. Source-specific catalogs may list their individual services separately. |
+| `sources` | Nonempty list of upstream identifiers. Start with a lowercase letter or digit and use lowercase letters, digits, underscores or hyphens. Source-specific catalogs may list their individual services separately. |
 
-Lists contain unique strings. Additional fields require a new format. Use `import` for an explicit input, `sync` for ongoing collection, `clip` for a browser capture, `preview` for a sample, `query` for on-demand upstream reads and `notify` for signaling the host. Only `request-read` requests access to approved excerpts. Permissions describe expected access, they grant none.
+Use a regular UTF-8 file up to 64 KiB. Duplicate keys and symbolic links are rejected. Names contain printable characters with no surrounding whitespace. Lists contain unique strings. Additional fields require a new format. Use `import` for an explicit input, `sync` for ongoing collection, `clip` for a browser capture, `preview` for a sample, `query` for on-demand upstream reads and `notify` for signaling the host. Pair `request-read` with `approved-excerpts` in both directions. Only the host may release approved excerpts. Permissions describe expected access, they grant none.
 
 Run `python3 -IB scripts/catalog.py --write` to regenerate `index.json`. The index holds `format` and `connectors`, ordered by ID. Each row repeats the manifest fields and adds the relative `manifest` path. A repository root can also be passed with `--root PATH`. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
 

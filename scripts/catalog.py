@@ -80,11 +80,17 @@ def catalog(root: Path) -> bytes:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--require", nargs="+", default=[], metavar="ID",
+                        help="require source packages selected by the host")
     parser.add_argument("--write", action="store_true", help="regenerate index.json")
     args = parser.parse_args()
     path = args.root / "index.json"
     try:
         expected = catalog(args.root)
+        rows = json.loads(expected)["connectors"]
+        missing = set(args.require) - {row["id"] for row in rows}
+        if missing:
+            raise ValueError("Missing required packages: " + ", ".join(sorted(missing)))
         if path.is_symlink():
             raise ValueError("Refusing a symlinked index")
         if args.write:
@@ -93,7 +99,7 @@ def main() -> None:
             raise ValueError("Stale or missing index.json. Run scripts/catalog.py --write.")
     except (OSError, ValueError) as exc:
         sys.exit(str(exc))
-    print(f"Verified {len(json.loads(expected)['connectors'])} source packages")
+    print(f"Verified {len(rows)} source packages")
 
 
 if __name__ == "__main__":
