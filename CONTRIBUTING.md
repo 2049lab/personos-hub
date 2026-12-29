@@ -2,7 +2,7 @@
 
 # Contributing a connector
 
-Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs an explicit scope, durable progress and a replay test. For a cursor, advance it only after accepted writes. For a bounded snapshot, retain stable record identities in the host archive and document what can fall outside the window. Use synthetic fixtures throughout.
+Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Advance a cursor only after accepted writes. A scheduled snapshot that can only read a bounded window must disclose the window and any gaps. Label it as a snapshot and never claim complete incremental coverage on the strength of replay tests. Use synthetic fixtures throughout.
 
 1. Pick a stable lowercase ID. Create `connectors/<id>/connector.json` using the [format](docs/format.md). The [file importer](connectors/file-import/connector.json) is a small example. Keep the package version independent of any upstream tool or nested extension.
 2. Put the adapter and its tests in that directory. Document setup, permissions, saved records and how to stop collection. Link the guide from both the [English](README.md) and [Chinese](README.zh-CN.md) homepages. Retain dependency and license notices.
