@@ -90,7 +90,6 @@ struct OpenCodeSessions {
         var queries: [String] = []
         if legacy {
             let body = metadataOnly ? "''" : "json_extract(p.data,'$.text')"
-            let path = columns.contains("directory") ? "coalesce(s.directory,'')" : "''"
             var query = """
                 SELECT m.session_id,m.id,m.time_created AS created,json_extract(m.data,'$.role') AS role,
                        \(body) AS body,NULL AS seq,p.time_created AS pos,p.id AS tie
