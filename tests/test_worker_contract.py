@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,8 +25,34 @@ from package import build
 from publish import batch
 
 
+GIT_AUTHOR = "river@example.invalid"
+GIT_COMMITS = {"Garden tools": "Record garden rainfall", "Seed library": "Label spring seeds"}
+
+
+def git_repositories(folder, commits):
+    """Create local author and collaborator history without consulting system or user Git settings."""
+    for name, subject in commits.items():
+        repo = folder / name
+        repo.mkdir()
+
+        def git(*args):
+            subprocess.run(
+                ["/usr/bin/git", *args], cwd=repo, check=True, timeout=10, capture_output=True,
+                env={"HOME": str(folder), "PATH": os.defpath, "GIT_CONFIG_NOSYSTEM": "1",
+                     "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"},
+            )
+
+        git("init", "--quiet", "--template=", "--initial-branch=main")
+        (repo / "note.txt").write_text("Private fixture contents")
+        git("add", "note.txt")
+        git("-c", "user.name=River", "-c", f"user.email={GIT_AUTHOR}", "commit", "-m", subject)
+        git("-c", "user.name=Sky", "-c", "user.email=sky@example.invalid",
+            "commit", "--allow-empty", "-m", "Other contributor")
+
+
 def inventory():
-    cases = {}
+    cases = {"git-activity": dict(job=dict(account=GIT_AUTHOR), repositories=GIT_COMMITS,
+                                  expected=list(GIT_COMMITS.values()))}
     for group in (cases_google, cases_media, cases_personal, cases_work):
         additions = group.cases()
         if cases.keys() & additions.keys():
@@ -56,7 +83,7 @@ def stage(folder, slug, case):
             if target.exists() or hashlib.sha256(data).hexdigest() != digest:
                 raise AssertionError("Duplicate or modified module")
             target.write_bytes(data)
-    access = "selected-files" if "file" in case else "network"
+    access = "selected-files" if "file" in case or "repositories" in case else "network"
     if set(manifest["permissions"]) != {"local-client", access} or manifest["collection"] != ["scheduled"]:
         raise AssertionError("Fixture does not match declared permission or schedule")
     if not (folder / "collect.py").is_file():
@@ -70,7 +97,14 @@ def collect(folder, slug, case, attempt):
     job = dict(case["job"], id=slug, output=str(output))
     denied = attempt == "denied"
     calls = []
-    if "file" in case:
+    repositories = []
+    if "repositories" in case:
+        repositories = [str(folder / name) for name in case["repositories"]]
+        if denied:
+            # A missing second repository must not publish even the readable first one.
+            Path(repositories[-1]).rename(folder / "moved")
+        job["repositories"] = json.dumps(repositories)
+    elif "file" in case:
         name, contents = case["file"]
         path = folder / name
         if denied:
@@ -88,7 +122,8 @@ def collect(folder, slug, case, attempt):
     if len(payload) > 12288 or not all(isinstance(value, str) for value in job.values()):
         raise AssertionError("Invalid host payload")
     config = folder / "wire.json"
-    config.write_text(json.dumps(dict(requests=calls[:1] if denied else calls, deny=denied)))
+    config.write_text(json.dumps(dict(requests=calls[:1] if denied else calls, deny=denied,
+                                      repositories=repositories)))
     result = subprocess.run([sys.executable, "-IB", HERE / "worker_transport.py", folder / "collect.py", config],
                             cwd=output, input=payload, capture_output=True, timeout=12,
                             env={"HOME": str(folder), "PATH": "", "LANG": "en_US.UTF-8"})
@@ -118,6 +153,11 @@ def collect(folder, slug, case, attempt):
         if any(key in data for key in secrets):
             raise AssertionError("Credential in saved data")
         rows.extend(batch(data)[0])
+    if repositories:
+        data = json.dumps(rows)
+        forbidden = ("Other contributor", "Private fixture contents", "note.txt", job["account"], str(folder))
+        if len(rows) != len(repositories) or any(value in data for value in forbidden):
+            raise AssertionError("Git collection exceeded the authorized metadata or author scope")
     markers = case["expected"]
     markers = [markers] if isinstance(markers, str) else markers
     if not rows or not markers or not all(marker and any(marker in row["title"] or marker in row["text"]
@@ -132,6 +172,8 @@ def exercise(slug, case, save):
     with tempfile.TemporaryDirectory() as root:
         folder = Path(root).resolve()
         manifest = stage(folder, slug, case)
+        if "repositories" in case:
+            git_repositories(folder, case["repositories"])
         rows = collect(folder, slug, case, "first")
         undeclared = {row["source"] for row in rows} - set(manifest["sources"])
         if undeclared:

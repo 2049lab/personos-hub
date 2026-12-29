@@ -59,6 +59,17 @@ class StandaloneHubTests(unittest.TestCase):
         next_zip = Path(self.cli("pack", self.root, self.slug, "--output", self.work / "packages"))
         self.assertEqual(next_zip.name, "demo-garden-0.1.1.zip")
 
+    def test_repository_scope_never_uses_the_single_file_runner(self):
+        self.init()
+        scope = self.source / "repository_scope.py"
+        scope.write_text("# Verified local repository scope\n")
+        row = json.loads(self.manifest.read_bytes())
+        row["runtime"]["files"][scope.relative_to(self.root).as_posix()] = hashlib.sha256(scope.read_bytes()).hexdigest()
+        self.manifest.write_text(json.dumps(row))
+        self.cli("update", self.root)
+        message = self.cli("test", self.root, self.slug, "--trust-worker", ok=False)
+        self.assertIn("repositories", message)
+
     def test_profile_has_no_python_payload(self):
         self.init("--extensions", "csv", "tsv")
         self.assertFalse(self.worker.exists())

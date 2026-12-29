@@ -22,7 +22,7 @@ Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://git
     </td>
     <td width="50%" valign="top">
       <p><a href="connectors/browser/README.md"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Browser clips</strong></a></p>
-      <p>Clip a page or capture conversations on sites you choose.
+      <p>Clip pages or opt in to saving chats and visits on selected sites.
       <br><sub>Chrome and Dia · Manual or automatic</sub></p>
     </td>
   </tr>
@@ -55,6 +55,10 @@ Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://git
 Sharing excerpts with an agent requires [separate approval](connectors/agent-access/README.md).
 
 ## Install from PersonOS Hub
+
+### Local Git repositories
+
+[Git Activity](connectors/git-activity/README.md) checks up to 12 selected repositories every 15 minutes. It saves recent commits matching your author email, including work you have yet to push. No hosting account or file export is required. See the guide for history limits and supported working copies.
 
 ### Scheduled account connections
 

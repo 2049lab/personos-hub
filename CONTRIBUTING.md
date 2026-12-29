@@ -17,7 +17,7 @@ A collector must identify the personal record, owner, time and minimum authorize
 
 ## Check your changes
 
-Use Python 3.11+ and Node.js 22+ from the repository root. Regenerate the index after editing a manifest.
+Use Python 3.11+, Node.js 22+ and Git 2.30+ at `/usr/bin/git` from the repository root. Regenerate the index after editing a manifest.
 
 ```sh
 python3 -IB scripts/catalog.py --write
@@ -47,7 +47,7 @@ Add a matching host test for a file profile, native collector or local client br
 | Mac app activity | [Offline counter checks](connectors/app-activity/README.md#test-the-counter) on macOS 26 with Xcode |
 | HealthKit | Generate the iPhone project from PersonOS and build for the simulator. Exercise permission, interruption and resume on a test device |
 
-The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
+The [Git Activity](connectors/git-activity/README.md) contract uses real Git commands against disposable local repositories. It exercises author selection, replay and the loss of one repository in a multi-repository grant. The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
 
 For a security report, follow the [PersonOS security policy](https://github.com/2049lab/PersonOS/security/policy). Keep sensitive details out of public issues.
 

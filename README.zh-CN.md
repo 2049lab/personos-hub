@@ -22,7 +22,7 @@
     </td>
     <td width="50%" valign="top">
       <p><a href="connectors/browser/README.md#中文指南"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>浏览器剪藏</strong></a></p>
-      <p>在 Chrome 和 Dia 保存网页、选区和截图，按站点开启对话自动保存。
+      <p>在 Chrome 和 Dia 剪藏网页，按需开启对话保存和指定站点的访问记录。
       <br><sub>浏览器 · 手动或自动</sub></p>
     </td>
   </tr>
@@ -55,6 +55,10 @@
 采集会话和向外部应用分享摘录需要分别授权。[了解 Agent 访问与审批](connectors/agent-access/README.md)
 
 ## 从市场安装
+
+### 本地 Git 仓库
+
+[Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选的本地仓库，最多可选 12 个。按作者邮箱筛选近期提交，包含尚未推送的工作。无需登录托管平台或导出文件。回看范围与仓库限制见采集器指南。
 
 ### 账号直连
 

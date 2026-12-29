@@ -45,7 +45,7 @@ python3 -IB scripts/connector.py check ../my-hub
 python3 -IB scripts/connector.py test ../my-hub garden-log --trust-worker
 ```
 
-The runner copies the verified files and `fixtures/garden-log/input.json` to a temporary directory. It uses account `demo`, allows 30 seconds per run and compares each single-file result with `fixtures/garden-log/expected.posfeed`. Use synthetic fixtures. Network workers and declarative profiles require their own integration checks.
+The runner copies the verified files and `fixtures/garden-log/input.json` to a temporary directory. It uses account `demo`, allows 30 seconds per run and compares each single-file result with `fixtures/garden-log/expected.posfeed`. Use synthetic fixtures. Network workers, repository readers and declarative profiles require their own integration checks. For the [Git repository contract](format.md#selected-git-repositories), run `python3 -IB tests/test_worker_contract.py` from the public Hub root. It builds the Git Activity ZIP and exercises temporary repositories offline.
 
 ## Share
 

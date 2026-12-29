@@ -33,7 +33,7 @@ test('production manifest has the same public ID as the local connector and mini
     .replace(/./g, c => String.fromCharCode(parseInt(c,16) + 97));
   assert.equal(id, 'fmiijgjgdlcnhfclofbhpmamhhjegbdn');
   assert.deepEqual(mf.permissions.sort(), ['activeTab', 'nativeMessaging', 'scripting', 'sidePanel', 'storage']);
-  assert.deepEqual(mf.optional_permissions, ['bookmarks']);
+  assert.deepEqual(mf.optional_permissions, ['bookmarks', 'webRequest']);
   assert.equal(mf.host_permissions, undefined);
   assert.equal(mf.content_scripts, undefined);
   assert.equal(mf.externally_connectable, undefined);
@@ -115,4 +115,125 @@ test('only eligible HTTPS images are requested, without credentials, redirects o
   assert.equal(article.images[0].data, 'data:image/png;base64,AQ==');
   assert.equal(article.images[3].data, undefined);
   assert.equal(article.images[7].data, 'data:image/png;base64,AA==');
+});
+
+test('visit allowlist requires exact HTTPS hosts and the separate optional grant', async () => {
+  const { visitHosts, visitPermission } = await import('../visits.mjs');
+  for (const invalid of ['', ' ', 'https://example.org', '*.example.org', 'example.org/login',
+    'accounts.example.org', 'private.local', '127.0.0.1', 'localhost', 'host.org:443',
+    'host.org?query', 'test@host.org', 'a..example.org'])
+    assert.throws(() => visitHosts(invalid));
+  const hosts = visitHosts('Book.Example.org, book.example.org\nweread.qq.com');
+  assert.deepEqual(hosts, ['book.example.org', 'weread.qq.com']);
+  assert.deepEqual(visitPermission(hosts), {
+    permissions:['webRequest'], origins:['https://book.example.org/*','https://weread.qq.com/*']
+  });
+});
+
+test('visit capture requires a new foreground top-level HTTPS GET without redirects or private paths', async () => {
+  const { visitHost, visitTracker, currentVisit } = await import('../visits.mjs');
+  const e = {requestId:'fake', method:'GET', frameId:0, type:'main_frame', tabId:1, timeStamp:1234,
+    url:'https://read.invalid/articles/42?id=foo#fragment', statusCode:200};
+  assert.equal(visitHost(e), 'read.invalid');
+  const tab = {id:1, active:true, incognito:false, url:e.url};
+  assert.equal(currentVisit(tab, e), true);
+  for (const patch of [{incognito:true}, {active:false}, {id:2}, {url:''}])
+    assert.equal(currentVisit({...tab,...patch},e), false);
+  for (const patch of [{method:'POST'}, {incognito:true}, {type:'sub_frame'}, {frameId:1}, {tabId:-1}])
+    assert.equal(visitHost({...e,...patch}), undefined);
+  for (const url of ['http://read.invalid/story', 'https://p:q@read.invalid',
+    'https://read.invalid:8443/page', 'https://read.invalid/%6cogin',
+    'https://read.invalid/files/note', 'https://read.invalid/private/item',
+    'https://read.invalid/auth/callback', 'https://read.invalid/attachment.pdf',
+    'https://read.invalid/%252Faccount', 'file:///private/file', 'chrome://settings/'])
+    assert.equal(visitHost({...e,url}), undefined);
+  const accepted = [];
+  const tracker = visitTracker(({host}) => accepted.push(host));
+  tracker.finish(e); // No start.
+  tracker.start({...e,method:'POST'}); tracker.start(e); tracker.finish(e);
+  tracker.start(e); tracker.start(e); tracker.finish(e);
+  tracker.start(e); tracker.finish({...e,statusCode:404});
+  tracker.start(e); tracker.cancel(e); tracker.finish(e);
+  tracker.start(e); tracker.clear(); tracker.finish(e);
+  assert.deepEqual(accepted, []);
+  tracker.start(e); tracker.finish(e); tracker.finish(e);
+  assert.deepEqual(accepted, ['read.invalid']);
+});
+
+test('visit records keep a host and UTC minute, with stable IDs accepted by the browser bridge', async () => {
+  const { visitRecord } = await import('../visits.mjs');
+  const { displayKind } = await import('../core.mjs');
+  const now = Date.parse('2026-12-29T10:15:00Z');
+  const visit = await visitRecord('read.invalid', now);
+  assert.deepEqual(visit, await visitRecord('read.invalid', now + 59999));
+  assert.notEqual(visit.id, (await visitRecord('read.invalid', now + 60000)).id);
+  assert.notEqual(visit.id, (await visitRecord('other.invalid', now)).id);
+  assert.match(visit.id, /^visit-[0-9a-f]{64}$/);
+  assert.equal(visit.kind, 'page');
+  assert.equal(displayKind(visit), 'visit');
+  assert.equal(visit.url, 'https://read.invalid/');
+  assert.equal(visit.text, 'read.invalid · 2026-12-29 10:15 UTC');
+});
+
+test('revoking visit permission stops saves and preserves independent conversation and bookmark grants', async t => {
+  const { visitWorker, unusedOrigins } = await import('../visit-worker.mjs');
+  const event = () => ({
+    addListener(fn) { this.listener = fn; },
+    removeListener() { delete this.listener; },
+    hasListener(fn) { return this.listener === fn; }
+  });
+  const state = {bookmarks:true, 'personos-chatgpt':true};
+  const session = {};
+  const storage = db => ({
+    get: async () => ({...db}),
+    set: async patch => Object.assign(db, patch),
+    remove: async key => { delete db[key]; }
+  });
+  let granted = false;
+  const revoked = [], saves = [];
+  const req = {type:'main_frame', method:'GET', frameId:0, tabId:3, statusCode:200, requestId:'1',
+    url:'https://books.invalid/story?private=yes'};
+  const webRequest = {onBeforeRequest:event(), onCompleted:event(), onErrorOccurred:event()};
+  const permissions = {
+    contains:async () => granted, onRemoved:event(),
+    remove:async rule => { revoked.push(rule); return true; }
+  };
+  const chrome = {
+    webRequest, permissions, storage:{local:storage(state), session:storage(session)},
+    tabs:{get:async id => ({id, windowId:2, active:true, incognito:false, url:req.url})},
+    windows:{get:async () => ({focused:true, type:'normal', incognito:false})},
+    runtime:{onStartup:event(), onInstalled:event()}
+  };
+  for (const [key, value] of Object.entries({chrome, navigator:{locks:{request:(_,fn) => fn()}}})) {
+    const prior = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, {value, configurable:true});
+    t.after(() => prior ? Object.defineProperty(globalThis, key, prior) : delete globalThis[key]);
+  }
+  const worker = visitWorker(async fields => saves.push(fields));
+  const sites = 'books.invalid chatgpt.com';
+  await assert.rejects(worker.configure(true,sites));
+  granted = true;
+  await worker.configure(true, sites);
+  assert.deepEqual(await unusedOrigins(['https://books.invalid/*','https://other.invalid/*']), ['https://other.invalid/*']);
+  const run = async timeStamp => {
+    webRequest.onBeforeRequest.listener({...req,timeStamp});
+    await webRequest.onCompleted.listener({...req,timeStamp});
+  };
+  await run(state.visitAccess.since - 1);
+  assert.equal(saves.length,0);
+  const at = state.visitAccess.since + 1;
+  await run(at);
+  await run(at);
+  assert.equal(saves.length,1);
+  assert.doesNotMatch(JSON.stringify({saves,session}), /story|private/);
+  granted = false;
+  permissions.onRemoved.listener({permissions:['webRequest']});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(state.visitAccess, undefined);
+  assert.equal(webRequest.onBeforeRequest.listener, undefined);
+  assert.equal(state.bookmarks,true);
+  assert.equal(state['personos-chatgpt'],true);
+  assert.deepEqual(revoked, [{permissions:['webRequest'],origins:['https://books.invalid/*']}]);
+  granted = true;
+  assert.deepEqual(await worker.settings(),[]);
 });

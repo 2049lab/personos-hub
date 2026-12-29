@@ -6,11 +6,12 @@ export const sites = {
 };
 export const labels = {
   page: '网页', conversation: '对话', highlight: '划线', screenshot: '截图',
-  bookmark: '书签', image: '图片', note: '笔记', video: '视频此刻'
+  bookmark: '书签', visit: '网站访问', image: '图片', note: '笔记', video: '视频此刻'
 };
 
 // The native protocol stores video moments as ordinary searchable pages.
 export function displayKind(item) {
+  if (item.kind === 'page' && item.id?.startsWith('visit-')) return 'visit';
   return item.kind === 'page' && item.id?.startsWith('video-') ? 'video' : item.kind;
 }
 

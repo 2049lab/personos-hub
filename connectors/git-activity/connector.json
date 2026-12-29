@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "git-activity",
+  "name": "Git Activity",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "git-activity"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/git-activity/collect.py": "0e41b61bb137857e9a7d996b07f34287be233a9ecf4e55cd878b19822fdfba05",
+      "connectors/git-activity/repository_scope.py": "2ee65ab33e1772ef88dc795a02089462354dd762966e4607ce3e93e8220791d7",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

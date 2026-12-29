@@ -56,6 +56,7 @@ def main() -> None:
         ("connectors/agent-access/tests", "test_connectors.py"),
         ("connectors/cloud-apps/tests", "test_providers.py"),
         ("connectors/weflow/tests", "test_wechat_*.py"),
+        ("connectors/git-activity/tests", "test_*.py"),
     ]:
         print(f"Testing {folder}", flush=True)
         # Exclude optional integrations with installed agent CLIs.

@@ -2,6 +2,9 @@ import { autoDecision, dialogueRequest, digest, displayKind, isThread, safeURL, 
 import { readArticle, sendLocal } from './native.mjs';
 import { archiveImages, imageOrigins } from './images.mjs';
 
+import { unusedOrigins, visitWorker } from './visit-worker.mjs';
+
+const visits = visitWorker(save);
 const panelURL = chrome.runtime.getURL('panel.html');
 
 async function openPanel(tab) {
@@ -110,7 +113,8 @@ async function save(fields, offline, temporary = []) {
       const release = temporary.filter(origin => allowed.includes(origin));
       try { await archiveImages(fields); }
       finally {
-        if (release.length) await chrome.permissions.remove({origins:release});
+        const origins = await unusedOrigins(release);
+        if (origins.length) await chrome.permissions.remove({origins});
       }
     }
     const request = fields.kind === 'conversation' ? dialogueRequest(fields)
@@ -196,7 +200,10 @@ async function configure(site, enabled) {
     }
   }
   if (!enabled) {
-    try { await chrome.permissions.remove(permission); }
+    try {
+      if (permission.origins) permission.origins = await unusedOrigins(permission.origins);
+      if (permission.permissions || permission.origins.length) await chrome.permissions.remove(permission);
+    }
     catch {
       // An enterprise policy or required grant may prevent revocation. The
       // watcher is already unregistered and all automatic saves are disabled.
@@ -281,7 +288,8 @@ async function handle(request, sender) {
   switch (request.op) {
     case 'read': return readPage(await activeTab(request.target));
     case 'screen': return screenshot(request.target);
-    case 'settings': return currentSettings();
+    case 'settings': return {...await currentSettings(), visitHosts:await visits.settings()};
+    case 'configureVisits': return visits.configure(request.enabled === true, request.hosts);
     case 'configure': return configure(request.site, request.enabled === true);
     case 'save': {
       const result = await save(request.fields, request.offline, request.temporary);

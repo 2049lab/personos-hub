@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PersonOS",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyWrrDAKICUyLaor4df3XfbSVRUGBO69Lu8ckilSLrrW+5SWpkbVmg1fueQaPsDggZO1yE18YmIFUYepbGUwVJ05NnYxjftzvdr6ws3B4A2iTyCe8EL/rP8xenKGmkswsjN7qnU5Cd6GMi4aqk2x0WblGieDSd9Q0D61Aew8kgWTsxvx440so8kn/qvRzdgcaZVW9pDKNdQfIxEJb/zn89uHz8x8grntu/tVTaPDICK6SVu20EVUeNYXLh3hAI5LmD9BKT0h10gOrIucmm1B+yoGChHAaf9xsl8aRZARkxy3khx676xqfS+U9Rp6w5fGqTzg5o9IPtAYmySvejYQs4wIDAQAB",
   "description": "一键剪藏网页图文与对话，在这台 Mac 上离线阅读。",
   "minimum_chrome_version": "116",
@@ -35,7 +35,8 @@
     "sidePanel"
   ],
   "optional_permissions": [
-    "bookmarks"
+    "bookmarks",
+    "webRequest"
   ],
   "optional_host_permissions": [
     "https://chatgpt.com/*",

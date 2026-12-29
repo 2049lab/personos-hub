@@ -1,4 +1,5 @@
 import { labels, sites, splitTags, filterHistory, displayKind } from './core.mjs';
+import { visitHosts, visitPermission } from './visits.mjs';
 import { imageOrigins, previewLoader } from './images.mjs';
 
 let previews;
@@ -327,7 +328,7 @@ const sourceLabel = item => [item.source, labels[displayKind(item)]].filter(Bool
 function row(item) {
   const entry = node('button', '', 'row');
   const thumb = node('span', '', 'thumb');
-  thumb.append(icon(({ highlight: 'pen', screenshot: 'screen', bookmark: 'save' })[item.kind] || displayKind(item)));
+  thumb.append(icon(({ highlight: 'pen', screenshot: 'screen', bookmark: 'save', visit: 'history' })[item.kind] || displayKind(item)));
   const meta = node('span', '', 'meta');
   meta.append(node('span', item.title || item.url), node('span', sourceLabel(item) + '  ' + date(item.updatedAt), 'dim'));
   entry.append(thumb, meta);
@@ -387,10 +388,51 @@ async function openMac(id) {
   catch (error) { notice(error.message); }
 }
 
+const visitToggle = $('visit-toggle');
+const visitInput = $('visit-hosts');
+function showVisits(hosts) {
+  const enabled = hosts.length > 0;
+  visitInput.value = hosts.join('\n');
+  visitToggle.checked = enabled;
+  visitToggle.disabled = false;
+  visitInput.disabled = $('visit-weread').disabled = enabled;
+  $('visit-state').textContent = enabled ? '已开启。关闭后可重新选择站点。' : '未开启。只支持完整域名，不含子域名。';
+}
+$('visit-weread').onclick = () => {
+  try {
+    visitInput.value = visitHosts(visitInput.value + '\nweread.qq.com').join('\n');
+    visitInput.focus();
+  } catch (error) { notice(error.message); }
+};
+visitToggle.onchange = async () => {
+  const enabled = visitToggle.checked;
+  visitToggle.disabled = visitInput.disabled = $('visit-weread').disabled = true;
+  notice();
+  try {
+    const hosts = enabled ? visitHosts(visitInput.value) : [];
+    if (enabled && !await chrome.permissions.request(visitPermission(hosts)))
+      throw new Error('未授权，不会记录访问');
+    const result = await call('configureVisits', {enabled, hosts:hosts.join('\n')});
+    showVisits(hosts);
+    if (result?.warning) notice(result.warning);
+  } catch (error) {
+    const draft = visitInput.value;
+    const settings = await call('settings').catch(() => ({}));
+    showVisits(settings.visitHosts || []);
+    if (!visitToggle.checked) visitInput.value = draft;
+    notice(error.message);
+  }
+};
+chrome.storage.onChanged.addListener((change, area) => {
+  if (view === 'preferences' && area === 'local' && change.visitAccess)
+    showVisits(change.visitAccess.newValue?.hosts || []);
+});
+
 async function preferences() {
   navigate('preferences');
   try {
     const settings = await call('settings');
+    showVisits(settings.visitHosts);
     $('providers').replaceChildren();
     $('bookmark-setting').replaceChildren();
     for (const site of [...Object.keys(sites), 'bookmarks']) {

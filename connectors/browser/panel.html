@@ -60,7 +60,7 @@
           <option value="">全部来源</option>
           <option>ChatGPT</option><option>Claude</option><option>Gemini</option>
           <option value="page">网页</option><option value="highlight">划线</option>
-          <option value="video">视频此刻</option>
+          <option value="video">视频此刻</option><option value="visit">网站访问</option>
           <option value="screenshot">截图</option><option value="bookmark">书签</option>
         </select>
       </div>
@@ -82,6 +82,17 @@
         <h3>浏览器书签</h3>
         <p>授权后，只保存新增书签的标题和网址。</p>
         <div id="bookmark-setting"></div>
+      </div>
+      <div id="visit-setting">
+        <h3>网站访问</h3>
+        <p id="visit-help">授权后，PersonOS 只保存以下站点的新访问，按域名和分钟合并。不读取过往历史、标题或正文。</p>
+        <label for="visit-hosts">允许记录的域名</label>
+        <textarea id="visit-hosts" rows="2" maxlength="2048" spellcheck="false" autocapitalize="none"
+          placeholder="每行一个，例如 example.org" aria-describedby="visit-help"></textarea>
+        <button id="visit-weread" type="button">＋ 微信读书网页版</button>
+        <p class="dim">微信读书只记录网站访问，不能推断阅读时长、进度或笔记。</p>
+        <label class="option">记录这些站点的新访问<input id="visit-toggle" type="checkbox" role="switch" disabled></label>
+        <p class="dim" id="visit-state" role="status"></p>
       </div>
       <p>关闭自动保存后，已有剪藏会保留。</p>
     </section>

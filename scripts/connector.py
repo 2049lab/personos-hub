@@ -222,6 +222,9 @@ def test_worker(root, row):
     if row.get("runtime", {}).get("type") != "python-worker-v1" or "selected-files" not in row["permissions"]:
         raise ValueError("The fixture runner supports selected-file workers only.")
     slug = row["id"]
+    files = row["runtime"]["files"]
+    if {f"connectors/{slug}/collect.py", f"connectors/{slug}/repository_scope.py"} <= files.keys():
+        raise ValueError("This worker requires selected repositories. Test it with temporary Git repositories.")
     folder = root / "fixtures" / slug
     expected = fixture(folder / "expected.posfeed")
     with TemporaryDirectory() as tmp:

@@ -20,6 +20,8 @@ class Transport:
         self.calls = deque(config["requests"])
         self.deny = config["deny"]
         self.failed = False
+        self.git_objects = {str(Path(repo) / ".git/objects") for repo in config["repositories"]}
+        self.read_objects = set()
 
     def next(self, host, command):
         if self.calls:
@@ -57,6 +59,14 @@ class Transport:
 
 
 def offline(event, args):
+    if event == "subprocess.Popen" and transport.git_objects:
+        executable, command, _, environment = args
+        objects = (environment or {}).get("GIT_OBJECT_DIRECTORY")
+        if (executable == "/usr/bin/git" and objects in transport.git_objects and "log" in command
+                and "--git-dir=." in command and environment.get("GIT_ALLOW_PROTOCOL") == ""):
+            transport.read_objects.add(objects)
+            return
+        transport.failed = True
     if event.startswith("socket.") or event in ("subprocess.Popen", "os.system", "os.posix_spawn"):
         raise AssertionError("Unexpected external I/O")
 
@@ -71,5 +81,6 @@ if __name__ == "__main__":
     try:
         runpy.run_path(script, run_name="__main__")
     finally:
-        if transport.failed or transport.calls:
+        if (transport.failed or transport.calls or
+                (not transport.deny and transport.read_objects != transport.git_objects)):
             sys.exit(77)

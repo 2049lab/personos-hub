@@ -16,6 +16,14 @@ A manual page clip preserves Markdown, links, headings, code, captions and avail
 
 Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
 
+## Optional site visits
+
+In **More → Automatic saving → Site visits**, enter up to 20 exact hostnames, then turn on visit recording and approve the requested sites. The initial list is empty and recording is off. The WeRead button fills in `weread.qq.com` without enabling capture. The extension saves only the hostname and UTC minute to PersonOS, at most one entry per site per minute. The library's existing access and sync settings apply.
+
+The optional [webRequest permission](https://developer.chrome.com/docs/extensions/reference/api/webRequest) checks new, successful top-level HTTPS GET navigations in active, non-private tabs. This feature never queries browser history, contacts a site itself, or stores titles, paths, query strings, fragments or page content. It skips POSTs, common sensitive paths and file links. A visit cannot establish time spent reading, progress or notes. In-page navigation may not make a new request.
+
+Switch it off before changing sites. This clears the list and releases unused grants. Revoking access in the browser stops recording, and previously saved entries stay in PersonOS. Unsupported browsers and paused or unavailable bridges do not queue visits for later capture.
+
 ## Build from source
 
 Run `/bin/bash prepare-browser.sh /absolute/path/to/Browser` here with Node.js and npm. Choose a destination outside the checkout. The script installs locked dependencies in a temporary directory and stages the unpacked extension with its local scripts and license notices. The first build may need network access to the npm registry. With a populated cache, set `npm_config_offline=true` to require an offline build.
@@ -45,6 +53,15 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 - **新增书签** 单独授权后，仅在浏览器新增书签时保存标题和网址。不会扫描存量书签，也不会后台打开网页。有正文需求时请在源页面手动剪藏。
 - **历史与日志** 搜索最近最多 50 条剪藏的标题、正文摘要、来源、批注和标签。筛选后可查看详情，较长正文及截图请在 Mac 应用中查看。「更多 → 保存日志」只保留最近 40 次操作的时间、类型、AI 来源和结果。连接器未成功确认的记录显示失败，不在浏览器持久缓存待发送原文。
 
+## 网站访问
+
+默认关闭，允许记录的域名为空。在「更多 → 自动保存设置 → 网站访问」输入 1 至 20 个完整域名，每行一个。只匹配填写的域名，子域名需单独填写。打开「记录这些站点的新访问」并在浏览器中授权。记录出现在「剪藏历史 → 网站访问」，来源为「浏览器访问」，遵循 PersonOS 原件库现有授权和同步设置。
+
+- 仅保存主机名和 UTC 分钟。同一域名同一分钟内的多次访问共用一条记录。不会补录已有历史，不保存页面标题、正文、路径、查询参数或片段。扩展只把记录送到本机桥接程序，不主动加载网站。
+- 只记录授权之后，普通窗口前台标签页成功加载的顶层 HTTPS GET。跳过隐私窗口、表单 POST、可识别的登录与支付等敏感路径、常见文件路径、已观察到的重定向和子框架。访问记录可能不完整，不能推算停留时长。
+- 「＋ 微信读书网页版」只填入 `weread.qq.com`，仍须手动开启并授权。仅表示访问过该网站，不读取书名、阅读进度、笔记或账号接口。单页应用内的翻页和切换可能没有新的顶层请求。
+- 关闭后清空名单，释放未被其他功能使用的站点权限。需更换站点时，先关闭再重新填写并授权。浏览器撤销所需权限后停止记录，已有剪藏保留。应用暂停、未连接或浏览器不支持所需能力时，不会缓存访问地址等待补传。
+
 ## 文章与图片
 
 手动剪藏普通网页时，侧栏按文章结构预览。保留标题、来源、可识别的作者与发布时间、摘要、图片位置、标题层级、链接、列表、引用、表格和代码。发布时间和剪藏时间分开，原页缺失的字段留空。点图片可放大。选区、截图和自动对话不走文章处理。
@@ -55,7 +72,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 权限与限制
 
-- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。
+- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
 - 不读取用户账户、登录凭据、私有 API 或网页表单值。网址去除片段和大部分查询参数，只保留部分常见内容标识，因此部分网页链接可能需要重新定位。浏览器系统页、隐私窗口和受限页面不支持剪藏。
 - 视频进度仅读取当前标签页主文档中已加载、位于可见区域的 HTML5 视频。优先选取正在播放的视频，其次按可见面积选择。不跨入内嵌网页，不读取媒体流地址，不下载音视频或截取画面。只读取播放器当前显示的标准字幕轨，未开启字幕、画面内嵌字幕或网站自行绘制字幕时仅记录时间点。
 - 浏览器重启或扩展更新后，仅在本机已保存开启状态且浏览器仍授予对应权限时恢复自动监听。更新前按 ID 向本机回读原记录。只有新内容在完整消息边界内包含原文，才允许扩展已有记录。虚拟滚动导致历史缺页、修改旧消息、切换分支或原文达到连接器的 780,000 字节回读上限时，保留原记录并在保存日志中提示手动另存。
@@ -98,4 +115,4 @@ xcrun swiftc -parse-as-library Mac/Shared/*.swift Link/ContextTags.swift Tests/W
 PERSONOS_HOME="$work/library" "$work/Helpers/check"
 ```
 
-浏览器测试使用临时用户目录和合成 HTML，拦截全部 HTTP(S) 请求。测试副本预授予页面和书签权限以模拟浏览器授权，正式 manifest 不含这些预授权。第一轮使用模拟连接器，第二轮使用唯一的临时连接器名和独立 PERSONOS_HOME 调用已编译的本机程序。测试退出时清理临时目录。自动测试覆盖侧栏文档在独立小窗内的工作流程。真实连接器测试还会重启临时 Chrome，验证加载片段、生成中提示和完整对话续写。测试不会触发真实浏览器的授权弹窗、打开 Mac 应用或访问真实 AI 账号。
+浏览器测试使用临时用户目录和合成 HTML，拦截全部 HTTP(S) 请求。测试副本预授予页面、书签和 webRequest 权限以模拟浏览器授权，正式 manifest 不含这些预授权。第一轮使用模拟连接器，第二轮使用唯一的临时连接器名和独立 PERSONOS_HOME 调用已编译的本机程序。测试退出时清理临时目录。自动测试覆盖侧栏文档在独立小窗内的工作流程。真实连接器测试还会重启临时 Chrome，验证加载片段、生成中提示和完整对话续写。测试不会触发真实浏览器的授权弹窗、打开 Mac 应用或访问真实 AI 账号。

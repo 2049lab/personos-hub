@@ -57,7 +57,7 @@ try {
   const manifest = JSON.parse(await readFile(mf, 'utf8'));
   assert.equal(manifest.host_permissions, undefined);
   manifest.host_permissions = ['<all_urls>'];
-  manifest.permissions.push('bookmarks');
+  manifest.permissions.push('bookmarks', 'webRequest');
   manifest.optional_permissions = [];
   await writeFile(mf, JSON.stringify(manifest));
   const env = { ...process.env, HOME: scratch, CFFIXED_USER_HOME: scratch, PERSONOS_HOME: store };
@@ -369,6 +369,53 @@ try {
   assert.match(await text('body'), /    print\(a\)/);
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('PASS one-click article, metadata, code, image zoom, offline readback and remote fallback');
+  // Exercise the real Chromium navigation events against synthetic pages.
+  await click('back');
+  await click('more');
+  await click('settings');
+  await wait(() => !document.querySelector('#visit-toggle').disabled);
+  const visits = async () => (await list()).filter(row => row.id.startsWith('visit-'));
+  assert.equal(await panel.inputValue('#visit-hosts'), '');
+  assert.equal(await panel.isChecked('#visit-toggle'), false);
+  await click('visit-weread');
+  assert.equal(await panel.inputValue('#visit-hosts'), 'weread.qq.com');
+  assert.equal(await panel.isChecked('#visit-toggle'), false);
+  await sample.bringToFront();
+  await openFixture('https://weread.qq.com/web/reader/old', '<main>Before consent</main>');
+  await panel.fill('#visit-hosts', 'weread.qq.com\nnotyet.invalid');
+  await click('visit-toggle');
+  await wait(() => document.querySelector('#visit-state').textContent.startsWith('已开启'));
+  await sample.bringToFront();
+  await openFixture('https://notyet.invalid/login', '<main>Sign in</main>');
+  await openFixture('https://other.invalid/page', '<main>Not allowed</main>');
+  assert.equal((await visits()).length, 0);
+  await panel.evaluate(() => {
+    window.visitSaved = false;
+    chrome.storage.onChanged.addListener((change, area) => {
+      const latest = change.log?.newValue[0];
+      if (area === 'local' && latest?.kind === 'visit' && latest.ok) window.visitSaved = true;
+    });
+  });
+  await openFixture('https://weread.qq.com/web/reader/fiction?id=123&token=private', '<main>Hidden reading position</main>');
+  await wait(() => window.visitSaved);
+  const [reading] = await visits();
+  assert.equal(reading.title, 'weread.qq.com');
+  assert.equal(reading.url, 'https://weread.qq.com/');
+  assert.equal(reading.source, '浏览器访问');
+  assert.match(reading.id, /^visit-[a-f0-9]{64}$/);
+  assert.doesNotMatch(JSON.stringify(reading), /reader|private|fiction|position|Paper Lanterns|id=123/);
+  await sample.evaluate(() => history.pushState({}, '', '/web/reader/second#private'));
+  await click('visit-toggle');
+  await wait(() => !document.querySelector('#visit-toggle').checked && !document.querySelector('#visit-toggle').disabled);
+  await sample.bringToFront();
+  await openFixture('https://notyet.invalid/new', '<main>After opt-out</main>');
+  await sample.waitForTimeout(350);
+  assert.equal((await visits()).length, 1);
+  const state = await panel.evaluate(async () => chrome.storage.local.get(['visitAccess', 'log']));
+  assert.equal(state.visitAccess, undefined);
+  assert.doesNotMatch(JSON.stringify(state.log), /weread|notyet|private|fiction/);
+  assert.equal(errors.length,0,errors.join('\n'));
+  console.log('PASS opt-in host visits, WeRead domain only, private paths, no backfill and stop');
   if (bridge) {
     assert.equal((await configure('Gemini', true)).ok, true);
     await browser.close();
