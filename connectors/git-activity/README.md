@@ -2,7 +2,7 @@
 
 See which local projects you worked on, including commits you have yet to push. No hosting account, access token or recurring export is required.
 
-In **PersonOS Hub**, install **Git Activity**, choose **Connect**, select 1–12 local repository roots and confirm the author email you use for commits. Use a Mac client with the Git repository picker and a working `/usr/bin/git`. Stop collection in **Installed**. Existing records remain.
+In **PersonOS Hub**, search for **Git** or open **GitHub**, **GitLab** or **Bitbucket**. Install **Local commits** (formerly **Git Activity**), choose **Connect**, select 1–12 local repository roots and confirm the author email you use for commits. Use a Mac client with the Git repository picker and a working `/usr/bin/git`. All three hosts use the same local installation. Stopping it in **Installed** stops local collection for all hosts. Existing records remain.
 
 - Every 15 minutes, the worker scans up to 5,000 recent commits per repository reachable from local branches and HEAD. It keeps up to 100 matches per repository from the last 30 days, using the author timestamp and exact email (case insensitive). Author email filtering cannot verify identity. Shared commits have one record per SHA.
 - Each record contains the repository folder name, Git subject, SHA, timestamp and available file and line totals. The account label is a digest of the email. Subjects can contain private information. Text resembling paths, email addresses or URLs is suppressed. The worker never publishes code, patches, changed filenames, branch names or remote settings.
@@ -14,7 +14,7 @@ Python workers run with your user permissions. Review [the manifest](connector.j
 
 查看自己最近在哪些本地项目提交了代码，也能看到尚未推送的工作。无需托管平台账号、令牌或定期导出。
 
-在「PersonOS Hub」安装 **Git Activity**，点击「连接」，选择 1 至 12 个本地仓库的根目录，确认提交时使用的作者邮箱。需使用支持选择 Git 仓库的 Mac 客户端和可用的系统 Git。可在「已安装」中停止采集，已保存的记录会保留。
+在「PersonOS Hub」搜索 **Git**，或打开 **GitHub**、**GitLab**、**Bitbucket** 任一入口。在「本地提交」安装 Git Activity，点击「连接」，选择 1 至 12 个本地仓库的根目录，确认提交时使用的作者邮箱。需使用支持选择 Git 仓库的 Mac 客户端和可用的系统 Git。所有平台共用同一份本地配置。在「已安装」中停止后，所有平台的本地采集都会暂停，已保存的记录会保留。
 
 - 每 15 分钟检查一次每个仓库的本地分支和 HEAD，最多检查最近 5,000 条提交。按作者时间筛选近 30 天的记录，每仓保留最多 100 条本人提交。作者邮箱精确匹配，忽略大小写。邮箱仅用来筛选，无法证明真实身份。相同 SHA 只保留一条。
 - 保存仓库文件夹名、提交标题、完整 SHA、时间及可用的文件数和增删行数。账户标识采用邮箱摘要。标题可能包含敏感信息，疑似含路径、邮箱或网址的标题会隐藏。不会写入源码、补丁、变更文件名、分支名或远端设置。
