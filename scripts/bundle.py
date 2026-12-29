@@ -10,7 +10,7 @@ import tempfile
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog import catalog
+from catalog import catalog, collectors
 from package import build
 
 
@@ -21,7 +21,7 @@ def bundle(root: Path, output: Path) -> int:
     if output.exists() or output.is_symlink():
         raise ValueError("Choose a new output directory.")
     output.parent.mkdir(parents=True, exist_ok=True)
-    rows = [row for row in json.loads(expected)["connectors"] if "runtime" in row]
+    rows = [row for row in collectors(json.loads(expected)) if "runtime" in row]
     if not rows:
         raise ValueError("This catalog has no installable packages.")
     with tempfile.TemporaryDirectory(dir=output.parent) as scratch:

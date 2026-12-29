@@ -9,10 +9,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from catalog import catalog, validate
+import check_docs
+import connector
+from bundle import bundle
+from catalog import catalog, collectors, validate
 from package import build
 
 
@@ -52,6 +56,91 @@ class CatalogTest(unittest.TestCase):
             dict(self.row, manifest="connectors/sample-1/connector.json"),
         ], "support": [dict(row, manifest="connectors/agent/connector.json")]}
         self.assertEqual(json.loads(catalog(self.root)), expected)
+        self.assertEqual(collectors(expected), expected["connectors"])
+
+    def test_scoped_permissions_and_mutually_exclusive_forms(self):
+        def check(*paths, permissions, **changes):
+            row = dict(self.row, collection=["scheduled"], capabilities=["sync"], permissions=permissions,
+                       runtime=dict(type="python-worker-v1", files={path: "1" * 64 for path in paths}))
+            validate(row | changes)
+
+        standard = ["local-client", "network"]
+        selected = ["local-client", "selected-files"]
+        local = ["local-client"]
+        entry = "connectors/sample-1/collect.py"
+        for name, required in (("local_scope.py", local), ("session_scope.py", standard),
+                               ("directory_scope.py", selected), ("account_scope.py", standard)):
+            marker = f"shared/modules/{name}"
+            check(entry, marker, permissions=required)
+            check("shared/collect.py", f"connectors/sample-1/{name}", permissions=required[::-1])
+            for permissions in (local, selected, standard, ["network"], ["local-client", "network", "selected-files"]):
+                if permissions != required:
+                    with self.subTest(marker=marker, permissions=permissions), self.assertRaises(ValueError):
+                        check(entry, marker, permissions=permissions)
+            for files, changes in (
+                ([marker], {}), ([entry, f"connectors/other/{name}"], {}),
+                ([entry, marker], dict(collection=["triggered"])),
+                ([entry, marker], dict(capabilities=["import", "sync"])),
+                ([entry, marker, f"connectors/sample-1/{name}"], {}),
+                ([entry, marker, "shared/cli_account.py"], {}),
+                ([entry, marker, "shared/repository_scope.py"], {}),
+                ([entry, marker, "shared/gitlab_instance.py"], {}),
+                ([entry, marker, "shared/session_scope.py" if name == "account_scope.py" else "shared/account_scope.py"], {}),
+            ):
+                with self.subTest(files=files, changes=changes), self.assertRaises(ValueError):
+                    check(*files, permissions=required, **changes)
+
+    def write_worker(self, slug, marker, permissions):
+        folder = self.root / "connectors" / slug
+        folder.mkdir(exist_ok=True)
+        files = {}
+        for name in ("collect.py", marker):
+            path = folder / name
+            path.write_bytes(b"raise SystemExit('must not execute')\n")
+            files[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+        row = dict(self.row, id=slug, collection=["scheduled"], permissions=permissions, capabilities=["sync"],
+                   runtime=dict(type="python-worker-v1", files=files))
+        (folder / "connector.json").write_text(json.dumps(row))
+
+    def test_scoped_catalog_and_distribution(self):
+        net = ["local-client", "network"]
+        self.write_worker("gitlab", "gitlab_instance.py", net)
+        self.write_worker("abc", "local_scope.py", ["local-client"])
+        self.write_worker("session", "session_scope.py", net)
+        self.write_worker("workspace", "directory_scope.py", ["local-client", "selected-files"])
+        self.write_worker("personal", "account_scope.py", net)
+        self.cli("--write")
+        self.cli("--require", "sample-1", "gitlab", "session", "abc", "personal", "workspace")
+        index = json.loads((self.root / "index.json").read_bytes())
+        self.assertEqual([item["id"] for item in index["connectors"]], ["gitlab", "sample-1"])
+        self.assertEqual([item["id"] for item in index["scoped"]], ["abc", "personal", "session", "workspace"])
+        self.assertEqual(index["support"], [])
+        all_ids = ["abc", "gitlab", "personal", "sample-1", "session", "workspace"]
+        self.assertEqual([item["id"] for item in collectors(index)], all_ids)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            collectors(dict(index, scoped=index["connectors"]))
+
+        root = self.root.resolve()
+        rows = connector.check(root)
+        self.assertEqual(list(rows), all_ids)
+        with patch.object(connector, "TOOLS", root / "scripts"), self.assertRaisesRegex(ValueError, "distinct"):
+            connector.init(root / "other", "session", None)
+        with self.assertRaisesRegex(ValueError, "directory"):
+            connector.test_worker(root, rows["workspace"])
+        self.assertEqual(bundle(root, root / "out"), 5)
+        for slug in (item["id"] for item in index["scoped"]):
+            archive = root / "out" / f"{slug}-1.0.2.zip"
+            self.assertEqual(archive.read_bytes(), connector.pack(root, slug, None).read_bytes())
+        (root / "README.md").write_text("[Sample](connectors/sample-1/) [GitLab](connectors/gitlab/)")
+        with self.assertRaisesRegex(SystemExit, "missing collector link for personal"):
+            check_docs.check(root)
+
+    def test_scoped_only_hub(self):
+        self.write_worker(self.package.name, "local_scope.py", ["local-client"])
+        index = json.loads(catalog(self.root))
+        self.assertEqual(index["connectors"], [])
+        self.assertEqual(index["support"], [])
+        self.assertEqual(collectors(index), index["scoped"])
 
     def test_profiles_cannot_add_code_or_mix_parsers(self):
         profile = dict(self.row, collection=["scheduled"], capabilities=["sync"])

@@ -119,7 +119,7 @@ def profile_fixture(ext):
 
 def init(root, slug, extensions):
     official = json.loads((TOOLS.parent / "index.json").read_bytes())
-    if any(item["id"] == slug for item in official["connectors"] + official["support"]):
+    if any(item["id"] == slug for item in catalog.collectors(official) + official["support"]):
         raise ValueError("Choose an ID distinct from the official Hub.")
     files = {}
     if extensions:
@@ -194,7 +194,7 @@ def check(root):
     if read(root / "index.json") != data:
         raise ValueError("Stale index.json. Review the changes and run update.")
     index = json.loads(data)
-    return {row["id"]: row for row in index["connectors"]}
+    return {row["id"]: row for row in catalog.collectors(index)}
 
 
 def pack(root, slug, output):
@@ -223,6 +223,8 @@ def test_worker(root, row):
         raise ValueError("The fixture runner supports selected-file workers only.")
     slug = row["id"]
     files = row["runtime"]["files"]
+    if catalog.scope_marker(files) == "directory_scope.py":
+        raise ValueError("This worker requires a selected directory. Test it with a temporary directory.")
     if {f"connectors/{slug}/collect.py", f"connectors/{slug}/repository_scope.py"} <= files.keys():
         raise ValueError("This worker requires selected repositories. Test it with temporary Git repositories.")
     folder = root / "fixtures" / slug

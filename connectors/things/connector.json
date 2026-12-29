@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "things",
+  "name": "Things",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client"
+  ],
+  "sources": [
+    "things"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/macnotes/collect.py": "6dcb511e372dc39699cbde300b2b958ffc4ad13c4c86b262d7e6a654e5d9c890",
+      "connectors/things/local_scope.py": "cfa958efc664f1ce5f5ea98097c6516cf8bc91205af45509139ee014ec40dc7e",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

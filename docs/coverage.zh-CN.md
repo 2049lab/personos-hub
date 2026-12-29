@@ -6,12 +6,27 @@
 
 | 旧入口的处理 | 数量 | 口径 |
 | --- | ---: | --- |
-| 已有直连实现 | 56 | 已有可安装的账号采集路径，范围以说明为准 |
+| 已有直连实现 | 57 | 已有可安装的账号采集路径，范围以说明为准 |
 | 共用已有实现 | 3 | 机器人或重复授权入口，不重复计数 |
 | 仅保留文件导入 | 2 | 不能持续自动取数 |
-| 仍未接入 | 97 | 下表逐项说明待验证或需补足的部分 |
+| 仍未接入 | 96 | 下表逐项说明待验证或需补足的部分 |
 
-旧入口与安装包数量不能相加。一个 Microsoft 365 插件可以服务多个入口，部分新插件也没有对应的旧入口。当前公开目录共有 74 个账号直连包。各包均为有限范围的定时采集，不保证全量镜像。安装、授权、首次成功同步是三个独立状态。
+**当前公开目录有 86 个账号直连包**，按清单中的 `network` 权限统计，包含通过本机 CLI 登录的服务和 3 个仅访问本机接口的插件。一个 Microsoft 365 插件覆盖多个旧入口，许多新插件也没有对应的旧入口，因此两种数字不能相加。
+
+## 新增连接方式
+
+以下 19 个定时采集器使用 [Mac 客户端构建版本 22 新增的连接方式](format.md#connection-forms-in-mac-build-22)。只有 TickTick 对应旧目录中此前未接入的入口。
+
+| 连接方式 | 采集范围 |
+| --- | --- |
+| 个人令牌 | [滴答清单](../connectors/dida/) 和 [TickTick](../connectors/ticktick/) 各自读取当前待办和近七天的任务完成记录 |
+| 知识与写作 | [语雀](../connectors/yuque/) 读取指定知识库中本人最近编辑的文档标题，[知乎](../connectors/zhihu/) 读取本人发布的内容摘要，[flomo](../connectors/flomo/) 通过 MCP 检索近期笔记 |
+| 本机 CLI 登录 | [飞书](../connectors/feishu/)、[钉钉](../connectors/dingtalk/) 和 [企业微信](../connectors/wecom/) 读取日程与待办，[腾讯会议](../connectors/tencent-meeting/) 读取会议安排、历史会议及可见的本人会后待办 |
+| 本机 API | [思源笔记](../connectors/siyuan/)、[Joplin](../connectors/joplin/) 和 [Anki](../connectors/anki/) 仅连接本机服务，按指定笔记本或牌组采集 |
+| 本机应用 | [Apple 备忘录](../connectors/apple-notes/) 选私有文件夹，[Bear](../connectors/bear/) 选标签，[Things](../connectors/things/) 选项目 |
+| 选定目录 | [Obsidian](../connectors/obsidian/) 读笔记仓库，[Cursor](../connectors/cursor/) 和 [TRAE IDE](../connectors/trae/) 读钩子启用后保存的新对话，[GitHub Copilot](../connectors/copilot/) 读本机会话目录 |
+
+前四组共 12 个包，计入上方的 86 个。后两组共 7 个包，无需网络权限。各包定时读取限定范围内的记录，可能漏掉窗口之外的变化。安装、授权和首次成功同步是三个独立状态。
 
 ## 已实现直连
 
@@ -35,7 +50,7 @@
 | [Fathom](../connectors/cloud-apps/providers/fathom.json) | 会议 | [Fathom](../connectors/fathom/README.md) · 本人录制的会议摘要 |
 | [Figma](../connectors/cloud-apps/providers/figma.json) | 我的资料 | [Figma](../connectors/figma/README.md) · 指定文件评论 |
 | [GitHub](../connectors/cloud-apps/providers/github.json) | 仓库 | [GitHub](../connectors/github/README.md) · 本人创建或被分配的 Issue 和 PR |
-| [GitLab](../connectors/cloud-apps/providers/gitlab.json) | 项目 | [GitLab](../connectors/gitlab/README.md) · 本人负责的 Issue、发起或需评审的合并请求 |
+| [GitLab](../connectors/cloud-apps/providers/gitlab.json) | 项目 | [GitLab](../connectors/gitlab/README.md) · GitLab.com 或自建 HTTPS 实例上分配给本人的 Issue，以及本人发起或被指定评审的合并请求 |
 | [Gmail](../connectors/cloud-apps/providers/gmail.json) | 收件箱邮件标题 | [Gmail](../connectors/gmail/README.md) · 收件箱主题、发件人和时间 |
 | [Google Classroom](../connectors/cloud-apps/providers/google_classroom.json) | 课程 | [Google Classroom](../connectors/googleclassroom/README.md) · 指定课程的已发布作业 |
 | [Google Calendar](../connectors/cloud-apps/providers/googlecalendar.json) | 日程 | [Google Calendar](../connectors/googlecalendar/README.md) · 未来两周主日历 |
@@ -65,6 +80,7 @@
 | [Sentry](../connectors/cloud-apps/providers/sentry.json) | 组织 | [Sentry](../connectors/sentry/README.md) · 指定组织分配给我的问题 |
 | [Slack](../connectors/cloud-apps/providers/slack.json) | 公开频道 | [Slack Live](../connectors/slack-live/README.md) · 获准频道的近期消息 |
 | [Splitwise](../connectors/cloud-apps/providers/splitwise.json) | 支出分类 | [Splitwise](../connectors/splitwise/README.md) · 个人参与的分账和本人份额 |
+| [TickTick](../connectors/cloud-apps/providers/ticktick.json) | 项目 | [TickTick](../connectors/ticktick/README.md) · 当前待办和近七天的完成记录。共享清单只保留明确分配给本人的任务 |
 | [Todoist](../connectors/cloud-apps/providers/todoist.json) | 项目 | [Todoist](../connectors/todoist/README.md) · 本人负责的任务 |
 | [Trello](../connectors/cloud-apps/providers/trello.json) | 看板 | [Trello](../connectors/trello/README.md) · 本人参与的卡片 |
 | [WakaTime](../connectors/cloud-apps/providers/wakatime.json) | 目标 | [WakaTime](../connectors/wakatime/README.md) · 本人一周编程时长与语言分布 |
@@ -157,7 +173,6 @@
 | [Stripe](../connectors/cloud-apps/providers/stripe.json) | 账户与组织 | 账户与组织目录不能推断个人支付历史 |
 | [Supabase](../connectors/cloud-apps/providers/supabase.json) | 组织 | 组织清单缺少个人操作记录，项目凭证范围过宽 |
 | [Ticketmaster](../connectors/cloud-apps/providers/ticketmaster.json) | 活动 | 公开演出目录没有个人购票记录 |
-| [Ticktick](../connectors/cloud-apps/providers/ticktick.json) | 项目 | 需验证授权持续续期和任务跨项目身份，项目目录本身不够 |
 | [TikTok Ads](../connectors/cloud-apps/providers/tiktok_ads.json) | 广告账号 | 广告账户缺少可归属到本人的操作 |
 | [Timely](../connectors/cloud-apps/providers/timely.json) | 账号 | 需绑定工作区身份和本人计时明细 |
 | [Twitch](../connectors/cloud-apps/providers/twitch.json) | 我的资料 | 需确认能持续读取的本人活动类型，不能把频道信息当观看记录 |

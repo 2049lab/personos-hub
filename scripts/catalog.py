@@ -83,6 +83,24 @@ def validate(data: dict) -> None:
 FORMATS = ({"eml", "mbox"}, {"ics"}, {"vcf", "vcard"}, {"md", "markdown", "enex"},
            {"vtt", "srt"}, {"csv", "tsv"}, {"html", "htm"}, {"posfeed"})
 
+# These modules select connection forms introduced in Mac build 22.
+SCOPES = {
+    "local_scope.py": {"local-client"},
+    "session_scope.py": {"local-client", "network"},
+    "directory_scope.py": {"local-client", "selected-files"},
+    "account_scope.py": {"local-client", "network"},
+}
+
+
+def scope_marker(files: dict) -> str | None:
+    names = {Path(path).name for path in files}
+    markers = names.intersection(SCOPES)
+    if not markers:
+        return None
+    if len(markers) != 1 or names.intersection({"cli_account.py", "repository_scope.py", "gitlab_instance.py"}):
+        raise ValueError("A worker must select a single connection form")
+    return markers.pop()
+
 
 def validate_runtime(row: dict) -> None:
     spec = row["runtime"]
@@ -130,9 +148,14 @@ def validate_worker(row: dict, files: dict) -> None:
         if permissions != {"local-client"}:
             raise ValueError("Local client bridges require local-client only")
         return
-    if (len(names) != len(paths) or "collect.py" not in names
-            or permissions not in ({"local-client", "selected-files"}, {"local-client", "network"})):
-        raise ValueError("Use unique filenames, collect.py and one supported snapshot permission scope")
+    if len(names) != len(paths) or "collect.py" not in names:
+        raise ValueError("Use unique filenames and one collect.py")
+    marker = scope_marker(files)
+    if marker:
+        if permissions != SCOPES[marker]:
+            raise ValueError(f"Unexpected permissions for {marker}")
+    elif permissions not in ({"local-client", "selected-files"}, {"local-client", "network"}):
+        raise ValueError("Use a supported snapshot permission scope")
 
 
 def payload(root: Path, row: dict) -> dict[str, bytes]:
@@ -149,11 +172,19 @@ def payload(root: Path, row: dict) -> dict[str, bytes]:
     return result
 
 
+def collectors(index: dict) -> list[dict]:
+    """Read both generations of the v1 collector list, excluding support packages."""
+    rows = index["connectors"] + index.get("scoped", [])
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Duplicate collector ID")
+    return sorted(rows, key=lambda row: row["id"])
+
+
 def catalog(root: Path) -> bytes:
     packages = root / "connectors"
     if packages.is_symlink() or not packages.is_dir():
         raise ValueError("Missing connectors directory or unexpected symlink")
-    rows = []
+    index = {"format": 1, "connectors": [], "support": []}
     for directory in sorted(packages.iterdir()):
         if directory.is_symlink():
             raise ValueError(f"Unexpected link {directory}")
@@ -165,12 +196,15 @@ def catalog(root: Path) -> bytes:
             payload(root, row)
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
-        rows.append(dict(row, manifest=path.relative_to(root).as_posix()))
-    if not rows:
+        if row["kind"] != "collector":
+            group = "support"
+        elif scope_marker(row.get("runtime", {}).get("files", {})):
+            group = "scoped"
+        else:
+            group = "connectors"
+        index.setdefault(group, []).append(dict(row, manifest=path.relative_to(root).as_posix()))
+    if not (index["connectors"] or index["support"] or index.get("scoped")):
         raise ValueError("No connectors found")
-    # Keep assistive clients and compatibility adapters out of the collector listing.
-    index = {"format": 1, "connectors": [row for row in rows if row["kind"] == "collector"],
-             "support": [row for row in rows if row["kind"] != "collector"]}
     return (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
 
 
@@ -185,7 +219,7 @@ def main() -> None:
     try:
         expected = catalog(args.root)
         index = json.loads(expected)
-        rows = index["connectors"] + index["support"]
+        rows = collectors(index) + index["support"]
         missing = set(args.require) - {row["id"] for row in rows}
         if missing:
             raise ValueError("Missing required packages: " + ", ".join(sorted(missing)))

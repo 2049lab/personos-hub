@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "feishu",
+  "name": "Feishu",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "feishu"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/feishu/collect.py": "d0b118b82bc2e3dab3ee64c62e1ea5bec80e6ba8fa6b87284a2cc60c0c2928ff",
+      "connectors/feishu/session_scope.py": "03b2793364a295b14b2b582e2b598389685a07979ee321eeb85cce0c09482ec7",
+      "shared/cnwork/cnwork.py": "b06b6f720f2ce686c2eb92ef3c7018c34da313a74152d500cedc9f706e6ac929",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

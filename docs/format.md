@@ -34,7 +34,19 @@ Use `import` for explicit input, `sync` for ongoing collection and `clip` for br
 
 A native `local-client` collector can expose multiple independently authorized sources. [Apple Calendar and Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection grants access to no items. The catalog declares no executable runtime for this integration.
 
-Run `python3 -IB scripts/catalog.py --write` to regenerate `index.json`. The index holds `format`, `connectors` for collectors and `support` for all other packages. Both arrays are ordered by ID. Each row repeats the manifest fields and adds the relative `manifest` path. A repository root can also be passed with `--root PATH`. A host can require its selected packages with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
+## Index
+
+Run `python3 -IB scripts/catalog.py --write` to regenerate `index.json`. The top-level `format` stays at 1. The generator groups packages by their declared runtime files. Each row repeats the manifest fields and adds the relative `manifest` path. Each array is ordered by ID, and an ID may occur only once in the entire index.
+
+| Array | Contents |
+| --- | --- |
+| `connectors` | Collectors that use the existing host contracts. Always present, even when empty. |
+| `scoped` | Collectors requiring a [build 22 connection form](#connection-forms-in-mac-build-22). Omit this array if it would be empty. |
+| `support` | Access clients and compatibility adapters. Always present, even when empty. |
+
+Older Mac clients can continue reading `connectors` and ignore the optional `scoped` array. Compatible clients combine both arrays for discovery, installation and updates. Python tools use `catalog.collectors(index)` to obtain the combined list sorted by ID. A repository with no scoped workers keeps its existing index structure. Never add a `scoped` field to a package manifest.
+
+Pass a repository root with `--root PATH`. A host can require packages across all three arrays with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
 
 ## Installable packages
 
@@ -71,19 +83,34 @@ Bridge workers use a host-specific calling convention and need a matching host i
 
 ### Scheduled snapshot workers
 
-A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]`, `capabilities` to `["sync"]` and `permissions` to `["local-client", "selected-files"]` or `["local-client", "network"]`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
+A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]` and `capabilities` to `["sync"]`. Standard snapshots use `["local-client", "selected-files"]` or `["local-client", "network"]`. The [local form](#connection-forms-in-mac-build-22) uses only `local-client`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
 
-After installation the user must grant collection separately. The host launches Python 3.11 with `-IB` and sends one JSON object on stdin. Fields include `id` and an absolute `output` directory. A single-file worker receives `input` and an opaque `account` label. Network workers receive `token`, or service-specific credentials from the connection form. Never echo credentials. Write complete [task snapshots](../connectors/task-feed/README.md) into output as visible, regular `.posfeed` files. Exit zero for success, including an empty result, and nonzero to discard the run. Do not start background jobs. A run has 180 seconds. Reuse stable record IDs.
+After installation the user must grant collection separately. The host launches Python 3.11 with `-IB` and sends one JSON object on stdin. Fields include `id` and an absolute `output` directory. A single-file worker receives `input` and an opaque `account` label. A network worker receives the fields for its connection form. Never echo credentials. Write complete [task snapshots](../connectors/task-feed/README.md) into output as visible, regular `.posfeed` files. Exit zero for success, including an empty result, and nonzero to discard the run. Do not start background jobs. A run has 180 seconds. Reuse stable record IDs.
 
 A network snapshot can use an existing local CLI session. Declare both `connectors/<id>/collect.py` and `connectors/<id>/cli_account.py` in `runtime.files`. On compatible Mac builds this pair selects email confirmation in the connection form. The worker receives `id`, `output` and the confirmed email in `account`, with no token from PersonOS. Only `collect.py` runs as the entry point. Use the helper to check the CLI account on each pass. If login expires, identity cannot be verified or the email changes, exit with a failure before writing any records. Document the CLI's read permissions and login steps. Use a different helper name for workers that need a token.
 
 For connectors with extra setup requirements, check the package guide for the required Mac version and supported fields. The generic network form sends a token. Channel, workspace and document selection require a matching setup form.
+
+[GitLab](../connectors/gitlab/README.md) 0.3.0 includes `gitlab_instance.py`. It remains in `connectors` because an omitted or empty `instance` uses GitLab.com with the original account and record IDs. For a self-managed instance, the host must bind an HTTPS base URL to the token and send both together. Never pass a self-managed token to an older worker or host that lacks the instance field.
 
 Some forms send both `token` and `account`. For [Habitica](../connectors/habitica/README.md), `account` is the service's user ID. For [Habitify](../connectors/habitify/README.md) and [RescueTime](../connectors/rescuetime/README.md), the response lacks a stable account ID. The user supplies a unique label for each account and keeps it across key rotations. A label separates records but cannot verify the signed-in user. Never derive a record ID from a credential.
 
 Only explicitly supported OAuth workers receive a private stdout pipe. When the provider replaces a refresh token, emit exactly one ASCII JSON line containing only `refreshToken` and flush before reading data. The host limits this line to 8 KiB, replaces the matching Keychain entry and never imports the line. Keep stdout empty otherwise. Microsoft device sign-in and renewal stay with the host. Its worker only receives the short-lived access token, identity pin and selected scope.
 
 Mac checks a selected export every minute and runs connected accounts and selected repositories every 15 minutes while the host is available. Updating or removing a plugin revokes its grant. A Python worker is **not sandboxed**. Review all files, permissions and provenance before trusting a worker. A checksum alone cannot authenticate the author.
+
+### Connection forms in Mac build 22
+
+A scheduled `python-worker-v1` snapshot selects one of the following forms by including the corresponding helper module alongside `collect.py` in `runtime.files`. The helper and entry point may live under `shared/` or `connectors/<id>/`. The host matches the basename and stages the declared bytes using the usual digest checks. Only `collect.py` runs as the entry point. The generator places these workers in `scoped`.
+
+| Helper | Exact permissions | Fields in addition to `id` and `output` |
+| --- | --- | --- |
+| `local_scope.py` | `local-client` | `account` identifies the local scope, such as a folder, tag or project. No token. |
+| `session_scope.py` | `local-client`, `network` | `account` identifies the expected signed-in CLI user. Verify the active session on every run. No token. |
+| `directory_scope.py` | `local-client`, `selected-files` | `input` is the absolute path of the selected directory. `account` is the fixed string `local`. No token. |
+| `account_scope.py` | `local-client`, `network` | `account` is a stable label or resource ID. `token` contains the credential. Anki permits an empty token if no API key is configured. |
+
+The four helpers are mutually exclusive. A worker using one of them cannot also declare `cli_account.py`, `repository_scope.py` or `gitlab_instance.py`. Declare only the permissions in the table. If a session expires, the identity changes or a selected directory is unavailable, fail the run before publishing. Never fall back to a different account, folder or service. Test directory readers against a disposable directory. The single-file fixture runner cannot grant a directory.
 
 ### Selected Git repositories
 

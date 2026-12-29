@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "joplin",
+  "name": "Joplin",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "joplin"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/localstudy/collect.py": "466aadfffb14f5d590b234f6f2487d5e1cd24ab0cba67c97901471f243ceec26",
+      "shared/localstudy/account_scope.py": "5dbc9bbd925c77227452c5573c03efa9d1801066ec885979d11c280128b744fe",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""GitLab.com worker scope, privacy and atomic publication with synthetic responses."""
+"""GitLab worker scope, credential boundaries and publication with synthetic responses."""
 from __future__ import annotations
 
 import hashlib
@@ -18,10 +18,28 @@ sys.path[:0] = [str(HERE), str(ROOT / "shared/snapshots")]
 import apps
 import cases_media
 import publish
+from test_worker_contract import exercise
 from worker_transport import Reply
 
 collect = runpy.run_path(str(ROOT / "connectors/gitlab/collect.py"))["collect"]
+from gitlab_instance import GitLabClient
+
 TOKEN = "pos-test-token-928531"
+CUSTOM = "https://Forge.Example.invalid:8443/team/gitlab/"
+AUTHORITY = "forge.example.invalid:8443"
+
+
+class GitLabArchiveTests(unittest.TestCase):
+    def test_default_and_self_managed_zip(self):
+        example = cases_media.work_cases()["gitlab"]
+        self.assertEqual(exercise("gitlab", example, None), 3)
+        replies = []
+        for _, route, value in example["replies"]:
+            route = route.replace("/api/", "/team/gitlab/api/")
+            route = route.replace("scope=reviews_for_me", "scope=all&reviewer_id=213")
+            replies.append((AUTHORITY, route, value))
+        custom = dict(example, job=dict(instance=CUSTOM), replies=replies)
+        self.assertEqual(exercise("gitlab", custom, None), 3)
 
 
 class GitLabTests(unittest.TestCase):
@@ -30,19 +48,20 @@ class GitLabTests(unittest.TestCase):
         self.feed = self.folder / "gitlab.posfeed"
         self.job = dict(id="gitlab", output=str(self.folder), token=TOKEN)
         self.calls = []
+        self.authority = "gitlab.com"
         self.enterContext(patch.object(os, "environ", {}))
         self.enterContext(patch.object(apps, "HTTPSConnection", self.connect))
 
     def connect(self, host, timeout):
-        self.assertEqual(host, "gitlab.com")
+        self.assertEqual(host, self.authority)
         self.assertTrue(0 < timeout <= 10)
         test = self
 
         class Connection:
             def request(self, method, target, headers):
                 test.assertEqual(method, "GET")
-                test.assertEqual(headers["PRIVATE-TOKEN"], TOKEN)
-                test.assertNotIn(TOKEN, target)
+                test.assertEqual(headers["PRIVATE-TOKEN"], test.job["token"])
+                test.assertNotIn(test.job["token"], target)
                 parsed = urlsplit(target)
                 test.calls.append((parsed.path, parse_qs(parsed.query)))
 
@@ -50,6 +69,8 @@ class GitLabTests(unittest.TestCase):
                 value = test.responses.pop(0)
                 response = Reply(json.dumps(value).encode())
                 response.status = value if type(value) is int else 200
+                if 300 <= response.status < 400:
+                    response.headers = {"Location": "https://other.example.invalid/api/v4/user"}
                 return response
 
             def close(self):
@@ -102,6 +123,83 @@ class GitLabTests(unittest.TestCase):
         with self.assertRaises(apps.ExportError):
             self.export(owner, [], authored, [dict(authored[0], title="Concurrent edit")])
         self.assertEqual(self.feed.read_bytes(), before)
+
+    def test_default_variants_preserve_existing_account(self):
+        rows = self.export(*self.data())
+        for base in ("", "https://gitlab.com/", "HTTPS://GitLab.COM:443"):
+            self.job.update(instance=base)
+            self.assertEqual(rows, self.export(*self.data()))
+
+    def test_self_managed_routes_roles_and_rotation(self):
+        self.job.update(instance=CUSTOM)
+        self.authority = AUTHORITY
+        rows = self.export(*self.data())
+        self.assertEqual([path for path, _ in self.calls], [
+            "/team/gitlab/api/v4/" + route for route in ("user", "issues", "merge_requests", "merge_requests")
+        ])
+        self.assertEqual(self.calls[1][1]["scope"], ["assigned_to_me"])
+        self.assertEqual(self.calls[2][1]["scope"], ["created_by_me"])
+        self.assertEqual(self.calls[3][1]["scope"], ["all"])
+        self.assertEqual(self.calls[3][1]["reviewer_id"], ["213"])
+        self.assertNotIn(AUTHORITY, self.feed.read_text())
+        self.assertEqual([row["id"] for row in rows], ["117", "mr:117", "mr:118"])
+        self.job.update(instance=CUSTOM.lower().rstrip("/"), token="rotated-test-token")
+        self.assertEqual(rows, self.export(*self.data()))
+        before = self.feed.read_bytes()
+        values = self.data()
+        values[3][0]["reviewers"] = [dict(id=999)]
+        with self.assertRaises(apps.ExportError):
+            self.export(*values)
+        self.assertEqual(self.feed.read_bytes(), before)
+
+    def test_instance_and_owner_are_part_of_the_account(self):
+        self.job.update(instance=CUSTOM)
+        self.authority = AUTHORITY
+        rows = self.export(*self.data())
+        self.assertNotEqual(rows[0]["account"], hashlib.sha256(b"gitlab/213").hexdigest())
+        before = self.feed.read_bytes()
+        for base, host in (("https://gitlab.com", "gitlab.com"),
+                           ("https://forge.example.invalid/team/gitlab", "forge.example.invalid"),
+                           (CUSTOM.replace("team", "Team"), AUTHORITY),
+                           ("https://192.0.2.22:8443/team/gitlab", "192.0.2.22:8443")):
+            self.job.update(instance=base)
+            self.authority = host
+            with self.subTest(base=base), self.assertRaises(publish.FeedError):
+                self.export(*self.data())
+            self.assertEqual(self.feed.read_bytes(), before)
+
+    def test_invalid_instances_rejected_before_any_request(self):
+        for base in (
+            " ", "http://git.example.invalid", "//git.example.invalid", "https://", "https://:8443",
+            "https://user:pwd@host", "https://host@elsewhere", "https://host?key=123",
+            "https://host#", "https://host//other", "https://host/../other", "https://host/a/./b",
+            "https://host/%2e%2e", "https://host/%2Fother", "https://host\\other",
+            "https://host/api/v4/", "https://host:0", "https://host:65536", "https://host:",
+            "https://-bad.example", "https://bad..example", "https://host\n.example",
+            "https://127.1", "https://0177.0.0.1", "https://0x7f000001", "https://ghоst.example",
+        ):
+            with self.subTest(base=base), self.assertRaises(ValueError):
+                collect(self.job | dict(instance=base))
+        self.assertEqual(self.calls, [])
+        self.assertNotIn("PERSONOS_GITLAB_TOKEN", os.environ)
+        self.assertFalse(self.feed.exists())
+
+    def test_never_follows_redirects_or_arbitrary_routes(self):
+        self.job.update(instance=CUSTOM)
+        self.authority = AUTHORITY
+        for code in (301, 302, 303, 307, 308):
+            with self.subTest(code=code), self.assertRaises(apps.ExportError):
+                self.export(code)
+        self.assertEqual(self.calls, [("/team/gitlab/api/v4/user", {})] * 5)
+        self.assertFalse(self.feed.exists())
+        os.environ["PERSONOS_GITLAB_TOKEN"] = TOKEN
+        client = GitLabClient(CUSTOM)
+        for route in ("//other.example.invalid", "https://other.example.invalid", "/api/v4/projects"):
+            with self.assertRaises(ValueError):
+                client(route)
+        with self.assertRaises(ValueError):
+            client("/api/v4/user", body={})
+        self.assertEqual(len(self.calls), 5)
 
     def test_each_failure_keeps_previous_snapshot(self):
         owner, issues, authored, reviews = self.data()

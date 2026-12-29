@@ -1177,7 +1177,8 @@
       ],
       "runtime": {
         "files": {
-          "connectors/gitlab/collect.py": "8c7384c8d6975dc7b5d53deb3c9f21db262199946dfb55548034d6c02a9394b0",
+          "connectors/gitlab/collect.py": "76dfe75817a3496399ca95db86f338876823f4c835d45f9e589cdd2294ce6dfd",
+          "connectors/gitlab/gitlab_instance.py": "2a339b8f3ac4b317a7e15168b896d060ed41e1a9322a29a55eca36535b4325a6",
           "shared/snapshots/apps.py": "776fa1c06d720b55ac5e4131a7f4814d523b31fdcbce3ab41b93dca6589b1596",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
@@ -1186,7 +1187,7 @@
       "sources": [
         "gitlab"
       ],
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "capabilities": [
@@ -3229,6 +3230,623 @@
     }
   ],
   "format": 1,
+  "scoped": [
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "anki",
+      "kind": "collector",
+      "manifest": "connectors/anki/connector.json",
+      "name": "Anki",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/localstudy/account_scope.py": "5dbc9bbd925c77227452c5573c03efa9d1801066ec885979d11c280128b744fe",
+          "shared/localstudy/collect.py": "466aadfffb14f5d590b234f6f2487d5e1cd24ab0cba67c97901471f243ceec26",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "anki"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "apple-notes",
+      "kind": "collector",
+      "manifest": "connectors/apple-notes/connector.json",
+      "name": "Apple Notes",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/apple-notes/local_scope.py": "389b839efb1b27051e04c7b777250837883e574c58a3a6e4564e39fd6ca68195",
+          "shared/macnotes/collect.py": "6dcb511e372dc39699cbde300b2b958ffc4ad13c4c86b262d7e6a654e5d9c890",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "apple-notes"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "bear",
+      "kind": "collector",
+      "manifest": "connectors/bear/connector.json",
+      "name": "Bear",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/bear/local_scope.py": "24fddbc1513bf8a204ef3aa0508db7cb9bfb5e69f13b205aacf0bc69249b3e10",
+          "shared/macnotes/collect.py": "6dcb511e372dc39699cbde300b2b958ffc4ad13c4c86b262d7e6a654e5d9c890",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "bear"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "copilot",
+      "kind": "collector",
+      "manifest": "connectors/copilot/connector.json",
+      "name": "GitHub Copilot",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/copilot/collect.py": "134da276bd481ec20f67f7e9207ec31f5f7c8388d49b2f03caef53c7c597c3cc",
+          "connectors/copilot/copilot_reader.py": "8a90db2323036dff879c799d932a2a9df71a4cfaeaeef192552317f96c38d6dc",
+          "shared/agenthooks/directory_scope.py": "3183029378558e889a6c87643e6329b40a3f79bf4620601f2da2bf5a6fc18d54",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "copilot"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "cursor",
+      "kind": "collector",
+      "manifest": "connectors/cursor/connector.json",
+      "name": "Cursor",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/cursor/collect.py": "920e887d2843132645f33ba8f7c45b1176163771ea91fb8b0a7e725a302c8280",
+          "shared/agenthooks/directory_scope.py": "3183029378558e889a6c87643e6329b40a3f79bf4620601f2da2bf5a6fc18d54",
+          "shared/agenthooks/queue_reader.py": "df95d0f0c443d7a378b093970f02d3f0545c1987f0c4bec8ec9fced695d80cb7",
+          "shared/agenthooks/receive.py": "f9f0527606a216b95c1c0f01cfe3b1dd4366c0cc185adbf2b7b74a38e08fcdb6",
+          "shared/agenthooks/setup_hook.py": "ceeb0525c31618c60e5bef04874c62d3ed1b577d69cae68045fcb351c67faf1b",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "cursor"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "dida",
+      "kind": "collector",
+      "manifest": "connectors/dida/connector.json",
+      "name": "滴答清单",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/dida/account_scope.py": "9fea95e5b338876499ad4c33bdf83c5bfc63e4985b9711287ccc42ec30a5a005",
+          "shared/dida/collect.py": "5cb988676f6f58f64c167dd83bc30037203032573d6d7116698374bc186a991c",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "dida"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "dingtalk",
+      "kind": "collector",
+      "manifest": "connectors/dingtalk/connector.json",
+      "name": "DingTalk",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/cnteam/collect.py": "6b6cd0be7a538e2bd1500b1f5b4257c25775fc7f5f4f808683165659785c78ef",
+          "shared/cnteam/session_scope.py": "f77a269465daca4d672a9808a19b8f0dd7c7279a597e94922535ffa19d3105fb",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "dingtalk"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "feishu",
+      "kind": "collector",
+      "manifest": "connectors/feishu/connector.json",
+      "name": "Feishu",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/feishu/collect.py": "d0b118b82bc2e3dab3ee64c62e1ea5bec80e6ba8fa6b87284a2cc60c0c2928ff",
+          "connectors/feishu/session_scope.py": "03b2793364a295b14b2b582e2b598389685a07979ee321eeb85cce0c09482ec7",
+          "shared/cnwork/cnwork.py": "b06b6f720f2ce686c2eb92ef3c7018c34da313a74152d500cedc9f706e6ac929",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "feishu"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "flomo",
+      "kind": "collector",
+      "manifest": "connectors/flomo/connector.json",
+      "name": "flomo",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
+          "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
+          "shared/cnnotes/flomo_notes.py": "1173e6a64019082549246e759d9b200562764531f7fbff05407f216033d52aab",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "flomo"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "joplin",
+      "kind": "collector",
+      "manifest": "connectors/joplin/connector.json",
+      "name": "Joplin",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/localstudy/account_scope.py": "5dbc9bbd925c77227452c5573c03efa9d1801066ec885979d11c280128b744fe",
+          "shared/localstudy/collect.py": "466aadfffb14f5d590b234f6f2487d5e1cd24ab0cba67c97901471f243ceec26",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "joplin"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "obsidian",
+      "kind": "collector",
+      "manifest": "connectors/obsidian/connector.json",
+      "name": "Obsidian",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/localstudy/collect.py": "466aadfffb14f5d590b234f6f2487d5e1cd24ab0cba67c97901471f243ceec26",
+          "shared/localstudy/directory_scope.py": "64552afcca3993ecced96ab757707c69dbcd7b570b23e264d3aea3c3312bc4e5",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "obsidian"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "siyuan",
+      "kind": "collector",
+      "manifest": "connectors/siyuan/connector.json",
+      "name": "SiYuan",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/localstudy/account_scope.py": "5dbc9bbd925c77227452c5573c03efa9d1801066ec885979d11c280128b744fe",
+          "shared/localstudy/collect.py": "466aadfffb14f5d590b234f6f2487d5e1cd24ab0cba67c97901471f243ceec26",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "siyuan"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "tencent-meeting",
+      "kind": "collector",
+      "manifest": "connectors/tencent-meeting/connector.json",
+      "name": "Tencent Meeting",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/tencent-meeting/collect.py": "d0b118b82bc2e3dab3ee64c62e1ea5bec80e6ba8fa6b87284a2cc60c0c2928ff",
+          "connectors/tencent-meeting/session_scope.py": "d23f225fa0346c6eafa43e3449bc1a900730231238ae8f9b5419ec6ed6d8b81a",
+          "shared/cnwork/cnwork.py": "b06b6f720f2ce686c2eb92ef3c7018c34da313a74152d500cedc9f706e6ac929",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "tencent-meeting"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "things",
+      "kind": "collector",
+      "manifest": "connectors/things/connector.json",
+      "name": "Things",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/things/local_scope.py": "cfa958efc664f1ce5f5ea98097c6516cf8bc91205af45509139ee014ec40dc7e",
+          "shared/macnotes/collect.py": "6dcb511e372dc39699cbde300b2b958ffc4ad13c4c86b262d7e6a654e5d9c890",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "things"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "ticktick",
+      "kind": "collector",
+      "manifest": "connectors/ticktick/connector.json",
+      "name": "TickTick",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/dida/account_scope.py": "9fea95e5b338876499ad4c33bdf83c5bfc63e4985b9711287ccc42ec30a5a005",
+          "shared/dida/collect.py": "5cb988676f6f58f64c167dd83bc30037203032573d6d7116698374bc186a991c",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "ticktick"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "trae",
+      "kind": "collector",
+      "manifest": "connectors/trae/connector.json",
+      "name": "TRAE IDE",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/trae/collect.py": "36a1628329f6cf33ed75e74dd08fadbf469afec69d2702fbcaae8b973cb848a6",
+          "shared/agenthooks/directory_scope.py": "3183029378558e889a6c87643e6329b40a3f79bf4620601f2da2bf5a6fc18d54",
+          "shared/agenthooks/queue_reader.py": "df95d0f0c443d7a378b093970f02d3f0545c1987f0c4bec8ec9fced695d80cb7",
+          "shared/agenthooks/receive.py": "f9f0527606a216b95c1c0f01cfe3b1dd4366c0cc185adbf2b7b74a38e08fcdb6",
+          "shared/agenthooks/setup_hook.py": "ceeb0525c31618c60e5bef04874c62d3ed1b577d69cae68045fcb351c67faf1b",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "trae"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "wecom",
+      "kind": "collector",
+      "manifest": "connectors/wecom/connector.json",
+      "name": "WeCom",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/cnteam/collect.py": "6b6cd0be7a538e2bd1500b1f5b4257c25775fc7f5f4f808683165659785c78ef",
+          "shared/cnteam/session_scope.py": "f77a269465daca4d672a9808a19b8f0dd7c7279a597e94922535ffa19d3105fb",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "wecom"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "yuque",
+      "kind": "collector",
+      "manifest": "connectors/yuque/connector.json",
+      "name": "语雀",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
+          "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "yuque"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "zhihu",
+      "kind": "collector",
+      "manifest": "connectors/zhihu/connector.json",
+      "name": "知乎",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
+          "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "zhihu"
+      ],
+      "version": "0.1.0"
+    }
+  ],
   "support": [
     {
       "capabilities": [

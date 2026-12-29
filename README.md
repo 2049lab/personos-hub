@@ -11,7 +11,9 @@
 
 ## Choose a connector
 
-Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is included. Add a trusted Git source, or drop a [local ZIP](docs/format.md#installable-packages) to review it. For a one-time import, press <kbd>⌘</kbd> <kbd>I</kbd>.
+Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is built in. You can also add a trusted Git repository or drop a [local ZIP](docs/format.md#installable-packages) to review it before installation.
+
+[Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [Account connections](#scheduled-account-connections) · [File imports](#file-imports) · [Build a market](#build-your-own-market)
 
 <table>
   <tr>
@@ -68,26 +70,51 @@ Sharing excerpts with an agent requires [separate approval](connectors/agent-acc
 
 ## Install from PersonOS Hub
 
-### Local Git repositories
+Use **Mac build 22 or later** for the new [connection forms](docs/format.md#connection-forms-in-mac-build-22) and self-managed GitLab. Review each Python worker before installation. It runs with your Mac user permissions.
 
-On Mac, open **GitHub**, **GitLab** or **Bitbucket** to choose cloud activity and local commits independently. Search for **Git** to use only the local reader. Each entry points to the same repository selection. [Git Activity](connectors/git-activity/README.md) checks up to 12 selected repositories every 15 minutes. It saves recent commits matching your author email, including work you have yet to push. No hosting account or file export is required. See the guide for history limits and supported working copies.
+### Local apps and folders
+
+Choose what to follow on this Mac. These seven connectors read local data without a cloud token or recurring exports.
+
+| Source | What to select |
+| --- | --- |
+| [Apple Notes](connectors/apple-notes/) · [Bear](connectors/bear/) | One private Notes folder or one exact Bear tag |
+| [Things](connectors/things/) | One Things 3 project for planned and completed tasks |
+| [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
+| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Set up the editor hook and select its folder for new conversations |
+| [GitHub Copilot](connectors/copilot/) | A local Copilot CLI or VS Code chat directory |
+
+### Git projects
+
+[Git Activity](connectors/git-activity/README.md) scans up to 12 selected repositories every 15 minutes. It matches your author email and includes commits you have yet to push. Open **GitHub**, **GitLab** or **Bitbucket** to connect a hosting account independently.
+
+For **GitLab Self-Managed**, enter the instance’s HTTPS root before adding its token. An empty instance field selects GitLab.com. If the field is missing, update the Mac app first.
 
 ### Scheduled account connections
 
-These 74 packages read authorized services every 15 minutes while the Mac app runs. Setup can require a personal token, an OAuth application or an authenticated CLI. No recurring export is required. Each guide describes the data window and required access. Tests use synthetic records. Live account coverage remains unverified.
+These 86 packages check for updates every 15 minutes while PersonOS runs. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
 
-[Review of all 158 legacy entries](docs/coverage.zh-CN.md) · [Runtime and permissions](docs/format.md#installable-packages)
+Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
+
+[Review of 158 legacy entries](docs/coverage.zh-CN.md) · [Runtime and permissions](docs/format.md#installable-packages)
 
 | Purpose | Connectors |
 | --- | --- |
+| Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
+| Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
+| Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |
+| Personal writing | [Yuque](connectors/yuque/) · [flomo](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
 | Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft and Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) · [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |
+| Google editors | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
 | Scheduling and meetings | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
 | Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | Planning and habits | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
-| Development and operations | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
-| Documents and teams | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| Code and reviews | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
+| Issues and on-call | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) |
+| Documents and teams | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) |
+| Customer relationships | [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
 | Reading and research | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
 | Bookmarks | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
 | Writing and publishing | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
@@ -98,9 +125,9 @@ These 74 packages read authorized services every 15 minutes while the Mac app ru
 
 ## File imports
 
-<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> Use [File import](connectors/file-import/README.md) to preview new, changed and duplicate records from mail, notes and calendars before saving.
+<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> Press <kbd>⌘</kbd> <kbd>I</kbd> to open [File import](connectors/file-import/README.md). Preview new, changed and duplicate records from mail, notes and calendars before saving.
 
-The following packages need a new export for new records or a separate program that keeps the file current. Use the channel connectors above for new Slack and Discord messages. Python workers run with your user privileges. Review the code before installing.
+The following packages need a new export for new records or a separate program that keeps the file current. Use the channel connectors above for new Slack and Discord messages.
 
 [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
 

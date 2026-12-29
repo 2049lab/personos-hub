@@ -5,7 +5,11 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog import collectors
 
 ROOT = Path(__file__).resolve().parents[1]
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)", re.M | re.S)
@@ -26,12 +30,12 @@ def destinations(page: Path):
 
 
 def check(root: Path) -> None:
-    index = json.loads((root / "index.json").read_bytes())
+    rows = collectors(json.loads((root / "index.json").read_bytes()))
     homes = {root / "README.md", *root.glob("README.zh-CN.md")}
     pages = homes | set(root.glob("CONTRIBUTING.md")) | set(root.glob("docs/*.md"))
     pages.update(root.glob("connectors/*/README.md"))
     pages.update(root.glob("connectors/task-feed/*.md"))
-    for item in index["connectors"]:
+    for item in rows:
         package = root / "connectors" / item["id"]
         if not package.is_dir():
             raise SystemExit(f"Missing collector directory: {package}")
@@ -52,7 +56,7 @@ def check(root: Path) -> None:
             else:
                 targets.add(target)
         if page in homes:
-            for item in index["connectors"]:
+            for item in rows:
                 slug = item["id"]
                 package = root / "connectors" / slug
                 guides = {package, package / "README.md", root / f"docs/{slug}.md"}
@@ -61,7 +65,7 @@ def check(root: Path) -> None:
                     errors.append(f"{name}: missing collector link for {slug}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Verified {len(pages)} documents and {len(index['connectors'])} collector links per homepage")
+    print(f"Verified {len(pages)} documents and {len(rows)} collector links per homepage")
 
 
 if __name__ == "__main__":

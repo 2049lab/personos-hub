@@ -11,7 +11,9 @@
 
 ## 选择采集器
 
-在[支持市场的 Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → PersonOS Hub」。公开源已内置，也可以自行添加 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情。单次导入请按 <kbd>⌘</kbd> <kbd>I</kbd>。
+在 [Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → PersonOS Hub」。公开源已内置，也可以添加信任的 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情后安装。
+
+[本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [账号直连](#账号直连) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场)
 
 <table>
   <tr>
@@ -68,26 +70,51 @@
 
 ## 从市场安装
 
-### 本地 Git 仓库
+使用[新版连接方式](docs/format.md#connection-forms-in-mac-build-22)和自建 GitLab，请将 **Mac 客户端升级到构建版本 22 或更高版本**。Python 插件以当前用户权限运行，请在安装前查看代码。
 
-在新版 Mac 市场打开 **GitHub**、**GitLab** 或 **Bitbucket**，可以分别开启云端协作记录和本地提交。只用本地仓库时搜索「Git」。三个入口共用同一份本地仓库选择。[Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选的本地仓库，最多可选 12 个。按作者邮箱筛选近期提交，包含尚未推送的工作。无需登录托管平台或导出文件。回看范围与仓库限制见采集器指南。
+### 本机应用与目录
+
+选定范围后，以下 7 个插件直接读取本机数据，无需云端令牌或重复导出。
+
+| 来源 | 选择范围 |
+| --- | --- |
+| [Apple 备忘录](connectors/apple-notes/) · [Bear](connectors/bear/) | 一个未共享的备忘录文件夹，或一个精确匹配的 Bear 标签 |
+| [Things](connectors/things/) | 一个 Things 3 项目的待办和完成记录 |
+| [Obsidian](connectors/obsidian/) | 一个仓库里近期编辑的 Markdown 笔记 |
+| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | 先配置编辑器钩子，再选择保存新对话的目录 |
+| [GitHub Copilot](connectors/copilot/) | Copilot CLI 或 VS Code 的本机会话目录 |
+
+### Git 项目
+
+[Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选仓库，最多 12 个。按作者邮箱筛选近期提交，包含尚未推送的工作。要同时查看云端协作记录，可在 **GitHub**、**GitLab** 或 **Bitbucket** 中单独授权。
+
+连接 **自建 GitLab** 时，先填实例的 HTTPS 根地址，再填对应令牌。地址留空会连接 GitLab.com。如果看不到实例地址输入框，请先升级 Mac 客户端。
 
 ### 账号直连
 
-以下 74 个安装包支持授权后定时读取。Mac 运行期间默认每 15 分钟检查一次，无需反复导出文件。首次连接可能需要令牌、OAuth 应用或已登录的命令行工具。各服务的读取范围和条数上限见对应指南。已做离线测试，尚未逐个验证真实账号。
+以下 86 个安装包在 PersonOS 运行时每 15 分钟检查一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
 
-[按旧目录逐项核对 158 个入口](docs/coverage.zh-CN.md) · [了解插件执行权限](docs/format.md#installable-packages)
+连接前请查看各插件的权限、采集上限和可能产生的 API 费用。测试使用模拟记录，真实账号的读取范围取决于套餐和组织权限。
+
+[核对旧目录的 158 个入口](docs/coverage.zh-CN.md) · [查看执行权限](docs/format.md#installable-packages)
 
 | 用途 | 采集器 |
 | --- | --- |
+| 办公与会议 · 本机 CLI | [飞书](connectors/feishu/) · [钉钉](connectors/dingtalk/) · [企业微信](connectors/wecom/) · [腾讯会议](connectors/tencent-meeting/) |
+| 笔记与学习 · 本机 API | [思源笔记](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
+| 清单与完成记录 | [滴答清单](connectors/dida/) · [TickTick](connectors/ticktick/) |
+| 笔记与创作 | [语雀](connectors/yuque/) · [flomo](connectors/flomo/) · [知乎](connectors/zhihu/) |
 | 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft 与 Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) · [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |
+| Google 文档编辑 | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
 | 日程与会议 | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
 | 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | 计划与习惯 | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
-| 开发与值班 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
-| 文档与协作 | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| 代码与评审 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
+| 工单与值班 | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) |
+| 文档与协作 | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) |
+| 客户管理 | [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
 | 阅读与研究 | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
 | 书签与收藏 | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
 | 写作与发布 | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
@@ -98,9 +125,9 @@
 
 ## 文件导入
 
-<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> 使用[文件导入](connectors/file-import/README.md#中文指南)保存邮件、备忘录和日历时，可先预览新增、更新和重复的记录。
+<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> 按 <kbd>⌘</kbd> <kbd>I</kbd> 打开[文件导入](connectors/file-import/README.md#中文指南)，保存邮件、备忘录和日历前可预览新增、更新和重复的记录。
 
-这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。Slack 和 Discord 新消息可使用上方的频道直连。Python 插件以当前用户权限运行，安装前请审查代码。
+这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。Slack 和 Discord 新消息可使用上方的频道直连。
 
 [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
 

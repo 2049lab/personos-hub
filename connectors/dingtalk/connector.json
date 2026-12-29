@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "dingtalk",
+  "name": "DingTalk",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "dingtalk"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/cnteam/collect.py": "6b6cd0be7a538e2bd1500b1f5b4257c25775fc7f5f4f808683165659785c78ef",
+      "shared/cnteam/session_scope.py": "f77a269465daca4d672a9808a19b8f0dd7c7279a597e94922535ffa19d3105fb",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

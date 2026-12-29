@@ -1,7 +1,6 @@
-"""Publish one bounded GitLab.com snapshot from three personal scopes."""
+"""Publish one bounded GitLab snapshot from three personal scopes."""
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import apps
 import publish
+from gitlab_instance import GitLabClient
 
 LIMIT = 100
 MAX_JOB = 12288
@@ -25,8 +25,12 @@ def numeric_id(item):
     return value
 
 
-def page(api, resource, scope):
-    data = apps.items(api(f"/api/v4/{resource}", scope=scope, state="all",
+def page(api, resource, scope, owner):
+    # Earlier self-managed releases support reviewer_id but lack reviews_for_me.
+    filters = {"scope": scope}
+    if scope == "reviews_for_me" and not api.public:
+        filters = {"scope": "all", "reviewer_id": owner}
+    data = apps.items(api(f"/api/v4/{resource}", **filters, state="all",
                           order_by="updated_at", sort="desc", page=1, per_page=LIMIT))
     if len(data) > LIMIT:
         raise apps.ExportError("Unexpected GitLab page size.")
@@ -60,11 +64,11 @@ def merge_status(item, owner, scope):
 
 def snapshot(api):
     owner = numeric_id(api("/api/v4/user"))
-    account = hashlib.sha256(f"gitlab/{owner}".encode()).hexdigest()
+    account = api.account(owner)
     rows = {}
     for resource, scope in (("issues", "assigned_to_me"), ("merge_requests", "created_by_me"),
                             ("merge_requests", "reviews_for_me")):
-        for item in page(api, resource, scope):
+        for item in page(api, resource, scope, owner):
             key = str(numeric_id(item))
             if resource == "issues":
                 status = issue_status(item, owner)
@@ -91,7 +95,7 @@ def collect(job):
         raise ValueError("Invalid destination.")
     os.environ["PERSONOS_GITLAB_TOKEN"] = job["token"]
     try:
-        api = apps.Client("gitlab")
+        api = GitLabClient(job.get("instance", ""))
     finally:
         del os.environ["PERSONOS_GITLAB_TOKEN"]
     rows = snapshot(api)
@@ -110,4 +114,4 @@ if __name__ == "__main__":
             raise ValueError("Job exceeds limit.")
         collect(json.loads(raw, object_pairs_hook=publish.unique_fields))
     except Exception:
-        sys.exit("GitLab collection failed. Check the token and read access.")
+        sys.exit("GitLab collection failed. Check the instance URL, token and read access.")

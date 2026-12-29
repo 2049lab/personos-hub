@@ -2,14 +2,17 @@
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from catalog import collectors
 
 
 class CoverageTest(unittest.TestCase):
     def test_planner_uses_two_sources_in_one_builtin_mac_collector(self):
-        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
         [planner] = [row for row in packages if row["id"] == "apple-planner"]
         self.assertEqual(planner["sources"], ["calendar", "reminders"])
         self.assertEqual(planner["platforms"], ["macos"])
@@ -20,7 +23,7 @@ class CoverageTest(unittest.TestCase):
 
     def test_routing(self):
         providers = {p.stem for p in (ROOT / "connectors/cloud-apps/providers").glob("*.json")}
-        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
         network = {p["id"] for p in packages if "network" in p["permissions"]}
         review = (ROOT / "docs/coverage.zh-CN.md").read_text()
         self.assertIn(f"{len(network)} 个账号直连包", review)
@@ -43,7 +46,7 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(providers, seen)
 
     def test_installation_tables_only_link_accounts(self):
-        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
         network = {p["id"] for p in packages if "network" in p["permissions"]}
         for slug in sorted(network):
             guide = ROOT / "connectors" / slug / "README.md"

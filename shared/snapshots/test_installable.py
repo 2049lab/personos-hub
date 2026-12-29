@@ -42,7 +42,7 @@ class InstallableTests(unittest.TestCase):
     def test_modules_are_self_contained(self):
         index = json.loads((ROOT / "index.json").read_bytes())
         seen = set()
-        for row in index["connectors"]:
+        for row in index["connectors"] + index.get("scoped", []):
             files = row.get("runtime", {}).get("files", {})
             if not any(path.endswith("/collect.py") for path in files):
                 continue

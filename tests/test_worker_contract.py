@@ -56,7 +56,8 @@ def inventory():
         if duplicates:
             raise AssertionError(f"Duplicate connector fixtures in {path.name}: {sorted(duplicates)}")
         cases.update(additions)
-    rows = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+    index = json.loads((ROOT / "index.json").read_bytes())
+    rows = index["connectors"] + index.get("scoped", [])
     # These go through separate host tests. A new or reclassified entry must have a test owner.
     native = {"agent-sessions", "app-activity", "apple-health", "apple-planner",
               "browser", "file-import", "local-folder"}
@@ -82,8 +83,12 @@ def stage(folder, slug, case):
             if target.exists() or hashlib.sha256(data).hexdigest() != digest:
                 raise AssertionError("Duplicate or modified module")
             target.write_bytes(data)
-    access = "selected-files" if "file" in case or "repositories" in case else "network"
-    if set(manifest["permissions"]) != {"local-client", access} or manifest["collection"] != ["scheduled"]:
+    permissions = {"local-client"}
+    if case.keys() & {"file", "directory", "repositories"}:
+        permissions.add("selected-files")
+    elif "cli" not in case or not (folder / "local_scope.py").exists():
+        permissions.add("network")
+    if set(manifest["permissions"]) != permissions or manifest["collection"] != ["scheduled"]:
         raise AssertionError("Fixture does not match declared permission or schedule")
     if not (folder / "collect.py").is_file():
         raise AssertionError("No snapshot entry point")
@@ -103,6 +108,18 @@ def collect(folder, slug, case, attempt):
             # A missing second repository must not publish even the readable first one.
             Path(repositories[-1]).rename(folder / "moved")
         job["repositories"] = json.dumps(repositories)
+    elif "directory" in case:
+        root = folder / "selected"
+        if denied:
+            root.rename(folder / "moved")
+        elif attempt == "first":
+            for relative, contents in case["directory"].items():
+                path = root / relative
+                if not path.resolve().is_relative_to(root):
+                    raise AssertionError("Invalid fixture path")
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_bytes(contents)
+        job.update(input=str(root))
     elif "file" in case:
         name, contents = case["file"]
         path = folder / name
@@ -129,7 +146,7 @@ def collect(folder, slug, case, attempt):
     if result.returncode != (1 if denied else 0):
         raise AssertionError(f"{attempt} exited {result.returncode} (77 means unexpected wire requests)")
     feeds = sorted(output.glob("*.posfeed"))
-    secrets = [job[k].encode() for k in ("token", "key", "clientSecret", "refreshToken") if k in job]
+    secrets = [job[k].encode() for k in ("token", "key", "clientSecret", "refreshToken") if job.get(k)]
     if any(key in result.stderr + result.stdout for key in secrets):
         raise AssertionError("Credentials in diagnostics")
     rotation = None if not calls else calls[0][2]

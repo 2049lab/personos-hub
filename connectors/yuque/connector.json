@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "yuque",
+  "name": "语雀",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "yuque"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
+      "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}
