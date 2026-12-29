@@ -1,0 +1,38 @@
+name: Request a collector
+description: Describe a personal record and a repeatable way to collect it.
+title: "[Collector] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples only. Omit credentials, account identifiers and private URLs. 请只使用虚构示例。"
+  - type: input
+    id: source
+    attributes:
+      label: Application and platform / 应用和平台
+      placeholder: "Calendar on macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: unit
+    attributes:
+      label: Record to keep / 希望保存的记录
+      description: Which fields and timestamps matter? How should the collector identify an edit?
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Collection mode / 采集方式
+      options:
+        - Scheduled / 定时
+        - Triggered / 事件触发
+        - Continuous / 持续
+    validations:
+      required: true
+  - type: textarea
+    id: route
+    attributes:
+      label: Access and scope / 接入方式与授权范围
+      description: Link public API or export documentation. Which accounts, folders or channels should be included?
+    validations:
+      required: true

@@ -2,6 +2,8 @@
 
 # Legacy route review
 
+For current personal collections, see the [standalone packages](../../README.md#install-from-personos-hub). This table evaluates only the original preview requests.
+
 This audit covers every service under [providers](providers/). Each link opens the actual request definition. The sample column describes what that request **asks for**, including alternate hosted routes where relevant. The last column records the missing personal data or the reason to retire the route. No live account was queried.
 
 These are compatibility records. The host must never infer consent, a schedule or an installable package from this list. Local file exports follow a separate path. The reserved Sayver fixture is excluded.

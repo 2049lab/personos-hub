@@ -64,6 +64,7 @@
 | Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
 | 聊天导出 | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
 | 活动与阅读 | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
+| 收藏与工时 | [Raindrop.io](connectors/raindrop/) · [GitHub Notifications](connectors/githubnotifications/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [Harvest](connectors/harvest/) |
 
 ## 持续采集导出文件
 
@@ -81,6 +82,18 @@
 ## 定时任务
 
 [定时任务采集器](connectors/task-feed/README.md#中文指南)接收已授权的命令行工具、Agent 或定时作业写入的结构化记录。凭据留在原工具中，PersonOS 每分钟检查一次专用文件夹。
+
+## 构建自己的市场
+
+从本仓库根目录运行以下命令，生成一个独立的示例市场。可直接把目录加到客户端，也可以只分享打包好的插件。
+
+```sh
+python3 -IB scripts/connector.py init ../my-hub garden-log
+python3 -IB scripts/connector.py check ../my-hub
+python3 -IB scripts/connector.py pack ../my-hub garden-log
+```
+
+[开发指南](docs/develop.md) · [申请新采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [反馈问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
 
 ## 贡献采集器
 

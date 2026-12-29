@@ -2,6 +2,10 @@
 
 This package keeps older accounts manageable. No cloud provider in this directory has a collection binding. Its resource list must never determine the number of available collectors.
 
+## Current integrations
+
+Check the [installable Hub](../../README.md#install-from-personos-hub) for the standalone read-only connectors. These use their own permissions and stable record IDs. Old account grants never transfer to new collectors.
+
 ## Local exports
 
 On Mac, choose the matching profile and authorize a dedicated folder. PersonOS processes files you export. These profiles cannot call the service, read a token or change an old account. Each guide links to upstream export instructions.

@@ -50,7 +50,7 @@ def main() -> None:
     subprocess.run([*PYTHON, "connectors/cloud-apps/check-icons.py", "--check"],
                    cwd=ROOT, check=True, timeout=15)
     for folder, pattern in [
-        ("tests", "test_catalog.py"),
+        ("tests", "test_*.py"),
         ("shared/snapshots", "test_*.py"),
         ("connectors/agent-access/tests", "test_connectors.py"),
         ("connectors/cloud-apps/tests", "test_providers.py"),

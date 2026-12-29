@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "harvest",
+  "name": "Harvest",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "harvest"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+      "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

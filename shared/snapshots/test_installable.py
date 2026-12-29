@@ -44,7 +44,7 @@ class InstallableTests(unittest.TestCase):
         seen = set()
         for row in index["connectors"]:
             files = row.get("runtime", {}).get("files", {})
-            if "shared/snapshots/collect.py" not in files:
+            if not any(path.endswith("/collect.py") for path in files):
                 continue
             name = row["id"]
             base = self.stage(name)

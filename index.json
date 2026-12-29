@@ -283,6 +283,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "clockify",
+      "kind": "collector",
+      "manifest": "connectors/clockify/connector.json",
+      "name": "Clockify",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "clockify"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "contact-exports",
       "kind": "collector",
       "manifest": "connectors/contact-exports/connector.json",
@@ -400,6 +432,38 @@
       },
       "sources": [
         "github"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "githubnotifications",
+      "kind": "collector",
+      "manifest": "connectors/githubnotifications/connector.json",
+      "name": "GitHub Notifications",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "githubnotifications"
       ],
       "version": "0.1.0"
     },
@@ -604,6 +668,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "harvest",
+      "kind": "collector",
+      "manifest": "connectors/harvest/connector.json",
+      "name": "Harvest",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "harvest"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "linear",
       "kind": "collector",
       "manifest": "connectors/linear/connector.json",
@@ -748,6 +844,38 @@
       },
       "sources": [
         "notion"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "raindrop",
+      "kind": "collector",
+      "manifest": "connectors/raindrop/connector.json",
+      "name": "Raindrop.io",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "raindrop"
       ],
       "version": "0.1.0"
     },
@@ -1012,6 +1140,38 @@
       },
       "sources": [
         "todoist"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "toggl",
+      "kind": "collector",
+      "manifest": "connectors/toggl/connector.json",
+      "name": "Toggl Track",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "toggl"
       ],
       "version": "0.1.0"
     },

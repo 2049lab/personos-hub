@@ -1,0 +1,26 @@
+name: Report a collector problem
+description: Report installation, permissions, duplicates or missing records with synthetic examples.
+title: "[Collector bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste a real export, private repository URL, access token or unredacted log. Report security issues privately."
+  - type: input
+    id: package
+    attributes:
+      label: Collector ID and version / 插件标识和版本
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host version and OS / 客户端和系统版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduce with synthetic data / 使用虚构资料复现
+      description: Describe the initial state, actions and the expected and actual results.
+    validations:
+      required: true

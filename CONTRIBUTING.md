@@ -2,7 +2,7 @@
 
 # Contributing a connector
 
-Start with the smallest useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Use synthetic fixtures throughout.
+Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Use synthetic fixtures throughout.
 
 1. Pick a stable lowercase ID. Create `connectors/<id>/connector.json` using the [format](docs/format.md). The [file importer](connectors/file-import/connector.json) is a small example. Keep the package version independent of any upstream tool or nested extension.
 2. Put the adapter and its tests in that directory. Document setup, permissions, saved records and how to stop collection. Link the guide from both the [English](README.md) and [Chinese](README.zh-CN.md) homepages. Retain dependency and license notices.
@@ -41,3 +41,8 @@ For a documentation-only change, run `python3 -IB scripts/check_docs.py`. It ver
 The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
 
 For a security report, follow the [PersonOS security policy](https://github.com/2049lab/PersonOS/security/policy). Keep sensitive details out of public issues.
+
+
+## Test a distribution
+
+Run `python3 -IB scripts/bundle.py --output .build/packages` with a new output path. Each archive contains one manifest and its declared files. Verify the archive set with `cd .build/packages && shasum -a 256 -c SHA256SUMS`. On pushes to main, the Checks workflow stores the ZIP set and checksums for that revision for 30 days. CI packaging never executes an installation script.

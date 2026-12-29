@@ -64,6 +64,7 @@ Install each connector separately. A token or Google Workspace CLI authorizes a 
 | Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
 | Chat exports | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
 | Personal exports | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
+| Reading and time | [Raindrop.io](connectors/raindrop/) · [GitHub Notifications](connectors/githubnotifications/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [Harvest](connectors/harvest/) |
 
 ## Collect exported files
 
@@ -81,6 +82,18 @@ Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS
 ## Scheduled tasks
 
 [Task feed](connectors/task-feed/README.md) imports records produced by an authorized CLI or scheduled job. The job retains its own credentials. PersonOS reads a dedicated local folder once a minute.
+
+## Build your own market
+
+Run these commands from the repository root. Add the generated directory to PersonOS or share one installable ZIP.
+
+```sh
+python3 -IB scripts/connector.py init ../my-hub garden-log
+python3 -IB scripts/connector.py check ../my-hub
+python3 -IB scripts/connector.py pack ../my-hub garden-log
+```
+
+[Developer guide](docs/develop.md) · [Request a collector](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [Report an issue](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
 
 ## Contribute a connector
 

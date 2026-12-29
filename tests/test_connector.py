@@ -1,0 +1,137 @@
+"""Exercise the standalone community CLI, using generated files and no accounts."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+TOOL = Path(__file__).resolve().parents[1] / "scripts/connector.py"
+
+
+class StandaloneHubTests(unittest.TestCase):
+    def setUp(self):
+        self.work = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.root = self.work / "hub"
+        self.slug = "demo-garden"
+        self.source = self.root / "connectors" / self.slug
+        self.manifest = self.source / "connector.json"
+        self.worker = self.source / "collect.py"
+        self.expected = self.root / "fixtures" / self.slug / "expected.posfeed"
+        self.index = self.root / "index.json"
+
+    def cli(self, *args, ok=True):
+        result = subprocess.run([sys.executable, "-IB", TOOL, *args], cwd=self.work,
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        return result.stdout.strip() if ok else result.stderr
+
+    def init(self, *args):
+        self.cli("init", self.root, self.slug, *args)
+
+    def test_worker_lifecycle_and_immutable_zip(self):
+        self.init()
+        self.cli("check", self.root)
+        self.cli("fixture", self.expected)
+        self.cli("test", self.root, self.slug, "--trust-worker")
+        archive = Path(self.cli("pack", self.root, self.slug))
+        before = archive.read_bytes()
+        self.cli("pack", self.root, self.slug)
+        with ZipFile(archive) as bundle:
+            self.assertEqual(sorted(bundle.namelist()), ["connector.json", "connectors/demo-garden/collect.py",
+                                                          "shared/publish.py"])
+        self.worker.write_text(self.worker.read_text() + "\n# New converter version\n")
+        self.cli("check", self.root, ok=False)
+        self.cli("pack", self.root, self.slug, ok=False)
+        self.cli("update", self.root)
+        self.cli("check", self.root)
+        row = json.loads(self.manifest.read_bytes())
+        self.assertEqual(row["runtime"]["files"]["connectors/demo-garden/collect.py"],
+                         hashlib.sha256(self.worker.read_bytes()).hexdigest())
+        self.cli("pack", self.root, self.slug, ok=False)
+        self.assertEqual(archive.read_bytes(), before)
+        row["version"] = "0.1.1"
+        self.manifest.write_text(json.dumps(row))
+        self.cli("update", self.root)
+        next_zip = Path(self.cli("pack", self.root, self.slug, "--output", self.work / "packages"))
+        self.assertEqual(next_zip.name, "demo-garden-0.1.1.zip")
+
+    def test_profile_has_no_python_payload(self):
+        self.init("--extensions", "csv", "tsv")
+        self.assertFalse(self.worker.exists())
+        self.assertTrue((self.root / "fixtures" / self.slug / "sample.csv").is_file())
+        self.cli("update", self.root)
+        archive = Path(self.cli("pack", self.root, self.slug))
+        with ZipFile(archive) as bundle:
+            self.assertEqual(bundle.namelist(), ["connector.json"])
+            row = json.loads(bundle.read("connector.json"))
+            self.assertEqual(row["runtime"], {"type": "file-profile-v1", "extensions": ["csv", "tsv"]})
+        self.cli("test", self.root, self.slug, "--trust-worker", ok=False)
+
+    def test_read_only_commands_never_execute_even_imports(self):
+        self.init()
+        marker = self.work / "executed"
+        code = f"from pathlib import Path\nPath({str(marker)!r}).touch()\n"
+        self.worker.write_text(code)
+        (self.root / "shared/publish.py").write_text(code)
+        (self.root / "catalog.py").write_text(code)
+        self.cli("update", self.root)
+        self.cli("check", self.root)
+        self.cli("fixture", self.expected)
+        self.cli("pack", self.root, self.slug)
+        self.cli("test", self.root, self.slug, ok=False)
+        self.cli("test", self.root, self.slug, "--trust", ok=False)
+        self.assertFalse(marker.exists())
+
+    def test_drift_and_bad_fixture(self):
+        self.init()
+        self.expected.write_text('[{"text":"SENSITIVE"}]')
+        self.assertNotIn("SENSITIVE", self.cli("fixture", self.expected, ok=False))
+        self.cli("test", self.root, self.slug, "--trust-worker", ok=False)
+        self.index.write_bytes(b"{}")
+        self.cli("check", self.root, ok=False)
+        self.assertEqual(self.index.read_bytes(), b"{}")
+        self.cli("update", self.root)
+        self.cli("check", self.root)
+
+    def test_refuses_links_and_ambiguous_basenames(self):
+        self.init()
+        original = self.manifest.read_bytes()
+        ref = self.work / "other.py"
+        self.worker.rename(ref)
+        self.worker.symlink_to(ref)
+        self.cli("update", self.root, ok=False)
+        self.cli("pack", self.root, self.slug, ok=False)
+        self.assertEqual(self.manifest.read_bytes(), original)
+        self.worker.unlink()
+        ref.rename(self.worker)
+        row = json.loads(original)
+        row["runtime"]["files"]["shared/collect.py"] = "0" * 64
+        self.manifest.write_text(json.dumps(row))
+        self.cli("update", self.root, ok=False)
+        self.manifest.write_bytes(original)
+        self.index.unlink()
+        self.index.symlink_to(ref)
+        self.cli("update", self.root, ok=False)
+        self.assertFalse(ref.exists())
+
+    def test_non_destructive_init_and_path_validation(self):
+        self.cli("init", self.root, "../escape", ok=False)
+        self.cli("init", self.root, self.slug, "--extensions", "csv", "vtt", ok=False)
+        self.assertFalse(self.root.exists())
+        self.init()
+        before = self.worker.read_bytes()
+        self.cli("init", self.root, self.slug, ok=False)
+        self.assertEqual(self.worker.read_bytes(), before)
+        self.cli("pack", self.root, "../escape", ok=False)
+        alias = self.work / "alias"
+        alias.symlink_to(self.root)
+        self.cli("init", alias / "child", self.slug, ok=False)
+        self.cli("pack", self.root, self.slug, "--output", alias, ok=False)
+
+
+if __name__ == "__main__":
+    unittest.main()
