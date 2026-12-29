@@ -81,18 +81,18 @@ Choose what to follow on this Mac. These seven connectors read local data withou
 | [Apple Notes](connectors/apple-notes/) · [Bear](connectors/bear/) | One private Notes folder or one exact Bear tag |
 | [Things](connectors/things/) | One Things 3 project for planned and completed tasks |
 | [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
-| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Set up the editor hook and select its folder for new conversations |
+| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Allow PersonOS to register a local hook for new conversations across workspaces |
 | [GitHub Copilot](connectors/copilot/) | A local Copilot CLI or VS Code chat directory |
 
 ### Git projects
 
 [Git Activity](connectors/git-activity/README.md) scans up to 12 selected repositories every 15 minutes. It matches your author email and includes commits you have yet to push. Open **GitHub**, **GitLab** or **Bitbucket** to connect a hosting account independently.
 
-For **GitLab Self-Managed**, enter the instance’s HTTPS root before adding its token. An empty instance field selects GitLab.com. If the field is missing, update the Mac app first.
+GitLab.com is selected by default. For **GitLab Self-Managed**, choose the self-managed option, then enter the instance’s HTTPS root before adding its token. If the server picker is missing, update the Mac app first.
 
 ### Scheduled account connections
 
-These 86 packages check for updates every 15 minutes while PersonOS runs. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
+These 86 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
 
 Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
 
@@ -103,7 +103,7 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 | Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
 | Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| Personal writing | [Yuque](connectors/yuque/) · [flomo](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
+| Personal writing | [Yuque](connectors/yuque/) · [flomo (experimental)](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
 | Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft and Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
 | Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |

@@ -81,18 +81,18 @@
 | [Apple 备忘录](connectors/apple-notes/) · [Bear](connectors/bear/) | 一个未共享的备忘录文件夹，或一个精确匹配的 Bear 标签 |
 | [Things](connectors/things/) | 一个 Things 3 项目的待办和完成记录 |
 | [Obsidian](connectors/obsidian/) | 一个仓库里近期编辑的 Markdown 笔记 |
-| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | 先配置编辑器钩子，再选择保存新对话的目录 |
+| [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | 授权后自动配置本机钩子，接收各工作区的新对话 |
 | [GitHub Copilot](connectors/copilot/) | Copilot CLI 或 VS Code 的本机会话目录 |
 
 ### Git 项目
 
 [Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选仓库，最多 12 个。按作者邮箱筛选近期提交，包含尚未推送的工作。要同时查看云端协作记录，可在 **GitHub**、**GitLab** 或 **Bitbucket** 中单独授权。
 
-连接 **自建 GitLab** 时，先填实例的 HTTPS 根地址，再填对应令牌。地址留空会连接 GitLab.com。如果看不到实例地址输入框，请先升级 Mac 客户端。
+默认连接 GitLab.com。使用 **自建 GitLab** 时，选择「自建 GitLab」，先填实例的 HTTPS 根地址，再填对应令牌。没有服务器选项时，请先升级 Mac 客户端。
 
 ### 账号直连
 
-以下 86 个安装包在 PersonOS 运行时每 15 分钟检查一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
+以下 86 个安装包在 PersonOS 运行时定时检查。多数每 15 分钟一次，知乎需确认计费提示，每 24 小时最多请求一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
 
 连接前请查看各插件的权限、采集上限和可能产生的 API 费用。测试使用模拟记录，真实账号的读取范围取决于套餐和组织权限。
 
@@ -103,7 +103,7 @@
 | 办公与会议 · 本机 CLI | [飞书](connectors/feishu/) · [钉钉](connectors/dingtalk/) · [企业微信](connectors/wecom/) · [腾讯会议](connectors/tencent-meeting/) |
 | 笔记与学习 · 本机 API | [思源笔记](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | 清单与完成记录 | [滴答清单](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| 笔记与创作 | [语雀](connectors/yuque/) · [flomo](connectors/flomo/) · [知乎](connectors/zhihu/) |
+| 笔记与创作 | [语雀](connectors/yuque/) · [flomo（实验性）](connectors/flomo/) · [知乎](connectors/zhihu/) |
 | 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft 与 Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
 | Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |
