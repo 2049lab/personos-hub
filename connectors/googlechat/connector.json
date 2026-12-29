@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "googlechat",
+  "name": "Google Chat",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "googlechat"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425",
+      "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+      "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

@@ -40,6 +40,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "airtable",
+      "kind": "collector",
+      "manifest": "connectors/airtable/connector.json",
+      "name": "Airtable",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
+          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "airtable"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "apple-health",
       "kind": "collector",
       "manifest": "connectors/apple-health/connector.json",
@@ -89,6 +121,102 @@
     },
     {
       "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "attio",
+      "kind": "collector",
+      "manifest": "connectors/attio/connector.json",
+      "name": "Attio",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "attio"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "bitbucket",
+      "kind": "collector",
+      "manifest": "connectors/bitbucket/connector.json",
+      "name": "Bitbucket Cloud",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
+          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "bitbucket"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "box-live",
+      "kind": "collector",
+      "manifest": "connectors/box-live/connector.json",
+      "name": "Box Live",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
+          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "box-live"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
         "clip",
         "sync"
       ],
@@ -122,6 +250,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "calcom",
+      "kind": "collector",
+      "manifest": "connectors/calcom/connector.json",
+      "name": "Cal.com",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "calcom"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "calendar-exports",
       "kind": "collector",
       "manifest": "connectors/calendar-exports/connector.json",
@@ -143,6 +303,70 @@
         "googlecalendar",
         "outlook",
         "zoho_calendar"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "calendly",
+      "kind": "collector",
+      "manifest": "connectors/calendly/connector.json",
+      "name": "Calendly",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "calendly"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "capsulecrm",
+      "kind": "collector",
+      "manifest": "connectors/capsulecrm/connector.json",
+      "name": "Capsule CRM",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
+          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "capsulecrm"
       ],
       "version": "0.1.0"
     },
@@ -315,6 +539,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "confluence",
+      "kind": "collector",
+      "manifest": "connectors/confluence/connector.json",
+      "name": "Confluence",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
+          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "confluence"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "contact-exports",
       "kind": "collector",
       "manifest": "connectors/contact-exports/connector.json",
@@ -348,6 +604,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "dart",
+      "kind": "collector",
+      "manifest": "connectors/dart/connector.json",
+      "name": "Dart",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
+          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "dart"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "discord",
       "kind": "collector",
       "manifest": "connectors/discord/connector.json",
@@ -369,6 +657,198 @@
       },
       "sources": [
         "discord"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "discord-live",
+      "kind": "collector",
+      "manifest": "connectors/discord-live/connector.json",
+      "name": "Discord Live",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
+          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "discord-live"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "dropbox-live",
+      "kind": "collector",
+      "manifest": "connectors/dropbox-live/connector.json",
+      "name": "Dropbox Live",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
+          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "dropbox-live"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "eventbrite",
+      "kind": "collector",
+      "manifest": "connectors/eventbrite/connector.json",
+      "name": "Eventbrite",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "eventbrite"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "exist",
+      "kind": "collector",
+      "manifest": "connectors/exist/connector.json",
+      "name": "Exist",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "exist"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "fathom",
+      "kind": "collector",
+      "manifest": "connectors/fathom/connector.json",
+      "name": "Fathom",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "fathom"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "figma",
+      "kind": "collector",
+      "manifest": "connectors/figma/connector.json",
+      "name": "Figma",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
+          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "figma"
       ],
       "version": "0.1.0"
     },
@@ -569,6 +1049,72 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "googlechat",
+      "kind": "collector",
+      "manifest": "connectors/googlechat/connector.json",
+      "name": "Google Chat",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googlechat"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "googleclassroom",
+      "kind": "collector",
+      "manifest": "connectors/googleclassroom/connector.json",
+      "name": "Google Classroom",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googleclassroom"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "googlecontacts",
       "kind": "collector",
       "manifest": "connectors/googlecontacts/connector.json",
@@ -602,6 +1148,39 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "googledocs",
+      "kind": "collector",
+      "manifest": "connectors/googledocs/connector.json",
+      "name": "Google Docs",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googledocs"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "googledrive",
       "kind": "collector",
       "manifest": "connectors/googledrive/connector.json",
@@ -624,6 +1203,105 @@
       },
       "sources": [
         "googledrive"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "googlemeet",
+      "kind": "collector",
+      "manifest": "connectors/googlemeet/connector.json",
+      "name": "Google Meet",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googlemeet"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "googlesheets",
+      "kind": "collector",
+      "manifest": "connectors/googlesheets/connector.json",
+      "name": "Google Sheets",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googlesheets"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "googleslides",
+      "kind": "collector",
+      "manifest": "connectors/googleslides/connector.json",
+      "name": "Google Slides",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
+          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "googleslides"
       ],
       "version": "0.1.0"
     },
@@ -700,6 +1378,70 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "huggingface",
+      "kind": "collector",
+      "manifest": "connectors/huggingface/connector.json",
+      "name": "Hugging Face",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "hugging_face"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "jira",
+      "kind": "collector",
+      "manifest": "connectors/jira/connector.json",
+      "name": "Jira",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
+          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "jira"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "linear",
       "kind": "collector",
       "manifest": "connectors/linear/connector.json",
@@ -721,6 +1463,38 @@
       },
       "sources": [
         "linear"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "linkhut",
+      "kind": "collector",
+      "manifest": "connectors/linkhut/connector.json",
+      "name": "Linkhut",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "linkhut"
       ],
       "version": "0.1.0"
     },
@@ -778,6 +1552,75 @@
         "gmail",
         "outlook",
         "zoho_mail"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "microsoft-365",
+      "kind": "collector",
+      "manifest": "connectors/microsoft-365/connector.json",
+      "name": "Microsoft 365",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/graph/collect.py": "19ff7661ecfa96d829f4bc483313f6cb387659a4289d5558e43fec2e78f260c3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "microsoft_365",
+        "microsoft_teams",
+        "outlook",
+        "one_drive",
+        "onenote",
+        "microsoft_todo",
+        "microsoft_planner"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "monday",
+      "kind": "collector",
+      "manifest": "connectors/monday/connector.json",
+      "name": "monday.com",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "monday"
       ],
       "version": "0.1.0"
     },
@@ -855,6 +1698,134 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "pagerduty",
+      "kind": "collector",
+      "manifest": "connectors/pagerduty/connector.json",
+      "name": "PagerDuty",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "pagerduty"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "pinboard",
+      "kind": "collector",
+      "manifest": "connectors/pinboard/connector.json",
+      "name": "Pinboard",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "pinboard"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "pipedrive",
+      "kind": "collector",
+      "manifest": "connectors/pipedrive/connector.json",
+      "name": "Pipedrive",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "pipedrive"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "pushbullet",
+      "kind": "collector",
+      "manifest": "connectors/pushbullet/connector.json",
+      "name": "Pushbullet",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "pushbullet"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "raindrop",
       "kind": "collector",
       "manifest": "connectors/raindrop/connector.json",
@@ -876,6 +1847,70 @@
       },
       "sources": [
         "raindrop"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "readwise",
+      "kind": "collector",
+      "manifest": "connectors/readwise/connector.json",
+      "name": "Readwise",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "readwise"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "readwisereader",
+      "kind": "collector",
+      "manifest": "connectors/readwisereader/connector.json",
+      "name": "Readwise Reader",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "readwisereader"
       ],
       "version": "0.1.0"
     },
@@ -920,6 +1955,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "sentry",
+      "kind": "collector",
+      "manifest": "connectors/sentry/connector.json",
+      "name": "Sentry",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "sentry"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "slack",
       "kind": "collector",
       "manifest": "connectors/slack/connector.json",
@@ -941,6 +2008,70 @@
       },
       "sources": [
         "slack"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "slack-live",
+      "kind": "collector",
+      "manifest": "connectors/slack-live/connector.json",
+      "name": "Slack Live",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
+          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "slack-live"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "splitwise",
+      "kind": "collector",
+      "manifest": "connectors/splitwise/connector.json",
+      "name": "Splitwise",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "splitwise"
       ],
       "version": "0.1.0"
     },
@@ -1242,6 +2373,70 @@
     },
     {
       "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "wakatime",
+      "kind": "collector",
+      "manifest": "connectors/wakatime/connector.json",
+      "name": "WakaTime",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "wakatime"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "webex",
+      "kind": "collector",
+      "manifest": "connectors/webex/connector.json",
+      "name": "Webex",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
+          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "webex"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
         "sync",
         "import"
       ],
@@ -1313,6 +2508,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "wrike",
+      "kind": "collector",
+      "manifest": "connectors/wrike/connector.json",
+      "name": "Wrike",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "wrike"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "youtube",
       "kind": "collector",
       "manifest": "connectors/youtube/connector.json",
@@ -1335,6 +2562,72 @@
       },
       "sources": [
         "youtube"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "zoho-office",
+      "kind": "collector",
+      "manifest": "connectors/zoho-office/connector.json",
+      "name": "Zoho Mail & Calendar",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/zoho/collect.py": "8f504a6593d7a306070e826e52a2ef854d4a25905a1a2b7042f77edaf70fbdbc"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "zoho_mail",
+        "zoho_calendar",
+        "zoho_tasks",
+        "zoho_notes"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "zoom",
+      "kind": "collector",
+      "manifest": "connectors/zoom/connector.json",
+      "name": "Zoom",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
+          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "zoom"
       ],
       "version": "0.1.0"
     }

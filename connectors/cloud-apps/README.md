@@ -4,6 +4,8 @@ This package keeps older accounts manageable. No cloud provider in this director
 
 ## Current integrations
 
+[Current routing for each of the 158 legacy entries](../../docs/coverage.zh-CN.md) shows which packages can poll accounts, which share a connection and which remain unimplemented. The earlier preview review below describes the old handlers only.
+
 Check the [installable Hub](../../README.md#install-from-personos-hub) for the standalone read-only connectors. These use their own permissions and stable record IDs. Old account grants never transfer to new collectors.
 
 ## Local exports

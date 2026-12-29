@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "monday",
+  "name": "monday.com",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "monday"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
+      "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

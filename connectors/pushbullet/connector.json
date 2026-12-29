@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "pushbullet",
+  "name": "Pushbullet",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "pushbullet"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
+      "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+"""Each legacy entry needs exactly one disposition independent of the Mac package count."""
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CoverageTest(unittest.TestCase):
+    def test_routing(self):
+        providers = {p.stem for p in (ROOT / "connectors/cloud-apps/providers").glob("*.json")}
+        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        network = {p["id"] for p in packages if "network" in p["permissions"]}
+        review = (ROOT / "docs/coverage.zh-CN.md").read_text()
+        self.assertIn(f"{len(network)} 个账号直连包", review)
+        seen = set()
+        for line in review.splitlines():
+            if line.startswith("## "):
+                section = line[3:]
+            original = re.search(r"providers/([a-z0-9_]+)\.json", line)
+            if not original:
+                continue
+            slug = original.group(1)
+            self.assertNotIn(slug, seen)
+            seen.add(slug)
+            match = re.search(r"connectors/([a-z0-9-]+)/README\.md", line)
+            if section == "仍未接入":
+                self.assertIsNone(match, slug)
+            else:
+                self.assertIsNotNone(match, slug)
+                self.assertEqual(match.group(1) in network, section != "需要自行导出", slug)
+        self.assertEqual(providers, seen)
+
+    def test_installation_tables_only_link_accounts(self):
+        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        network = {p["id"] for p in packages if "network" in p["permissions"]}
+        for name, section in [("README.md", "Scheduled account connections"), ("README.zh-CN.md", "账号直连")]:
+            listing = (ROOT / name).read_text().split("### " + section + "\n", 1)[1].split("\n## ", 1)[0]
+            links = re.findall(r"\]\(connectors/([a-z0-9-]+)/\)", listing)
+            self.assertEqual(set(links), network)
+            self.assertEqual(len(links), len(network))

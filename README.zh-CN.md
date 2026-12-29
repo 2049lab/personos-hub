@@ -56,17 +56,33 @@
 
 ## 从市场安装
 
-每个插件可独立安装。账号直连使用访问令牌或 Google Workspace CLI 授权。文件型采集器只跟踪选定的导出文件。Python 插件以你的用户权限运行，只安装可信来源。
+### 账号直连
 
-| 方式 | 采集器 |
+以下 58 个安装包支持授权后定时读取。Mac 运行期间默认每 15 分钟检查一次，无需反复导出文件。首次连接可能需要令牌、OAuth 应用或已登录的命令行工具。各服务的读取范围和条数上限见对应指南。已做离线测试，尚未逐个验证真实账号。
+
+[按旧目录逐项核对 158 个入口](docs/coverage.zh-CN.md) · [了解插件执行权限](docs/format.md#installable-packages)
+
+| 用途 | 采集器 |
 | --- | --- |
-| 账号直连 | [GitHub](connectors/github/) · [GitLab](connectors/gitlab/) · [Linear](connectors/linear/) · [Todoist](connectors/todoist/) · [Notion](connectors/notion/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
-| 聊天导出 | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
-| 活动与阅读 | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
-| 收藏与工时 | [Raindrop.io](connectors/raindrop/) · [GitHub Notifications](connectors/githubnotifications/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [Harvest](connectors/harvest/) |
+| 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
+| Microsoft 与 Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) · [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
+| 日程与会议 | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
+| 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
+| 开发与值班 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
+| 文档与协作 | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| 阅读与收藏 | [Raindrop.io](connectors/raindrop/) · [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| 工时与个人记录 | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
 
-## 持续采集导出文件
+## 文件导入
+
+这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。Slack 和 Discord 新消息可使用上方的频道直连。Python 插件以当前用户权限运行，安装前请审查代码。
+
+[Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
+
+[Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/)
+
+### 按格式导入文件夹
 
 在 Mac 插件市场安装后，为采集器选择一个专用文件夹。PersonOS 运行期间每分钟检查一次，仅读取该目录第一层中格式匹配的文件。你需要自行导出，采集器无需登录云账号或申请网络权限。
 

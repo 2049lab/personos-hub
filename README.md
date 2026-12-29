@@ -56,17 +56,33 @@ Sharing excerpts with an agent requires [separate approval](connectors/agent-acc
 
 ## Install from PersonOS Hub
 
-Install each connector separately. A token or Google Workspace CLI authorizes a connected account. File collectors watch the export you choose. Install only trusted workers, which run with your user permissions.
+### Scheduled account connections
 
-| Input | Collectors |
+These 58 packages read authorized services every 15 minutes while the Mac app runs. Setup can require a personal token, an OAuth application or an authenticated CLI. No recurring export is required. Each guide describes the data window and required access. Tests use synthetic records. Live account coverage remains unverified.
+
+[Review of all 158 legacy entries](docs/coverage.zh-CN.md) · [Runtime and permissions](docs/format.md#installable-packages)
+
+| Purpose | Connectors |
 | --- | --- |
-| Connected accounts | [GitHub](connectors/github/) · [GitLab](connectors/gitlab/) · [Linear](connectors/linear/) · [Todoist](connectors/todoist/) · [Notion](connectors/notion/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
-| Chat exports | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
-| Personal exports | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
-| Reading and time | [Raindrop.io](connectors/raindrop/) · [GitHub Notifications](connectors/githubnotifications/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [Harvest](connectors/harvest/) |
+| Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
+| Microsoft and Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) · [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
+| Scheduling and meetings | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
+| Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
+| Development and operations | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
+| Documents and teams | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| Reading | [Raindrop.io](connectors/raindrop/) · [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| Time and personal records | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
 
-## Collect exported files
+## File imports
+
+The following packages need a new export for new records or a separate program that keeps the file current. Use the channel connectors above for new Slack and Discord messages. Python workers run with your user privileges. Review the code before installing.
+
+[Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
+
+[Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/)
+
+### Import a folder by format
 
 Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS checks matching files directly inside it every minute while running. You provide the exports. These profiles have no cloud login or network permission.
 
