@@ -62,7 +62,7 @@
 
 ### 账号直连
 
-以下 58 个安装包支持授权后定时读取。Mac 运行期间默认每 15 分钟检查一次，无需反复导出文件。首次连接可能需要令牌、OAuth 应用或已登录的命令行工具。各服务的读取范围和条数上限见对应指南。已做离线测试，尚未逐个验证真实账号。
+以下 74 个安装包支持授权后定时读取。Mac 运行期间默认每 15 分钟检查一次，无需反复导出文件。首次连接可能需要令牌、OAuth 应用或已登录的命令行工具。各服务的读取范围和条数上限见对应指南。已做离线测试，尚未逐个验证真实账号。
 
 [按旧目录逐项核对 158 个入口](docs/coverage.zh-CN.md) · [了解插件执行权限](docs/format.md#installable-packages)
 
@@ -75,8 +75,13 @@
 | 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | 开发与值班 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
 | 文档与协作 | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
-| 阅读与收藏 | [Raindrop.io](connectors/raindrop/) · [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
-| 工时与个人记录 | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
+| 计划与习惯 | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
+| 阅读与研究 | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
+| 书签与收藏 | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| 写作与发布 | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
+| 音乐、影音与游戏 | [ListenBrainz](connectors/listenbrainz/) · [Bangumi](connectors/bangumi/) · [Lichess](connectors/lichess/) |
+| 时间分配 | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
+| 运动与个人记录 | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) · [Splitwise](connectors/splitwise/) |
 
 ## 文件导入
 

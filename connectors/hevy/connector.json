@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "hevy",
+  "name": "Hevy",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "hevy"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
+      "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "habitify",
+  "name": "Habitify",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "habitify"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
+      "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

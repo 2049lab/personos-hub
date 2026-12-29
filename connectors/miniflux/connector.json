@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "miniflux",
+  "name": "Miniflux Hosting",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "miniflux"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

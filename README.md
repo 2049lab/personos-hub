@@ -62,7 +62,7 @@ Sharing excerpts with an agent requires [separate approval](connectors/agent-acc
 
 ### Scheduled account connections
 
-These 58 packages read authorized services every 15 minutes while the Mac app runs. Setup can require a personal token, an OAuth application or an authenticated CLI. No recurring export is required. Each guide describes the data window and required access. Tests use synthetic records. Live account coverage remains unverified.
+These 74 packages read authorized services every 15 minutes while the Mac app runs. Setup can require a personal token, an OAuth application or an authenticated CLI. No recurring export is required. Each guide describes the data window and required access. Tests use synthetic records. Live account coverage remains unverified.
 
 [Review of all 158 legacy entries](docs/coverage.zh-CN.md) · [Runtime and permissions](docs/format.md#installable-packages)
 
@@ -75,8 +75,13 @@ These 58 packages read authorized services every 15 minutes while the Mac app ru
 | Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | Development and operations | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) · [Hugging Face](connectors/huggingface/) |
 | Documents and teams | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) · [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
-| Reading | [Raindrop.io](connectors/raindrop/) · [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
-| Time and personal records | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
+| Planning and habits | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
+| Reading and research | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
+| Bookmarks | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| Writing and publishing | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
+| Music, media and games | [ListenBrainz](connectors/listenbrainz/) · [Bangumi](connectors/bangumi/) · [Lichess](connectors/lichess/) |
+| Time tracking | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
+| Exercise and personal records | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) · [Splitwise](connectors/splitwise/) |
 
 ## File imports
 

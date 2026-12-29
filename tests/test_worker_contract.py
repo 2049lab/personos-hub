@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -17,10 +18,6 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(HERE), str(ROOT / "scripts"), str(ROOT / "shared/snapshots")]
-import cases_google
-import cases_media
-import cases_personal
-import cases_work
 from package import build
 from publish import batch
 
@@ -53,10 +50,11 @@ def git_repositories(folder, commits):
 def inventory():
     cases = {"git-activity": dict(job=dict(account=GIT_AUTHOR), repositories=GIT_COMMITS,
                                   expected=list(GIT_COMMITS.values()))}
-    for group in (cases_google, cases_media, cases_personal, cases_work):
-        additions = group.cases()
-        if cases.keys() & additions.keys():
-            raise AssertionError("Duplicate connector fixture")
+    for path in sorted(HERE.glob("cases_*.py")):
+        additions = import_module(path.stem).cases()
+        duplicates = cases.keys() & additions.keys()
+        if duplicates:
+            raise AssertionError(f"Duplicate connector fixtures in {path.name}: {sorted(duplicates)}")
         cases.update(additions)
     rows = json.loads((ROOT / "index.json").read_bytes())["connectors"]
     # These go through separate host tests. A new or reclassified entry must have a test owner.

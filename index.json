@@ -71,6 +71,38 @@
         "sync"
       ],
       "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "amazingmarvin",
+      "kind": "collector",
+      "manifest": "connectors/amazingmarvin/connector.json",
+      "name": "Amazing Marvin",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
+          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "amazingmarvin"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
         "continuous"
       ],
       "format": 1,
@@ -173,6 +205,70 @@
       },
       "sources": [
         "attio"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "bangumi",
+      "kind": "collector",
+      "manifest": "connectors/bangumi/connector.json",
+      "name": "Bangumi",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/leisure/collect.py": "d7744481653325bc043fc8cad49d4a4dca4fae10d4df03938c8a9dda22e426f4",
+          "shared/leisure/leisure.py": "623a0b9b131e69f28816dc82c915bc7066d1488df3cac29cbd62d9666c9455e8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "bangumi"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "beeminder",
+      "kind": "collector",
+      "manifest": "connectors/beeminder/connector.json",
+      "name": "Beeminder",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
+          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "beeminder"
       ],
       "version": "0.1.0"
     },
@@ -650,6 +746,38 @@
       },
       "sources": [
         "dart"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "devto",
+      "kind": "collector",
+      "manifest": "connectors/devto/connector.json",
+      "name": "DEV.to",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
+          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "devto"
       ],
       "version": "0.1.0"
     },
@@ -1404,6 +1532,70 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "habitica",
+      "kind": "collector",
+      "manifest": "connectors/habitica/connector.json",
+      "name": "Habitica",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
+          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "habitica"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "habitify",
+      "kind": "collector",
+      "manifest": "connectors/habitify/connector.json",
+      "name": "Habitify",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
+          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "habitify"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "harvest",
       "kind": "collector",
       "manifest": "connectors/harvest/connector.json",
@@ -1425,6 +1617,38 @@
       },
       "sources": [
         "harvest"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "hevy",
+      "kind": "collector",
+      "manifest": "connectors/hevy/connector.json",
+      "name": "Hevy",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
+          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "hevy"
       ],
       "version": "0.1.0"
     },
@@ -1469,6 +1693,37 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "instapaper",
+      "kind": "collector",
+      "manifest": "connectors/instapaper/connector.json",
+      "name": "Instapaper",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "instapaper"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "jira",
       "kind": "collector",
       "manifest": "connectors/jira/connector.json",
@@ -1490,6 +1745,69 @@
       },
       "sources": [
         "jira"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "karakeep",
+      "kind": "collector",
+      "manifest": "connectors/karakeep/connector.json",
+      "name": "Karakeep Cloud",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "karakeep"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "lichess",
+      "kind": "collector",
+      "manifest": "connectors/lichess/connector.json",
+      "name": "Lichess",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/leisure/collect.py": "d7744481653325bc043fc8cad49d4a4dca4fae10d4df03938c8a9dda22e426f4",
+          "shared/leisure/leisure.py": "623a0b9b131e69f28816dc82c915bc7066d1488df3cac29cbd62d9666c9455e8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "lichess"
       ],
       "version": "0.1.0"
     },
@@ -1562,6 +1880,38 @@
         "sync"
       ],
       "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "listenbrainz",
+      "kind": "collector",
+      "manifest": "connectors/listenbrainz/connector.json",
+      "name": "ListenBrainz",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/leisure/collect.py": "d7744481653325bc043fc8cad49d4a4dca4fae10d4df03938c8a9dda22e426f4",
+          "shared/leisure/leisure.py": "623a0b9b131e69f28816dc82c915bc7066d1488df3cac29cbd62d9666c9455e8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "listenbrainz"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
         "continuous",
         "scheduled"
       ],
@@ -1622,6 +1972,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "mastodon",
+      "kind": "collector",
+      "manifest": "connectors/mastodon/connector.json",
+      "name": "Mastodon.social",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
+          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "mastodon"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "microsoft-365",
       "kind": "collector",
       "manifest": "connectors/microsoft-365/connector.json",
@@ -1651,6 +2033,37 @@
         "microsoft-365"
       ],
       "version": "0.1.1"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "miniflux",
+      "kind": "collector",
+      "manifest": "connectors/miniflux/connector.json",
+      "name": "Miniflux Hosting",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "miniflux"
+      ],
+      "version": "0.1.0"
     },
     {
       "capabilities": [
@@ -1971,6 +2384,38 @@
       },
       "sources": [
         "readwisereader"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "rescuetime",
+      "kind": "collector",
+      "manifest": "connectors/rescuetime/connector.json",
+      "name": "RescueTime",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
+          "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
+          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "rescuetime"
       ],
       "version": "0.1.0"
     },
@@ -2568,6 +3013,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "wordpress",
+      "kind": "collector",
+      "manifest": "connectors/wordpress/connector.json",
+      "name": "WordPress.com",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
+          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "wordpress"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "wrike",
       "kind": "collector",
       "manifest": "connectors/wrike/connector.json",
@@ -2692,6 +3169,37 @@
       },
       "sources": [
         "zoom"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "zotero",
+      "kind": "collector",
+      "manifest": "connectors/zotero/connector.json",
+      "name": "Zotero",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "zotero"
       ],
       "version": "0.1.0"
     }

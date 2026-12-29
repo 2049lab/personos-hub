@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "bangumi",
+  "name": "Bangumi",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "bangumi"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/leisure/collect.py": "d7744481653325bc043fc8cad49d4a4dca4fae10d4df03938c8a9dda22e426f4",
+      "shared/leisure/leisure.py": "623a0b9b131e69f28816dc82c915bc7066d1488df3cac29cbd62d9666c9455e8",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}
