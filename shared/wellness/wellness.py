@@ -1,7 +1,6 @@
-"""Small personal summaries. No free-form source text is copied to the library."""
+"""Personal to-do completions, workout totals and daily time summaries."""
 from __future__ import annotations
 
-from collections import Counter
 from contextlib import closing
 from datetime import date, datetime, timezone
 from hashlib import sha256
@@ -55,11 +54,6 @@ def get(host, path, headers):
     return result
 
 
-def day_row(service, day, summary):
-    # Noon UTC is a stable anchor for a date-only record, not an observed event time.
-    return dict(id=day, title=f"{service} · {day}", timestamp=f"{day}T12:00:00Z", text=summary)
-
-
 def hevy(token, account):
     host = "api.hevyapp.com"
     headers = {"api-key": token}
@@ -73,7 +67,11 @@ def hevy(token, account):
         seconds = int(number((end - start).total_seconds(), 7 * 86400))
         exercises = objects(workout["exercises"], 500)
         sets = sum(len(objects(exercise["sets"], 500)) for exercise in exercises)
-        rows.append(dict(id=identifier(workout["id"]), title="Hevy · Workout",
+        minutes, remainder = divmod(seconds, 60)
+        duration = f"{minutes} min" if minutes else f"{remainder} s"
+        if minutes and remainder:
+            duration += f" {remainder} s"
+        rows.append(dict(id=identifier(workout["id"]), title=f"Hevy · Workout · {duration}",
                          timestamp=start.isoformat(timespec="seconds").replace("+00:00", "Z"),
                          text=f"Duration {seconds} s · Exercises {len(exercises)} · Sets {sets}"))
     return owner, rows
@@ -81,28 +79,35 @@ def hevy(token, account):
 
 def habitica(token, account):
     owner = identifier(account)
-    result = get("habitica.com", "/api/v3/tasks/user?type=completedTodos", {
+    result = get("habitica.com", "/api/v3/tasks/user?type=completedTodos&history=false", {
         "x-api-user": owner, "x-api-key": token, "x-client": f"{owner}-PersonOS-Hub",
     })
     require(result["success"] is True)
-    completed = {}
+    rows = []
     for task in objects(result["data"], 30):
         require(identifier(task["userId"]) == owner and task["type"] == "todo" and task["completed"] is True)
+        # Personal copies can carry titles written by a group or challenge organizer.
+        if (task.get("group") or {}).get("id") or (task.get("challenge") or {}).get("id"):
+            continue
         key = identifier(task.get("_id") or task.get("id"))
-        require(key not in completed)
-        completed[key] = instant(task["dateCompleted"]).date().isoformat()
-    days = Counter(completed.values())
-    rows = []
-    for day, count in sorted(days.items()):
-        # The endpoint only exposes 30 items. Its oldest day can be partial.
-        qualifier = "at least " if len(completed) == 30 and day == min(days) else ""
-        rows.append(day_row("Habitica", day, f"Completed to-dos (UTC) · {qualifier}{count}"))
+        if "id" in task:
+            require(identifier(task["id"]) == key)
+        title = task["text"]
+        require(isinstance(title, str) and token not in title)
+        title = "".join(c for c in " ".join(title.split()) if c.isprintable()).strip()
+        require(title)
+        if len(title.encode()) > 512:
+            title = title.encode()[:509].decode(errors="ignore") + "…"
+        rows.append(dict(id=sha256(f"habitica/{owner}/{key}".encode()).hexdigest(), title=title,
+                         timestamp=instant(task["dateCompleted"]).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                         text="Habitica · Completed to-do · " + title))
     return owner, rows
 
 
 def rescuetime(token, account):
     # Daily summaries contain no owner ID. The user supplies a stable account label.
-    require(isinstance(account, str) and 0 < len(account.strip()) <= 256 and account.isprintable())
+    require(isinstance(account, str) and 0 < len(account.strip()) <= 256 and account.isprintable()
+            and token not in account)
     result = get("www.rescuetime.com", "/anapi/daily_summary_feed", {"Authorization": "Bearer " + token})
     rows = []
     for entry in objects(result, 14):
@@ -116,7 +121,9 @@ def rescuetime(token, account):
                              ("all_distracting_percentage", "Distracting")):
             if entry.get(field) is not None:
                 summary.append(f"{label} {number(entry[field], 100):g}%")
-        rows.append(day_row("RescueTime", day, " · ".join(summary)))
+        # This is a date-only summary in the account timezone. Noon UTC is a display anchor.
+        rows.append(dict(id=day, title=f"RescueTime · {day} · {hours:.2f} h",
+                         timestamp=f"{day}T12:00:00Z", text=" · ".join(summary)))
     return account.strip(), rows
 
 

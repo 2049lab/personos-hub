@@ -32,6 +32,8 @@ A collector can use multiple modes, such as a folder watcher backed by a periodi
 
 Use `import` for explicit input, `sync` for ongoing collection and `clip` for browser capture. Access clients may signal the host with `notify`. Pair `request-read` with `approved-excerpts` in both directions. Only the host may release approved excerpts. Permissions describe expected access, they grant none.
 
+A native `local-client` collector can expose multiple independently authorized sources. [Apple Calendar and Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection grants access to no items. The catalog declares no executable runtime for this integration.
+
 Run `python3 -IB scripts/catalog.py --write` to regenerate `index.json`. The index holds `format`, `connectors` for collectors and `support` for all other packages. Both arrays are ordered by ID. Each row repeats the manifest fields and adds the relative `manifest` path. A repository root can also be passed with `--root PATH`. A host can require its selected packages with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
 
 ## Installable packages

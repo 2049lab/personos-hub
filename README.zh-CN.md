@@ -45,6 +45,18 @@
       <br><sub>iPhone · 前台定时同步</sub></p>
     </td>
     <td width="50%" valign="top">
+      <p><a href="connectors/apple-planner/README.md#中文指南"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple 日历与提醒事项</strong></a></p>
+      <p>同步所选日历的日程和所选清单的提醒事项。
+      <br><sub>Mac · 开启后每 15 分钟同步</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/file-import/README.md#中文指南"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>文件导入</strong></a></p>
+      <p>保存前预览新增、更新和重复的记录。
+      <br><sub>Mac · 单次导入</sub></p>
+    </td>
+    <td width="50%" valign="top">
       <p><a href="connectors/weflow/README.md#中文指南"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
       <p>同步选定的微信会话，也可以导入 WeFlow 导出的聊天记录。
       <br><sub>Mac · 定时同步或单次导入</sub></p>

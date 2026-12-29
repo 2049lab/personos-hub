@@ -105,10 +105,13 @@ def habitify(token, account):
         status = habit["status"]
         require(status in ("completed", "skipped", "failed", "inprogress"))
         details = ["Daily status · " + status]
+        if habit.get("type") is not None:
+            require(habit["type"] in ("good", "bad"))
+            details.append("Habit to build" if habit["type"] == "good" else "Habit to break")
         progress = habit.get("progress")
         if progress is not None:
             require(isinstance(progress, dict))
-            if progress.get("current") is not None and progress.get("target") is not None:
+            if all(progress.get(k) is not None for k in ("current", "target", "periodicity", "unit")):
                 period = progress["periodicity"]
                 require(period in ("daily", "weekly", "monthly", "yearly"))
                 current, target = number(progress["current"]), number(progress["target"])
@@ -117,24 +120,39 @@ def habitify(token, account):
     return owner, rows
 
 
+def measurement(goal, point, owner, since):
+    # A backdated correction belongs to its measurement time, but enters the window at edit time.
+    if point.get("updated_at") is not None and number(point["updated_at"]) < since:
+        return None
+    if point.get("creator") not in (None, owner) or point.get("is_dummy"):
+        return None
+    if point.get("is_initial") and goal.get("goal_type") != "biker":
+        return None
+    when = datetime.fromtimestamp(number(point["timestamp"]), timezone.utc)
+    key = identifier(goal["id"]) + "/" + identifier(point["id"])
+    amount = str(number(point["value"]))
+    if goal.get("gunits"):
+        amount += " " + value(goal["gunits"])
+    details = ["Goal progress · " + amount]
+    if point.get("daystamp"):
+        # A custom deadline can move a measurement to another Beeminder calendar day.
+        day = datetime.strptime(value(point["daystamp"]), "%Y%m%d").date()
+        details.append("Goal day · " + day.isoformat())
+    return record(key, goal.get("title") or goal["slug"], when, *details)
+
+
 def beeminder(token):
     since = int((datetime.now(timezone.utc) - timedelta(days=7)).timestamp())
     account = get("www.beeminder.com", "/api/v1/users/me.json", {},
-                  diff_since=since, skinny="true", auth_token=token)
+                  diff_since=since, emaciated="true", auth_token=token)
     owner = identifier(account["username"])
     rows = []
     for goal in items(account["goals"]):
-        if number(goal["updated_at"]) < since:
-            continue
-        point = goal.get("last_datapoint")
-        if point is None:
-            continue
-        when = datetime.fromtimestamp(number(point["timestamp"]), timezone.utc)
-        key = identifier(goal["id"]) + "/" + identifier(point["id"])
-        measurement = str(number(point["value"]))
-        if goal.get("gunits"):
-            measurement += " " + value(goal["gunits"])
-        rows.append(record(key, goal.get("title") or goal["slug"], when, "Goal progress · " + measurement))
+        for point in items(goal["datapoints"]):
+            row = measurement(goal, point, owner, since)
+            if row is not None:
+                require(len(rows) < 2000)
+                rows.append(row)
     return owner, rows
 
 

@@ -1,6 +1,6 @@
 # Bangumi
 
-Keep track of what you are watching, reading or playing. Checks the first 50 items in your collection and skips private entries and unavailable titles. Stores the title, medium, collection status, your rating and progress when present, a subject link and the collection update time. This time can differ from the actual viewing time. Excludes comments and tags.
+Keep track of what you are watching, reading or playing. Checks the first 50 items in your collection and skips private entries and unavailable titles. Stores the title, medium, collection status, your rating and progress when present, a subject link and the collection update time. [Bangumi warns](https://github.com/bangumi/server/blob/master/openapi/components/user_subject_collection.yaml) that this timestamp may stay unchanged after edits to ratings and progress. The collector rechecks the first page, so changes to older entries may be missed. Excludes comments and tags.
 
 Generate a [Bangumi personal access token](https://next.bgm.tv/demo/access-token). It may allow writes. The worker only sends GET requests to api.bgm.tv, starting with `/v0/me` to identify your collection.
 
@@ -12,7 +12,7 @@ Every 15 minutes while running, PersonOS checks this window using stable record 
 
 ## 中文指南
 
-回看自己在追什么、读到哪一卷、玩过哪些游戏。检查本人收藏的前 50 项，跳过私密收藏和无法获取的条目。保存标题、类别、收藏状态、已有的个人评分和进度、条目链接及收藏更新时间。更新时间可能与实际观看时间不同。跳过评论和标签。
+回看自己在追什么、读到哪一卷、玩过哪些游戏。检查本人收藏的前 50 项，跳过私密收藏和无法获取的条目。保存标题、类别、收藏状态、已有的个人评分和进度、条目链接及收藏更新时间。[官方说明](https://github.com/bangumi/server/blob/master/openapi/components/user_subject_collection.yaml)指出，评分或进度变更有时不会更新这个时间。插件每轮重新检查首页，较早条目的变化可能遗漏。跳过评论和标签。
 
 生成 [Bangumi 个人访问令牌](https://next.bgm.tv/demo/access-token)。令牌可能允许写入。插件只向 api.bgm.tv 发送 GET 请求，每次先通过 `/v0/me` 确认账号。
 

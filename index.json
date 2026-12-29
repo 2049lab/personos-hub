@@ -88,7 +88,7 @@
       "runtime": {
         "files": {
           "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
-          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/planning/planning.py": "d2d73f00accda620b2ab9725081a6803dc05bf91e176d4e5cb86347bf2e536c4",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -96,7 +96,7 @@
       "sources": [
         "amazingmarvin"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -141,6 +141,30 @@
       ],
       "sources": [
         "apple-health"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "apple-planner",
+      "kind": "collector",
+      "manifest": "connectors/apple-planner/connector.json",
+      "name": "Apple Calendar and Reminders",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "calendar",
+        "reminders"
       ],
       "version": "0.1.0"
     },
@@ -262,7 +286,7 @@
       "runtime": {
         "files": {
           "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
-          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/planning/planning.py": "d2d73f00accda620b2ab9725081a6803dc05bf91e176d4e5cb86347bf2e536c4",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -270,7 +294,7 @@
       "sources": [
         "beeminder"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -771,7 +795,7 @@
       "runtime": {
         "files": {
           "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -779,7 +803,7 @@
       "sources": [
         "devto"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1547,14 +1571,14 @@
         "files": {
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
           "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
-          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+          "shared/wellness/wellness.py": "659172b04577e23b2f64a15046a2f342e2ca0350cfd9af3331e18ac6a3815d27"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "habitica"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1578,7 +1602,7 @@
       "runtime": {
         "files": {
           "shared/planning/collect.py": "eab9cf6c18be86799fa10043484f9dd301a80c325321d5a10c60449154981c49",
-          "shared/planning/planning.py": "298cfb4400f2f425515a63a1cda45635a21c4f976b6f4e7cf691cfa453e29014",
+          "shared/planning/planning.py": "d2d73f00accda620b2ab9725081a6803dc05bf91e176d4e5cb86347bf2e536c4",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1586,7 +1610,7 @@
       "sources": [
         "habitify"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1643,14 +1667,14 @@
         "files": {
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
           "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
-          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+          "shared/wellness/wellness.py": "659172b04577e23b2f64a15046a2f342e2ca0350cfd9af3331e18ac6a3815d27"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "hevy"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1706,7 +1730,7 @@
       ],
       "runtime": {
         "files": {
-          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/reading/collect.py": "4da0c52db569781a2a0911d427363eaf9714d32969937da7734fc748309c46ff",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1714,7 +1738,7 @@
       "sources": [
         "instapaper"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1769,7 +1793,7 @@
       ],
       "runtime": {
         "files": {
-          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/reading/collect.py": "4da0c52db569781a2a0911d427363eaf9714d32969937da7734fc748309c46ff",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1777,7 +1801,7 @@
       "sources": [
         "karakeep"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1986,7 +2010,7 @@
       "runtime": {
         "files": {
           "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -1994,7 +2018,7 @@
       "sources": [
         "mastodon"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -2055,7 +2079,7 @@
       ],
       "runtime": {
         "files": {
-          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/reading/collect.py": "4da0c52db569781a2a0911d427363eaf9714d32969937da7734fc748309c46ff",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -2063,7 +2087,7 @@
       "sources": [
         "miniflux"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -2410,14 +2434,14 @@
         "files": {
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
           "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
-          "shared/wellness/wellness.py": "dd67fc5c698116b9eff72439eca4d046f5b8e623e6fdbe70e559264458f90424"
+          "shared/wellness/wellness.py": "659172b04577e23b2f64a15046a2f342e2ca0350cfd9af3331e18ac6a3815d27"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "rescuetime"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -3027,7 +3051,7 @@
       "runtime": {
         "files": {
           "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -3035,7 +3059,7 @@
       "sources": [
         "wordpress"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -3193,7 +3217,7 @@
       ],
       "runtime": {
         "files": {
-          "shared/reading/collect.py": "4408fd4557636767de23f4d5b8700484395357e6289d821d0282d82b7741733e",
+          "shared/reading/collect.py": "4da0c52db569781a2a0911d427363eaf9714d32969937da7734fc748309c46ff",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -3201,7 +3225,7 @@
       "sources": [
         "zotero"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "format": 1,

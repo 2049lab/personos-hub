@@ -8,6 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CoverageTest(unittest.TestCase):
+    def test_planner_uses_two_sources_in_one_builtin_mac_collector(self):
+        packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+        [planner] = [row for row in packages if row["id"] == "apple-planner"]
+        self.assertEqual(planner["sources"], ["calendar", "reminders"])
+        self.assertEqual(planner["platforms"], ["macos"])
+        self.assertEqual(planner["collection"], ["scheduled"])
+        self.assertEqual(planner["capabilities"], ["sync"])
+        self.assertEqual(planner["permissions"], ["local-client"])
+        self.assertNotIn("runtime", planner)
+
     def test_routing(self):
         providers = {p.stem for p in (ROOT / "connectors/cloud-apps/providers").glob("*.json")}
         packages = json.loads((ROOT / "index.json").read_bytes())["connectors"]

@@ -17,6 +17,7 @@ import publish
 
 
 LIMIT = 50
+MAX_PAGES = 3
 PAPER_TYPES = (
     "book", "bookSection", "conferencePaper", "journalArticle", "magazineArticle",
     "newspaperArticle", "preprint", "report", "thesis", "webpage",
@@ -39,6 +40,38 @@ def identifier(value):
 def objects(value, limit=LIMIT):
     require(isinstance(value, list) and len(value) <= limit and all(isinstance(v, dict) for v in value))
     return value
+
+
+def window(get, path, *, field=None, paging="offset", **params):
+    """Keep pagination on the authenticated origin and discard only identical overlap."""
+    seen, cursors = {}, set()
+    for index in range(MAX_PAGES):
+        page = get(path, **params, limit=LIMIT)
+        batch = objects(page[field] if field else page)
+        current = set()
+        for item in batch:
+            key = item.get("id" if field else "key")
+            if key is not None:
+                key = identifier(key)
+                require(key not in current)
+                current.add(key)
+                if key in seen:
+                    require(seen[key] == item)
+                    continue
+                seen[key] = item
+            yield item
+        if paging == "cursor":
+            cursor = page["nextCursor"]
+            if cursor is None:
+                break
+            require(batch and isinstance(cursor, str) and 0 < len(cursor) <= 1024 and cursor not in cursors)
+            cursors.add(cursor)
+            params["cursor"] = cursor
+        else:
+            offset = (index + 1) * LIMIT
+            if len(batch) < LIMIT or field and page.get("total", offset + 1) <= offset:
+                break
+            params[paging] = offset
 
 
 def clean(value):
@@ -83,11 +116,11 @@ def record(key, title, timestamp, *parts):
 
 def instapaper(get):
     owner = identifier(get("/api/2/me")["id"])
-    page = get("/api/2/bookmarks", section="home", limit=LIMIT)
     records = []
-    for item in objects(page["bookmarks"]):
+    for item in window(get, "/api/2/bookmarks", field="bookmarks", section="home"):
         url = link(item.get("url"))
-        if not url or item.get("private_source") or item.get("archived") or item.get("folder_id"):
+        if (not url or item.get("private_source") or item.get("archived") or item.get("folder_id")
+                or item.get("category") not in (0, 2, 4)):
             continue
         progress = item.get("progress") or {}
         percent = progress.get("percentage")
@@ -104,10 +137,9 @@ def zotero(get):
     info = get("/keys/current")
     owner = identifier(info["userID"])
     require(re.fullmatch(r"[1-9][0-9]*", owner) and info["access"]["user"]["library"] is True)
-    page = get(f"/users/{owner}/items/top", itemType=" || ".join(PAPER_TYPES),
-               sort="dateModified", direction="desc", limit=LIMIT)
     records = []
-    for item in objects(page):
+    for item in window(get, f"/users/{owner}/items/top", paging="start", itemType=" || ".join(PAPER_TYPES),
+                       sort="dateModified", direction="desc"):
         library, data = item["library"], item["data"]
         require(library["type"] == "user" and identifier(library["id"]) == owner)
         if data["itemType"] not in PAPER_TYPES or data.get("parentItem") or data.get("deleted"):
@@ -122,9 +154,8 @@ def zotero(get):
 
 def miniflux(get):
     owner = identifier(get("/v1/me")["id"])
-    page = get("/v1/entries", starred="true", order="changed_at", direction="desc", limit=LIMIT)
     records = []
-    for item in objects(page["entries"]):
+    for item in window(get, "/v1/entries", field="entries", starred="true", order="changed_at", direction="desc"):
         require(identifier(item["user_id"]) == owner)
         if item["starred"] is not True or item["status"] not in {"read", "unread"}:
             continue
@@ -139,9 +170,9 @@ def miniflux(get):
 
 def karakeep(get):
     owner = identifier(get("/api/v1/users/me")["id"])
-    page = get("/api/v1/bookmarks", archived="false", sortOrder="desc", includeContent="false", limit=LIMIT)
     records = []
-    for item in objects(page["bookmarks"]):
+    for item in window(get, "/api/v1/bookmarks", field="bookmarks", paging="cursor",
+                       archived="false", sortOrder="desc", includeContent="false"):
         require(identifier(item["userId"]) == owner)
         content = item["content"]
         if item["archived"] is not False or content["type"] != "link":
@@ -184,7 +215,7 @@ def export(slug, folder, token):
             with client.getresponse() as reply:
                 require(reply.status == 200)
                 raw = reply.read(publish.MAX_BYTES + 1)
-        require(len(raw) <= publish.MAX_BYTES)
+                require(len(raw) <= publish.MAX_BYTES and not reply.length)
         return json.loads(raw.decode("utf-8"), object_pairs_hook=publish.unique_fields)
 
     owner, rows = reader(get)
@@ -201,7 +232,9 @@ def export(slug, folder, token):
 if __name__ == "__main__":
     os.umask(0o077)
     try:
-        grant = json.load(sys.stdin)
+        raw = sys.stdin.buffer.read(12289)
+        require(len(raw) <= 12288)
+        grant = json.loads(raw, object_pairs_hook=publish.unique_fields)
         export(grant["id"], Path(grant["output"]), grant["token"])
     except Exception:
         sys.exit("The scheduled reading collection did not complete.")

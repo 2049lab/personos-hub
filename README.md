@@ -45,6 +45,18 @@ Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://git
       <br><sub>iPhone · Syncs in the foreground</sub></p>
     </td>
     <td width="50%" valign="top">
+      <p><a href="connectors/apple-planner/README.md"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple Calendar and Reminders</strong></a></p>
+      <p>Sync events and tasks from selected calendars and lists.
+      <br><sub>Mac · Every 15 minutes when enabled</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/file-import/README.md"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>File import</strong></a></p>
+      <p>Preview new, changed and duplicate items before saving.
+      <br><sub>Mac · One-time import</sub></p>
+    </td>
+    <td width="50%" valign="top">
       <p><a href="connectors/weflow/README.md"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
       <p>Sync selected WeChat conversations or import a WeFlow export.
       <br><sub>Mac · Scheduled sync or import</sub></p>

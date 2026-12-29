@@ -88,12 +88,14 @@ class Planning(unittest.TestCase):
         self.assertEqual(self.requests[0].kwargs["headers"]["X-API-Key"], self.token)
         self.assertNotIn("fixture-gardener", str(rows))
         habit = self.cases[slug]["replies"][0][2]["data"][0]
-        habit.update(status="skipped", progress=None, notes="Private note")
+        self.assertIn("Habit to build", rows[0]["text"])
+        habit.update(type="bad", status="skipped", progress=None, notes="Private note")
         self.token = "new-fixture-key"
         edited = self.run_case(slug)
         self.assertEqual(edited[0]["id"], rows[0]["id"])
         self.assertEqual(edited[0]["account"], rows[0]["account"])
         self.assertIn("skipped", edited[0]["text"])
+        self.assertIn("Habit to break", edited[0]["text"])
         self.assertNotIn("Private", str(edited))
         self.clock.return_value = self.start + timedelta(days=1)
         self.assertNotEqual(self.run_case(slug)[0]["id"], rows[0]["id"])
@@ -104,19 +106,41 @@ class Planning(unittest.TestCase):
     def test_beeminder_minimal_measurement_and_window(self):
         slug = "beeminder"
         goals = self.cases[slug]["replies"][0][2]["goals"]
-        goals.extend([dict(goals[0], updated_at=1), dict(goals[0], last_datapoint=None)])
+        points = goals[0]["datapoints"]
+        points.extend([dict(points[0], updated_at=1), dict(points[0], is_dummy=True),
+                       dict(points[0], is_initial=True), dict(points[0], creator="other_member")])
+        goals.append(dict(goals[0], id="empty", datapoints=[]))
         rows = self.run_case(slug)
-        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows), 2)
         query = parse_qs(urlsplit(self.requests[0].args[1]).query)
         self.assertEqual(query["auth_token"], [self.token])
-        self.assertEqual(query["skinny"], ["true"])
+        self.assertNotIn("skinny", query)
+        self.assertEqual(query["emaciated"], ["true"])
         self.assertAlmostEqual(int(query["diff_since"][0]), goals[0]["updated_at"] - 604800, delta=5)
         self.assertNotIn("Private", str(rows))
         self.assertNotIn("fixture_gardener", str(rows))
         self.assertEqual(datetime.fromisoformat(rows[0]["timestamp"]).timestamp(),
-                         goals[0]["last_datapoint"]["timestamp"])
+                         points[0]["timestamp"])
+        self.assertEqual(datetime.fromisoformat(rows[1]["timestamp"]).timestamp(), points[1]["timestamp"])
+        self.assertIn(datetime.strptime(points[1]["daystamp"], "%Y%m%d").date().isoformat(), rows[1]["text"])
         goals[0]["slug"] = "new-label"
         self.assertEqual(self.run_case(slug), rows)
+        points[0]["value"] = 4
+        updated = self.run_case(slug)
+        self.assertEqual(rows[0]["id"], updated[0]["id"])
+        self.assertIn("4 trays", updated[0]["text"])
+
+    def test_beeminder_honors_odometer_start_and_rejects_broken_measurement(self):
+        slug = "beeminder"
+        goal = self.cases[slug]["replies"][0][2]["goals"][0]
+        goal.update(goal_type="biker")
+        goal["datapoints"][0].update(is_initial=True)
+        self.assertEqual(len(self.run_case(slug)), 2)
+        old_feed = (self.folder / "beeminder.posfeed").read_bytes()
+        goal["datapoints"][1].update(value=float("nan"))
+        with self.assertRaises(ValueError):
+            self.run_case(slug)
+        self.assertEqual((self.folder / "beeminder.posfeed").read_bytes(), old_feed)
 
     def test_invalid_credentials_never_make_requests(self):
         for slug in [*self.cases, "other"]:

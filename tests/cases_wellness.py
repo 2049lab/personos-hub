@@ -19,13 +19,14 @@ def cases():
             ]))
         ], expected=["Duration 1200 s", "Exercises 1", "Sets 2"]),
         "habitica": dict(job=dict(account=OWNER), replies=[
-            ("habitica.com", "GET /api/v3/tasks/user?type=completedTodos", dict(success=True, data=[
-                dict(_id=TASK, userId=OWNER, text=PRIVATE, type="todo", completed=True,
-                     dateCompleted="2026-05-04T23:30:00Z"),
-                dict(_id=OTHER, userId=OWNER, notes=PRIVATE, type="todo", completed=True,
-                     dateCompleted="2026-05-05T00:15:00+02:00"),
+            ("habitica.com", "GET /api/v3/tasks/user?type=completedTodos&history=false", dict(success=True, data=[
+                dict(_id=TASK, id=TASK, userId=OWNER, text="Order tomato seeds", type="todo", completed=True,
+                     notes=PRIVATE, tags=[PRIVATE], checklist=[dict(text=PRIVATE)], group=dict(assignedUsers=[]),
+                     dateCompleted="2026-05-04T23:30:00.614Z"),
+                dict(_id=OTHER, userId=OWNER, text="Repair the garden gate", notes=PRIVATE, type="todo",
+                     completed=True, dateCompleted="2026-05-05T00:15:00+02:00"),
             ]))
-        ], expected=["Habitica · 2026-05-04", "Completed to-dos (UTC) · 2"]),
+        ], expected=["Order tomato seeds", "Repair the garden gate"]),
         "rescuetime": dict(job=dict(account="sample-clock"), replies=[
             ("www.rescuetime.com", "GET /anapi/daily_summary_feed", [
                 dict(date="2026-05-04", total_hours=6.25, productivity_pulse=76,

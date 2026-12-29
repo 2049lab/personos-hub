@@ -25,8 +25,14 @@ def cases():
                 username="fixture_gardener", goals=[
                     dict(id="4f9dd9fd86f22478d3000008", slug="seeds", title="Plant wildflowers",
                          updated_at=int(now.timestamp()), gunits="trays", description="Private goal details",
-                         last_datapoint=dict(id="4f9dd9fd86f22478d3000009", timestamp=int(
-                             (now - timedelta(hours=2)).timestamp()), value=3, comment="Private goal comment"))
+                         datapoints=[
+                             dict(id="4f9dd9fd86f22478d3000009", timestamp=int((now - timedelta(hours=2)).timestamp()),
+                                  value=3, comment="Private goal comment", creator="fixture_gardener",
+                                  updated_at=int(now.timestamp()), is_initial=False, is_dummy=False),
+                             dict(id="4f9dd9fd86f22478d3000010", timestamp=int((now - timedelta(days=12)).timestamp()),
+                                  daystamp=(now - timedelta(days=12)).strftime("%Y%m%d"), value=2, creator=None,
+                                  updated_at=int(now.timestamp()), is_initial=False, is_dummy=False),
+                         ])
                 ])),
-        ], expected=["Plant wildflowers", "Goal progress · 3 trays"]),
+        ], expected=["Plant wildflowers", "Goal progress · 3 trays", "Goal progress · 2 trays"]),
     }

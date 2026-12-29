@@ -110,7 +110,8 @@ class CreationTests(unittest.TestCase):
         host, path, args, headers = self.calls[1]
         self.assertEqual((host, path), ("mastodon.social", "/api/v1/accounts/301/statuses"))
         self.assertEqual(args, dict(limit=["40"], exclude_reblogs=["true"], exclude_replies=["true"]))
-        self.assertEqual(headers["Authorization"], "Bearer " + TOKEN)
+        self.assertEqual(self.calls[0][3]["Authorization"], "Bearer " + TOKEN)
+        self.assertNotIn("Authorization", headers)
 
     def test_wordpress_site_scope_sensitive_posts_and_ids(self):
         profile, posts = self.data("wordpress")

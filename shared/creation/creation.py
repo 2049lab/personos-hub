@@ -84,10 +84,11 @@ class Reader:
         else:
             self.headers.update({"Accept": "application/json", "Authorization": "Bearer " + token})
 
-    def get(self, path, **params):
+    def get(self, path, *, public=False, **params):
         target = path + ("?" + urlencode(params) if params else "")
+        headers = {k: v for k, v in self.headers.items() if not public or k in {"Accept", "User-Agent"}}
         with closing(HTTPSConnection(self.host, timeout=10)) as connection:
-            connection.request("GET", target, headers=self.headers)
+            connection.request("GET", target, headers=headers)
             with connection.getresponse() as response:
                 require(response.status == 200)
                 body = response.read(publish.MAX_BYTES + 1)
@@ -123,7 +124,9 @@ def articles(api):
 
 def statuses(api):
     owner = identifier(api.get("/api/v1/accounts/verify_credentials")["id"])
-    page = api.get(f"/api/v1/accounts/{owner}/statuses", limit=40, exclude_reblogs="true", exclude_replies="true")
+    # A bearer on this endpoint requires read:statuses and can return private posts.
+    page = api.get(f"/api/v1/accounts/{owner}/statuses", public=True, limit=40,
+                   exclude_reblogs="true", exclude_replies="true")
     rows = []
     for status in items(page, 40):
         if (identifier(status["account"]["id"]) != owner or status["visibility"] != "public"

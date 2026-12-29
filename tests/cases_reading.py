@@ -12,6 +12,7 @@ def cases():
                 ("www.instapaper.com", "GET /api/2/me", dict(id=123, username="hidden@example.invalid")),
                 ("www.instapaper.com", "GET /api/2/bookmarks?section=home&limit=50", dict(bookmarks=[
                     dict(id=42, title="Reading weather maps", author="A. Sky", url=link, time=1778624100,
+                         category=0, archived=False, folder_id=None, private_source=None,
                          progress=dict(percentage=0.42, timestamp=1778624400), description="hidden"),
                     dict(id=43, title="hidden", private_source="email", url=None),
                 ])),
@@ -56,7 +57,7 @@ def cases():
                           tags=[dict(name="gardens", attachedBy="human"), dict(name="hidden", attachedBy="ai")],
                           content=dict(type="link", title="Garden planning", url=link, htmlContent="hidden"), note="hidden"),
                      dict(id="note1", userId="owner1", archived=False, content=dict(type="text", text="hidden")),
-                 ], nextCursor="hidden")),
+                 ], nextCursor=None)),
             ],
             expected=["Garden planning", "#gardens"],
         ),

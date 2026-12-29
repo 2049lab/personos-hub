@@ -2,7 +2,7 @@
   "format": 1,
   "id": "wordpress",
   "name": "WordPress.com",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -24,7 +24,7 @@
     "type": "python-worker-v1",
     "files": {
       "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-      "shared/creation/creation.py": "997ae4e3b1975f6b6991956b6c7ea28e165e8e4bb0cc66964b7ea5d2cc3093e0",
+      "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
       "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
     }
   }
