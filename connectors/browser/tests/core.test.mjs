@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { archiveImages, imageOrigins } from '../images.mjs';
 import { safeURL, sourceFor, isThread, splitTags, digest, filterHistory, checkSize } from '../core.mjs';
 
 test('only HTTP(S), with credentials and private URL parameters excluded', () => {
@@ -36,7 +37,9 @@ test('production manifest has the same public ID as the local connector and mini
   assert.equal(mf.host_permissions, undefined);
   assert.equal(mf.content_scripts, undefined);
   assert.equal(mf.externally_connectable, undefined);
-  assert.match(mf.content_security_policy.extension_pages, /connect-src 'none'/);
+  assert.match(mf.content_security_policy.extension_pages, /img-src 'self' data:;/);
+  assert.match(mf.content_security_policy.extension_pages, /connect-src https:;/);
+  assert.ok(mf.optional_host_permissions.includes('https://*/*'));
 });
 
 const message = (role, text) => ({role, text});
@@ -86,4 +89,30 @@ test('web dialogue carries DOM roles through quotations and never claims a times
   assert.throws(() => dialogueRequest({...data,source:'Gemini'}));
   assert.throws(() => dialogueRequest({...data,messages:[{role:'tool',text:'hidden'}]}));
   assert.throws(() => dialogueRequest({...data,text:'inconsistent'}));
+});
+
+test('only eligible HTTPS images are requested, without credentials, redirects or referrers', async t => {
+  const url = 'https://assets.invalid/photo.png';
+  const article = { images: [
+    {url}, {url}, {url:'https://article.invalid/icon.png'}, {url:'https://assets.invalid/file.svg'},
+    {url:'https://assets.invalid:8443/file'}, {url:'https://user:pass@assets.invalid/photo'},
+    {url:'http://assets.invalid/file'}, {data:'data:image/png;base64,AA=='}
+  ] };
+  assert.deepEqual(imageOrigins(article, 'https://article.invalid/story'), ['https://assets.invalid/*']);
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (src, options) => {
+    requests.push({src, options});
+    const mime = src.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+    return new Response(Uint8Array.of(1), { headers:{'Content-Type':mime} });
+  });
+  await archiveImages({article});
+  assert.deepEqual(requests.map(r => r.src), [url, article.images[2].url, article.images[3].url]);
+  for (const {options} of requests) {
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    assert.equal(options.redirect, 'error');
+  }
+  assert.equal(article.images[0].data, 'data:image/png;base64,AQ==');
+  assert.equal(article.images[3].data, undefined);
+  assert.equal(article.images[7].data, 'data:image/png;base64,AA==');
 });
