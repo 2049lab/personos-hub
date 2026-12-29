@@ -19,6 +19,17 @@ import Foundation
             precondition(!format.title.isEmpty && !format.symbol.isEmpty && !format.instructions.isEmpty)
             reject { try format.parse(fixture("empty." + format.extensions[0], "")) }
         }
+        func task(_ id: String, _ account: String, _ value: String) -> String {
+            #"{"source":"sample","account":"\#(account)","id":"\#(id)","title":"Task","text":"\#(value)","timestamp":"2025-03-01T09:00:00Z"}"#
+        }
+        let row = task("1", "user1", "original")
+        let feed = try ImportFormat.taskFeed.parse(fixture("one.posfeed", "[\(row)]"))
+        let updated = try ImportFormat.taskFeed.parse(fixture("two.posfeed",
+            "[\(task("1", "user1", "edit")),\(task("1", "user2", "edit"))]"))
+        precondition(feed[0].identifier == updated[0].identifier && feed[0].text != updated[0].text)
+        precondition(feed[0].date != nil && feed[0].identifier != updated[1].identifier)
+        reject { try ImportFormat.taskFeed.parse(fixture("dupe.posfeed", "[\(row),\(row)]")) }
+        reject { try ImportFormat.taskFeed.parse(fixture("bad.posfeed", "[\(row),{}]")) }
         let mail = """
         From: Example <a@example.invalid>
         Subject: =?UTF-8?B?5rWL6K+V?=

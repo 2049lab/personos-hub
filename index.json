@@ -317,6 +317,35 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "task-feed",
+      "kind": "collector",
+      "manifest": "connectors/task-feed/connector.json",
+      "name": "Scheduled task feed",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "posfeed"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "scheduled_tasks"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "transcript-exports",
       "kind": "collector",
       "manifest": "connectors/transcript-exports/connector.json",

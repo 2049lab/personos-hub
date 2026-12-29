@@ -24,7 +24,7 @@ struct OpenCodeSessions {
             let path = columns.contains("directory") ? "coalesce(s.directory,'')" : "''"
             var query = """
                 SELECT s.id, \(title) AS title, s.time_created FROM \(table) s
-                WHERE s.parent_id IS NULL AND length(s.id)>0
+                WHERE s.parent_id IS NULL AND length(s.id)>0 AND instr(s.id,char(0))=0
                   AND \(path)<>?1 AND instr(\(path),?1||'/')=0
                 """
             if table == "session" {
@@ -130,12 +130,16 @@ struct OpenCodeSessions {
             }
         }
         let parts = queries.joined(separator: " UNION ALL ")
+        // A partially migrated thread can contain unmatched v1 messages.
+        // Merge those by creation time instead of pushing NULL sequences first.
         let sql = metadataOnly
             ? "SELECT DISTINCT session_id,id,created FROM (\(parts)) WHERE role='user' ORDER BY created,id"
             : """
                 SELECT session_id,role,created,group_concat(body,char(10) ORDER BY pos,tie) AS body
                 FROM (\(parts)) GROUP BY session_id,id
-                ORDER BY session_id,seq,created,id
+                ORDER BY session_id,
+                  CASE WHEN count(seq) OVER (PARTITION BY session_id) = count(*) OVER (PARTITION BY session_id)
+                       THEN seq ELSE created END, created,id
                 """
         return Dictionary(grouping: try rows(sql, selecting: id)) { $0["session_id"] }
     }

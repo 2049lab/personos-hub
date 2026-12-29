@@ -54,6 +54,23 @@ Open **Connectors** in PersonOS to review a source, or press <kbd>⌘</kbd> <kbd
 
 Sharing excerpts with an agent requires [separate approval](connectors/agent-access/README.md).
 
+## Collect exported files
+
+Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS checks matching files directly inside it every minute while running. You provide the exports. These profiles have no cloud login or network permission.
+
+| Profile | Files | Example sources |
+| --- | --- | --- |
+| [Mail exports](connectors/mail-exports/README.md) | EML · MBOX | Gmail, Outlook, Zoho Mail |
+| [Calendar exports](connectors/calendar-exports/README.md) | ICS | Google Calendar, Outlook, Zoho Calendar |
+| [Contact exports](connectors/contact-exports/README.md) | VCF · VCARD | Google Contacts, Outlook, Zoho Mail |
+| [Note exports](connectors/note-exports/README.md) | MD · MARKDOWN · ENEX | Notion, Google Docs, Evernote |
+| [Transcript exports](connectors/transcript-exports/README.md) | VTT · SRT | Zoom, Microsoft Teams, Webex |
+| [Table exports](connectors/table-exports/README.md) | CSV · TSV | Sheets, Excel, Todoist and other CSV exports |
+
+## Scheduled tasks
+
+[Task feed](connectors/task-feed/README.md) imports records produced by an authorized CLI or scheduled job. The job retains its own credentials. PersonOS reads a dedicated local folder once a minute.
+
 ## Contribute a connector
 
 Use the [file importer manifest](connectors/file-import/connector.json) as a starting point. Describe what triggers a capture, which records it saves and how people can stop it. Include tests with synthetic data.

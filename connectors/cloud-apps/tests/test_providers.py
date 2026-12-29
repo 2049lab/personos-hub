@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import re
+import subprocess
 from pathlib import Path
 import shutil
 import sys
@@ -115,3 +117,30 @@ class ProviderTest(unittest.TestCase):
                     sync(self.root, write=True)
                 path.unlink()
                 saved.rename(path)
+
+
+class ReviewTest(unittest.TestCase):
+    def test_review_covers_each_route_once(self):
+        review = (PACKAGE / "review.md").read_text(encoding="utf-8")
+        services = {p.stem: json.loads(p.read_bytes()) for p in (PACKAGE / "providers").glob("*.json")}
+        slugs = re.findall(r"\]\(providers/(\w+)\.json\)", review)
+        self.assertCountEqual(slugs, list(services))
+        groups = re.split(r"^## ", review, flags=re.M)[1:]
+        for group in groups:
+            count = int(re.search(r"\((\d+)\)$", group.splitlines()[0])[1])
+            self.assertEqual(count, group.count("](providers/"))
+        candidates = json.loads((PACKAGE / "candidates.json").read_bytes())["candidates"]
+        self.assertCountEqual([s for s in slugs if f"providers/{s}.json" in groups[0]],
+                              [row["id"] for row in candidates])
+        self.assertCountEqual([s for s in slugs if f"providers/{s}.json" in groups[-1]],
+                              [slug for slug, row in services.items() if "tool" not in row])
+
+    @unittest.skipUnless(sys.platform == "darwin", "ImportFormat requires macOS")
+    def test_export_profiles(self):
+        connectors = PACKAGE.parent
+        parsers = sorted((connectors / "file-import/mac").glob("ImportFormat*.swift"))
+        with tempfile.TemporaryDirectory() as stage:
+            binary = Path(stage) / "export-profiles"
+            subprocess.run(["xcrun", "swiftc", *parsers, PACKAGE / "tests/ExportProfilesCheck.swift",
+                            "-o", binary], check=True, timeout=90)
+            subprocess.run([binary, connectors], check=True, timeout=15)

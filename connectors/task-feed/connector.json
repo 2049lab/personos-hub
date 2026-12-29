@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "task-feed",
+  "name": "Scheduled task feed",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": ["scheduled"],
+  "platforms": ["macos"],
+  "capabilities": ["sync"],
+  "permissions": ["selected-files"],
+  "sources": ["scheduled_tasks"],
+  "runtime": {"type": "file-profile-v1", "extensions": ["posfeed"]}
+}

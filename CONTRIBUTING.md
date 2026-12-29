@@ -9,7 +9,7 @@ Start with the smallest useful operation. For example, an importer reads one use
 3. Test invalid input, permission loss and repeated calls offline. Use a temporary home and a fake service for account flows.
 4. Run the checks below and send a pull request with the manifest, index, implementation and tests. Explain the scope and list any device or account checks you could not run. Avoid real exports, private endpoints, tokens, screenshots of user data and machine-specific paths.
 
-A catalog entry does not install code or grant access. New integrations require a change in [PersonOS](https://github.com/2049lab/PersonOS/tree/feat/personos-hub#build-from-source) that binds the adapter and pins its reviewed commit in the `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
+A catalog entry does not install code or grant access. For an existing [installable format](docs/format.md#installable-packages), validate the manifest, increment its version and test a local ZIP. New native interfaces require a change in [PersonOS](https://github.com/2049lab/PersonOS/tree/feat/personos-hub#build-from-source) that binds the adapter and pins its reviewed commit in the `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
 
 ## Admission
 

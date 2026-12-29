@@ -2,22 +2,24 @@
 
 This package keeps older accounts manageable. No cloud provider in this directory has a collection binding. Its resource list must never determine the number of available collectors.
 
-## Review
+## Local exports
 
-The checked-in definitions cover 158 services. Of those, 154 define a sample request. Blackbaud, Google Maps, Google Slides and Zoho Survey only define an account entry. The separate Sayver fixture uses a reserved test host. These counts describe the legacy configuration, with no claims about live service availability.
+On Mac, choose the matching profile and authorize a dedicated folder. PersonOS processes files you export. These profiles cannot call the service, read a token or change an old account. Each guide links to upstream export instructions.
 
-Only [Gmail and Google Calendar](candidates.json) are shortlisted for development. Mail and events have a clear owner and time. Before release, bind each account and scope separately, implement incremental reads and test duplicates, interruption, account changes, cancellations and revocation. Both candidates have an empty collection list.
+[Mail](../mail-exports/README.md) · [Calendars](../calendar-exports/README.md) · [Contacts](../contact-exports/README.md) · [Notes](../note-exports/README.md) · [Transcripts](../transcript-exports/README.md) · [Tables](../table-exports/README.md)
 
-| Existing route | What the code actually obtains | Review decision |
-| --- | --- | --- |
-| [Gmail](providers/gmail.json) | A five-message sample, plus legacy [message lookup](node/gmail.mjs) | Evaluate mailbox and label sync |
-| [Google Calendar](providers/googlecalendar.json) | Five event summaries with start and end times | Evaluate event and recurrence sync |
-| [Slack](providers/slack.json), [GitHub](providers/github.json), [WhatsApp](providers/whatsapp.json) | Public channels, repositories or business templates | These do not identify the owner's messages or work |
-| [Google Tasks](providers/googletasks.json), [Microsoft To Do](providers/microsoft_todo.json) | Lists of task lists | Individual tasks and changes are missing |
-| [Todoist](providers/todoist.json) | A project list with a read/write scope | Collection requires a narrower permission review |
-| Profiles, team directories, marketing accounts, public feeds | Account metadata or shared resources | Keep outside personal collection |
+## Legacy accounts
 
-Other definitions stay available for old accounts only. A provider can return to review with a specific personal record, identity scheme, least-privilege scope and evidence for replay and withdrawal. The catalog rejects query and preview as collection capabilities.
+[Read the full route review](review.md) for the configured requests and missing capability for every service. The 158 definitions include 154 sample requests and four account entries. The Sayver test fixture is excluded.
+
+| Decision | Services | Reason |
+| --- | ---: | --- |
+| Keep on the [account sync shortlist](candidates.json) | 2 | Gmail and Google Calendar have identifiable records. Incremental reads, scope changes, replay and withdrawal still need testing. |
+| Revisit with an owner filter | 16 | Samples include issues, meetings or other plausible personal records. |
+| Keep directories outside collection | 77 | Work, documents, conversations and financial containers need item-level access. |
+| Retire from discovery | 63 | Identity checks, shared operations, public feeds and entries without a read route do not establish personal activity. |
+
+Existing accounts retain their original slugs, order and connection definitions for management and revocation. A provider can return to review with a concrete personal record, least-privilege scope, identity scheme, trigger and tests.
 
 ## Maintenance
 
@@ -35,4 +37,4 @@ python3 -IB check-icons.py --check
 python3 -IB -m unittest discover -s tests -p test_providers.py
 ```
 
-Validation is offline. It never calls tools from provider definitions.
+Validation is offline. It never calls tools from provider definitions. On macOS the suite also compiles the [profile fixtures](tests/ExportProfilesCheck.swift) against the actual file parsers and checks replay behavior.

@@ -81,7 +81,7 @@ def validate(data: dict) -> None:
 
 
 FORMATS = ({"eml", "mbox"}, {"ics"}, {"vcf", "vcard"}, {"md", "markdown", "enex"},
-           {"vtt", "srt"}, {"csv", "tsv"}, {"html", "htm"})
+           {"vtt", "srt"}, {"csv", "tsv"}, {"html", "htm"}, {"posfeed"})
 
 
 def validate_runtime(row: dict) -> None:

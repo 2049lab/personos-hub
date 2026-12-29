@@ -1,7 +1,9 @@
 """Exercise the catalog contract against disposable repositories."""
 from __future__ import annotations
 
+import hashlib
 import json
+import zipfile
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +13,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from catalog import catalog
+from package import build
 
 
 class CatalogTest(unittest.TestCase):
@@ -49,6 +52,50 @@ class CatalogTest(unittest.TestCase):
             dict(self.row, manifest="connectors/sample-1/connector.json"),
         ], "support": [dict(row, manifest="connectors/agent/connector.json")]}
         self.assertEqual(json.loads(catalog(self.root)), expected)
+
+    def test_profiles_cannot_add_code_or_mix_parsers(self):
+        profile = dict(self.row, collection=["scheduled"], capabilities=["sync"])
+        valid = {"type": "file-profile-v1", "extensions": ["ics"]}
+        self.write(dict(profile, runtime=valid))
+        catalog(self.root)
+        for spec in (dict(valid, command="tool"), dict(valid, extensions=["md", "ics"]),
+                     dict(valid, extensions=["py"]), dict(valid, extensions=["md", "md"]),
+                     dict(valid, extensions=[]), {"type": "unknown"}, None):
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+                self.write(dict(profile, runtime=spec))
+                catalog(self.root)
+        self.write(dict(profile, runtime=valid, permissions=["network"]))
+        with self.assertRaises(ValueError):
+            catalog(self.root)
+
+    def test_worker_requires_declared_bytes_and_regular_files(self):
+        worker = self.package / "run.py"
+        worker.write_bytes(b"raise SystemExit(1)\n")
+        (self.package / "extra.txt").write_text("never shipped")
+        name = worker.relative_to(self.root).as_posix()
+        digest = hashlib.sha256(worker.read_bytes()).hexdigest()
+        spec = {"type": "python-worker-v1", "files": {name: digest}}
+        row = dict(self.row, runtime=spec, capabilities=["sync"], permissions=["local-client"])
+        self.write(row)
+        catalog(self.root)
+        destination = self.root / "out"
+        archive = build(self.root, destination, self.row["id"])
+        before = archive.read_bytes()
+        with zipfile.ZipFile(archive) as result:
+            self.assertEqual(result.namelist(), ["connector.json", name])
+        self.assertEqual(before, build(self.root, destination, self.row["id"]).read_bytes())
+        worker.write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            catalog(self.root)
+        worker.unlink()
+        worker.symlink_to(self.package / "extra.txt")
+        with self.assertRaises(ValueError):
+            build(self.root, destination, self.row["id"])
+        for target in ["../run.py", "connectors/other/run.py", "/run.py"]:
+            spec["files"] = {target: digest}
+            self.write(row)
+            with self.assertRaises(ValueError):
+                catalog(self.root)
 
     def test_index_requires_explicit_refresh(self):
         index = self.root / "index.json"

@@ -54,6 +54,23 @@
 
 采集会话和向外部应用分享摘录需要分别授权。[了解 Agent 访问与审批](connectors/agent-access/README.md)
 
+## 持续采集导出文件
+
+在 Mac 插件市场安装后，为采集器选择一个专用文件夹。PersonOS 运行期间每分钟检查一次，仅读取该目录第一层中格式匹配的文件。你需要自行导出，采集器无需登录云账号或申请网络权限。
+
+| 采集器 | 文件格式 | 导出来源示例 |
+| --- | --- | --- |
+| [邮件导出文件](connectors/mail-exports/README.md#中文指南) | EML · MBOX | Gmail、Outlook、Zoho Mail |
+| [日历导出文件](connectors/calendar-exports/README.md#中文指南) | ICS | Google 日历、Outlook、Zoho 日历 |
+| [通讯录导出文件](connectors/contact-exports/README.md#中文指南) | VCF · VCARD | Google 通讯录、Outlook、Zoho Mail |
+| [笔记导出文件](connectors/note-exports/README.md#中文指南) | MD · MARKDOWN · ENEX | Notion、Google 文档、Evernote |
+| [字幕与逐字稿](connectors/transcript-exports/README.md#中文指南) | VTT · SRT | Zoom、Microsoft Teams、Webex |
+| [表格导出文件](connectors/table-exports/README.md#中文指南) | CSV · TSV | Google 表格、Excel、Todoist 等 |
+
+## 定时任务
+
+[定时任务采集器](connectors/task-feed/README.md#中文指南)接收已授权的命令行工具、Agent 或定时作业写入的结构化记录。凭据留在原工具中，PersonOS 每分钟检查一次专用文件夹。
+
 ## 贡献采集器
 
 参考[文件导入清单](connectors/file-import/connector.json)，说明什么事件会触发采集、保存哪些记录，以及用户如何停止。用虚构数据验证重试和撤销。

@@ -16,10 +16,12 @@ struct ImportFormatError: LocalizedError {
 }
 
 enum ImportFormat: String, CaseIterable, Sendable {
-    case mail, sms, notes, bookmarks, calendar, contacts, transcript, health, table
+    case mail, sms, notes, bookmarks, calendar, contacts, transcript, health, table, taskFeed
 
     private var metadata: (title: String, extensions: [String], symbol: String, instructions: String) {
         switch self {
+        case .taskFeed:
+            return ("定时任务", ["posfeed"], "clock.arrow.circlepath", "读取已授权任务导出的结构化记录。")
         case .mail:
             return ("邮件", ["eml", "mbox"], "envelope", "选择 EML 或 MBOX。保留主题、发件人、收件人和正文，跳过附件。")
         case .sms:
@@ -56,7 +58,9 @@ enum ImportFormat: String, CaseIterable, Sendable {
         guard extensions.contains(ext) else { throw ImportFormatError("文件扩展名与所选类型不符。") }
         let data = try readLocal(file)
         let records: [ImportedRecord]
-        if self == .health || ext == "enex" {
+        if self == .taskFeed {
+            return try taskRecords(data)
+        } else if self == .health || ext == "enex" {
             records = try ImportFormatXML.read(data, health: self == .health, days: healthDays,
                                                metrics: healthMetrics, through: healthThrough)
         } else if self == .mail {
@@ -73,12 +77,34 @@ enum ImportFormat: String, CaseIterable, Sendable {
                 let first = input.split(separator: "\n").first.map(String.init) ?? ""
                 let heading = first.hasPrefix("# ") ? String(first.dropFirst(2)) : name
                 records = [try record(heading, input, identity: input)]
-            case .mail, .health: throw ImportFormatError()
+            case .mail, .health, .taskFeed: throw ImportFormatError()
             }
         }
         try Task.checkCancellation()
         guard !records.isEmpty else { throw ImportFormatError("未找到符合条件的\(title)，请检查导出文件和选择范围。") }
         return records
+    }
+
+    // A task publishes a complete batch. Reject a mixed or ambiguous batch before applying any of it.
+    private func taskRecords(_ data: Data) throws -> [ImportedRecord] {
+        let keys: Set<String> = ["source", "account", "id", "title", "text", "timestamp"]
+        guard let rows = try? JSONDecoder().decode([[String: String]].self, from: data),
+              rows.count <= Self.maxRecords else { throw ImportFormatError("定时任务文件格式有误或记录过多。") }
+        var seen = Set<String>()
+        let clock = ISO8601DateFormatter()
+        return try rows.map { row in
+            guard Set(row.keys) == keys, let source = row["source"], let account = row["account"],
+                  let id = row["id"], let title = row["title"], let text = row["text"],
+                  let timestamp = row["timestamp"], let date = clock.date(from: timestamp),
+                  source.range(of: #"^[a-z][a-z0-9_-]{0,63}$"#, options: .regularExpression) != nil,
+                  !text.importTrim.isEmpty, !title.importTrim.isEmpty,
+                  [account, id, title].allSatisfy({ !$0.importTrim.isEmpty && $0.utf8.count <= 512
+                      && $0.rangeOfCharacter(from: .controlCharacters) == nil })
+            else { throw ImportFormatError("任务记录缺少来源、账号、标识或有效时间。") }
+            let key = [source, account, id].joined(separator: "\u{0}")
+            guard seen.insert(key).inserted else { throw ImportFormatError("同一批任务记录包含重复标识。") }
+            return try record(title, "[\(source)]\n" + text, date: date, identity: key)
+        }
     }
 
     // Bound the opened descriptor, including a concurrent append. No archives, aliases or linked paths.
@@ -92,7 +118,7 @@ enum ImportFormat: String, CaseIterable, Sendable {
         let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
         defer { try? handle.close() }
         var info = stat()
-        let mib = self == .health ? 128 : 20
+        let mib = self == .health ? 128 : (self == .taskFeed ? 8 : 20)
         guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_nlink == 1,
               info.st_size > 0 else { throw ImportFormatError("请选择非空普通文件，不支持链接。") }
         guard info.st_size <= mib * 1024 * 1024 else { throw ImportFormatError("单个文件不能超过 \(mib) MiB。请先分批导出。") }

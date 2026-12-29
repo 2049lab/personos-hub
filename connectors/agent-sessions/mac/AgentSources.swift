@@ -122,6 +122,9 @@ struct AgentFile: Sendable {
     changed = modified
     var value = "\(info.fileSize ?? 0)/\(modified.timeIntervalSince1970)"
     if file.pathExtension == "db" {
+      var main = Darwin.stat()
+      guard lstat(file.path, &main) == 0, main.st_mode & S_IFMT == S_IFREG, main.st_nlink == 1 else { return nil }
+      value += "/\(main.st_dev)/\(main.st_ino)"
       for suffix in ["-wal", "-shm", "-journal"] {
         let side = URL(fileURLWithPath: file.path + suffix)
         var stat = Darwin.stat()
@@ -129,7 +132,7 @@ struct AgentFile: Sendable {
           guard errno == ENOENT else { return nil }
           continue
         }
-        guard stat.st_mode & S_IFMT == S_IFREG else { return nil }
+        guard stat.st_mode & S_IFMT == S_IFREG, stat.st_nlink == 1 else { return nil }
         if suffix == "-wal" {
           value += "/\(stat.st_size)/\(stat.st_mtimespec.tv_sec).\(stat.st_mtimespec.tv_nsec)"
         }
@@ -144,7 +147,9 @@ struct AgentFile: Sendable {
       let capture = try SessionText.readLog(url, from: agent, preview: preview)
       return capture.map { [$0] } ?? []
     }
-    guard AgentFile(url) != nil else { throw LocalFailure("会话数据库路径已变更") }
+    guard url.path.hasSuffix("/" + agent.directory), AgentFile(url) != nil else {
+      throw LocalFailure("会话数据库路径已变更")
+    }
     let db = try SQL.sessionDatabase(url)
     if agent == .opencode {
       return try OpenCodeSessions(db).captures(selecting: sessionID)
