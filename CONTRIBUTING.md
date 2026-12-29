@@ -1,17 +1,30 @@
+[PersonOS Hub](README.md) · [Format v1](docs/format.md) · [Catalog](index.json)
+
 # Contributing a connector
 
 Start with the smallest useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Use synthetic fixtures throughout.
 
 1. Pick a stable lowercase ID. Create `connectors/<id>/connector.json` using the [format](docs/format.md). The [file importer](connectors/file-import/connector.json) is a small example. Keep the package version independent of any upstream tool or nested extension.
-2. Put the adapter and its tests in that directory. Explain the upstream API or file format, the data read, the permission prompt, how to stop access and what happens to saved records. Record third-party licenses and dependencies.
-3. Regenerate the index with `python3 -IB scripts/catalog.py --write`. Run `python3 -IB scripts/checks.py`. Include deterministic, offline tests for invalid input, permission loss and repeated calls. Use a temporary home and a fake service for account flows.
-4. Send a pull request with the manifest, index, implementation and tests. Explain the scope and list any device or account checks you could not run. Avoid real exports, private endpoints, tokens, screenshots of user data and machine-specific paths.
+2. Put the adapter and its tests in that directory. Document setup, permissions, saved records and how to stop collection. Link the guide from both the [English](README.md) and [Chinese](README.zh-CN.md) homepages. Retain dependency and license notices.
+3. Test invalid input, permission loss and repeated calls offline. Use a temporary home and a fake service for account flows.
+4. Run the checks below and send a pull request with the manifest, index, implementation and tests. Explain the scope and list any device or account checks you could not run. Avoid real exports, private endpoints, tokens, screenshots of user data and machine-specific paths.
 
-A manifest is descriptive. A new integration needs an explicit host binding. A PersonOS change can adopt the reviewed Hub commit by updating its `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
+A catalog entry does not install code or grant access. New integrations require a change in [PersonOS](https://github.com/2049lab/PersonOS/tree/feat/personos-hub#build-from-source) that binds the adapter and pins its reviewed commit in the `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
 
 ## Admission
 
 A collector must identify the personal record, owner, time and minimum authorized scope. Show how a new event or interval leads to a stored record without a model or chat prompt. Imports and clips require an explicit user action. For a recurring source, document how a retry, account switch, edit, cancellation and permission loss affect the next batch. Persist progress only after acceptance. A listing, login or sample response alone stays outside the collector index.
+
+## Check your changes
+
+Use Python 3.11+ and Node.js 22+ from the repository root. Regenerate the index after editing a manifest.
+
+```sh
+python3 -IB scripts/catalog.py --write
+python3 -IB scripts/checks.py
+```
+
+For a documentation-only change, run `python3 -IB scripts/check_docs.py`. It verifies local file links, artwork and a homepage entry for each collector. To validate a separate Hub with the same tools, add `--root /path/to/checkout` to the catalog or documentation check.
 
 ## Where to test
 

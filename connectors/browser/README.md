@@ -1,4 +1,24 @@
-# PersonOS 浏览器剪藏
+[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南)
+
+# Browser clips
+
+Save a webpage, selection, screenshot or supported conversation to PersonOS on this Mac. The extension uses native messaging to talk to the local app.
+
+## Get started
+
+1. Open PersonOS from Applications. In **Connectors → Browser clips**, prepare the extension and copy its folder path.
+2. Open the extensions manager in Chrome or Dia. Enable developer mode, choose **Load unpacked** and press **⇧⌘G** to paste the path.
+3. Pin PersonOS and open it on a regular webpage. Check that the panel shows a local connection before saving a clip.
+
+## What gets saved
+
+A manual clip saves the content you choose. Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
+
+[Extension manifest](manifest.json) · [Native messaging client](native.mjs) · [Browser tests](tests/browser.mjs)
+
+## 中文指南
+
+[返回采集器目录](../../README.zh-CN.md)
 
 Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的浏览器上尝试打开独立小窗。网页内容只通过 Native Messaging 发送给这台 Mac 的 PersonOS。无登录、外部脚本或联网接口。
 

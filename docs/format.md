@@ -1,3 +1,5 @@
+[PersonOS Hub](../README.md) · [Contribute](../CONTRIBUTING.md) · [Catalog](../index.json)
+
 # Hub catalog v1
 
 A Hub is a Git repository. Each immediate child of `connectors/` is one source package with a `connector.json`. An adapter may support several upstream services. A provider with two capabilities can appear in more than one package. A package ID is unique within its repository. Consumers must keep the repository and revision alongside the ID.

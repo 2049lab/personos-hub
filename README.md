@@ -1,41 +1,65 @@
-# PersonOS Hub
+<p align="center">
+  <img width="100%" src="docs/images/hub.svg" alt="PersonOS Hub · Public connector catalog">
+</p>
 
-[简体中文](README.zh-CN.md) · [Catalog](index.json) · [Format v1](docs/format.md) · [Contribute](CONTRIBUTING.md)
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
+  <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="index.json">Catalog</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-Source connectors for [PersonOS](https://github.com/2049lab/PersonOS). Collectors run on events, on a schedule or while observing an authorized source. PersonOS handles consent, storage, scheduling and revocation. Each build pins a reviewed Hub revision.
+## Choose a connector
 
-## Collectors
+Open **Connectors** in PersonOS to review a source, or press <kbd>⌘</kbd> <kbd>I</kbd> on Mac for a one-time import.
 
-| Package | What it does |
-| --- | --- |
-| [Agent sessions](connectors/agent-sessions/reader) | Read local Codex, Claude Code, DeepSeek Harness, Hermes and OpenClaw sessions, or import a ChatGPT export |
-| [Browser](connectors/browser) | Clip a page, selection or screenshot in Chrome and Dia. Opt into bookmarks and conversations by site |
-| [Local folder](connectors/local-folder) | Enumerate selected files and apply exclusions |
-| [File import](connectors/file-import) | Parse mail, messages, notes, contacts, calendars, health exports and tables |
-| [Apple Health](connectors/apple-health) | Map HealthKit types and read authorized changes on iPhone |
-| [WeFlow](connectors/weflow) | Read a local client or import selected WeChat exports |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/agent-sessions/README.md"><img src="docs/images/agent-sessions.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Agent chats</strong></a></p>
+      <p>Save conversations from Codex, Claude Code and other local agents.
+      <br><sub>Mac · Every 5 minutes by default</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/browser/README.md"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Browser clips</strong></a></p>
+      <p>Clip a page or capture conversations on sites you choose.
+      <br><sub>Chrome and Dia · Manual or automatic</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/local-folder/README.md"><img src="docs/images/local-folder.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Local folders</strong></a></p>
+      <p>Watch a folder for new or updated documents, images and code.
+      <br><sub>Mac · Live updates and periodic scans</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/file-import/README.md"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>File import</strong></a></p>
+      <p>Preview mail, notes or calendar events before you import them.
+      <br><sub>Mac · One-time import</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/apple-health/README.md"><img src="docs/images/apple-health.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple Health</strong></a></p>
+      <p>Choose health categories on iPhone and sync them to a paired Mac.
+      <br><sub>iPhone · Syncs in the foreground</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/weflow/README.md"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
+      <p>Sync selected WeChat conversations or import a WeFlow export.
+      <br><sub>Mac · Scheduled sync or import</sub></p>
+    </td>
+  </tr>
+</table>
 
-## Companion packages
+Sharing excerpts with an agent requires [separate approval](connectors/agent-access/README.md).
 
-[Agent access](connectors/agent-access) sends an end-of-turn notification and lets an approved client request excerpts. [Cloud apps](connectors/cloud-apps) and [Sayver](connectors/sayver) preserve existing clients and fixtures. Only packages in `index.json.connectors` count as collectors.
+## Contribute a connector
 
-## Use a connector
+Use the [file importer manifest](connectors/file-import/connector.json) as a starting point. Describe what triggers a capture, which records it saves and how people can stop it. Include tests with synthetic data.
 
-Open **Connectors** in PersonOS to choose a source and review its scope. For browser setup, follow the [extension guide](connectors/browser/README.md). For agent clients, follow the [access guide](connectors/agent-access/README.md). Collecting sessions and sharing excerpts have separate permissions.
+[Development guide](CONTRIBUTING.md) · [Manifest format](docs/format.md) · [Automated checks](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
-The [catalog](index.json) separates collectors from support packages. Some packages compile into the app. Adding an entry does not install software or grant access. A particular build may expose fewer sources than the catalog.
+---
 
-## Develop
-
-With Python 3.11+ and Node.js 22+ on your path, run the offline checks from this repository.
-
-```sh
-python3 -IB scripts/catalog.py
-python3 -IB scripts/checks.py
-```
-
-Read the [contribution guide](CONTRIBUTING.md) for a first connector, platform tests and the host update process. A separate repository can use the [same catalog format](docs/format.md) without publishing its contents here.
-
-## License
-
-[MIT](LICENSE). Third-party code and artwork retain their own licenses and marks. See the [reader](connectors/agent-sessions/reader/LICENSE), [icon notices](connectors/agent-sessions/icons/LobeIcons-LICENSE) and [cloud icon sources](connectors/cloud-apps/check-icons.py).
+[MIT license](LICENSE) · [Third-party notices](docs/credits.md) · [Legacy cloud accounts](connectors/cloud-apps/README.md)

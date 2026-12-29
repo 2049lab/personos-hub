@@ -1,32 +1,65 @@
-# PersonOS Hub
+<p align="center">
+  <img width="100%" src="docs/images/hub.svg" alt="PersonOS Hub · 公开采集器目录">
+</p>
 
-[English](README.md) · [机器可读目录](index.json) · [清单规范](docs/format.md) · [贡献指南](CONTRIBUTING.md)
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp;
+  <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="index.json">采集目录</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">贡献指南</a>
+</p>
 
-这里维护 [PersonOS](https://github.com/2049lab/PersonOS) 的公开连接器。主程序负责授权、调度、存储和撤销，每个构建固定使用一个经过审核的 Hub 版本。
+## 选择采集器
 
-## 采集器
+在 PersonOS 的「连接器」里选择来源和保存范围。单次导入文件请在 Mac 上按 <kbd>⌘</kbd> <kbd>I</kbd>。
 
-采集由事件触发、按计划执行或在授权期间持续监听。导入文件和主动剪藏属于用户触发的事件。
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/agent-sessions/README.md#中文指南"><img src="docs/images/agent-sessions.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Agent 会话</strong></a></p>
+      <p>同步 Codex、Claude Code 等本机会话，也可以导入 ChatGPT 记录。
+      <br><sub>Mac · 默认每 5 分钟同步</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/browser/README.md#中文指南"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>浏览器剪藏</strong></a></p>
+      <p>在 Chrome 和 Dia 保存网页、选区和截图，按站点开启对话自动保存。
+      <br><sub>浏览器 · 手动或自动</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/local-folder/README.md#中文指南"><img src="docs/images/local-folder.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>本地文件夹</strong></a></p>
+      <p>跟踪选定文件夹里的变化，保存新增或修改的文档、图片和代码。
+      <br><sub>Mac · 持续监听和定时补扫</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/file-import/README.md#中文指南"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>文件导入</strong></a></p>
+      <p>导入邮件、备忘录或日历，先预览新增、更新和重复的记录。
+      <br><sub>Mac · 单次导入</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="connectors/apple-health/README.md#中文指南"><img src="docs/images/apple-health.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple 健康</strong></a></p>
+      <p>在 iPhone 上选择允许读取的健康数据，开启同步后传到已配对的 Mac。
+      <br><sub>iPhone · 前台定时同步</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/weflow/README.md#中文指南"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
+      <p>同步选定的微信会话，也可以导入 WeFlow 导出的聊天记录。
+      <br><sub>Mac · 定时同步或单次导入</sub></p>
+    </td>
+  </tr>
+</table>
 
-| 想做什么 | 从哪里开始 |
-| --- | --- |
-| 同步 Codex、Claude Code、DeepSeek Harness、Hermes、OpenClaw 会话，或导入 ChatGPT 导出文件 | [Agent 会话](connectors/agent-sessions/reader) |
-| 在 Chrome、Dia 剪藏页面、选区和截图，按站点选择是否自动保存对话 | [浏览器扩展](connectors/browser) |
-| 持续读取选定目录，或一次性导入邮件、日历、通讯录等文件 | [本地目录](connectors/local-folder) · [文件导入](connectors/file-import) |
-| 在 iPhone 上增量读取已授权的健康数据 | [Apple 健康](connectors/apple-health) |
-| 通过本机 WeFlow 同步，或导入微信记录 | [WeFlow](connectors/weflow) |
+采集会话和向外部应用分享摘录需要分别授权。[了解 Agent 访问与审批](connectors/agent-access/README.md)
 
-## 配套组件
+## 贡献采集器
 
-[Agent 访问](connectors/agent-access)负责通知和申请读取已批准的摘录。[历史云应用](connectors/cloud-apps)与 [Sayver](connectors/sayver) 保留旧账号兼容代码和测试。它们单独列在 `support`，不计入采集器数量。云应用中只保留 Gmail 和 Google 日历作为下一步评估对象。
+参考[文件导入清单](connectors/file-import/connector.json)，说明什么事件会触发采集、保存哪些记录，以及用户如何停止。用虚构数据验证重试和撤销。
 
-在 PersonOS 的「连接器」里选择来源并确认范围。采集会话和向 Agent 提供摘录分别授权。目录列出源码包，具体可用项取决于应用版本和配置。Sayver 的示例地址仅用于离线测试。
+[开发指南](CONTRIBUTING.md) · [清单规范](docs/format.md) · [自动检查](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
-新增连接器时，在 `connectors/<id>/` 放入实现、测试和 `connector.json`，执行以下命令，再提交 Pull Request。需要 Python 3.11 及以上和 Node.js 22 及以上。
+---
 
-```sh
-python3 -IB scripts/catalog.py --write
-python3 -IB scripts/checks.py
-```
-
-清单只描述能力和权限。把包加入目录不会自动加载代码或授予权限。私有仓可以独立维护自己的索引，使用同一套工具校验。
+[MIT 许可](LICENSE) · [第三方声明](docs/credits.md) · [旧版云账号](connectors/cloud-apps/README.md)
