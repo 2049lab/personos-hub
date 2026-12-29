@@ -16,9 +16,15 @@ A manual page clip preserves Markdown, links, headings, code, captions and avail
 
 Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
 
+## WeRead book titles
+
+In **More → Automatic saving**, turn on **微信读书 · 记录书名** and allow access to `https://weread.qq.com/*`. Open a book in the web reader and keep the page in focus for 15 consecutive seconds. PersonOS saves the title and public reader link at most once per book per local calendar day. It skips book text and notes and does not estimate progress or reading time.
+
+Book titles and site visits are independent and off by default. Turning either off keeps existing records.
+
 ## Optional site visits
 
-In **More → Automatic saving → Site visits**, enter up to 20 exact hostnames, then turn on visit recording and approve the requested sites. The initial list is empty and recording is off. The WeRead button fills in `weread.qq.com` without enabling capture. The extension saves only the hostname and UTC minute to PersonOS, at most one entry per site per minute. The library's existing access and sync settings apply.
+In **More → Automatic saving → Site visits**, enter up to 20 exact hostnames, then turn on visit recording and approve the requested sites. The initial list is empty and recording is off. The WeRead shortcut only fills in `weread.qq.com`. Site visits save only the hostname and UTC minute to PersonOS, at most one entry per site per minute. The library's existing access and sync settings apply.
 
 The optional [webRequest permission](https://developer.chrome.com/docs/extensions/reference/api/webRequest) checks new, successful top-level HTTPS GET navigations in active, non-private tabs. This feature never queries browser history, contacts a site itself, or stores titles, paths, query strings, fragments or page content. It skips POSTs, common sensitive paths and file links. A visit cannot establish time spent reading, progress or notes. In-page navigation may not make a new request.
 
@@ -49,9 +55,15 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 - **网页与对话** 点击扩展图标后直接阅读图文，点底部「剪藏」或按 ⌘ Return 保存。需要补充内容时，点「批注」或「标签」，按 Esc 收起编辑区并保留输入。ChatGPT、Claude 和 Gemini 的可识别会话页会按消息显示。只读当前页面已经加载的文本，长对话中网页未渲染的内容可能缺失。识别失败时提供普通网页预览，自动模式会跳过。对话按页面提供的消息边界交给本机 AgentsView 读取器，保留我和助手的角色与顺序。剪藏时间只表示保存网页的时间。检测到疑似密钥或系统包装时拒绝本次对话保存，避免静默丢失发言。旧版扩展需在扩展管理页重新加载。
 - **选区与截图** 默认保存全文。选中文字后打开或刷新侧栏，勾选「仅保存选中内容」，可编辑批注和标签。保存时保留引文和前后文定位信息，浏览器支持时在当前页高亮，刷新后不自动重画。「更多 → 截取可见区域」只截当前网页的可见区域，先预览再保存。请检查屏幕中的敏感内容。
 - **视频网页** 普通剪藏会保留可读正文。预览时若能识别已播放的可见视频，自动附上时间点和正在显示的字幕。刷新可更新进度。补充批注和标签后点「剪藏」，即可在历史中按「视频此刻」筛选，或搜索时间点和字幕。保留网页标题与清理后的链接，标准 YouTube 观看页会在正文附上带时间点的分享链接。
-- **自动保存** 默认关闭。在「更多 → 自动保存设置」里按站点分别授权，刷新此前已打开的对话页。当前页安静约 2.4 秒后，若已加载的问答以用户提问开始、AI 回答结束，且页面没有可识别的生成中标记，扩展会再次确认内容稳定后再尝试写入。同一网址的自动记录按 ID 更新，手动剪藏仍独立保留当前预览。关闭后停止自动写入，既有记录继续保存在本机。
+- **自动保存对话** 默认关闭。在「更多 → 自动保存设置」里按站点分别授权，刷新此前已打开的对话页。当前页安静约 2.4 秒后，若已加载的问答以用户提问开始、AI 回答结束，且页面没有可识别的生成中标记，扩展会再次确认内容稳定后再尝试写入。同一网址的自动记录按 ID 更新，手动剪藏仍独立保留当前预览。关闭后停止自动写入，既有记录继续保存在本机。
 - **新增书签** 单独授权后，仅在浏览器新增书签时保存标题和网址。不会扫描存量书签，也不会后台打开网页。有正文需求时请在源页面手动剪藏。
 - **历史与日志** 搜索最近最多 50 条剪藏的标题、正文摘要、来源、批注和标签。筛选后可查看详情，较长正文及截图请在 Mac 应用中查看。「更多 → 保存日志」只保留最近 40 次操作的时间、类型、AI 来源和结果。连接器未成功确认的记录显示失败，不在浏览器持久缓存待发送原文。
+
+## 微信读书
+
+在「更多 → 自动保存设置」开启「微信读书 · 记录书名」，授权访问 `https://weread.qq.com/*`。在网页版打开一本书，让阅读页保持前台焦点连续 15 秒。只保存书名和公开阅读页链接，按本地自然日每本书最多一条。不保存正文或笔记，不推算进度或阅读时长。
+
+记录书名和网站访问分别控制，默认都关闭。关闭任一开关，已保存的记录都会保留。
 
 ## 网站访问
 
@@ -59,7 +71,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 - 仅保存主机名和 UTC 分钟。同一域名同一分钟内的多次访问共用一条记录。不会补录已有历史，不保存页面标题、正文、路径、查询参数或片段。扩展只把记录送到本机桥接程序，不主动加载网站。
 - 只记录授权之后，普通窗口前台标签页成功加载的顶层 HTTPS GET。跳过隐私窗口、表单 POST、可识别的登录与支付等敏感路径、常见文件路径、已观察到的重定向和子框架。访问记录可能不完整，不能推算停留时长。
-- 「＋ 微信读书网页版」只填入 `weread.qq.com`，仍须手动开启并授权。仅表示访问过该网站，不读取书名、阅读进度、笔记或账号接口。单页应用内的翻页和切换可能没有新的顶层请求。
+- 「＋ 填入微信读书域名」只填入 `weread.qq.com`。需另行开启网站访问，不会开启书名记录。单页应用内的翻页和切换可能没有新的顶层请求。
 - 关闭后清空名单，释放未被其他功能使用的站点权限。需更换站点时，先关闭再重新填写并授权。浏览器撤销所需权限后停止记录，已有剪藏保留。应用暂停、未连接或浏览器不支持所需能力时，不会缓存访问地址等待补传。
 
 ## 文章与图片
@@ -72,11 +84,11 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 权限与限制
 
-- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
+- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话和微信读书分别申请对应站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
 - 不读取用户账户、登录凭据、私有 API 或网页表单值。网址去除片段和大部分查询参数，只保留部分常见内容标识，因此部分网页链接可能需要重新定位。浏览器系统页、隐私窗口和受限页面不支持剪藏。
 - 视频进度仅读取当前标签页主文档中已加载、位于可见区域的 HTML5 视频。优先选取正在播放的视频，其次按可见面积选择。不跨入内嵌网页，不读取媒体流地址，不下载音视频或截取画面。只读取播放器当前显示的标准字幕轨，未开启字幕、画面内嵌字幕或网站自行绘制字幕时仅记录时间点。
-- 浏览器重启或扩展更新后，仅在本机已保存开启状态且浏览器仍授予对应权限时恢复自动监听。更新前按 ID 向本机回读原记录。只有新内容在完整消息边界内包含原文，才允许扩展已有记录。虚拟滚动导致历史缺页、修改旧消息、切换分支或原文达到连接器的 780,000 字节回读上限时，保留原记录并在保存日志中提示手动另存。
-- 自动模式依赖网页已渲染的文字和可见状态。首次保存前无法核验页面是否包含所有历史。若网站改版、缺少生成标记或用户中止回答，无法保证首次捕获的答复完整。不会在后台抓取历史对话或下载对话图片。
+- 浏览器重启或扩展更新后，仅在本机已保存开启状态且浏览器仍授予对应权限时恢复自动监听。自动保存对话更新前按 ID 向本机回读原记录。只有新内容在完整消息边界内包含原文，才允许扩展已有记录。虚拟滚动导致历史缺页、修改旧消息、切换分支或原文达到连接器的 780,000 字节回读上限时，保留原记录并在保存日志中提示手动另存。
+- 自动保存对话依赖网页已渲染的文字和可见状态。首次保存前无法核验页面是否包含所有历史。若网站改版、缺少生成标记或用户中止回答，无法保证首次捕获的答复完整。不会在后台抓取历史对话或下载对话图片。
 - 单次消息按序列化后小于 12 MB 控制。内容过大时可改选部分文字。所有发送的数据仍受 PersonOS 的浏览器访问开关控制。
 
 ## 测试

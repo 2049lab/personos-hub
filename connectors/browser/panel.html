@@ -83,18 +83,21 @@
         <p>授权后，只保存新增书签的标题和网址。</p>
         <div id="bookmark-setting"></div>
       </div>
+      <div id="weread-setting">
+        <div id="weread-control"></div>
+        <p id="weread-help">阅读页在前台连续聚焦 15 秒后，保存书名和公开阅读页链接。按本地日期，每本书每天最多一条。不保存正文或笔记，不推算进度或时长。</p>
+      </div>
       <div id="visit-setting">
         <h3>网站访问</h3>
-        <p id="visit-help">授权后，PersonOS 只保存以下站点的新访问，按域名和分钟合并。不读取过往历史、标题或正文。</p>
+        <p id="visit-help">只保存新访问的域名和时间，每个域名每分钟最多一条。可与书名记录分别开启。</p>
         <label for="visit-hosts">允许记录的域名</label>
         <textarea id="visit-hosts" rows="2" maxlength="2048" spellcheck="false" autocapitalize="none"
           placeholder="每行一个，例如 example.org" aria-describedby="visit-help"></textarea>
-        <button id="visit-weread" type="button">＋ 微信读书网页版</button>
-        <p class="dim">微信读书只记录网站访问，不能推断阅读时长、进度或笔记。</p>
+        <button id="visit-weread" type="button">＋ 填入微信读书域名</button>
         <label class="option">记录这些站点的新访问<input id="visit-toggle" type="checkbox" role="switch" disabled></label>
         <p class="dim" id="visit-state" role="status"></p>
       </div>
-      <p>关闭自动保存后，已有剪藏会保留。</p>
+      <p>关闭任一开关，已有记录都会保留。</p>
     </section>
     <section id="activity" hidden>
       <p>仅在此浏览器保留最近 40 次保存结果。记录不包含网页标题、网址或正文。</p>

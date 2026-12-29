@@ -435,12 +435,18 @@ async function preferences() {
     showVisits(settings.visitHosts);
     $('providers').replaceChildren();
     $('bookmark-setting').replaceChildren();
+    $('weread-control').replaceChildren();
     for (const site of [...Object.keys(sites), 'bookmarks']) {
       const bookmark = site === 'bookmarks';
-      const label = node('label', bookmark ? '自动保存新增书签' : site, 'option');
+      const reading = site === 'WeRead';
+      const label = node('label', reading ? '微信读书 · 记录书名' : bookmark ? '自动保存新增书签' : site, 'option');
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.setAttribute('role', 'switch');
+      if (reading) {
+        toggle.id = 'weread-toggle';
+        toggle.setAttribute('aria-describedby', 'weread-help');
+      }
       toggle.checked = !!settings[site];
       toggle.onchange = async () => {
         const enabled = toggle.checked;
@@ -458,7 +464,7 @@ async function preferences() {
         } finally { toggle.disabled = false; }
       };
       label.append(toggle);
-      $(bookmark ? 'bookmark-setting' : 'providers').append(label);
+      $(reading ? 'weread-control' : bookmark ? 'bookmark-setting' : 'providers').append(label);
     }
   } catch (error) { notice(error.message); }
 }

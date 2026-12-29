@@ -375,6 +375,10 @@ try {
   await click('settings');
   await wait(() => !document.querySelector('#visit-toggle').disabled);
   const visits = async () => (await list()).filter(row => row.id.startsWith('visit-'));
+  const unusedReaderOrigin = () => panel.evaluate(async () => {
+    const { unusedOrigins } = await import('./visit-worker.mjs');
+    return unusedOrigins(['https://weread.qq.com/*']);
+  });
   assert.equal(await panel.inputValue('#visit-hosts'), '');
   assert.equal(await panel.isChecked('#visit-toggle'), false);
   await click('visit-weread');
@@ -386,6 +390,7 @@ try {
   await click('visit-toggle');
   await wait(() => document.querySelector('#visit-state').textContent.startsWith('已开启'));
   await sample.bringToFront();
+  assert.deepEqual(await unusedReaderOrigin(), [], 'a visit grant keeps the shared host permission');
   await openFixture('https://notyet.invalid/login', '<main>Sign in</main>');
   await openFixture('https://other.invalid/page', '<main>Not allowed</main>');
   assert.equal((await visits()).length, 0);
@@ -416,6 +421,64 @@ try {
   assert.doesNotMatch(JSON.stringify(state.log), /weread|notyet|private|fiction/);
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('PASS opt-in host visits, WeRead domain only, private paths, no backfill and stop');
+  // The throwaway manifest pre-grants host access. The book switch must still
+  // register only its reader origin, independently from the domain visit grant.
+  const readerScripts = () => panel.evaluate(() =>
+    chrome.scripting.getRegisteredContentScripts({ids:['personos-weread']}));
+  const books = async () => (await list()).filter(row => row.source === '微信读书');
+  const bookURL = 'https://weread.qq.com/web/reader/abcdef0123456789abcdefg';
+  const bookTitle = '纸船与远岸';
+  const readBook = async (route, title) => {
+    await sw.evaluate(windowId => chrome.windows.update(windowId, {focused:true}), target.window);
+    await sample.bringToFront();
+    await openFixture(route, [
+      '<meta property="og:title" content="' + title + '">',
+      '<main><a class="readerTopBar_title_link">' + title + '</a>',
+      '<p>正文不能采集</p><textarea>笔记不能采集</textarea></main>'
+    ].join(''));
+    await sample.waitForFunction(() => document.hasFocus() && !document.hidden);
+  };
+  await wait(() => !document.querySelector('#weread-toggle').disabled);
+  assert.equal(await panel.isChecked('#weread-toggle'), false);
+  assert.deepEqual(await readerScripts(), []);
+  assert.deepEqual(await books(), []);
+  assert.deepEqual(await unusedReaderOrigin(), ['https://weread.qq.com/*']);
+  await click('weread-toggle');
+  await wait(() => document.querySelector('#weread-toggle').checked && !document.querySelector('#weread-toggle').disabled);
+  const [readerScript] = await readerScripts();
+  assert.deepEqual(readerScript.matches, ['https://weread.qq.com/*']);
+  assert.deepEqual(await unusedReaderOrigin(), [], 'a reading grant keeps the shared host permission');
+  assert.equal(await panel.isChecked('#visit-toggle'), false);
+  assert.equal((await panel.evaluate(() => chrome.storage.local.get('visitAccess'))).visitAccess, undefined);
+  await readBook(bookURL + '?tracking=private', bookTitle);
+  await sample.waitForTimeout(13000);
+  assert.deepEqual(await books(), [], 'a brief foreground visit must not save a reading record');
+  const deadline = Date.now() + 12000;
+  while (!(await books()).length && Date.now() < deadline) await sample.waitForTimeout(300);
+  const collected = await books();
+  assert.equal(collected.length, 1, 'a continuous 15-second reading session should be saved');
+  const [firstBook] = collected;
+  assert.equal(firstBook.kind, 'page');
+  assert.match(firstBook.id, /^weread-[a-f0-9]{64}$/);
+  assert.equal(firstBook.title, bookTitle);
+  assert.equal(firstBook.url, bookURL);
+  assert.doesNotMatch(JSON.stringify(firstBook), /tracking|private|纸灯笼|Paper Lanterns|正文不能采集|笔记不能采集/);
+  const readingLog = () => panel.evaluate(async () => (await chrome.storage.local.get('log')).log);
+  const firstLog = await readingLog();
+  await readBook(bookURL + 'kAB12cd34?tracking=reopened', bookTitle);
+  await sample.waitForTimeout(16500);
+  assert.deepEqual(await books(), collected, 'reopening a book on the same local day must not resave it');
+  assert.deepEqual(await readingLog(), firstLog, 'the second visit must not dispatch another save');
+  await click('weread-toggle');
+  await wait(() => !document.querySelector('#weread-toggle').checked && !document.querySelector('#weread-toggle').disabled);
+  assert.deepEqual(await readerScripts(), []);
+  assert.deepEqual(await unusedReaderOrigin(), ['https://weread.qq.com/*']);
+  await readBook('https://weread.qq.com/web/reader/fedcba9876543210fedcbaa', '关闭后的书名');
+  await sample.waitForTimeout(16500);
+  assert.deepEqual(await books(), collected, 'a disabled reader must not save another book');
+  assert.equal((await visits()).length, 1, 'book collection must not enable general website visits');
+  assert.equal(errors.length, 0, errors.join('\n'));
+  console.log('PASS WeRead foreground dwell, metadata only, same-day deduplication and independent opt-out');
   if (bridge) {
     assert.equal((await configure('Gemini', true)).ok, true);
     await browser.close();

@@ -237,3 +237,22 @@ test('revoking visit permission stops saves and preserves independent conversati
   granted = true;
   assert.deepEqual(await worker.settings(),[]);
 });
+
+test('WeRead only saves the book title and a public link per local day', async () => {
+  const {readingRecord} = await import('../core.mjs');
+  const id = 'abcdef0123456789abcdefg';
+  const url = 'https://weread.qq.com/web/reader/' + id;
+  const day = new Date(2026, 7, 21, 23, 59);
+  const row = await readingRecord(url + '?private=value#anchor', id, 'A book', day);
+  assert.deepEqual(row, {id: 'weread-' + await digest(id + '\n2026-08-21'), kind:'page',
+    title:'A book', url, source:'微信读书', text:'2026-08-21 · 打开《A book》'});
+  assert.equal(isThread(url), false);
+  assert.deepEqual(await readingRecord(url + 'kabc012', id + 'kabc012', 'A book', day), row);
+  assert.notEqual((await readingRecord(url, id, 'A book', new Date(2026,7,22))).id,row.id);
+  for (const other of [url.replace('https:', 'http:'), url.replace('.com', '.com.invalid'),
+      url.replace('reader', 'account'), url.replace('://', '://login@'), url + 'x']) {
+    assert.equal(await readingRecord(other,id,'A book'), undefined);
+  }
+  for (const label of ['', null, 'https://example.org', '加载中', 'x'.repeat(161)])
+    assert.equal(await readingRecord(url,id,label), undefined);
+});

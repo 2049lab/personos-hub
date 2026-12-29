@@ -1,5 +1,6 @@
 // Pure helpers shared between the panel and its background service worker.
 export const sites = {
+  WeRead: ['https://weread.qq.com/*'],
   ChatGPT: ['https://chatgpt.com/*', 'https://chat.openai.com/*'],
   Claude: ['https://claude.ai/*'],
   Gemini: ['https://gemini.google.com/*']
@@ -22,6 +23,21 @@ export function sourceFor(raw) {
   } catch { return ''; }
 }
 
+// Only retain the public book link. Chapter suffixes, query strings and fragments are private.
+export async function readingRecord(raw, book, value, now = new Date()) {
+  if (sourceFor(raw) !== 'WeRead' || typeof value !== 'string') return;
+  const url = new URL(raw);
+  const match = /^\/web\/reader\/([0-9a-g]{23,24})(?:k[0-9a-zA-Z]{6,70})?$/.exec(url.pathname);
+  if (!match || url.username || url.password || url.pathname !== '/web/reader/' + book) return;
+  const title = value.trim().replace(/\s+/g,' ');
+  if (!title || title.length > 160 || /[\x00-\x1f]|https?:\/\/|^(?:微信读书|登录|加载中)/i.test(title)) return;
+  const day = [now.getFullYear(),now.getMonth()+1,now.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+  return {
+    id: 'weread-' + await digest(match[1] + '\n' + day), kind: 'page', source: '微信读书',
+    url: url.origin + '/web/reader/' + match[1], title, text: day + ' · 打开《' + title + '》'
+  };
+}
+
 export function safeURL(raw) {
   const url = new URL(raw);
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password)
@@ -37,7 +53,7 @@ export function safeURL(raw) {
 
 export function isThread(raw) {
   const source = sourceFor(raw);
-  if (!source) return false;
+  if (!source || source === 'WeRead') return false;
   const { pathname, searchParams } = new URL(raw);
   if (searchParams.get('temporary-chat') === 'true') return false;
   const path = pathname.replace(/^\/u\/\d+/, '');
