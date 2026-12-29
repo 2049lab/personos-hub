@@ -75,6 +75,7 @@ class CatalogTest(unittest.TestCase):
                           capabilities=list(caps), runtime=spec))
 
         check("garden", "shared/collect.py")
+        check("garden", "connectors/garden/collect.py", "connectors/garden/cli_account.py")
         check("garden", "connectors/garden/garden_sync.py", "shared/sync_catalog.py", permissions=["local-client"])
         for slug in ("garden", "weflow"):
             for files, changes in [

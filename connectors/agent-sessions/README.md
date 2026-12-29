@@ -2,7 +2,7 @@
 
 # Agent sessions
 
-Keep a local history of conversations from Codex, Claude Code, DeepSeek Harness, Hermes, OpenClaw and OpenCode. You can also import a ChatGPT export once.
+Keep a local history of conversations from Codex, Claude Code, DeepSeek Harness, Hermes, OpenClaw, OpenCode, Gemini CLI and Kimi CLI. You can also import a ChatGPT export once.
 
 ## Get started
 
@@ -11,6 +11,8 @@ Keep a local history of conversations from Codex, Claude Code, DeepSeek Harness,
 3. For ChatGPT, press **⌘I**, select **ChatGPT** and choose the unzipped export folder.
 
 Hermes reads `~/.hermes/state.db`. OpenCode reads `~/.local/share/opencode/opencode.db` (SQLite v1 and v2). Choose each source separately. The reader excludes child sessions and synthetic OpenCode text. Custom database locations and older OpenCode JSON directories are outside this scope.
+
+Gemini CLI follows `~/.gemini/tmp/<project>/chats/session-*.json` and `.jsonl`. Kimi CLI follows `<workspace>/<session>/wire.jsonl` and `<workspace>/<session>/agents/main/wire.jsonl` under `~/.kimi/sessions` and `~/.kimi-code/sessions`. Keep these transcripts in place. Only the main agent is included. Neither connector needs a model, API key or manual export.
 
 ## What gets saved
 
@@ -27,6 +29,8 @@ PersonOS saves visible conversation text with speaker roles and timestamps. The 
 使用 ChatGPT 导出文件时，按 **⌘I** 选择 ChatGPT，再选解压后的目录。这是一次性导入。
 
 Hermes 和 OpenCode 可分别开启，仅读取默认路径 `~/.hermes/state.db` 与 `~/.local/share/opencode/opencode.db`。OpenCode 支持 SQLite v1 和 v2，跳过子会话和合成文本。自定义路径和旧版 JSON 目录暂不支持。
+
+Gemini CLI 读取 `~/.gemini/tmp/<项目>/chats/` 下名称以 `session-` 开头的 JSON 和 JSONL 会话。Kimi CLI 读取 `~/.kimi/sessions` 和 `~/.kimi-code/sessions` 中工作区下的主会话，支持 `<工作区>/<会话>/wire.jsonl` 和 `<工作区>/<会话>/agents/main/wire.jsonl`。请将会话保留在原目录。两个来源均可独立开启，无需模型、API 密钥或手动导出。
 
 ### 保存与停止
 

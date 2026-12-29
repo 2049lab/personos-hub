@@ -80,7 +80,7 @@ func read(req request) response {
 	dir := filepath.Dir(req.Path)
 	ref := parser.SourceRef{DisplayPath: req.Path, ProjectHint: "local"}
 	var meta header
-	if agent != parser.AgentHermes {
+	if agent != parser.AgentHermes && agent != parser.AgentGemini && agent != parser.AgentKimi {
 		var err error
 		meta, err = inspect(req.Path, req.Agent, req.Pico)
 		if err != nil {
@@ -93,6 +93,15 @@ func read(req request) response {
 	switch agent {
 	case parser.AgentClaude, parser.AgentCodex:
 		ref.Opaque = parser.MaterializedFileSource{Path: req.Path}
+	case parser.AgentGemini, parser.AgentKimi:
+		source, root := cliSource(req.Path)
+		if source != agent || !regularCLIPath(req.Path) {
+			return response{State: "failed"}
+		}
+		dir = root
+		if agent == parser.AgentKimi {
+			ref.Opaque = parser.JSONLSource{Path: req.Path}
+		}
 	case parser.AgentOpenClaw:
 		dir = filepath.Dir(filepath.Dir(dir))
 	case parser.AgentDeepSeekHarness:
@@ -114,6 +123,18 @@ func read(req request) response {
 	provider, ok := parser.NewProvider(agent, parser.ProviderConfig{Roots: []string{dir}, Machine: "local"})
 	if !ok {
 		return response{State: "failed"}
+	}
+	if agent == parser.AgentGemini {
+		// This resolver validates the exact path without reading the project map.
+		resolver, ok := provider.(parser.ReconciliationSourceResolver)
+		if !ok {
+			return response{State: "failed"}
+		}
+		source, valid, err := resolver.SourceForReconciliation(ctx, req.Path, "local")
+		if err != nil || !valid {
+			return response{State: "failed"}
+		}
+		ref = source
 	}
 	out, err := provider.Parse(ctx, parser.ParseRequest{Source: ref, Machine: "local", ForceParse: true})
 	if err != nil {

@@ -33,9 +33,9 @@
       <br><sub>Mac · 持续监听和定时补扫</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/file-import/README.md#中文指南"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>文件导入</strong></a></p>
-      <p>导入邮件、备忘录或日历，先预览新增、更新和重复的记录。
-      <br><sub>Mac · 单次导入</sub></p>
+      <p><a href="connectors/app-activity/README.md#中文指南"><img src="docs/images/app-activity.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Mac 应用使用时长</strong></a></p>
+      <p>在时间线查看每天使用各个前台应用的时长。
+      <br><sub>Mac · 默认关闭</sub></p>
     </td>
   </tr>
   <tr>
@@ -75,6 +75,8 @@
 | 工时与个人记录 | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
 
 ## 文件导入
+
+<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> 使用[文件导入](connectors/file-import/README.md#中文指南)保存邮件、备忘录和日历时，可先预览新增、更新和重复的记录。
 
 这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。Slack 和 Discord 新消息可使用上方的频道直连。Python 插件以当前用户权限运行，安装前请审查代码。
 

@@ -138,6 +138,11 @@ func inspect(path, agent, pico string) (header, error) {
 	return h, err
 }
 
+func visiblePrompt(text string) bool {
+	prompt := strings.TrimSpace(text)
+	return prompt != "" && !strings.HasPrefix(prompt, "<") && !strings.HasPrefix(prompt, "# AGENTS.md instructions")
+}
+
 // Only message times leave this process. The index never stores conversation bodies.
 func activity(files []string) map[string][]float64 {
 	result := make(map[string][]float64)
@@ -150,6 +155,14 @@ func activity(files []string) map[string][]float64 {
 			defer wg.Done()
 			for path := range jobs {
 				if !safeFile(path) {
+					continue
+				}
+				if agent, _ := cliSource(path); agent != "" {
+					if times, ok := cliPromptTimes(path, agent); ok {
+						mu.Lock()
+						result[path] = times
+						mu.Unlock()
+					}
 					continue
 				}
 				var times []float64
@@ -208,8 +221,7 @@ func activity(files []string) map[string][]float64 {
 					default:
 						return true
 					}
-					prompt = strings.TrimSpace(prompt)
-					if prompt == "" || strings.HasPrefix(prompt, "<") || strings.HasPrefix(prompt, "# AGENTS.md instructions") {
+					if !visiblePrompt(prompt) {
 						return true
 					}
 					if stamp := timestamp(gjson.GetBytes(line, "timestamp")); stamp != nil {

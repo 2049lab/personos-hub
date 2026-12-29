@@ -28,9 +28,11 @@
         "hermes",
         "openclaw",
         "opencode",
+        "gemini",
+        "kimi",
         "chatgpt"
       ],
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "capabilities": [
@@ -61,6 +63,29 @@
       },
       "sources": [
         "airtable"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "continuous"
+      ],
+      "format": 1,
+      "id": "app-activity",
+      "kind": "collector",
+      "manifest": "connectors/app-activity/connector.json",
+      "name": "macOS App Activity",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "app-activity"
       ],
       "version": "0.1.0"
     },

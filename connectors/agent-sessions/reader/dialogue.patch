@@ -285,3 +285,85 @@
  	ThinkingText  string // concatenated text of all thinking blocks; "" if none
  	Timestamp     time.Time
  	HasThinking   bool
+--- a/internal/parser/gemini.go
++++ b/internal/parser/gemini.go
+@@ -247,4 +247,25 @@
+ }
+ 
++// Retain only visible text parts, even when the same turn also used tools.
++func geminiDialogue(msg gjson.Result) string {
++	content := msg.Get("content")
++	if content.Type == gjson.String {
++		return content.Str
++	}
++	var parts []string
++	if content.IsArray() {
++		content.ForEach(func(_, part gjson.Result) bool {
++			text := part.Get("text").Str
++			kind := part.Get("type").Str
++			if text != "" && (kind == "" || kind == "text") && !part.Get("thought").Bool() &&
++				!part.Get("functionResponse").Exists() && !part.Get("functionCall").Exists() {
++				parts = append(parts, text)
++			}
++			return true
++		})
++	}
++	return strings.Join(parts, "\n\n")
++}
++
+ func parseGeminiMessage(
+ 	msg gjson.Result, ordinal int,
+@@ -274,4 +295,5 @@
+ 		Role:          role,
+ 		Content:       content,
++		DialogueText:  new(geminiDialogue(msg)),
+ 		Timestamp:     parseTimestamp(msg.Get("timestamp").Str),
+ 		HasThinking:   hasThinking,
+--- a/internal/parser/kimi.go
++++ b/internal/parser/kimi.go
+@@ -172,4 +172,5 @@
+ 		// current assistant turn.
+ 		pendingText             []string
++		pendingDialogue         []string
+ 		pendingThinkingText     []string
+ 		pendingToolCall         []ParsedToolCall
+@@ -203,4 +204,5 @@
+ 	resetAssistantTurn := func() {
+ 		pendingText = nil
++		pendingDialogue = nil
+ 		pendingThinkingText = nil
+ 		pendingToolCall = nil
+@@ -237,4 +239,5 @@
+ 			Role:             RoleAssistant,
+ 			Content:          content,
++			DialogueText:     new(strings.Join(pendingDialogue, "\n")),
+ 			ThinkingText:     strings.Join(pendingThinkingText, "\n"),
+ 			Timestamp:        pendingTS,
+@@ -358,4 +361,5 @@
+ 							}
+ 							pendingText = append(pendingText, text)
++							pendingDialogue = append(pendingDialogue, text)
+ 						}
+ 					case "think":
+@@ -577,4 +581,5 @@
+ 					}
+ 					pendingText = append(pendingText, text)
++					pendingDialogue = append(pendingDialogue, text)
+ 				}
+ 			case "think":
+--- a/internal/parser/kimi_provider.go
++++ b/internal/parser/kimi_provider.go
+@@ -65,12 +65,5 @@
+ 		return nil, nil, nil
+ 	}
+-	title, err := kimiSessionTitle(path)
+-	if err != nil {
+-		return nil, nil, err
+-	}
+-	sess.SessionName = title
+-	if sess.FirstMessage == "" {
+-		sess.FirstMessage = truncate(title, 300)
+-	}
++	// PersonOS authorizes the transcript alone. Do not open adjacent state or metadata.
+ 	if req.Fingerprint.Hash != "" {
+ 		sess.File.Hash = req.Fingerprint.Hash

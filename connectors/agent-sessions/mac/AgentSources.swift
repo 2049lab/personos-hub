@@ -1,7 +1,7 @@
 import Foundation
 
 enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
-  case claude, codex, dsh, hermes, openclaw, opencode
+  case claude, codex, dsh, hermes, openclaw, opencode, gemini, kimi
   var id: String { rawValue }
   var name: String {
     switch self {
@@ -11,6 +11,8 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
     case .hermes: "Hermes"
     case .openclaw: "OpenClaw"
     case .opencode: "OpenCode"
+    case .gemini: "Gemini CLI"
+    case .kimi: "Kimi CLI"
     }
   }
   var usesDatabase: Bool { self == .hermes || self == .opencode }
@@ -24,7 +26,28 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
     case .hermes: ".hermes/state.db"
     case .openclaw: ".openclaw/agents"
     case .opencode: ".local/share/opencode/opencode.db"
+    case .gemini: ".gemini/tmp"
+    case .kimi: ".kimi/sessions"
     }
+  }
+  var directories: [String] {
+    self == .kimi ? [directory, ".kimi-code/sessions"] : [directory]
+  }
+
+  // Match the upstream wire ID without opening the transcript or any companion files.
+  static func kimiSessionID(_ url: URL) -> String? {
+    let parts = url.pathComponents
+    guard parts.last == "wire.jsonl" else { return nil }
+    let nested = parts.dropLast(1).suffix(2).elementsEqual(["agents", "main"])
+    let path = parts.dropLast(nested ? 3 : 1)
+    guard path.count >= 4, path[path.count - 3] == "sessions",
+      [".kimi", ".kimi-code"].contains(path[path.count - 4])
+    else { return nil }
+    let workspace = path[path.count - 2], session = path[path.count - 1]
+    guard [workspace, session].allSatisfy({ value in
+      !value.isEmpty && value.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") }
+    }) else { return nil }
+    return nested ? "\(workspace):main:\(session)" : "\(workspace):\(session)"
   }
   struct Discovery: Sendable {
     var present = false
@@ -33,13 +56,16 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
   }
   // Only inspect known paths and filesystem metadata before selection.
   func discover(home: URL, includingArchived: Bool = false) -> Discovery {
-    var result = inspect(home.appendingPathComponent(directory))
-    if includingArchived && self == .codex {
-      let archived = inspect(home.appendingPathComponent(".codex/archived_sessions"))
-      result.present = result.present || archived.present
-      result.unreadable = result.unreadable || archived.unreadable
-      result.files.append(contentsOf: archived.files)
+    var roots = directories
+    if includingArchived && self == .codex { roots.append(".codex/archived_sessions") }
+    var result = Discovery()
+    for path in roots {
+      let root = inspect(home.appendingPathComponent(path))
+      result.present = result.present || root.present
+      result.unreadable = result.unreadable || root.unreadable
+      result.files.append(contentsOf: root.files)
     }
+    result.files.sort { $0.changed > $1.changed }
     return result
   }
   private func inspect(_ root: URL) -> Discovery {
@@ -78,6 +104,14 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
         items.skipDescendants()
         continue
       }
+      if url.hasDirectoryPath && (self == .gemini || self == .kimi) {
+        // Do not descend into unrelated project files or subagent workspaces.
+        let allowed = self == .gemini
+          ? items.level == 1 || (items.level == 2 && name == "chats")
+          : items.level <= 2 || (items.level == 3 && name == "agents") || (items.level == 4 && name == "main")
+        if !allowed { items.skipDescendants() }
+        continue
+      }
       guard
         !["settings", "history", "auth", "credentials", "session_index"].contains(
           name.components(separatedBy: ".").first ?? "")
@@ -92,11 +126,17 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
         guard name.hasSuffix(".jsonl"),
           url.deletingLastPathComponent().lastPathComponent == "sessions"
         else { continue }
+      case .gemini:
+        guard items.level == 3, url.deletingLastPathComponent().lastPathComponent == "chats",
+          name.hasPrefix("session-"),
+          name.hasSuffix(".json") || name.hasSuffix(".jsonl")
+        else { continue }
+      case .kimi:
+        guard (items.level == 3 || items.level == 5), Self.kimiSessionID(url) != nil else { continue }
       case .hermes, .opencode: continue
       }
       if let file = AgentFile(url) { found.files.append(file) }
     }
-    found.files.sort { $0.changed > $1.changed }
     return found
   }
 }

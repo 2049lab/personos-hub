@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "app-activity",
+  "name": "macOS App Activity",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "continuous"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client"
+  ],
+  "sources": [
+    "app-activity"
+  ]
+}

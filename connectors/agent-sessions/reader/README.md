@@ -3,9 +3,15 @@
 PersonOS 构建时把 [AgentsView](https://github.com/kenn-io/agentsview/tree/5d6f66d27f8defdd2e29512211d1a15654f9eebe) 的 Go 解析组件编译为独立的 agentsview-reader，随 Mac 应用签名和分发。运行时无需安装 Go、启动服务或额外建立会话库。
 
 - 构建用 Python 3、Git、Xcode 和 Go 1.27.3 以上版本。在 Hub 根目录运行 python3 connectors/agent-sessions/build.py 可单独构建并测试。可用 GO 指定 Go 可执行文件，AGENTSVIEW_SOURCE 指定已检出的源码目录。构建脚本优先复用本机源码缓存，无缓存时获取固定提交。upstream.json 列出选用文件的 SHA-256，go.mod 和 go.sum 锁定依赖。上游 MIT 许可随应用分发。
-- 复用旧版 Context 会话读取组件的依赖清单和公开文本提取改动。dialogue.patch 覆盖 Codex、DeepSeek Harness、Hermes 和 ChatGPT。Claude Code、OpenClaw 使用同一版本的原生提供方。旧版 Codex 事件流、早期 DSH 记录和精简版 Hermes 表结构保留兼容读取。明确跳过的子 Agent 不进入兼容路径。
+- 复用旧版 Context 会话读取组件的依赖清单和公开文本提取改动。dialogue.patch 覆盖 Codex、DeepSeek Harness、Hermes、Gemini CLI、Kimi CLI 和 ChatGPT。Claude Code、OpenClaw 使用同一版本的原生提供方。旧版 Codex 事件流、早期 DSH 记录和精简版 Hermes 表结构保留兼容读取。明确跳过的子 Agent 不进入兼容路径。
 - 只读列表先过滤来源标记和父子关系。标题补充来自 AgentsView 解析的 Codex 会话索引。跨天会话只返回发言时间给索引，历史归档在首屏之后分批检查。点开对话、手动导入和已授权的自动同步共用解析流程。工具结果、内部推理和系统包装不作为发言保存。
 - 旧会话继续聊天时，时间线为每个新日期创建一个指向原会话的阅读入口。正文导入仍沿用原会话 ID，时间线入口不会单独写入 Kristal。
+
+## Gemini CLI 与 Kimi CLI
+
+- Gemini 复用会话文件中的 `sessionId`，同一 JSONL 消息后续修订会替换先前版本。只保留用户和助手的文本，跳过思考片段、工具调用和返回值。读取器通过单文件接口定位会话，不扫描项目映射。
+- Kimi 只接收工作区下的主会话，用工作区和会话标识确定原件。新版目录还保留 `main` 标识。仅读取 `wire.jsonl`，不打开相邻的状态和标题文件。旧版与新版事件共用文本筛选规则。
+- 两个来源的活动索引与正文使用同一解析流程，索引只返回用户发言的时间戳。
 
 ## Codex 图片
 

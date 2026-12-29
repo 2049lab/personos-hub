@@ -44,6 +44,7 @@ Add a matching host test for a file profile, native collector or local client br
 | Swift imports and local sync | `bash Tests/run.sh --imports` and `bash Tests/run.sh` from the PersonOS checkout |
 | Cloud and Sayver | `bash Tests/run.sh --cloud` from PersonOS. The host stages the Node adapters together with its locked dependencies and a mock endpoint |
 | Agent approval | `bash Tests/run.sh --access` and `bash Tests/run.sh --trust` from PersonOS |
+| Mac app activity | [Offline counter checks](connectors/app-activity/README.md#test-the-counter) on macOS 26 with Xcode |
 | HealthKit | Generate the iPhone project from PersonOS and build for the simulator. Exercise permission, interruption and resume on a test device |
 
 The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.

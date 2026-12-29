@@ -33,9 +33,9 @@ Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://git
       <br><sub>Mac · Live updates and periodic scans</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/file-import/README.md"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>File import</strong></a></p>
-      <p>Preview mail, notes or calendar events before you import them.
-      <br><sub>Mac · One-time import</sub></p>
+      <p><a href="connectors/app-activity/README.md"><img src="docs/images/app-activity.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>macOS App Activity</strong></a></p>
+      <p>See active time by app, with daily totals on your timeline.
+      <br><sub>Mac · Off by default</sub></p>
     </td>
   </tr>
   <tr>
@@ -75,6 +75,8 @@ These 58 packages read authorized services every 15 minutes while the Mac app ru
 | Time and personal records | [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) · [WakaTime](connectors/wakatime/) · [Splitwise](connectors/splitwise/) · [Exist](connectors/exist/) |
 
 ## File imports
+
+<img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> Use [File import](connectors/file-import/README.md) to preview new, changed and duplicate records from mail, notes and calendars before saving.
 
 The following packages need a new export for new records or a separate program that keeps the file current. Use the channel connectors above for new Slack and Discord messages. Python workers run with your user privileges. Review the code before installing.
 
