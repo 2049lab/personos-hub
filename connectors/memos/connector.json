@@ -2,7 +2,7 @@
   "format": 1,
   "id": "memos",
   "name": "Memos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -24,7 +24,7 @@
     "type": "python-worker-v1",
     "files": {
       "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-      "shared/instances/endpoint.py": "f910c309494314fdc0f88610735d1cde371c5d8cd3c6f9d989301cd2fcbead76",
+      "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
       "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
       "connectors/memos/account_scope.py": "6c7706adc9b0458807efe3bf4b0d70769b7ba5dd76cc78802f0434259994dcfb"
     }

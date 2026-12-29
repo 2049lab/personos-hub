@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "wanikani",
+  "name": "WaniKani",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "wanikani"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/wanikani/collect.py": "25c27cce8694bde3af7a8b9703ba3f8142ee1b2f0584591257dda34d61759305",
+      "connectors/wanikani/wanikani.py": "b65c96935288928c0e45dea20da8792a215e45114237836b0023965a29eecffb",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

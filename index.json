@@ -2972,6 +2972,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "wanikani",
+      "kind": "collector",
+      "manifest": "connectors/wanikani/connector.json",
+      "name": "WaniKani",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/wanikani/collect.py": "25c27cce8694bde3af7a8b9703ba3f8142ee1b2f0584591257dda34d61759305",
+          "connectors/wanikani/wanikani.py": "b65c96935288928c0e45dea20da8792a215e45114237836b0023965a29eecffb",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "wanikani"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "webex",
       "kind": "collector",
       "manifest": "connectors/webex/connector.json",
@@ -3333,6 +3365,39 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "audiobookshelf",
+      "kind": "collector",
+      "manifest": "connectors/audiobookshelf/connector.json",
+      "name": "Audiobookshelf",
+      "permissions": [
+        "local-client",
+        "network"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/audiobookshelf/account_scope.py": "c43bf3e253e15c328923f902bd97fba965881d4240fbaa8cc7c2902657ed606a",
+          "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
+          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "audiobookshelf"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "bear",
       "kind": "collector",
       "manifest": "connectors/bear/connector.json",
@@ -3594,6 +3659,38 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "gadgetbridge",
+      "kind": "collector",
+      "manifest": "connectors/gadgetbridge/connector.json",
+      "name": "Gadgetbridge",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/gadgetbridge/collect.py": "fec4f1fc3856b13b2d8c65241aae873d8c349d6c960800f4aafe16d53f8d154c",
+          "connectors/gadgetbridge/directory_scope.py": "c9611849bf11640f50d9665693c9f491926d500585bf0b8b6279223994d4ff83",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "gadgetbridge"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "home-assistant",
       "kind": "collector",
       "manifest": "connectors/home-assistant/connector.json",
@@ -3609,7 +3706,7 @@
         "files": {
           "connectors/home-assistant/account_scope.py": "41ac56d744274c0b252d49b35d420f708fe0401dca9fa4416c1d3a481b21eba6",
           "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-          "shared/instances/endpoint.py": "f910c309494314fdc0f88610735d1cde371c5d8cd3c6f9d989301cd2fcbead76",
+          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -3617,7 +3714,7 @@
       "sources": [
         "home-assistant"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -3706,7 +3803,7 @@
         "files": {
           "connectors/linkding/account_scope.py": "39dabe62e7a11a04aff9f5f8098e749adc75aa2a9dbdd6157a37a2b7942a1108",
           "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-          "shared/instances/endpoint.py": "f910c309494314fdc0f88610735d1cde371c5d8cd3c6f9d989301cd2fcbead76",
+          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -3714,7 +3811,7 @@
       "sources": [
         "linkding"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -3771,7 +3868,7 @@
         "files": {
           "connectors/memos/account_scope.py": "6c7706adc9b0458807efe3bf4b0d70769b7ba5dd76cc78802f0434259994dcfb",
           "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-          "shared/instances/endpoint.py": "f910c309494314fdc0f88610735d1cde371c5d8cd3c6f9d989301cd2fcbead76",
+          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
         },
         "type": "python-worker-v1"
@@ -3779,7 +3876,7 @@
       "sources": [
         "memos"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -4005,6 +4102,38 @@
       },
       "sources": [
         "trae"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "vnote",
+      "kind": "collector",
+      "manifest": "connectors/vnote/connector.json",
+      "name": "VNote TODO",
+      "permissions": [
+        "local-client",
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "files": {
+          "connectors/vnote/collect.py": "954f6bcdd6e1c9b8006ac06394623da801767aefbc03db53b2df74178e7380db",
+          "connectors/vnote/directory_scope.py": "1dba08e30bf8f2a90828be2067392177bc975836e61eef06e4f78ba74cf76bd8",
+          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+        },
+        "type": "python-worker-v1"
+      },
+      "sources": [
+        "vnote"
       ],
       "version": "0.1.0"
     },

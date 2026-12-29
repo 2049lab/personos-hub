@@ -119,10 +119,11 @@ The four helpers are mutually exclusive. A worker using one of them cannot also 
 | Package | Example of the `account` field sent to the worker |
 | --- | --- |
 | Memos | `https://notes.example.org` |
+| [Audiobookshelf](../connectors/audiobookshelf/) | `https://listen.example.org` |
 | linkding | `https://books.example.org/prefix#reader` |
 | Home Assistant | `https://house.example.org:8123#light.study,sensor.study_temperature` |
 
-The scope after `#` is parsed locally. Only fixed API paths on this server receive a credential. No redirect is followed. The authority, path prefix and service are part of every account identity. Memos checks the authenticated author. linkding uses a user-supplied account label. Home Assistant identifies the selected home and its devices, which may be shared.
+The scope after `#` is parsed locally. Only fixed API paths on this server receive a credential. No redirect is followed. The authority, path prefix and service are part of every account identity. Audiobookshelf takes the instance address in the general account field, with the key in the token field. It checks the signed-in listener before and after fetching sessions. Memos checks the authenticated author. linkding uses a user-supplied account label. Home Assistant identifies the selected home and its devices, which may be shared.
 
 ### Selected Git repositories
 

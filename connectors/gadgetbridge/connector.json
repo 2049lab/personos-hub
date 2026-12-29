@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "gadgetbridge",
+  "name": "Gadgetbridge",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "gadgetbridge"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/gadgetbridge/collect.py": "fec4f1fc3856b13b2d8c65241aae873d8c349d6c960800f4aafe16d53f8d154c",
+      "connectors/gadgetbridge/directory_scope.py": "c9611849bf11640f50d9665693c9f491926d500585bf0b8b6279223994d4ff83",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

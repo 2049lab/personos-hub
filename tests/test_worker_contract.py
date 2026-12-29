@@ -109,7 +109,10 @@ def collect(folder, slug, case, attempt):
             Path(repositories[-1]).rename(folder / "moved")
         job["repositories"] = json.dumps(repositories)
     elif "directory" in case:
-        root = folder / "selected"
+        name = case.get("directoryName", "selected")
+        if not name or name in (".", "..") or Path(name).name != name:
+            raise AssertionError("Expected a single fixture directory name")
+        root = folder / name
         if denied:
             root.rename(folder / "moved")
         elif attempt == "first":

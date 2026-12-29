@@ -6,7 +6,7 @@ Follow changes in a few lights, fans or environmental sensors. For example, see 
 
 1. Pick **1–8 entity IDs** in Home Assistant. Verify what each entity represents. Use only devices you are authorized to monitor. Avoid personal names, security devices and locations.
 2. Open your Home Assistant profile → **Security** and create a dedicated [long-lived access token](https://developers.home-assistant.io/docs/auth_api/). The token can grant broader permissions than this reader needs. Prefer a non-administrator account.
-3. Install **Home Assistant** in PersonOS Hub and choose **Connect**. In the account field enter the instance’s HTTPS root, a `#`, then the exact entity IDs separated by commas without spaces. Enter the token separately.
+3. Install **Home Assistant** in PersonOS Hub and choose **Connect**. Build 23 has separate fields for the HTTPS root and comma-separated entity IDs. On build 22 join them with `#` in the account field as shown below. Enter the token separately.
 
 ```text
 https://house.example.org#light.desk,sensor.study_temperature
@@ -37,7 +37,7 @@ Stop in **Installed** and revoke the dedicated token in Home Assistant. Previous
 
 1. 在 Home Assistant 中挑选 **1–8 个实体 ID**，逐一核对用途。仅选择获准读取的普通设备，避开个人姓名、定位、安防设备及涉及他人的记录。
 2. 在个人资料的「安全」中创建专用长期访问令牌。令牌的权限可能大于插件所需，建议使用非管理员账号。
-3. 在 PersonOS Hub 安装 **Home Assistant**，点「连接」。账号栏填写自己的 HTTPS 实例根地址，再加 `#` 和英文逗号分隔的实体 ID，不加空格。例如 `https://house.example.org#light.desk,sensor.study_temperature`。支持端口和安装子路径。请将令牌填入单独的令牌栏，由 Mac 钥匙串保存。
+3. 在 PersonOS Hub 安装 **Home Assistant**，点「连接」。构建版本 23 请分别填写 HTTPS 实例根地址和英文逗号分隔的实体 ID。使用版本 22 时，才需要在账号栏用 `#` 把两项连起来。例如 `https://house.example.org#light.desk,sensor.study_temperature`。支持端口和安装子路径。请将令牌填入单独的令牌栏，由 Mac 钥匙串保存。
 
 仅支持灯和风扇的开关状态，以及上表列出的温湿度、照度、空气质量、功率和能耗传感器数值。插件拒绝通配符和常见定位、安防标识。自定义名称无法完全反映设备用途，仍需本人确认。
 

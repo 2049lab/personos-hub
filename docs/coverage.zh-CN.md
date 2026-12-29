@@ -11,11 +11,11 @@
 | 仅保留文件导入 | 2 | 不能持续自动取数 |
 | 仍未接入 | 96 | 下表逐项说明待验证或需补足的部分 |
 
-**当前公开目录有 91 个账号直连包**，按清单中的 `network` 权限统计，包含通过本机 CLI 登录的服务和 4 个仅访问本机接口的插件。一个 Microsoft 365 插件覆盖多个旧入口，许多新插件也没有对应的旧入口，因此两种数字不能相加。
+**当前公开目录有 93 个账号直连包**，按清单中的 `network` 权限统计，包含通过本机 CLI 登录的服务和 4 个仅访问本机接口的插件。一个 Microsoft 365 插件覆盖多个旧入口，许多新插件也没有对应的旧入口，因此两种数字不能相加。
 
 ## 新增连接方式
 
-最近增加的网络包包括 Memos、linkding、Home Assistant、简悦和 V2EX。Zotero Local、calibre、KOReader 和 Logseq 只读选定目录。详见[当前采集器目录](../README.zh-CN.md)。
+本轮新增 7 个使用网络权限的采集器，包括 Memos、linkding、Home Assistant、简悦、V2EX、Audiobookshelf 和 WaniKani。另有 6 个只读选定目录的采集器，包括 Zotero Local、calibre、KOReader、Logseq、VNote TODO 和 Gadgetbridge。异机使用 KOReader 或 Gadgetbridge 时，需要先配置自动同步。详见[当前采集器目录](../README.zh-CN.md)。
 
 构建版本 22 首批 19 个定时采集器使用 [Mac 客户端构建版本 22 新增的连接方式](format.md#connection-forms-in-mac-build-22)。只有 TickTick 对应旧目录中此前未接入的入口。
 
@@ -28,7 +28,7 @@
 | 本机应用 | [Apple 备忘录](../connectors/apple-notes/) 选私有文件夹，[Bear](../connectors/bear/) 选标签，[Things](../connectors/things/) 选项目 |
 | 选定目录 | [Obsidian](../connectors/obsidian/) 读笔记仓库，[Cursor](../connectors/cursor/) 和 [TRAE IDE](../connectors/trae/) 读钩子启用后保存的新对话，[GitHub Copilot](../connectors/copilot/) 读本机会话目录 |
 
-前四组共 12 个包，计入上方的 91 个。后两组共 7 个包，无需网络权限。各包定时读取限定范围内的记录，可能漏掉窗口之外的变化。安装、授权和首次成功同步是三个独立状态。
+前四组共 12 个包，计入上方的 93 个。后两组共 7 个包，无需网络权限。各包定时读取限定范围内的记录，可能漏掉窗口之外的变化。安装、授权和首次成功同步是三个独立状态。
 
 ## 已实现直连
 

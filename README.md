@@ -74,7 +74,7 @@ Use **Mac build 22 or later** for the new [connection forms](docs/format.md#conn
 
 ### Local apps and folders
 
-Choose what to follow on this Mac. These eleven connectors read local data without a cloud token or recurring exports.
+Choose what to follow on this Mac. These thirteen connectors read local data without a cloud token or recurring exports.
 
 | Source | What to select |
 | --- | --- |
@@ -83,6 +83,8 @@ Choose what to follow on this Mac. These eleven connectors read local data witho
 | [Zotero Local](connectors/zotero-local/) | Local library, authors, annotation counts and available last-read times |
 | [calibre](connectors/calibre/) | Private library, desktop reading positions and annotation counts |
 | [KOReader](connectors/koreader/) | The statistics directory or a synced copy for daily reading by book |
+| [VNote TODO](connectors/vnote/) | Open tasks, due dates and completions in a selected planner folder |
+| [Gadgetbridge](connectors/gadgetbridge/) | Mi Band 1–6 daily steps from an automatic Android backup mirrored to the Mac |
 | [Logseq](connectors/logseq/) | A file graph for Markdown or Org journals, pages and tasks |
 | [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Allow PersonOS to register a local hook for new conversations across workspaces |
@@ -96,7 +98,7 @@ GitLab.com is selected by default. For **GitLab Self-Managed**, choose the self-
 
 ### Scheduled account connections
 
-These 91 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
+These 93 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
 
 Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
 
@@ -104,8 +106,8 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 
 | Purpose | Connectors |
 | --- | --- |
-| Self-hosted services | [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
-| Reading and community | [SimpRead](connectors/simpread/) · [V2EX](connectors/v2ex/) |
+| Self-hosted services | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
+| Study, reading and community | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) · [V2EX](connectors/v2ex/) |
 | Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
 | Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |

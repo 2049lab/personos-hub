@@ -15,7 +15,8 @@ import publish
 BASE = re.compile(r"https://([a-z0-9.-]{1,253})(?::([1-9][0-9]{0,4}))?((?:/[a-z0-9._~-]+)*)/?",
                   re.I | re.ASCII)
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
-SCHEMES = {"linkding": "Token", "home-assistant": "Bearer", "memos": "Bearer"}
+SCHEMES = {"linkding": "Token", "home-assistant": "Bearer", "memos": "Bearer", "audiobookshelf": "Bearer"}
+REQUIRES_SCOPE = {"linkding", "home-assistant"}
 
 
 def digest(*parts: str) -> str:
@@ -82,7 +83,7 @@ def run(job: dict, adapter) -> None:
     if not output.is_absolute() or output.is_symlink() or not output.is_dir():
         raise ValueError("Invalid output folder.")
     authority, prefix, scope = parse(job["account"])
-    if (adapter.NAME == "memos") == bool(scope):
+    if (adapter.NAME in REQUIRES_SCOPE) != bool(scope):
         raise ValueError("Unexpected scope.")
     get = reader(authority, prefix, adapter.NAME, job["token"])
     owner, rows = adapter.read(get, scope, datetime.now(timezone.utc).replace(microsecond=0))
