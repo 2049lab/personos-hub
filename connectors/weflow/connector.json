@@ -2,7 +2,7 @@
   "format": 1,
   "id": "weflow",
   "name": "WeFlow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "triggered",
