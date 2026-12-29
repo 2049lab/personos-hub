@@ -2,7 +2,7 @@
   "format": 1,
   "id": "googlecalendar",
   "name": "Google Calendar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -18,7 +18,8 @@
     "network"
   ],
   "sources": [
-    "googlecalendar"
+    "googlecalendar",
+    "google-calendar"
   ],
   "runtime": {
     "type": "python-worker-v1",

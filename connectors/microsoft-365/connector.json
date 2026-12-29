@@ -2,7 +2,7 @@
   "format": 1,
   "id": "microsoft-365",
   "name": "Microsoft 365",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -24,7 +24,8 @@
     "one_drive",
     "onenote",
     "microsoft_todo",
-    "microsoft_planner"
+    "microsoft_planner",
+    "microsoft-365"
   ],
   "runtime": {
     "type": "python-worker-v1",

@@ -45,6 +45,7 @@ def main() -> None:
         raise SystemExit("Run these checks with Python 3.11 or newer.")
     check_sources()
     subprocess.run([*PYTHON, "scripts/catalog.py"], cwd=ROOT, check=True, timeout=15)
+    subprocess.run([*PYTHON, "scripts/connector.py", "check", str(ROOT)], cwd=ROOT, check=True, timeout=15)
     subprocess.run([*PYTHON, "scripts/check_docs.py"], cwd=ROOT, check=True, timeout=15)
     subprocess.run([*PYTHON, "connectors/cloud-apps/providers.py"], cwd=ROOT, check=True, timeout=15)
     subprocess.run([*PYTHON, "connectors/cloud-apps/check-icons.py", "--check"],

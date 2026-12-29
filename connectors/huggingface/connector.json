@@ -2,7 +2,7 @@
   "format": 1,
   "id": "huggingface",
   "name": "Hugging Face",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -18,7 +18,8 @@
     "network"
   ],
   "sources": [
-    "hugging_face"
+    "hugging_face",
+    "huggingface"
   ],
   "runtime": {
     "type": "python-worker-v1",

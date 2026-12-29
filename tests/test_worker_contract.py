@@ -1,0 +1,173 @@
+"""Every scheduled snapshot must produce usable data from its actual installation archive."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path[:0] = [str(HERE), str(ROOT / "scripts"), str(ROOT / "shared/snapshots")]
+import cases_google
+import cases_media
+import cases_personal
+import cases_work
+from package import build
+from publish import batch
+
+
+def inventory():
+    cases = {}
+    for group in (cases_google, cases_media, cases_personal, cases_work):
+        additions = group.cases()
+        if cases.keys() & additions.keys():
+            raise AssertionError("Duplicate connector fixture")
+        cases.update(additions)
+    rows = json.loads((ROOT / "index.json").read_bytes())["connectors"]
+    # These go through separate host tests. A new or reclassified entry must have a test owner.
+    native = {"agent-sessions", "apple-health", "browser", "file-import", "local-folder"}
+    profiles = {"calendar-exports", "contact-exports", "mail-exports", "note-exports",
+                "table-exports", "task-feed", "transcript-exports"}
+    expected = {slug: None for slug in native} | {slug: "file-profile-v1" for slug in profiles}
+    expected.update({slug: "python-worker-v1" for slug in [*cases, "weflow"]})
+    actual = {row["id"]: row.get("runtime", {}).get("type") for row in rows}
+    if expected != actual:
+        raise AssertionError(f"Missing or stale collector tests: {expected.items() ^ actual.items()}")
+    return cases
+
+
+def stage(folder, slug, case):
+    with ZipFile(build(ROOT, folder, slug)) as package:
+        manifest = json.loads(package.read("connector.json"))
+        files = manifest["runtime"]["files"]
+        if sorted(package.namelist()) != sorted(["connector.json", *files]):
+            raise AssertionError("Unexpected ZIP contents")
+        for name, digest in files.items():
+            data = package.read(name)
+            target = folder / Path(name).name
+            if target.exists() or hashlib.sha256(data).hexdigest() != digest:
+                raise AssertionError("Duplicate or modified module")
+            target.write_bytes(data)
+    access = "selected-files" if "file" in case else "network"
+    if set(manifest["permissions"]) != {"local-client", access} or manifest["collection"] != ["scheduled"]:
+        raise AssertionError("Fixture does not match declared permission or schedule")
+    if not (folder / "collect.py").is_file():
+        raise AssertionError("No snapshot entry point")
+    return manifest
+
+
+def collect(folder, slug, case, attempt):
+    output = folder / attempt
+    output.mkdir()
+    job = dict(case["job"], id=slug, output=str(output))
+    denied = attempt == "denied"
+    calls = []
+    if "file" in case:
+        name, contents = case["file"]
+        path = folder / name
+        if denied:
+            path.unlink()
+        else:
+            path.write_bytes(contents)
+        job.update(input=str(path), account="fixture")
+    elif "cli" in case:
+        calls = [("", command, reply) for command, reply in case["cli"]]
+    else:
+        calls = case["replies"]
+        if "refreshToken" not in job:
+            job.setdefault("token", "pos-test-token-928531")
+    payload = json.dumps(job).encode()
+    if len(payload) > 12288 or not all(isinstance(value, str) for value in job.values()):
+        raise AssertionError("Invalid host payload")
+    config = folder / "wire.json"
+    config.write_text(json.dumps(dict(requests=calls[:1] if denied else calls, deny=denied)))
+    result = subprocess.run([sys.executable, "-IB", HERE / "worker_transport.py", folder / "collect.py", config],
+                            cwd=output, input=payload, capture_output=True, timeout=12,
+                            env={"HOME": str(folder), "PATH": "", "LANG": "en_US.UTF-8"})
+    if result.returncode != (1 if denied else 0):
+        raise AssertionError(f"{attempt} exited {result.returncode} (77 means unexpected wire requests)")
+    feeds = sorted(output.glob("*.posfeed"))
+    secrets = [job[k].encode() for k in ("token", "key", "clientSecret", "refreshToken") if k in job]
+    if any(key in result.stderr + result.stdout for key in secrets):
+        raise AssertionError("Credentials in diagnostics")
+    rotation = None if not calls else calls[0][2]
+    token = rotation.get("refresh_token") if isinstance(rotation, dict) else None
+    if token and not denied:
+        if len(result.stdout) > 8192 or result.stdout.count(b"\n") != 1 or json.loads(result.stdout) != {"refreshToken": token}:
+            raise AssertionError("Invalid private renewal response")
+        secrets.append(token.encode())
+    elif result.stdout:
+        raise AssertionError("Unexpected worker output")
+    if denied:
+        if feeds:
+            raise AssertionError("Published after denial or missing input")
+        return []
+    rows = []
+    for feed in feeds:
+        if feed.is_symlink() or feed.name.startswith(".") or feed.stat().st_nlink != 1:
+            raise AssertionError("Invalid feed file")
+        data = feed.read_bytes()
+        if any(key in data for key in secrets):
+            raise AssertionError("Credential in saved data")
+        rows.extend(batch(data)[0])
+    markers = case["expected"]
+    markers = [markers] if isinstance(markers, str) else markers
+    if not rows or not markers or not all(marker and any(marker in row["title"] or marker in row["text"]
+                                                        for row in rows) for marker in markers):
+        raise AssertionError("Missing expected content")
+    if len({(row["source"], row["account"], row["id"]) for row in rows}) != len(rows):
+        raise AssertionError("Repeated identity across output files")
+    return rows
+
+
+def exercise(slug, case, save):
+    with tempfile.TemporaryDirectory() as root:
+        folder = Path(root).resolve()
+        manifest = stage(folder, slug, case)
+        rows = collect(folder, slug, case, "first")
+        undeclared = {row["source"] for row in rows} - set(manifest["sources"])
+        if undeclared:
+            raise AssertionError(f"Undeclared output sources: {undeclared}")
+        if rows != collect(folder, slug, case, "replay"):
+            raise AssertionError("Unstable output for identical input")
+        collect(folder, slug, case, "denied")
+        if save:
+            destination = save / slug
+            destination.mkdir()
+            for feed in (folder / "first").glob("*.posfeed"):
+                shutil.copyfile(feed, destination / feed.name)
+        return len(rows)
+
+
+def verify(test, save=None):
+    cases = inventory()
+    total = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        runs = {slug: pool.submit(exercise, slug, case, save) for slug, case in sorted(cases.items())}
+        for slug, run in runs.items():
+            with test.subTest(package=slug):
+                total += run.result()
+    return len(cases), total
+
+
+class SnapshotContract(unittest.TestCase):
+    def test_every_package(self):
+        verify(self)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--feeds", type=Path, help="Save synthetic feeds for the Mac importer tests")
+    args = parser.parse_args()
+    if args.feeds:
+        args.feeds.mkdir()
+    packages, rows = verify(unittest.TestCase(), args.feeds)
+    print(f"PASS {packages} snapshot ZIPs, {rows} synthetic records, stable replay and denied access")

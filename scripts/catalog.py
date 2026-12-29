@@ -106,8 +106,33 @@ def validate_runtime(row: dict) -> None:
                     or not re.fullmatch(r"(?:[a-z0-9_-]+/)+[a-z0-9_-]+\.py", path)
                     or not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest)):
                 raise ValueError("Invalid worker path or SHA-256")
+        validate_worker(row, files)
     else:
         raise ValueError("Unknown runtime")
+
+
+def validate_worker(row: dict, files: dict) -> None:
+    """Check the entire entry protocol. The host separately decides which bridges it supports."""
+    slug = row["id"]
+    paths = set(files)
+    names = {Path(path).name for path in paths}
+    permissions = set(row["permissions"])
+    if slug == "weflow":
+        required = {"connectors/weflow/worker/wechat_sync.py", "connectors/weflow/worker/wechat_reader.py"}
+        if (paths != required or set(row["collection"]) != {"triggered", "scheduled"}
+                or set(row["capabilities"]) != {"sync", "import"}
+                or permissions != {"local-client", "selected-files"}):
+            raise ValueError("Invalid WeFlow bridge contract")
+        return
+    if row["collection"] != ["scheduled"] or row["capabilities"] != ["sync"]:
+        raise ValueError("Expected a scheduled sync worker")
+    if paths == {f"connectors/{slug}/{slug}_sync.py", "shared/sync_catalog.py"}:
+        if permissions != {"local-client"}:
+            raise ValueError("Local client bridges require local-client only")
+        return
+    if (len(names) != len(paths) or "collect.py" not in names
+            or permissions not in ({"local-client", "selected-files"}, {"local-client", "network"})):
+        raise ValueError("Use unique filenames, collect.py and one supported snapshot permission scope")
 
 
 def payload(root: Path, row: dict) -> dict[str, bytes]:

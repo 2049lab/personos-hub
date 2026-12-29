@@ -155,17 +155,6 @@ def init(root, slug, extensions):
     replace(root / "index.json", catalog.catalog(root))
 
 
-def validate_worker(row):
-    spec = row.get("runtime", {})
-    if spec.get("type") != "python-worker-v1" or row["id"] == "weflow":
-        return
-    names = {Path(name).name for name in spec["files"]}
-    if (len(names) != len(spec["files"]) or "collect.py" not in names
-            or row["collection"] != ["scheduled"] or row["capabilities"] != ["sync"]
-            or set(row["permissions"]) not in ({"local-client", "selected-files"}, {"local-client", "network"})):
-        raise ValueError("Use scheduled sync, unique filenames, collect.py and one supported worker scope.")
-
-
 def update(root):
     # Regenerate from declared paths only. Validate every proposed manifest before replacing any.
     packages = safe_path(root / "connectors")
@@ -179,7 +168,6 @@ def update(root):
                 continue
             path = directory / "connector.json"
             row = catalog.manifest(path)
-            validate_worker(row)
             files = row.get("runtime", {}).get("files", {})
             for relative in files:
                 payload = read(root / relative, 2**20)
@@ -206,8 +194,6 @@ def check(root):
     if read(root / "index.json") != data:
         raise ValueError("Stale index.json. Review the changes and run update.")
     index = json.loads(data)
-    for row in index["connectors"]:
-        validate_worker(row)
     return {row["id"]: row for row in index["connectors"]}
 
 

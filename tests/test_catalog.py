@@ -12,7 +12,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from catalog import catalog
+from catalog import catalog, validate
 from package import build
 
 
@@ -68,14 +68,36 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog(self.root)
 
+    def test_worker_entry_and_permission_contracts(self):
+        def check(slug, *names, permissions=("local-client", "network"), modes=("scheduled",), caps=("sync",)):
+            spec = dict(type="python-worker-v1", files={path: "1" * 64 for path in names})
+            validate(dict(self.row, id=slug, collection=list(modes), permissions=list(permissions),
+                          capabilities=list(caps), runtime=spec))
+
+        check("garden", "shared/collect.py")
+        check("garden", "connectors/garden/garden_sync.py", "shared/sync_catalog.py", permissions=["local-client"])
+        for slug in ("garden", "weflow"):
+            for files, changes in [
+                (["shared/run.py"], {}),
+                (["shared/collect.py", "shared/other/collect.py"], {}),
+                (["shared/collect.py"], dict(modes=["triggered"])),
+                (["shared/collect.py"], dict(caps=["sync", "import"])),
+                (["shared/collect.py"], dict(permissions=["local-client", "network", "selected-files"])),
+                (["shared/collect.py"], dict(permissions=["local-client"])),
+                ([f"connectors/{slug}/{slug}_sync.py", "shared/sync_catalog.py"], {}),
+            ]:
+                with self.subTest(slug=slug, files=files, changes=changes), self.assertRaises(ValueError):
+                    check(slug, *files, **changes)
+
     def test_worker_requires_declared_bytes_and_regular_files(self):
-        worker = self.package / "run.py"
+        worker = self.package / "collect.py"
         worker.write_bytes(b"raise SystemExit(1)\n")
         (self.package / "extra.txt").write_text("never shipped")
         name = worker.relative_to(self.root).as_posix()
         digest = hashlib.sha256(worker.read_bytes()).hexdigest()
         spec = {"type": "python-worker-v1", "files": {name: digest}}
-        row = dict(self.row, runtime=spec, capabilities=["sync"], permissions=["local-client"])
+        row = dict(self.row, runtime=spec, capabilities=["sync"], collection=["scheduled"],
+                   permissions=["local-client", "network"])
         self.write(row)
         catalog(self.root)
         destination = self.root / "out"

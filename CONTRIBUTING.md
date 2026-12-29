@@ -2,7 +2,7 @@
 
 # Contributing a connector
 
-Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Use synthetic fixtures throughout.
+Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs an explicit scope, durable progress and a replay test. For a cursor, advance it only after accepted writes. For a bounded snapshot, retain stable record identities in the host archive and document what can fall outside the window. Use synthetic fixtures throughout.
 
 1. Pick a stable lowercase ID. Create `connectors/<id>/connector.json` using the [format](docs/format.md). The [file importer](connectors/file-import/connector.json) is a small example. Keep the package version independent of any upstream tool or nested extension.
 2. Put the adapter and its tests in that directory. Document setup, permissions, saved records and how to stop collection. Link the guide from both the [English](README.md) and [Chinese](README.zh-CN.md) homepages. Retain dependency and license notices.
@@ -25,6 +25,14 @@ python3 -IB scripts/checks.py
 ```
 
 For a documentation-only change, run `python3 -IB scripts/check_docs.py`. It verifies local file links, artwork and a homepage entry for each collector. To validate a separate Hub with the same tools, add `--root /path/to/checkout` to the catalog or documentation check.
+
+## Prove collection before listing
+
+Run `python3 -IB scripts/connector.py check .` to validate this checkout without executing a worker. The same command accepts a local checkout of another Hub. Run executable tests only in a reviewed checkout.
+
+For a public listing, include a synthetic case in [the package tests](tests/test_worker_contract.py). Each case supplies the fields sent by the Mac, an ordered sequence of expected HTTPS or CLI responses or a selected input file, and a distinctive piece of expected content. Use [the Google examples](tests/cases_google.py) or [the file and API examples](tests/cases_media.py). The test builds a ZIP, stages only its declared modules, and runs the entry point with a fresh output directory each time. It requires useful nonempty output, declared sources, valid records, identical replay and no publication on denied access or missing input. A production run with no new records may still succeed.
+
+Add a matching host test for a file profile, native collector or local client bridge. The Mac suite also imports the synthetic snapshots and repeats the import to check deduplication. Record live authorization and device tests separately. Fixtures alone do not verify a provider's current behavior, token lifetime or uninterrupted operation.
 
 ## Where to test
 

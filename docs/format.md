@@ -16,7 +16,7 @@ A Hub is a Git repository or a local checkout. Each immediate child of `connecto
 | `capabilities` | Collectors choose from `import`, `sync`, `clip`. Access clients choose from `notify`, `request-read`. Each must choose at least one. Compatibility adapters use `[]` |
 | `permissions` | Nonempty subset of `selected-files`, `session-files`, `local-client`, `local-bridge`, `network`, `healthkit`, `browser-page`, `approved-excerpts` |
 | `runtime` | Optional for macOS collectors. Supported contracts are listed below. Omit for host-native packages. |
-| `sources` | Nonempty list of upstream identifiers. Start with a lowercase letter or digit and use lowercase letters, digits, underscores or hyphens. Source-specific catalogs may list their individual services separately. |
+| `sources` | Nonempty list of upstream identifiers. Start with a lowercase letter or digit and use lowercase letters, digits, underscores or hyphens. For scheduled snapshots include each emitted `source` value. Keep any upstream aliases needed for discovery. Source-specific catalogs may list their individual services separately. |
 
 Use a regular UTF-8 file up to 64 KiB. Duplicate keys and symbolic links are rejected. Names contain printable characters with no surrounding whitespace. Lists contain unique strings. Additional fields require a new format.
 
@@ -54,6 +54,18 @@ Each ZIP contains a root `connector.json` and only the listed payloads at their 
 
 Do not put credentials, account details, local profiles, private service endpoints or raw exports in catalog fields or fixtures.
 
+
+### Host integrations
+
+Every Python package must match one complete entry protocol. The catalog validator, community tool and Mac share the manifest checks. A host must also recognize the exact integration ID and file set before installation. Satisfying the file layout alone never authorizes execution.
+
+| Integration | Required modules | Modes and permissions |
+| --- | --- | --- |
+| Scheduled snapshot | One `collect.py`, optional helper modules with unique filenames | See below |
+| Local client bridge | `connectors/<id>/<id>_sync.py` and `shared/sync_catalog.py` | Scheduled sync, local client only |
+| WeFlow bridge | `connectors/weflow/worker/wechat_sync.py` and `connectors/weflow/worker/wechat_reader.py` | Triggered and scheduled, sync and import, local client and selected files |
+
+Bridge workers use a host-specific calling convention and need a matching host integration test. For a new standalone package, use a scheduled snapshot or a file profile.
 
 ### Scheduled snapshot workers
 

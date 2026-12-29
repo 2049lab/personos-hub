@@ -2,7 +2,7 @@
   "format": 1,
   "id": "zoho-office",
   "name": "Zoho Mail & Calendar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -21,7 +21,11 @@
     "zoho_mail",
     "zoho_calendar",
     "zoho_tasks",
-    "zoho_notes"
+    "zoho_notes",
+    "zohomail",
+    "zohocalendar",
+    "zohotasks",
+    "zohonotes"
   ],
   "runtime": {
     "type": "python-worker-v1",

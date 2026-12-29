@@ -1037,9 +1037,10 @@
         "type": "python-worker-v1"
       },
       "sources": [
-        "googlecalendar"
+        "googlecalendar",
+        "google-calendar"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1398,9 +1399,10 @@
         "type": "python-worker-v1"
       },
       "sources": [
-        "hugging_face"
+        "hugging_face",
+        "huggingface"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1588,9 +1590,10 @@
         "one_drive",
         "onenote",
         "microsoft_todo",
-        "microsoft_planner"
+        "microsoft_planner",
+        "microsoft-365"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -2595,9 +2598,13 @@
         "zoho_mail",
         "zoho_calendar",
         "zoho_tasks",
-        "zoho_notes"
+        "zoho_notes",
+        "zohomail",
+        "zohocalendar",
+        "zohotasks",
+        "zohonotes"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
