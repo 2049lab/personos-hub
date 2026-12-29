@@ -6,7 +6,7 @@ Save your own recent audiobook and podcast listening sessions from a trusted Aud
 
 1. Ask your server administrator to create a dedicated [API key](https://audiobookshelf.org/docs/documentation/server-management/api-keys/) in **Settings → Users → API Keys** for **your own listener account**. A key inherits that account's permissions. Avoid shared accounts and administrator keys.
 2. In **Connectors → PersonOS Hub**, review the [reader](account_scope.py), [HTTPS client](../../shared/instances/endpoint.py) and [manifest](connector.json). Install **Audiobookshelf** and choose **Connect**.
-3. In the account field, enter the exact trusted HTTPS base URL, such as `https://listen.example.org/abs`. Retain the server port and deployment path if needed. Omit `/api`, query parameters and fragments. Paste the key alone in the token field. Your Mac must trust the server's TLS certificate.
+3. In the server field (the account field on older clients), enter the exact trusted HTTPS base URL, such as `https://listen.example.org/abs`. Retain the server port and deployment path if needed. Omit `/api`, query parameters and fragments. Paste the key alone in the token field. Your Mac must trust the server's TLS certificate.
 
 The key is stored in Keychain and sent only in the Authorization header. The worker runs with your local permissions, uses GET only and follows no redirects. Enter the address carefully because it determines which server receives the key.
 
@@ -28,7 +28,7 @@ Hashes of the server, deployment path, listener and session IDs keep repeated ch
 
 1. 请服务器管理员在「设置 → 用户 → API Keys」为**本人收听账号**创建专用 [API 密钥](https://audiobookshelf.org/docs/documentation/server-management/api-keys/)。密钥继承该账号的权限，请避免使用共享账号或管理员密钥。
 2. 在「连接器 → PersonOS Hub」查看[采集代码](account_scope.py)、[HTTPS 客户端](../../shared/instances/endpoint.py)和[安装清单](connector.json)，安装 **Audiobookshelf** 后点「连接」。
-3. 在账号栏填写可信实例的 HTTPS 根地址，例如 `https://listen.example.org/abs`。有自定义端口和部署子路径时请保留，去掉 `/api`、查询参数和片段。在令牌栏只粘贴密钥。Mac 必须能验证服务器的 TLS 证书。
+3. 在实例地址栏（老版本的账号栏）填写可信实例的 HTTPS 根地址，例如 `https://listen.example.org/abs`。有自定义端口和部署子路径时请保留，去掉 `/api`、查询参数和片段。在令牌栏只粘贴密钥。Mac 必须能验证服务器的 TLS 证书。
 
 请核对地址，它决定密钥发送给哪台服务器。密钥保存在本机钥匙串中，仅通过授权请求头发送。插件以当前用户权限运行，只发起 GET 请求，不跟随重定向。
 
