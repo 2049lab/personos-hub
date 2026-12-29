@@ -27,9 +27,10 @@
         "dsh",
         "hermes",
         "openclaw",
+        "opencode",
         "chatgpt"
       ],
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "capabilities": [
@@ -78,6 +79,71 @@
       "sources": [
         "chrome",
         "dia"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "calendar-exports",
+      "kind": "collector",
+      "manifest": "connectors/calendar-exports/connector.json",
+      "name": "Calendar exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "ics"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "calendar",
+        "googlecalendar",
+        "outlook",
+        "zoho_calendar"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "contact-exports",
+      "kind": "collector",
+      "manifest": "connectors/contact-exports/connector.json",
+      "name": "Contact exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "vcf",
+          "vcard"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "contacts",
+        "google-contacts",
+        "outlook",
+        "zoho_mail"
       ],
       "version": "0.1.0"
     },
@@ -138,6 +204,146 @@
     },
     {
       "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "mail-exports",
+      "kind": "collector",
+      "manifest": "connectors/mail-exports/connector.json",
+      "name": "Mail exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "eml",
+          "mbox"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "mail",
+        "gmail",
+        "outlook",
+        "zoho_mail"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "note-exports",
+      "kind": "collector",
+      "manifest": "connectors/note-exports/connector.json",
+      "name": "Note exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "md",
+          "markdown",
+          "enex"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "notes",
+        "notion",
+        "googledocs",
+        "evernote"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "table-exports",
+      "kind": "collector",
+      "manifest": "connectors/table-exports/connector.json",
+      "name": "Table exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "csv",
+          "tsv"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "table",
+        "googlesheets",
+        "excel",
+        "notion",
+        "airtable",
+        "todoist",
+        "linear",
+        "trello",
+        "jira",
+        "harvest",
+        "ynab"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "transcript-exports",
+      "kind": "collector",
+      "manifest": "connectors/transcript-exports/connector.json",
+      "name": "Transcript exports",
+      "permissions": [
+        "selected-files"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "runtime": {
+        "extensions": [
+          "vtt",
+          "srt"
+        ],
+        "type": "file-profile-v1"
+      },
+      "sources": [
+        "transcript",
+        "zoom",
+        "microsoft_teams",
+        "webex"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
         "sync",
         "import"
       ],
@@ -157,6 +363,13 @@
       "platforms": [
         "macos"
       ],
+      "runtime": {
+        "files": {
+          "connectors/weflow/worker/wechat_reader.py": "ff9155898f0884350bb7a906f95a3b2d74eb09381c93fb6cea0f9fa5fad41d4c",
+          "connectors/weflow/worker/wechat_sync.py": "d8c802fff9a37b8301849c243ab445ed098f546f6c2fe60496d20a411812a432"
+        },
+        "type": "python-worker-v1"
+      },
       "sources": [
         "wechat"
       ],

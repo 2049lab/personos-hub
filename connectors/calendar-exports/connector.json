@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "calendar-exports",
+  "name": "Calendar exports",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "calendar",
+    "googlecalendar",
+    "outlook",
+    "zoho_calendar"
+  ],
+  "runtime": {
+    "type": "file-profile-v1",
+    "extensions": [
+      "ics"
+    ]
+  }
+}

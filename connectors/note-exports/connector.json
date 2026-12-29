@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "note-exports",
+  "name": "Note exports",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "notes",
+    "notion",
+    "googledocs",
+    "evernote"
+  ],
+  "runtime": {
+    "type": "file-profile-v1",
+    "extensions": [
+      "md",
+      "markdown",
+      "enex"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "contact-exports",
+  "name": "Contact exports",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "contacts",
+    "google-contacts",
+    "outlook",
+    "zoho_mail"
+  ],
+  "runtime": {
+    "type": "file-profile-v1",
+    "extensions": [
+      "vcf",
+      "vcard"
+    ]
+  }
+}

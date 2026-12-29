@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "transcript-exports",
+  "name": "Transcript exports",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "transcript",
+    "zoom",
+    "microsoft_teams",
+    "webex"
+  ],
+  "runtime": {
+    "type": "file-profile-v1",
+    "extensions": [
+      "vtt",
+      "srt"
+    ]
+  }
+}

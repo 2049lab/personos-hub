@@ -21,5 +21,12 @@
   ],
   "sources": [
     "wechat"
-  ]
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/weflow/worker/wechat_reader.py": "ff9155898f0884350bb7a906f95a3b2d74eb09381c93fb6cea0f9fa5fad41d4c",
+      "connectors/weflow/worker/wechat_sync.py": "d8c802fff9a37b8301849c243ab445ed098f546f6c2fe60496d20a411812a432"
+    }
+  }
 }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -36,11 +37,18 @@ def manifest(path: Path) -> dict:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
         raise ValueError(f"Expected a regular connector.json up to 64 KiB in {path.parent}")
     data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    if not isinstance(data, dict) or set(data) != FIELDS:
+    validate(data)
+    if data["id"] != path.parent.name:
+        raise ValueError("Invalid id or directory mismatch")
+    return data
+
+
+def validate(data: dict) -> None:
+    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"runtime"}):
         raise ValueError("Expected exactly the v1 fields in docs/format.md")
     if type(data["format"]) is not int or data["format"] != 1:
         raise ValueError("Unsupported format")
-    if data["id"] != path.parent.name or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", data["id"]):
+    if not isinstance(data["id"], str) or len(data["id"]) > 80 or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", data["id"]):
         raise ValueError("Invalid id or directory mismatch")
     name = data["name"]
     if not isinstance(name, str) or not name.strip() or name.strip() != name or not name.isprintable():
@@ -68,7 +76,52 @@ def manifest(path: Path) -> dict:
         raise ValueError("Invalid source")
     if ("request-read" in data["capabilities"]) != ("approved-excerpts" in data["permissions"]):
         raise ValueError("request-read and approved-excerpts must occur together")
-    return data
+    if "runtime" in data:
+        validate_runtime(data)
+
+
+FORMATS = ({"eml", "mbox"}, {"ics"}, {"vcf", "vcard"}, {"md", "markdown", "enex"},
+           {"vtt", "srt"}, {"csv", "tsv"}, {"html", "htm"})
+
+
+def validate_runtime(row: dict) -> None:
+    spec = row["runtime"]
+    if not isinstance(spec, dict) or row["kind"] != "collector" or row["platforms"] != ["macos"]:
+        raise ValueError("Runtime requires a macOS collector")
+    if spec.get("type") == "file-profile-v1":
+        extensions = spec.get("extensions")
+        if (set(spec) != {"type", "extensions"} or not isinstance(extensions, list) or not extensions
+                or not all(isinstance(ext, str) for ext in extensions) or len(set(extensions)) != len(extensions)
+                or not any(set(extensions) <= family for family in FORMATS)
+                or row["permissions"] != ["selected-files"] or row["collection"] != ["scheduled"]
+                or row["capabilities"] != ["sync"]):
+            raise ValueError("A file profile needs one supported format and selected-files only")
+    elif spec.get("type") == "python-worker-v1":
+        files = spec.get("files")
+        if (set(spec) != {"type", "files"} or not isinstance(files, dict) or not 1 <= len(files) <= 12
+                or "sync" not in row["capabilities"] or "local-client" not in row["permissions"]):
+            raise ValueError("Expected a local worker with a file digest map")
+        for path, digest in files.items():
+            if (not path.startswith(("shared/", f'connectors/{row["id"]}/'))
+                    or not re.fullmatch(r"(?:[a-z0-9_-]+/)+[a-z0-9_-]+\.py", path)
+                    or not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest)):
+                raise ValueError("Invalid worker path or SHA-256")
+    else:
+        raise ValueError("Unknown runtime")
+
+
+def payload(root: Path, row: dict) -> dict[str, bytes]:
+    result = {}
+    root = root.resolve()
+    for relative, expected in row.get("runtime", {}).get("files", {}).items():
+        path = root / relative
+        if path.resolve() != path or not path.is_file() or path.stat().st_size > 2 ** 20:
+            raise ValueError(f"Expected a regular worker file up to 1 MiB: {relative}")
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"Worker digest mismatch: {relative}")
+        result[relative] = data
+    return result
 
 
 def catalog(root: Path) -> bytes:
@@ -84,6 +137,7 @@ def catalog(root: Path) -> bytes:
         path = directory / "connector.json"
         try:
             row = manifest(path)
+            payload(root, row)
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
         rows.append(dict(row, manifest=path.relative_to(root).as_posix()))

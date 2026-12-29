@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "table-exports",
+  "name": "Table exports",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "selected-files"
+  ],
+  "sources": [
+    "table",
+    "googlesheets",
+    "excel",
+    "notion",
+    "airtable",
+    "todoist",
+    "linear",
+    "trello",
+    "jira",
+    "harvest",
+    "ynab"
+  ],
+  "runtime": {
+    "type": "file-profile-v1",
+    "extensions": [
+      "csv",
+      "tsv"
+    ]
+  }
+}

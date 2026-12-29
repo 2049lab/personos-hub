@@ -1,7 +1,7 @@
 import Foundation
 
 enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
-  case claude, codex, dsh, hermes, openclaw
+  case claude, codex, dsh, hermes, openclaw, opencode
   var id: String { rawValue }
   var name: String {
     switch self {
@@ -10,8 +10,10 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
     case .dsh: "DeepSeek Harness"
     case .hermes: "Hermes"
     case .openclaw: "OpenClaw"
+    case .opencode: "OpenCode"
     }
   }
+  var usesDatabase: Bool { self == .hermes || self == .opencode }
   var hasPlugin: Bool { self == .codex || self == .claude }
   var key: String { "sync:" + rawValue }
   var directory: String {
@@ -21,6 +23,7 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
     case .dsh: ".dsh/sessions"
     case .hermes: ".hermes/state.db"
     case .openclaw: ".openclaw/agents"
+    case .opencode: ".local/share/opencode/opencode.db"
     }
   }
   struct Discovery: Sendable {
@@ -51,7 +54,7 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
       found.unreadable = true
       return found
     }
-    if self == .hermes {
+    if usesDatabase {
       if let file = AgentFile(root) { found.files = [file] }
       else { found.unreadable = true }
       return found
@@ -89,7 +92,7 @@ enum LocalAgent: String, CaseIterable, Identifiable, Sendable, Codable {
         guard name.hasSuffix(".jsonl"),
           url.deletingLastPathComponent().lastPathComponent == "sessions"
         else { continue }
-      case .hermes: continue
+      case .hermes, .opencode: continue
       }
       if let file = AgentFile(url) { found.files.append(file) }
     }
@@ -137,12 +140,15 @@ struct AgentFile: Sendable {
 
   func captures(from agent: LocalAgent, selecting sessionID: String? = nil, preview: Bool = false) throws -> [Capture] {
     guard url.resolvingSymlinksInPath().path == url.path else { throw LocalFailure("来源路径已变更") }
-    if agent != .hermes {
+    if !agent.usesDatabase {
       let capture = try SessionText.readLog(url, from: agent, preview: preview)
       return capture.map { [$0] } ?? []
     }
     guard AgentFile(url) != nil else { throw LocalFailure("会话数据库路径已变更") }
     let db = try SQL.sessionDatabase(url)
+    if agent == .opencode {
+      return try OpenCodeSessions(db).captures(selecting: sessionID)
+    }
     let selected = sessionID.map { [$0] } ?? []
     let sessions = try db.run("SELECT id,started_at FROM sessions WHERE parent_session_id IS NULL"
                               + (sessionID == nil ? "" : " AND id=?"), selected)

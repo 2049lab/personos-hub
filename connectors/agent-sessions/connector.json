@@ -2,7 +2,7 @@
   "format": 1,
   "id": "agent-sessions",
   "name": "Agent sessions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "collector",
   "collection": [
     "triggered",
@@ -25,6 +25,7 @@
     "dsh",
     "hermes",
     "openclaw",
+    "opencode",
     "chatgpt"
   ]
 }
