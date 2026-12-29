@@ -11,7 +11,7 @@
 
 ## Choose a connector
 
-Open **Connectors** in PersonOS to review a source, or press <kbd>⌘</kbd> <kbd>I</kbd> on Mac for a one-time import.
+Open **Connectors → Plugin Market** in a market-enabled [Mac build](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is included. Add a trusted Git source, or drop a [local ZIP](docs/format.md#installable-packages) to review it. For a one-time import, press <kbd>⌘</kbd> <kbd>I</kbd>.
 
 <table>
   <tr>

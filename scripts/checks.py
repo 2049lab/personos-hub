@@ -51,6 +51,7 @@ def main() -> None:
                    cwd=ROOT, check=True, timeout=15)
     for folder, pattern in [
         ("tests", "test_catalog.py"),
+        ("connectors/task-feed", "test_google.py"),
         ("connectors/agent-access/tests", "test_connectors.py"),
         ("connectors/cloud-apps/tests", "test_providers.py"),
         ("connectors/weflow/tests", "test_wechat_*.py"),

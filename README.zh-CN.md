@@ -11,7 +11,7 @@
 
 ## 选择采集器
 
-在 PersonOS 的「连接器」里选择来源和保存范围。单次导入文件请在 Mac 上按 <kbd>⌘</kbd> <kbd>I</kbd>。
+在[支持市场的 Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → 插件市场」。公开源已内置，也可以自行添加 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情。单次导入请按 <kbd>⌘</kbd> <kbd>I</kbd>。
 
 <table>
   <tr>
