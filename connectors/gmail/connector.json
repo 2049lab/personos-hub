@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "gmail",
+  "name": "Gmail",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "gmail"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
+      "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9"
+    }
+  }
+}

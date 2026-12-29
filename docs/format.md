@@ -41,7 +41,7 @@ Hosts that predate the optional runtime field must keep their previous Hub pin. 
 | Runtime | Contract |
 | --- | --- |
 | [`file-profile-v1`](../connectors/mail-exports/connector.json) | Declare `extensions` from one family supported by the [validator](../scripts/catalog.py). Use `selected-files`, `scheduled` and `sync`. Only the user can select a folder. The parser runs in the host. |
-| [`python-worker-v1`](../connectors/weflow/connector.json) | Declare a `files` map of repository-relative paths and lowercase SHA-256 digests. The host accepts only known package IDs and exact file sets. A worker runs with the full permissions of the current user. |
+| [`python-worker-v1`](../connectors/weflow/connector.json) | Declare a `files` map of repository-relative paths and lowercase SHA-256 digests. The host checks the entry protocol and the complete file set. A worker runs with the full permissions of the current user. |
 
 The Mac reads the default index from the app while offline. Refreshing retrieves the public repository index and any user-added HTTPS Git repositories or local checkouts. Installation checks the SHA-256 of the sorted, compact UTF-8 manifest without the index-only path, then checks every declared worker file. A checksum identifies the reviewed bytes. It cannot establish publisher identity. Review the source before installing executable workers.
 
@@ -53,3 +53,12 @@ python3 -IB scripts/package.py --output .build/packages mail-exports weflow
 Each ZIP contains a root `connector.json` and only the listed payloads at their original paths. No extraction scripts are supported. The host also accepts a local manifest or its parent directory. Use a higher version for changed bytes. Updates require confirmation and a new connection. Removing a source keeps installed packages. Uninstalling stops the collector and preserves previously saved records.
 
 Do not put credentials, account details, local profiles, private service endpoints or raw exports in catalog fields or fixtures.
+
+
+### Scheduled snapshot workers
+
+A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]`, `capabilities` to `["sync"]` and `permissions` to `["local-client", "selected-files"]` or `["local-client", "network"]`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
+
+After installation the user must grant collection separately. The host launches Python 3.11 with `-IB` and sends one JSON object on stdin. Fields include `id` and an absolute `output` directory. A file worker receives `input` and an opaque `account` label. Network workers receive `token`, or service-specific credentials from the connection form. Never echo credentials. Write complete [task snapshots](../connectors/task-feed/README.md) into output as visible, regular `.posfeed` files. Exit zero for success, including an empty result, and nonzero to discard the run. Do not start background jobs. A run has 180 seconds. Reuse stable record IDs.
+
+Mac checks a selected export every minute and runs connected accounts every 15 minutes while the host is available. Updating or removing a plugin revokes its grant. A Python worker is **not sandboxed**. Review all files, permissions and provenance before trusting a worker. A checksum alone cannot authenticate the author.

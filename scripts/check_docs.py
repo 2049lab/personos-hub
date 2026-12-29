@@ -30,6 +30,7 @@ def check(root: Path) -> None:
     homes = {root / "README.md", *root.glob("README.zh-CN.md")}
     pages = homes | set(root.glob("CONTRIBUTING.md")) | set(root.glob("docs/*.md"))
     pages.update(root.glob("connectors/*/README.md"))
+    pages.update(root.glob("connectors/task-feed/*.md"))
     for item in index["connectors"]:
         package = root / "connectors" / item["id"]
         if not package.is_dir():

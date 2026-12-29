@@ -11,7 +11,7 @@
 
 ## 选择采集器
 
-在[支持市场的 Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → 插件市场」。公开源已内置，也可以自行添加 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情。单次导入请按 <kbd>⌘</kbd> <kbd>I</kbd>。
+在[支持市场的 Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → PersonOS Hub」。公开源已内置，也可以自行添加 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情。单次导入请按 <kbd>⌘</kbd> <kbd>I</kbd>。
 
 <table>
   <tr>
@@ -53,6 +53,17 @@
 </table>
 
 采集会话和向外部应用分享摘录需要分别授权。[了解 Agent 访问与审批](connectors/agent-access/README.md)
+
+## 从市场安装
+
+每个插件可独立安装。账号直连使用访问令牌或 Google Workspace CLI 授权。文件型采集器只跟踪选定的导出文件。Python 插件以你的用户权限运行，只安装可信来源。
+
+| 方式 | 采集器 |
+| --- | --- |
+| 账号直连 | [GitHub](connectors/github/) · [GitLab](connectors/gitlab/) · [Linear](connectors/linear/) · [Todoist](connectors/todoist/) · [Notion](connectors/notion/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
+| 聊天导出 | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
+| 活动与阅读 | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
 
 ## 持续采集导出文件
 

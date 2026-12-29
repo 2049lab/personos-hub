@@ -1,4 +1,4 @@
-[Scheduled task feed](README.md) · [Exporter](google.py) · [Offline tests](test_google.py) · [中文指南](#中文指南)
+[Scheduled task feed](README.md) · [Exporter](../../shared/snapshots/google.py) · [Offline tests](../../shared/snapshots/test_google.py) · [中文指南](#中文指南)
 
 # Google Workspace scheduled export
 
@@ -40,9 +40,11 @@ python3 -IB google.py revoke gmail "$folder"
 python3 -IB google.py revoke calendar "$folder"
 ```
 
-The [tests](test_google.py) use simulated CLI responses. Run `python3 -IB test_google.py` without a Google account.
+The [tests](../../shared/snapshots/test_google.py) use simulated CLI responses. Run `python3 -IB test_google.py` without a Google account.
 
 ## 中文指南
+
+独立脚本请在 `shared/snapshots/` 目录运行。
 
 先自行登录 [Google Workspace CLI](https://github.com/googleworkspace/cli)。按上方命令把示例邮箱换成主账号地址。只授权需要的服务，Gmail 和主日历分别执行一次 `grant`，然后用 `run` 检查输出。每个账号使用独立的私人目录。首次授权会核验当前账号。只把 `run` 交给现有定时器或 Agent 的命令任务，使用绝对路径并关闭模型处理。在 PersonOS「定时任务」里选择输出目录。
 

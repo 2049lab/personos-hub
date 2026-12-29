@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "chatgpt"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
+      "shared/snapshots/local.py": "91ed9bfb99e308c8d8f31d76d2c17aac456a0d60433cea2f2c4183db3950a33a",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

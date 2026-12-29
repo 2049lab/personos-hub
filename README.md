@@ -11,7 +11,7 @@
 
 ## Choose a connector
 
-Open **Connectors → Plugin Market** in a market-enabled [Mac build](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is included. Add a trusted Git source, or drop a [local ZIP](docs/format.md#installable-packages) to review it. For a one-time import, press <kbd>⌘</kbd> <kbd>I</kbd>.
+Open **Connectors → PersonOS Hub** in a market-enabled [Mac build](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is included. Add a trusted Git source, or drop a [local ZIP](docs/format.md#installable-packages) to review it. For a one-time import, press <kbd>⌘</kbd> <kbd>I</kbd>.
 
 <table>
   <tr>
@@ -53,6 +53,17 @@ Open **Connectors → Plugin Market** in a market-enabled [Mac build](https://gi
 </table>
 
 Sharing excerpts with an agent requires [separate approval](connectors/agent-access/README.md).
+
+## Install from PersonOS Hub
+
+Install each connector separately. A token or Google Workspace CLI authorizes a connected account. File collectors watch the export you choose. Install only trusted workers, which run with your user permissions.
+
+| Input | Collectors |
+| --- | --- |
+| Connected accounts | [GitHub](connectors/github/) · [GitLab](connectors/gitlab/) · [Linear](connectors/linear/) · [Todoist](connectors/todoist/) · [Notion](connectors/notion/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) |
+| Chat exports | [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/) |
+| Personal exports | [Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/) |
 
 ## Collect exported files
 
