@@ -1,8 +1,30 @@
-[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南)
+[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [Publisher](publish.py) · [Offline tests](test_publish.py) · [简体中文](#中文指南)
 
 # Scheduled task feed
 
-Use an authorized CLI, cron job or Agent schedule to write records to a dedicated local directory. A deterministic job can run without a model. The Mac checks the directory once a minute while PersonOS is running. Only files ending in `.posfeed` directly inside it are read.
+Any program that can write a JSON file can publish records. No SDK, agent, model or API key is required by PersonOS. The Mac checks the selected folder once a minute while PersonOS is running. Only `.posfeed` files directly inside it are read.
+
+## Try one record
+
+Run this from `connectors/task-feed/` on macOS with Python 3.11 or newer. The optional [publisher](publish.py) uses only the standard library.
+
+```sh
+mkdir -p -m 700 "$HOME/PersonOS-Feeds"
+echo '{"source":"garden","account":"garden-1","id":"entry-1","title":"Herbs","text":"Plant mint.","timestamp":"2026-04-02T09:00:00Z"}' |
+  python3.11 -IB publish.py "$HOME/PersonOS-Feeds/garden.posfeed"
+```
+
+Install **Scheduled task feed** in **Connectors → Plugin Market** and select `~/PersonOS-Feeds`. The command writes one local file. PersonOS imports it on the next scan. Run it again with different text and the same ID to update the record.
+
+The publisher accepts a single object or a nonempty array on standard input. Each call replaces the **entire file**. For multiple events, send a complete window in one array so a later write cannot hide earlier events between scans. Give each source and account its own filename. A mismatched account, duplicate ID, invalid row, extra field such as `api_key`, or linked destination stops publication. The last good snapshot stays in place. Review text fields for secrets yourself.
+
+For cron, use absolute paths and run the publisher only after your producer finishes successfully. A failed producer could still emit valid but incomplete JSON. This example publishes an already finished batch.
+
+```sh
+python3.11 -IB publish.py "$HOME/PersonOS-Feeds/garden.posfeed" < snapshot.json
+```
+
+## Write a file from another application
 
 1. Install **Scheduled task feed** in **Connectors → Plugin Market**. Choose a dedicated folder for your producer.
 2. Write a UTF-8 JSON array to a temporary file, then rename it to a stable name such as `calendar.posfeed`. Publish each record in only one current file. Keep your credentials, command and schedule outside the folder.
@@ -25,13 +47,25 @@ The optional [Google Workspace example](google.md) writes a bounded snapshot of 
 
 ## Batch rules
 
-All six fields are required strings. Use a short ASCII source slug and an opaque account reference. Keep `account`, `id` and `title` under 512 UTF-8 bytes each. Use ISO 8601 timestamps with whole seconds and a time zone. Keep each record below 512 KiB and the file within 8 MiB and 2,000 records. Use the same source, account and upstream ID when an entry changes. A malformed row or duplicate identity rejects that file before import. A producer should publish only completed pages and keep its last good snapshot on failure.
+All six fields are required strings. Use a short ASCII source slug and an opaque account reference. Limit `account`, `id` and `title` to 512 UTF-8 bytes each. Use ISO 8601 timestamps with whole seconds and a time zone. Allow at most 512 KiB of text including the `[source]` prefix and newline, with up to 8 MiB and 2,000 records per file. Use the same source, account and upstream ID when an entry changes. A malformed row or duplicate identity rejects that file before import. A producer should publish only completed pages and keep its last good snapshot on failure.
 
 Only select a folder whose writers you trust. Anyone with write access can supply or revise records there. No command, attachment, URL or tool request is executed by this format.
 
 ## 中文指南
 
-在 Mac 的「连接器 → 插件市场」安装「定时任务」并选择一个专用文件夹。让已有授权的工具或 Agent 定时任务把记录按上方格式写到临时文件，完成后原子替换为固定文件名，例如 `calendar.posfeed`。任务可以直接执行只读脚本，不需要模型回答，也无需把账号密码交给 PersonOS。
+普通脚本、cron 和第三方应用都能写入，不需要 SDK、Agent 或模型。Mac 上进入 `connectors/task-feed/`，用 Python 3.11 或更高版本试写一条记录。
+
+```sh
+mkdir -p -m 700 "$HOME/PersonOS-Feeds"
+echo '{"source":"garden","account":"garden-1","id":"entry-1","title":"香草","text":"种一盆薄荷","timestamp":"2026-04-02T09:00:00Z"}' |
+  python3.11 -IB publish.py "$HOME/PersonOS-Feeds/garden.posfeed"
+```
+
+在「连接器 → 插件市场」安装「定时任务」，选择 `~/PersonOS-Feeds`。下一次扫描后即可看到这条记录。保持来源、账号和 ID 不变，修改正文再运行，原记录会更新。
+
+[publish.py](publish.py) 从标准输入读取单条 JSON 或非空数组。**每次写入都会替换同名文件的全部内容**。一分钟内产生多条记录时，请合并为一个完整数组，避免未采集的记录被下一次写入覆盖。每个来源和账号使用独立文件名。账号不符、重复 ID、无效记录、多余的密钥字段或链接路径会阻止写入，保留上一份文件。正文中的敏感信息需要自行移除。
+
+定时任务应使用绝对路径，并在上游任务成功后才发布结果，避免发布格式合法却缺少部分记录的数据。其他语言可直接生成上方的 JSON 数组，先写临时文件，全部写完再原子替换为固定的 `.posfeed` 文件。
 
 PersonOS 运行期间，每分钟检查所选目录第一层。每份文件最多 2,000 条、8 MiB。来源、账号代号和记录 ID 共同决定身份，重放会去重，修改正文会更新。无效记录或批内重复会阻止该文件导入。请勿把凭据或隐私日志放入该目录。
 
