@@ -47,16 +47,17 @@ struct OpenCodeSessions {
         roots = branches.joined(separator: " UNION ALL ")
     }
 
-    private func rows(_ query: String, selecting id: String? = nil) throws -> [DBRow] {
+    private func rows(_ query: String, selecting ids: [String]? = nil) throws -> [DBRow] {
         try Task.checkCancellation()
-        let filter = id == nil ? "" : " WHERE id=?2"
+        if ids?.isEmpty == true { return [] }
+        let filter = ids.map { " WHERE id IN (" + Array(repeating: "?", count: $0.count).joined(separator: ",") + ")" } ?? ""
         let sql = "WITH roots AS (SELECT * FROM (\(roots))\(filter)) " + query
-        let args = [Library.support.appendingPathComponent("Pico").path] + (id.map { [$0] } ?? [])
+        let args = [Library.support.appendingPathComponent("Pico").path] + (ids ?? [])
         return try db.run(sql, args)
     }
 
     func ids() throws -> [String] {
-        try rows("SELECT id AS session_id FROM roots").map { $0["session_id"] }
+        try rows("SELECT id AS session_id FROM roots ORDER BY time_created DESC,id").map { $0["session_id"] }
     }
 
     // Never return message text to discovery or title-only browsing.
@@ -71,22 +72,42 @@ struct OpenCodeSessions {
     }
 
     func captures(selecting id: String?) throws -> [Capture] {
-        let sessions = try rows("SELECT id AS session_id,title,time_created FROM roots", selecting: id)
+        try page(selecting: id.map { [$0] }, previous: nil).compactMap(\.capture)
+    }
+
+    struct Entry: Sendable {
+        let key: String
+        let digest: String
+        let capture: Capture?
+    }
+
+    /// Limit both the root lookup and JSON expansion to this page. Never hash tool or reasoning fields.
+    func page(selecting ids: [String]?, previous: [String: String]?) throws -> [Entry] {
+        let sessions = try rows("SELECT id AS session_id,title,time_created FROM roots", selecting: ids)
         guard !sessions.isEmpty else { return [] }
-        let messages = try dialogue(metadataOnly: false, selecting: id)
-        return try sessions.compactMap { row in
+        let messages = try dialogue(metadataOnly: false, selecting: ids)
+        return try sessions.map { row in
             try Task.checkCancellation()
             let id = row["session_id"]
-            let turns = (messages[id] ?? []).map {
+            let key = Library.hash(id)
+            let parts = messages[id] ?? []
+            var digest = ""
+            if let previous {
+                let signatures = parts.map { [$0["role"], $0["created"], Library.hash($0["body"])] }
+                digest = Library.hash(([row["time_created"], Library.hash(row["title"])] + signatures.flatMap { $0 })
+                    .joined(separator: "/"))
+                if previous[key] == digest { return Entry(key: key, digest: digest, capture: nil) }
+            }
+            let turns = parts.map {
                 SessionTurn(role: $0["role"], text: $0["body"], at: SourceTime.parse($0["created"])?.timeIntervalSince1970)
             }
             let conversation = AgentsView.Conversation(id: id, title: row["title"],
                 started: SourceTime.parse(row["time_created"])?.timeIntervalSince1970, turns: turns)
-            return SessionText.normalized(conversation, from: .opencode)
+            return Entry(key: key, digest: digest, capture: SessionText.normalized(conversation, from: .opencode))
         }
     }
 
-    private func dialogue(metadataOnly: Bool, selecting id: String?) throws -> [String: [DBRow]] {
+    private func dialogue(metadataOnly: Bool, selecting ids: [String]?) throws -> [String: [DBRow]] {
         var queries: [String] = []
         if legacy {
             let body = metadataOnly ? "''" : "json_extract(p.data,'$.text')"
@@ -141,6 +162,6 @@ struct OpenCodeSessions {
                   CASE WHEN count(seq) OVER (PARTITION BY session_id) = count(*) OVER (PARTITION BY session_id)
                        THEN seq ELSE created END, created,id
                 """
-        return Dictionary(grouping: try rows(sql, selecting: id)) { $0["session_id"] }
+        return Dictionary(grouping: try rows(sql, selecting: ids)) { $0["session_id"] }
     }
 }

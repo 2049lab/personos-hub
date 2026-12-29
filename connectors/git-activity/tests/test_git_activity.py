@@ -1,12 +1,15 @@
 """Exercise the actual installation archive with disposable offline repositories."""
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -14,6 +17,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from package import build
 
 EMAIL = "writer+work@example.invalid"
+PERSONAL = "writer.home@example.invalid"
+
+
+def account(email):
+    return sha256(b"git-activity/" + email.lower().encode("ascii")).hexdigest()
 
 
 class GitActivityTests(unittest.TestCase):
@@ -107,6 +115,60 @@ class GitActivityTests(unittest.TestCase):
         self.run_job(self.repo, fail=True)
         self.assertFalse(self.feed.exists())
 
+    def test_explicit_authors_reuse_individual_account_identity(self):
+        work = self.commit("Work")
+        home = self.commit("Home", email=PERSONAL.upper())
+        self.commit("Someone else", email="other-" + PERSONAL)
+        self.run_job(self.repo, account=EMAIL)
+        original, = json.loads(self.feed.read_bytes())
+        self.assertEqual(original["account"], account(EMAIL))
+        self.feed.unlink()
+
+        aliases = ["writer@localhost", "notes+project@tools.example.invalid", "o'neil@example.invalid"]
+        granted = [EMAIL.upper(), *aliases, PERSONAL]
+        self.run_job(self.repo, account=" , ".join(granted))
+        feeds = {p.name: p.read_bytes() for p in self.out.glob("*.posfeed")}
+        self.assertEqual(len(feeds), 2)
+        rows = {}
+        for name, data in feeds.items():
+            for forbidden in [EMAIL, PERSONAL, "Someone else"]:
+                self.assertNotIn(forbidden.lower(), name + data.decode().lower())
+            row, = json.loads(data)
+            rows[row["id"]] = row
+        self.assertEqual(rows[work], original)
+        self.assertEqual(rows[home]["account"], account(PERSONAL))
+        self.run_job(self.repo, account=PERSONAL.upper() + "," + EMAIL)
+        self.assertEqual({p.name: p.read_bytes() for p in self.out.glob("*.posfeed")}, feeds)
+
+    def test_all_authors_share_one_history_walk_and_one_scoped_detail_lookup(self):
+        work = self.commit("Work")
+        home = self.commit("Home", email=PERSONAL)
+        skipped = self.commit("Other", email="other@example.invalid")
+        with patch.object(sys, "path", sys.path.copy()), patch.dict(sys.modules):
+            collect = runpy.run_path(str(self.base / "collect.py"))["collect"]
+        git_log = Mock(wraps=collect.__globals__["git_log"])
+        with patch.dict(collect.__globals__, git_log=git_log):
+            collect(dict(id="git-activity", output=str(self.out), account=EMAIL + "," + PERSONAL,
+                         repositories=json.dumps([str(self.repo)])))
+        metadata, details = git_log.call_args_list
+        self.assertIn("--max-count=5000", metadata.args)
+        self.assertNotIn("--shortstat", metadata.args)
+        self.assertIn("--no-walk=unsorted", details.args)
+        self.assertCountEqual(details.args[-2:], [work, home])
+        self.assertNotIn(skipped, details.args)
+
+    def test_invalid_or_duplicate_author_rejects_entire_grant(self):
+        self.commit("Must not publish")
+        for value in ("", " ", "writer", "writer@", "a@b@c", "a b@c", "a@b;c", "a<@b", "a@中文",
+                      "a@b\nother@c", "a@b\0", "a" * 253 + "@b", EMAIL.upper(), " " + EMAIL + " "):
+            with self.subTest(value=value):
+                self.run_job(self.repo, fail=True, account=EMAIL + "," + value)
+                self.assertEqual(list(self.out.iterdir()), [])
+        for grant in ("," + EMAIL, EMAIL + ",," + PERSONAL,
+                      ",".join([EMAIL, *(f"alias{i}@local" for i in range(5))])):
+            self.run_job(self.repo, fail=True, account=grant)
+            self.assertEqual(list(self.out.iterdir()), [])
+
     def test_repository_commands_never_run(self):
         marker = self.base / "called"
         tool = self.base / "tool"
@@ -152,3 +214,8 @@ class GitActivityTests(unittest.TestCase):
             self.commit(f"Review {index}")
         self.run_job(self.repo)
         self.assertEqual(len(json.loads(self.feed.read_text())), 100)
+        self.feed.unlink()
+        self.commit("Other author", email=PERSONAL)
+        self.run_job(self.repo, account=EMAIL + "," + PERSONAL)
+        rows = [row for path in self.out.glob("*.posfeed") for row in json.loads(path.read_bytes())]
+        self.assertEqual(len(rows), 100)

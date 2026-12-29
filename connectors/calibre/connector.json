@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "calibre",
+  "name": "calibre",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "calibre"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/calibre/collect.py": "d0497ec588b952cf8252fbaa0e3de008ac11529b1a8c698b97e3541f55d00086",
+      "connectors/calibre/directory_scope.py": "97605dc5586188bef8f75b3b121f2939398d629d066de5220a5e193204e31c70",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

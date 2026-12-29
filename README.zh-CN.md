@@ -74,25 +74,29 @@
 
 ### 本机应用与目录
 
-选定范围后，以下 7 个插件直接读取本机数据，无需云端令牌或重复导出。
+选定范围后，以下 11 个插件直接读取本机数据，无需云端令牌或重复导出。
 
 | 来源 | 选择范围 |
 | --- | --- |
 | [Apple 备忘录](connectors/apple-notes/) · [Bear](connectors/bear/) | 一个未共享的备忘录文件夹，或一个精确匹配的 Bear 标签 |
 | [Things](connectors/things/) | 一个 Things 3 项目的待办和完成记录 |
+| [Zotero Local](connectors/zotero-local/) | 本机个人书目、作者、批注计数和已有的最近阅读时间 |
+| [calibre](connectors/calibre/) | 私人书库、桌面阅读位置和批注计数 |
+| [KOReader](connectors/koreader/) | 阅读统计所在目录或同步副本，按天和书统计 |
+| [Logseq](connectors/logseq/) | 文件图谱中的 Markdown 或 Org 日记、页面和任务状态 |
 | [Obsidian](connectors/obsidian/) | 一个仓库里近期编辑的 Markdown 笔记 |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | 授权后自动配置本机钩子，接收各工作区的新对话 |
 | [GitHub Copilot](connectors/copilot/) | Copilot CLI 或 VS Code 的本机会话目录 |
 
 ### Git 项目
 
-[Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选仓库，最多 12 个。按作者邮箱筛选近期提交，包含尚未推送的工作。要同时查看云端协作记录，可在 **GitHub**、**GitLab** 或 **Bitbucket** 中单独授权。
+[Git Activity](connectors/git-activity/README.md#中文指南) 每 15 分钟检查所选仓库，最多 12 个。Mac 构建版本 23 与 Git Activity 0.2 起，可同时匹配最多 5 个本人邮箱，筛选近期提交，包含尚未推送的工作。要同时查看云端协作记录，可在 **GitHub**、**GitLab** 或 **Bitbucket** 中单独授权。
 
 默认连接 GitLab.com。使用 **自建 GitLab** 时，选择「自建 GitLab」，先填实例的 HTTPS 根地址，再填对应令牌。没有服务器选项时，请先升级 Mac 客户端。
 
 ### 账号直连
 
-以下 86 个安装包在 PersonOS 运行时定时检查。多数每 15 分钟一次，知乎需确认计费提示，每 24 小时最多请求一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
+以下 91 个安装包在 PersonOS 运行时定时检查。多数每 15 分钟一次，知乎需确认计费提示，每 24 小时最多请求一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、简悦、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
 
 连接前请查看各插件的权限、采集上限和可能产生的 API 费用。测试使用模拟记录，真实账号的读取范围取决于套餐和组织权限。
 
@@ -100,6 +104,8 @@
 
 | 用途 | 采集器 |
 | --- | --- |
+| 自建服务 | [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
+| 稍后读与社区 | [简悦](connectors/simpread/) · [V2EX](connectors/v2ex/) |
 | 办公与会议 · 本机 CLI | [飞书](connectors/feishu/) · [钉钉](connectors/dingtalk/) · [企业微信](connectors/wecom/) · [腾讯会议](connectors/tencent-meeting/) |
 | 笔记与学习 · 本机 API | [思源笔记](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | 清单与完成记录 | [滴答清单](connectors/dida/) · [TickTick](connectors/ticktick/) |

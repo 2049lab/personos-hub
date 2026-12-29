@@ -1,4 +1,4 @@
-"""Read local Git commit metadata and publish one complete PersonOS snapshot."""
+"""Read local Git commit metadata and publish one snapshot per matching author."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -23,6 +23,22 @@ SOURCE = "git-activity"
 MAX_OUTPUT = 4 * 1024 * 1024
 MAX_JOB = 12288
 LIMIT = 100
+MAX_AUTHORS = 5
+
+
+def author_accounts(value: str) -> dict[bytes, str]:
+    """Only use explicitly selected addresses, preserving the single-email account key."""
+    emails = value.encode("ascii").lower().split(b",")
+    if not 1 <= len(emails) <= MAX_AUTHORS:
+        raise ValueError("Choose 1–5 author emails.")
+    accounts = {}
+    for address in emails:
+        email = address.strip(b" ")
+        if (len(email) > 254 or email in accounts
+                or not re.fullmatch(rb"[^@<>,;\x00-\x20\x7f]+@[^@<>,;\x00-\x20\x7f]+", email)):
+            raise ValueError("Invalid or duplicate author email.")
+        accounts[email] = hashlib.sha256(b"git-activity/" + email).hexdigest()
+    return accounts
 
 
 def git_log(directory: Path, objects: Path, deadline: float, *args: str) -> bytes:
@@ -75,7 +91,7 @@ def changes(raw: bytes) -> str:
     return f"\nFiles {files}  +{added} −{deleted}"
 
 
-def snapshot(directory, objects, tips, repo, email, now, deadline):
+def snapshot(directory, objects, tips, repo, accounts, now, deadline):
     if not tips:
         return []
     cutoff = now - 30 * 86400
@@ -90,9 +106,10 @@ def snapshot(directory, objects, tips, repo, email, now, deadline):
         oid, author, timestamp = fields[index:index + 3]
         if not OID.fullmatch(oid) or not timestamp.isdigit():
             raise ValueError("Malformed commit.")
-        if author.lower() == email and cutoff <= int(timestamp) <= now:
-            matches[oid.decode()] = int(timestamp)
-    chosen = sorted(matches, key=lambda k: (-matches[k], k))[:LIMIT]
+        account = accounts.get(author.lower())
+        if account and cutoff <= int(timestamp) <= now:
+            matches[oid.decode()] = (int(timestamp), account)
+    chosen = sorted(matches, key=lambda k: (-matches[k][0], k))[:LIMIT]
     if not chosen:
         return []
     details = git_log(directory, objects, deadline, "--no-walk=unsorted", "--shortstat",
@@ -105,8 +122,10 @@ def snapshot(directory, objects, tips, repo, email, now, deadline):
         if identity.decode() != oid:
             raise ValueError("Unexpected commit.")
         title = label(repo, "Repository", 96) + " · " + label(subject.decode(errors="replace"), "Commit", 360)
-        date = datetime.fromtimestamp(matches[oid], timezone.utc).isoformat()
-        rows.append(dict(id=oid, title=title, timestamp=date, text=f"{title}\n{oid}{changes(stat)}"))
+        timestamp, account = matches[oid]
+        date = datetime.fromtimestamp(timestamp, timezone.utc).isoformat()
+        rows.append(dict(id=oid, title=title, timestamp=date, text=f"{title}\n{oid}{changes(stat)}",
+                         source=SOURCE, account=account))
     return rows
 
 
@@ -116,25 +135,24 @@ def collect(job):
     folder = Path(job["output"])
     if not folder.is_absolute() or folder.is_symlink() or not folder.is_dir():
         raise ValueError("Invalid output.")
-    email = job["account"].strip().lower().encode("ascii")
-    if len(email) > 254 or not re.fullmatch(rb"[^@<>\s]+@[^@<>\s]+", email):
-        raise ValueError("Invalid author email.")
-    account = hashlib.sha256(b"git-activity/" + email).hexdigest()
+    accounts = author_accounts(job["account"])
     now = int(time.time())
     deadline = time.monotonic() + 120
-    rows = {}
+    groups = {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "HEAD").write_text("ref: refs/heads/main\n")
         (root / "refs").mkdir()
         (root / "objects").mkdir()
         for repo, objects, tips in selection(job["repositories"], folder.resolve(strict=True)):
-            for record in snapshot(root, objects, tips, repo, email, now, deadline):
-                record.update(source=SOURCE, account=account)
+            for record in snapshot(root, objects, tips, repo, accounts, now, deadline):
+                rows = groups.setdefault(record["account"], {})
                 rows.setdefault(record["id"], record)
-    if rows:
+    for account, rows in groups.items():
+        # Feed validation requires a single account per file. Keep the legacy single-address filename.
+        name = "git-activity" if len(accounts) == 1 else "git-activity-" + account
         data = json.dumps(list(rows.values()), ensure_ascii=False).encode()
-        publish.publish(folder / "git-activity.posfeed", data)
+        publish.publish(folder / (name + ".posfeed"), data)
 
 
 if __name__ == "__main__":
@@ -145,4 +163,4 @@ if __name__ == "__main__":
             raise ValueError("Job exceeds limit.")
         collect(json.loads(payload, object_pairs_hook=publish.unique_fields))
     except Exception:
-        sys.exit("Git activity was not collected. Check the selected repositories and author email.")
+        sys.exit("Git activity was not collected. Check the selected repositories and author emails.")

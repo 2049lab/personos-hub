@@ -112,15 +112,27 @@ A scheduled `python-worker-v1` snapshot selects one of the following forms by in
 
 The four helpers are mutually exclusive. A worker using one of them cannot also declare `cli_account.py`, `repository_scope.py` or `gitlab_instance.py`. Declare only the permissions in the table. If a session expires, the identity changes or a selected directory is unavailable, fail the run before publishing. Never fall back to a different account, folder or service. Test directory readers against a disposable directory. The single-file fixture runner cannot grant a directory.
 
+### Instance connections
+
+[Memos](../connectors/memos/), [linkding](../connectors/linkding/) and [Home Assistant](../connectors/home-assistant/) are account workers. In build 23 the user enters a base HTTPS address and, where required, a separate scope. Changing the address clears the token. For build 22, supply the combined value in the account field.
+
+| Package | Example of the `account` field sent to the worker |
+| --- | --- |
+| Memos | `https://notes.example.org` |
+| linkding | `https://books.example.org/prefix#reader` |
+| Home Assistant | `https://house.example.org:8123#light.study,sensor.study_temperature` |
+
+The scope after `#` is parsed locally. Only fixed API paths on this server receive a credential. No redirect is followed. The authority, path prefix and service are part of every account identity. Memos checks the authenticated author. linkding uses a user-supplied account label. Home Assistant identifies the selected home and its devices, which may be shared.
+
 ### Selected Git repositories
 
-[Git Activity](../connectors/git-activity/README.md) uses the scheduled `python-worker-v1` contract with `local-client` and `selected-files`. Its `runtime.files` includes both `connectors/<id>/collect.py` and `connectors/<id>/repository_scope.py`. Compatible Mac builds show a repository picker. A grant covers 1–12 selected working copies and one author email. The collector reads local Git objects directly, including commits that have not been pushed.
+[Git Activity](../connectors/git-activity/README.md) uses the scheduled `python-worker-v1` contract with `local-client` and `selected-files`. Its `runtime.files` includes both `connectors/<id>/collect.py` and `connectors/<id>/repository_scope.py`. Compatible Mac builds show a repository picker. A grant covers 1–12 selected working copies and one author email by default. With build 23 and Git Activity 0.2 or newer a user can enter up to five emails. Each matched commit retains the account identity derived from its actual author email. The collector reads local Git objects directly, including commits that have not been pushed.
 
 | Input | Value |
 | --- | --- |
 | `id` | `git-activity` |
 | `output` | Absolute path to a private directory for the current run |
-| `account` | The author email used to filter commits |
+| `account` | One author email or a comma-separated list of explicitly chosen addresses |
 | `repositories` | A string containing a JSON array of absolute repository root paths |
 
 Only `collect.py` runs as the entry point. It checks every selected root before publishing a batch. If any selection becomes unavailable, the run fails without publishing a partial result. A run with no matches succeeds without a feed. Each match uses the commit SHA as its record ID, so a repeated scan or a commit shared across branches keeps the same identity.

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "koreader",
+  "name": "KOReader",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "selected-files"
+  ],
+  "sources": [
+    "koreader"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/koreader/collect.py": "83fc2778901e412024f7f1900d18bd1a47806cd7ed969fc9f321b382ad8ef6fe",
+      "connectors/koreader/directory_scope.py": "2860ad0df97b46c1080c77b165548430a618ce7b6d035918a0c9a6873240752b",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}

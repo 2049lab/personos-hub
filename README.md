@@ -74,25 +74,29 @@ Use **Mac build 22 or later** for the new [connection forms](docs/format.md#conn
 
 ### Local apps and folders
 
-Choose what to follow on this Mac. These seven connectors read local data without a cloud token or recurring exports.
+Choose what to follow on this Mac. These eleven connectors read local data without a cloud token or recurring exports.
 
 | Source | What to select |
 | --- | --- |
 | [Apple Notes](connectors/apple-notes/) · [Bear](connectors/bear/) | One private Notes folder or one exact Bear tag |
 | [Things](connectors/things/) | One Things 3 project for planned and completed tasks |
+| [Zotero Local](connectors/zotero-local/) | Local library, authors, annotation counts and available last-read times |
+| [calibre](connectors/calibre/) | Private library, desktop reading positions and annotation counts |
+| [KOReader](connectors/koreader/) | The statistics directory or a synced copy for daily reading by book |
+| [Logseq](connectors/logseq/) | A file graph for Markdown or Org journals, pages and tasks |
 | [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Allow PersonOS to register a local hook for new conversations across workspaces |
 | [GitHub Copilot](connectors/copilot/) | A local Copilot CLI or VS Code chat directory |
 
 ### Git projects
 
-[Git Activity](connectors/git-activity/README.md) scans up to 12 selected repositories every 15 minutes. It matches your author email and includes commits you have yet to push. Open **GitHub**, **GitLab** or **Bitbucket** to connect a hosting account independently.
+[Git Activity](connectors/git-activity/README.md) scans up to 12 selected repositories every 15 minutes. With build 23 and Git Activity 0.2, select up to five author addresses. It matches the author email and includes commits you have yet to push. Open **GitHub**, **GitLab** or **Bitbucket** to connect a hosting account independently.
 
 GitLab.com is selected by default. For **GitLab Self-Managed**, choose the self-managed option, then enter the instance’s HTTPS root before adding its token. If the server picker is missing, update the Mac app first.
 
 ### Scheduled account connections
 
-These 86 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
+These 91 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
 
 Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
 
@@ -100,6 +104,8 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 
 | Purpose | Connectors |
 | --- | --- |
+| Self-hosted services | [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
+| Reading and community | [SimpRead](connectors/simpread/) · [V2EX](connectors/v2ex/) |
 | Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
 | Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "simpread",
+  "name": "SimpRead",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client",
+    "network"
+  ],
+  "sources": [
+    "simpread"
+  ],
+  "runtime": {
+    "type": "python-worker-v1",
+    "files": {
+      "connectors/simpread/collect.py": "642affbabf619d91ad076d65c3e497580fcd3009be52e5a8adf86e570dd7be28",
+      "connectors/simpread/account_scope.py": "0a00622acc0b73d4cca3d3ddfa8b70f0dd123f8ceeaf151bf57d465deed7ea00",
+      "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
+    }
+  }
+}
