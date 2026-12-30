@@ -97,7 +97,7 @@ Expect one record, identical replay and a rejected read with no output. Adapt th
 ## Share
 
 - **One ZIP** — distribute the file printed by `pack`. Test installation, replay and disconnection on a compatible Mac. Include the setup guide with the download.
-- **Your own Hub** — commit `index.json`, manifests, previews, declared files, synthetic fixtures, licensing and setup instructions. Add the HTTPS Git URL or the local Hub directory in the market. Choose your repository visibility and keep credentials and real exports out of the repository.
+- **Your own Hub** — commit `index.json`, manifests, previews, declared files, synthetic fixtures, licensing and setup instructions. Publish the contents of `my-hub` at the root of your default branch. In **连接器 → PersonOS Hub → 管理市场**, paste the HTTPS repository URL, select **添加市场**, then click **＋** beside the collector and confirm installation. The `.git` suffix is optional. You can also select a local Hub directory. Choose your repository visibility and keep credentials and real exports out of the repository.
 - **The default market** — [publish from your own GitHub repository](publishing.md). You maintain the upstream code and control releases. The Hub distributes versions approved for listing.
 
 ### Prepare a community release
@@ -159,6 +159,7 @@ python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 
 在 Mac 的「连接器」里选择一种方式试装。
 
+- **从仓库安装**　把 `my-hub` 中的索引、清单、预览和程序文件提交到仓库默认分支，确保打开仓库就能看到 `index.json`。在「连接器 → PersonOS Hub → 管理市场」粘贴仓库首页的 HTTPS 地址（末尾可带 `.git`），点「添加市场」，再点 Garden Log 旁的「＋」并确认安装。一个仓库可以放多个采集器，无需申请官方收录。
 - **开发调试**　打开市场菜单 →「管理市场」→「选择本地目录」，添加 `my-hub` 根目录。安装 Garden Log，选择 `fixtures/garden-log/input.json` 并允许采集。PersonOS 运行期间每分钟检查该文件，成功后可找到标题为 **Window garden** 的记录。
 - **分享单个包**　将生成的 ZIP 拖入市场并确认安装。ZIP 只含清单与声明的程序文件。要查看自己编写的连接预览，请添加整个市场，预览随 `index.json` 分发。
 
