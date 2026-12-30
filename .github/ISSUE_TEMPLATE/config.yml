@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Publishing guide / 社区发布指南
+  - name: Publish a community collector
     url: https://github.com/2049lab/personos-hub/blob/main/docs/publishing.md
-    about: Release from your repository and request a listing. 自己发版，申请收录。修改社区包请到发布者仓库。
-  - name: Contribute to official packages / 改进官方采集器
+    about: Request a listing for your release. Send fixes for community collectors to the publisher’s repository.
+  - name: Contribute to PersonOS Hub
     url: https://github.com/2049lab/personos-hub/blob/main/CONTRIBUTING.md
-    about: Open a Hub PR for official code, tests or documentation. 官方包、测试和文档可以直接提 PR。
-  - name: Report a security issue / 私下报告安全问题
+    about: Open a pull request for an official collector, test or guide.
+  - name: Report a security issue privately
     url: https://github.com/2049lab/personos-hub/security/policy
-    about: Report unexpected access or disclosure privately. 涉及真实资料或越权读取时请走私下渠道。
+    about: Report unexpected access, leaked credentials or exposed data.

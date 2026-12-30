@@ -1,42 +1,41 @@
-name: Request a collector / 申请采集器
-description: Describe a personal record and a repeatable way to collect it.
+name: Request a collector
+description: Tell us which records you want to save and where to find them.
 title: "[Collector] "
 body:
   - type: markdown
     attributes:
       value: |
-        Already have a working collector? [Submit your release](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml).
-        有现成实现可以[申请收录](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)。请只使用虚构示例。
+        Use fictional examples. If you already have a working collector, [submit your release](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml).
   - type: input
     id: source
     attributes:
-      label: Application and platform / 应用和平台
-      placeholder: "Calendar on macOS"
+      label: App and platform
+      placeholder: Calendar on macOS
     validations:
       required: true
   - type: textarea
     id: unit
     attributes:
-      label: Record to keep / 希望保存的记录
-      description: Which fields and timestamps matter? How should the collector identify an edit?
+      label: Record to save
+      description: Which fields and dates matter? How can the collector tell when a record changes?
     validations:
       required: true
   - type: dropdown
     id: mode
     attributes:
-      label: How the record becomes available / 记录从哪里来
+      label: How should collection start?
       options:
-        - Scheduled / 定时
-        - Triggered / 事件触发
-        - Continuous / 持续
-        - User-provided export / 用户提供导出文件
-        - Help identify an interface / 希望协助确认接口
+        - On a schedule
+        - When an event occurs
+        - Continuously
+        - When I import an export
+        - I need help choosing a method
     validations:
       required: true
   - type: textarea
     id: route
     attributes:
-      label: Access and scope / 接入方式与授权范围
-      description: Link public API or export documentation. Which accounts, folders or channels should be included?
+      label: Access
+      description: Which accounts, folders or channels should the collector read? Link to public API or export instructions if available.
     validations:
       required: true

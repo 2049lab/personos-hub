@@ -1,31 +1,34 @@
 <!--
-Independent release? Apply at https://github.com/2049lab/personos-hub/issues/new?template=publish.yml
-社区包的代码修复请提交到发布者仓库。申请收录使用上面的表单。
+Send community collector fixes to the publisher’s repository.
+Submit an independent release at https://github.com/2049lab/personos-hub/issues/new?template=publish.yml
+Leave out credentials, private endpoints and personal records. Delete sections that don’t apply.
 -->
 
-## Maintenance / 维护方式
+## What changed?
 
-<!-- Keep the relevant line. 只保留适用的一行。 -->
-- Official Hub change / 官方包、工具或文档
-- Request for shared official maintenance / 申请官方共同维护（请说明维护分工）
-- Community listing / 社区登记（请附申请链接、发布者、上游仓库和固定提交）
+<!-- Describe the result and how to try it. Link the design issue for changes to permissions, protocols or record IDs. -->
 
-## What changes? / 改了什么？
+## Maintenance
 
-<!-- One user-visible result and how to try it. Link a design issue for protocol, permission or identity changes. 文档或测试改动可删除无关段落。 -->
+<!-- Keep one line. -->
+- Official collector, tool or documentation
+- Shared maintenance request (describe who will maintain what)
+- Community listing (link the request, publisher, upstream repository and pinned commit)
 
-## Record / 记录
+## Sample record
 
-<!-- Collector ID and old → new version. Give one fictional input → saved result. What starts collection, which account or folder is included, and which fields are kept? 标明自动采集或文件导入。 -->
+<!-- Give the collector ID, old and new versions, and a fictional input and saved record.
+What triggers collection or import? Which accounts or folders can it read? Which fields does it keep? -->
 
-## Access and compatibility / 授权和兼容性
+## Access and compatibility
 
-<!-- New hosts, permissions, required client version, side effects or charges. What happens to existing grants and records after upgrade, disconnect or retirement? For a transfer link the issue documenting both approvals. 移交发布权请附双方确认的 Hub Issue。 -->
+<!-- List new hosts, permissions, minimum client version, side effects and costs.
+What happens to existing grants and records on upgrade, disconnect or retirement?
+For publisher transfers, link the issue with both parties’ approval. -->
 
-## Evidence / 验证
+## Tests
 
-<!-- Commands and results. For workers include first capture, identical replay and denied access. Cover edits, account switches, bursts and interrupted pages where relevant. -->
-- Offline checks / 离线检查
-- Device or provider check / 设备或账号实测（环境、结果或待验证项）
-
-<!-- Keep credentials, private endpoints and personal records out of commits and attachments. -->
+<!-- For workers, cover first capture, unchanged replay and denied access.
+Include edits, account switches, bursts or interrupted pages where relevant. -->
+- Offline checks and results
+- Device or provider tests, redacted counts and anything still untested

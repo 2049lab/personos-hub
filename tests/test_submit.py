@@ -66,13 +66,22 @@ class SubmissionTests(unittest.TestCase):
         self.pin.return_value = NEXT
 
     def test_request_only_creates_patch_then_reproducible_review(self):
-        body = (f"### Repository / 仓库\n\n{REPO}\n\n### Collector ID / 采集器 ID\n\n{SLUG}\n\n"
-                "### Release / 发布版本\n\nlatest\n\n### Directory / 子目录\n\n_No response_\n\n"
-                "### Verification / 采集验证\n\nSample title")
+        legacy = (f"### Repository / 仓库\n\n{REPO}\n\n### Collector ID / 采集器 ID\n\n{SLUG}\n\n"
+                  "### Release / 发布版本\n\nlatest\n\n### Directory / 子目录\n\n_No response_\n\n"
+                  "### Verification / 采集验证\n\nSample title")
+        form = (ROOT / ".github/ISSUE_TEMPLATE/publish.yml").read_text(encoding="utf-8")
+        labels = [line.split(":", 1)[1].strip() for line in form.splitlines() if line.lstrip().startswith("label:")]
+        answers = (REPO, SLUG, "latest", "_No response_", "Sample title")
+        body = "\n\n".join(f"### {label}\n\n{answer}" for label, answer in zip(labels, answers, strict=True))
+
         def request(text):
             return submit.parse_request(dict(issue=dict(title="[Publish] Garden", body=text)))
+
+        self.assertEqual(request(body), request(legacy.replace("\n", "\r\n")))
         for bad in (body.replace(REPO, "file:///tmp/a"), body.replace(SLUG, "../not-a-package"),
-                    body.replace("_No response_", ".."), body + "\n### Other\nInjected"):
+                    body.replace("_No response_", ".."), body + "\n### Other\nInjected",
+                    body.replace("### Directory", "### Directory / 子目录"),
+                    body.replace("### Release", "### Repository")):
             with self.assertRaises(ValueError):
                 request(bad)
         target = self.top / "release.patch"

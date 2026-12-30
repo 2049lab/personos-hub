@@ -41,9 +41,11 @@ def parse_request(event):
         raise ValueError("Expected a publication request")
     body = issue["body"].replace("\r\n", "\n")
     fields = re.split(r"^### (.+)$", body, flags=re.M)
-    labels = ("Repository / 仓库", "Collector ID / 采集器 ID", "Release / 发布版本",
+    labels = ("Repository", "Collector ID", "Release", "Directory", "Verification")
+    # Editing or reopening an older issue reruns the workflow with its original headings.
+    legacy = ("Repository / 仓库", "Collector ID / 采集器 ID", "Release / 发布版本",
               "Directory / 子目录", "Verification / 采集验证")
-    if tuple(fields[1::2]) != labels:
+    if tuple(fields[1::2]) not in (labels, legacy):
         raise ValueError("Submit the original publication form with all fields")
     repository, slug, ref, directory, evidence = (s.strip() for s in fields[2::2])
     if directory in {"_No response_", "."}:

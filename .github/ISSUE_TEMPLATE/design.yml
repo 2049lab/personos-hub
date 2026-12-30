@@ -1,35 +1,35 @@
-name: Propose a contract change / 设计提案
-description: Discuss new permissions, wider access, record identity, runtime or client changes.
+name: Propose a contract change
+description: Discuss permissions, record IDs, runtime changes or new client behavior.
 title: "[Design] "
 body:
   - type: markdown
     attributes:
       value: |
-        Existing contracts cover most collectors. [Open a PR directly](https://github.com/2049lab/personos-hub/compare) for a Hub-maintained package.
-        官方维护的采集器可直接提代码 PR，独立插件请[提交收录](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)。提案用虚构记录说明，安全问题请按[私下报告流程](https://github.com/2049lab/personos-hub/security/policy)处理。
+        Use fictional records. Report security issues [privately](https://github.com/2049lab/personos-hub/security/policy).
+        If the current contract already works, [open a PR](https://github.com/2049lab/personos-hub/compare) for an official package or [submit your own release](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml).
   - type: textarea
     id: outcome
     attributes:
-      label: User need / 解决什么问题
-      description: Which existing contract falls short? Give one source event and one expected record.
+      label: What can’t you do today?
+      description: Give one source event, the record you expect and the limitation you hit.
     validations:
       required: true
   - type: textarea
     id: contract
     attributes:
-      label: Proposed contract / 建议的接口
-      description: Describe trigger, owner, fields, required access and which parts run on the host.
+      label: Proposed contract
+      description: What triggers collection? Who owns the record? Which fields and permissions are needed? What runs on the host?
     validations:
       required: true
   - type: textarea
     id: migration
     attributes:
-      label: Upgrade and recovery / 升级与恢复
-      description: What happens to old clients, saved records, existing grants, retries and disconnect?
+      label: Upgrade and recovery
+      description: How will older clients, saved records and existing grants be affected? What happens on retry or disconnect?
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
-      label: Verification / 验证方法
-      description: How can another contributor verify the change with a temporary library?
+      label: How to test
+      description: How can someone reproduce this with a temporary library?

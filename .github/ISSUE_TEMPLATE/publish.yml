@@ -1,45 +1,45 @@
-name: Publish my collector / 发布我的采集器
-description: Submit a release from your own public GitHub repository to the default market.
+name: Publish a collector
+description: List a release from your public GitHub repository in the default market.
 title: "[Publish] "
 body:
   - type: markdown
     attributes:
       value: |
-        [Prepare a release / 发布指南](https://github.com/2049lab/personos-hub/blob/main/docs/publishing.md) · [中文](https://github.com/2049lab/personos-hub/blob/main/docs/publishing.md#中文指南)
-        The release must include a LICENSE, setup guide and explicit PERSONOS.json for this collector. The repository owner stays the publisher.
-        只填写公开仓库地址。请保留标题前缀，写上插件名。发布者在自己的仓库维护代码和版本。
+        Keep `[Publish]` in the title and add your collector’s name.
+        [Prepare a release](https://github.com/2049lab/personos-hub/blob/main/docs/publishing.md) with a setup guide, `LICENSE` and a `PERSONOS.json` for this collector. You keep control of the code and releases.
   - type: input
     id: repository
     attributes:
-      label: Repository / 仓库
+      label: Repository
+      description: Public GitHub URL only.
       placeholder: https://github.com/owner/project
     validations:
       required: true
   - type: input
     id: collector
     attributes:
-      label: Collector ID / 采集器 ID
-      description: Use the ID in connector.json. Use a new ID for an independent fork.
+      label: Collector ID
+      description: Use the ID from connector.json. Choose a new ID for an independent fork.
       placeholder: garden-log
     validations:
       required: true
   - type: input
     id: release
     attributes:
-      label: Release / 发布版本
-      description: Enter latest, a release tag or a full commit SHA. 可填 latest、版本标签或完整提交号。
+      label: Release
+      description: Enter latest, a release tag or the full commit SHA.
       placeholder: latest
     validations:
       required: true
   - type: input
     id: directory
     attributes:
-      label: Directory / 子目录
-      description: Leave blank if the Hub is at the repository root. 填写含 connectors 的相对目录，仓库根目录留空。
+      label: Directory
+      description: Relative path to the folder containing connectors/. Leave blank for the repository root.
   - type: textarea
     id: verification
     attributes:
-      label: Verification / 采集验证
-      description: Show one fictional input and saved result, scope and replay. Include redacted counts from a successful run. 贴一条虚构的输入和保存结果，说明范围、重放和实测计数。
+      label: Verification
+      description: Show a fictional input and saved record. Describe the access granted and what happens on replay. Include only redacted counts from a live run.
     validations:
       required: true
