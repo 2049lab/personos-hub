@@ -15,14 +15,11 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
 from access import (  # noqa: E402 - import relative to the isolated launcher
     CONTEXT_FIELDS,
-    CONTEXT_TYPES,
     HOSTS,
-    INTENTS,
     MAX_BODY,
-    SCOPES,
-    SOURCES,
     TOOL,
     VERSION,
+    decode_message,
     empty,
     encode,
     error,
@@ -38,6 +35,7 @@ META = "io.modelcontextprotocol/"
 CAPABILITIES = {"tools": {"listChanged": False}}
 SERVER_INFO = {"name": "personos-local", "version": VERSION}
 LEGACY = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+READ_PROPERTIES = TOOL["inputSchema"]["properties"]
 
 
 class MCP:
@@ -123,6 +121,8 @@ class MCP:
             self.send(error(None, -32600, "Invalid ID"))
         elif not isinstance(params, dict):
             self.send(error(rid, -32602, "Invalid parameters"))
+        elif method == "tools/call" and (msg.keys() | params.keys()) & READ_PROPERTIES.keys():
+            self.send(error(rid, -32602, "Place context_read fields inside params.arguments"))
         elif method == "initialize" and not self.protocol:
             info, version = params.get("clientInfo"), params.get("protocolVersion")
             if not isinstance(info, dict) or not isinstance(version, str):
@@ -196,9 +196,12 @@ class MCP:
             while line := sys.stdin.buffer.readline(MAX_BODY + 1):
                 if len(line) > MAX_BODY:
                     self.send(error(None, -32600, "Request too large"))
-                    return
+                    # Discard the entire frame without interpreting its tail as another request.
+                    while line and not line.endswith(b"\n"):
+                        line = sys.stdin.buffer.readline(MAX_BODY + 1)
+                    continue
                 try:
-                    msg = json.loads(line.decode())
+                    msg = decode_message(line)
                     encode(msg)  # Reject isolated surrogates and non-finite numbers.
                 except (ValueError, RecursionError):
                     self.send(error(None, -32700, "Malformed JSON"))
@@ -230,37 +233,45 @@ def config(style: str, client: str | None, variable: str | None = None) -> str:
     return json.dumps({key: {"personos_local": options}}, indent=2, ensure_ascii=False)
 
 
+class Once(argparse.Action):
+    """Reject repeated options before argparse overwrites a narrower request."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            raise argparse.ArgumentError(self, "specify this option only once")
+        setattr(namespace, self.dest, values)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     read = commands.add_parser("read", help="Request owner-approved excerpts")
-    read.add_argument("--purpose", required=True)
-    read.add_argument("--query", default="")
-    read.add_argument("--scope", choices=SCOPES, default="all")
-    read.add_argument("--limit", type=int, default=5)
     group = read.add_argument_group("Context options for a topic in original sources")
-    for field, choices in (("source", SOURCES), ("context_type", CONTEXT_TYPES),
-                           ("intent", INTENTS), ("max_chars", None)):
-        group.add_argument("--" + field.replace("_", "-"), choices=choices, type=int if field == "max_chars" else str,
-                           help=TOOL["inputSchema"]["properties"][field]["description"], default=argparse.SUPPRESS)
+    for field, spec in READ_PROPERTIES.items():
+        target = group if field in CONTEXT_FIELDS else read
+        target.add_argument(
+            "--" + field.replace("_", "-"), action=Once, default=argparse.SUPPRESS,
+            required=field in TOOL["inputSchema"]["required"], choices=spec.get("enum"),
+            type=int if spec["type"] == "integer" else str, help=spec.get("description"),
+        )
     mcp = commands.add_parser("mcp", help="Serve MCP over stdio")
     setup = commands.add_parser("config", help="Print MCP configuration without changing any files")
     setup.add_argument("--format", choices=("json", "vscode", "codex"), default="json")
     a2a = commands.add_parser("a2a", help="Serve A2A 1.0 on loopback with PERSONOS_A2A_TOKEN")
     a2a.add_argument("--port", type=int, default=47830)
     for sub in (mcp, setup, read, a2a):
-        sub.add_argument("--client", help="Self-reported label displayed on requests")
+        sub.add_argument("--client", action=Once, help="Self-reported label displayed on requests")
     for sub in (mcp, setup, read):
         sub.add_argument(
-            "--credential-env", metavar="NAME", help="Read an AI credential from this environment variable"
+            "--credential-env", action=Once, metavar="NAME", help="Read an AI credential from this environment variable"
         )
-    mcp.add_argument("--codex-plugin", action="store_true", help=argparse.SUPPRESS)
-    mcp.add_argument("--plugin", choices=HOSTS, help=argparse.SUPPRESS)
+    identity = mcp.add_mutually_exclusive_group()
+    identity.add_argument("--codex-plugin", dest="plugin", action="store_const", const="codex", help=argparse.SUPPRESS)
+    identity.add_argument("--plugin", action=Once, choices=HOSTS, help=argparse.SUPPRESS)
     args = parser.parse_args()
     variable = getattr(args, "credential_env", None)
     if variable is not None and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", variable):
         parser.error("Expected an environment variable name, never pass a secret as an argument")
-    codex = getattr(args, "codex_plugin", False) or getattr(args, "plugin", None) == "codex"
+    codex = getattr(args, "plugin", None) == "codex"
     if codex and variable is None and "PERSONOS_CODEX_TOKEN" in os.environ:
         variable = "PERSONOS_CODEX_TOKEN"
     credential = None
@@ -274,16 +285,8 @@ def main() -> int:
         parser.error("Use a single line for --client (1–80)")
     if args.command == "read":
         try:
-            line = request_line(
-                args.client or "CLI",
-                {
-                    "purpose": args.purpose,
-                    "scope": args.scope,
-                    "query": args.query,
-                    "limit": args.limit,
-                    **{k: vars(args)[k] for k in CONTEXT_FIELDS if k in vars(args)},
-                },
-            )
+            options = {k: vars(args)[k] for k in READ_PROPERTIES if k in vars(args)}
+            line = request_line(args.client or "CLI", options)
         except ValueError as exc:
             parser.error(str(exc))
         data = read_context(line, credential=credential)

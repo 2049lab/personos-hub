@@ -17,6 +17,7 @@ ID = "personos-sync@" + MARKET
 LEGACY = "1.0.0"
 # SHA-256 of the individual file digests in sorted path order. Never overwrite a modified build.
 PREVIOUS = {
+    "2.2.0": "36856689a6d517f578f3e126824fbd38c474b0008bcba62dfb5f1b677863e020",
     "2.1.1": "af63575cba31dec3877edf63c7c491d4a7c4e904b73add58df38b7a86c8058d8",
     "2.1.0": "20159929d810969db8bfc60759820133e28cb3df890209b08e512c3f6adb2e5b",
     "2.0.0": "d22578f9a2b0b7324834e04e179b40236107bd82427e16c7e1d78745eeacad54",

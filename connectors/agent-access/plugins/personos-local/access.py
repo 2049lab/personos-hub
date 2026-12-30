@@ -43,6 +43,7 @@ INTENTS = ("auto", "continue", "review", "research", "verify")
 CONTEXT_FIELDS = ("source", "context_type", "intent", "max_chars")
 DEFAULT_CHARS = 4000
 MIN_CHARS, MAX_CHARS = 256, 16000
+MAX_EXCERPT_CHARS = 8000
 TOOL = {
     "name": "context_read",
     "description": (
@@ -78,7 +79,10 @@ TOOL = {
                     "Use library for connector records and memory for curated memories and grouped threads."
                 ),
             },
-            "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5},
+            "limit": {
+                "type": "integer", "minimum": 1, "maximum": 20, "default": 5,
+                "description": "Maximum candidate count (1–20, default 5).",
+            },
             "source": {
                 "type": "string",
                 "enum": SOURCES,
@@ -105,7 +109,10 @@ TOOL = {
                 "type": "integer",
                 "minimum": MIN_CHARS,
                 "maximum": MAX_CHARS,
-                "description": "Combined excerpt budget in Unicode scalars, excluding metadata. Defaults to 4000.",
+                "description": (
+                    f"Combined excerpt budget in Unicode scalars ({MIN_CHARS}–{MAX_CHARS}), excluding metadata. "
+                    f"Defaults to {DEFAULT_CHARS} with context options. Each excerpt is limited to {MAX_EXCERPT_CHARS}."
+                ),
             },
         },
         "required": ["purpose"],
@@ -114,13 +121,24 @@ TOOL = {
     "annotations": {"readOnlyHint": True, "openWorldHint": False},
 }
 HOSTS = {"codex": "Codex", "claude": "Claude Code"}
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 MAX_BODY = 64 * 1024
 MAX_REPLY = 4 * 1024 * 1024
 
 
 def encode(obj: object) -> bytes:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+
+def decode_message(raw: bytes) -> object:
+    """Never let a later field replace a constraint or an approval status."""
+    def unique_object(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate JSON field")
+        return obj
+
+    return json.loads(raw.decode(), object_pairs_hook=unique_object)
 
 
 def error(request_id, code: int, message: str) -> dict:
@@ -183,7 +201,7 @@ def request_line(client: str, args: dict, plugin: str | None = None) -> bytes:
 
 def approved_content(raw: bytes, limit: int, max_chars: int | None = None) -> dict:
     """Do not forward debug fields, malformed items or anything attached to a refusal."""
-    reply = json.loads(raw.decode())
+    reply = decode_message(raw)
     if not isinstance(reply, dict):
         raise TypeError("Expected a response object")
     status = reply.get("status")
@@ -197,6 +215,8 @@ def approved_content(raw: bytes, limit: int, max_chars: int | None = None) -> di
     for item in items:
         if not isinstance(item, dict) or not all(isinstance(item.get(k), str) for k in fields):
             raise ValueError
+        if len(item["text"]) > MAX_EXCERPT_CHARS:
+            raise ValueError("Excerpt too long")
         stamp = item.get("created")
         if type(stamp) not in (float, int) or not math.isfinite(stamp):
             raise ValueError

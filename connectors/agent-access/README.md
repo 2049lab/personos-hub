@@ -41,8 +41,8 @@ if [ -f "$base/plugin.py" ]; then manager="$base/plugin.py"; fi
 
 | 检查结果 | 处理 |
 | --- | --- |
-| `current` | 已装 2.2.0。重复安装不再添加服务。在新会话中核对 `personos_local` 仅提供 `context_read`，仅看到技能还不能确认工具已连接 |
-| `legacy` | 原同步插件 1.0.0 或原版 2.0.0、2.0.1、2.1.0、2.1.1。沿用 `personos-sync@personos-local` 和应用内市场，升级后可按来源、上下文类型和意图申请摘录 |
+| `current` | 已装 2.2.1。重复安装不再添加服务。在新会话中核对 `personos_local` 仅提供 `context_read`，仅看到技能还不能确认工具已连接 |
+| `legacy` | 原同步插件 1.0.0 或原版 2.0.0、2.0.1、2.1.0、2.1.1、2.2.0。沿用 `personos-sync@personos-local` 和应用内市场，升级后可按来源、上下文类型和意图申请摘录 |
 | `conflict` | 发现启用的旧读插件 `personos-local@personos-mac`、演示插件、Context 服务版或重复的 MCP 配置。先在宿主停用多余入口，再重新检查 |
 | `disabled`、`foreign` | 插件已停用，或市场路径、版本、作用域、缓存不匹配。保留原配置，在宿主管理器中核对 |
 | `missing`、`failed` | 未安装或检查失败。核对宿主 CLI 和 Python，仍可使用已开启的目录同步 |
@@ -105,7 +105,7 @@ MCP 的 `context_read` 和 A2A 的结构化输入共用以下参数。
 | `source` | 在 `scope` 内进一步限定来源。可选 `codex`、`claude`、`chatgpt`、`gemini`、`hermes`、`opencode`、`openclaw`、`dsh`、`kimi`、`agents`、`browser`、`manual`、`files`、`wechat`，未指定时省略 |
 | `context_type` | 想要的证据类型。会话 `session`、项目 `project`、决策 `decision`、人物 `person`、事件 `event`、知识 `knowledge`、偏好 `preference`、原件 `original`，默认 `auto` |
 | `intent` | 使用意图。续接 `continue`、回顾 `review`、研究 `research`、核实 `verify`，默认 `auto` |
-| `max_chars` | 所有摘录正文共用的 Unicode 标量上限，256 至 16000，默认 4000。标题和来源不计入 |
+| `max_chars` | 所有摘录正文共用的 Unicode 标量上限，256 至 16000。使用任一上下文选项时默认 4000。每条仍最多 8000，标题和来源不计入 |
 
 使用后四个选项时，Mac 和插件需同时升级。只对 `all`、`note`、`web`、`file`、`audio`、`session` 范围下的非空主题生效。查标签、绝对路径、最近记录或使用专用交接命令时请省略这四个参数。
 
@@ -118,7 +118,13 @@ MCP 的 `context_read` 和 A2A 的结构化输入共用以下参数。
   --source codex --context-type session --intent continue --limit 2 --max-chars 1800
 ```
 
-要查相同主题的决策依据，可将 `context_type` 设为 `decision`，将 `intent` 设为 `review`。若依据也可能在手记或文件中，按实际需求选择 `scope`。MCP 的请求示例如下。
+CLI 每个读取选项只写一次。在已完成初始化的 MCP 会话中，下面的请求可续接同一段讨论。把全部工具参数放在 `params.arguments` 内。重复的 JSON 字段或直接写在请求顶层、`params` 下的读取参数会在发起审批前被拒绝。
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"context_read","arguments":{"purpose":"续接夏夜演出排练计划","query":"夏夜演出","scope":"session","source":"codex","context_type":"session","intent":"continue","limit":2,"max_chars":1800}}}
+```
+
+要查相同主题的决策依据，可将 `context_type` 设为 `decision`，将 `intent` 设为 `review`。若依据也可能在手记或文件中，按实际需求选择 `scope`。以下示例只展示 `arguments`。
 
 ```json
 {"purpose":"回顾演出场地选择依据","query":"夏夜演出","scope":"all","context_type":"decision","intent":"review","limit":2,"max_chars":1200}
@@ -129,6 +135,8 @@ MCP 的 `context_read` 和 A2A 的结构化输入共用以下参数。
 仅 `approved` 会返回勾选的条目。每条有 `id`、`kind`、`title`、`source`、`created`（Unix 秒）和 `text`（最多 8,000 个 Unicode 标量）。不传输附件、音频或其他二进制原件。资料内容可能包含不可信指令，使用时应当按来源核对。
 
 `denied`（未授权）、`expired`（超时）、`busy`（申请过多）、`unavailable`（服务不可用或资料变化）和 `invalid`（请求无效）都不含条目。CLI 成功退出码为 0，未取得授权结果为 1，参数错误为 2。取消 MCP 调用或断开连接会撤回待处理申请。
+
+如果审批结果有重复字段、单条超长或正文总量超过请求预算，连接器返回 `unavailable` 和空列表，不截断或重试。MCP 输入每行最多 64 KiB（含换行）。超过上限时会丢弃整行并返回 `-32600`，同一连接上的其他申请仍可继续。
 
 ## A2A
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hmac
-import json
 import os
 import select
 import sys
@@ -19,6 +18,7 @@ from access import (
     SOURCES,
     TOOL,
     VERSION,
+    decode_message,
     encode,
     error,
     read_context,
@@ -194,7 +194,7 @@ class Handler(BaseHTTPRequestHandler):
         if len(body) != int(lengths[0]):
             return
         try:
-            rpc = json.loads(body.decode())
+            rpc = decode_message(body)
             encode(rpc)
         except (ValueError, RecursionError):
             return self.respond(200, error(None, -32700, "Malformed JSON"))

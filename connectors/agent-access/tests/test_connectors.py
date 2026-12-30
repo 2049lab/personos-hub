@@ -21,6 +21,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "plugins/personos-local/personos.py"
+PLUGIN_VERSION = json.loads((ENTRY.parent / ".codex-plugin/plugin.json").read_text())["version"]
 PYTHON = "/usr/bin/python3" if sys.platform == "darwin" else sys.executable
 COMMAND = [PYTHON, "-IB", str(ENTRY)]
 ARGUMENTS = {"purpose": "核对展览时间", "query": "蓝鲸展", "scope": "note", "limit": 1}
@@ -169,6 +170,8 @@ class Wires(unittest.TestCase):
         for reply in (
             b"garbage\n",
             b'{"status":"approved","items":[{}]}\n',
+            b'{"status":"denied",' + line(OK)[1:],
+            line({"status": "approved", "items": [dict(ITEM, text="字" * 8001)]}),
             line(OK).rstrip(),
             line({"status": "approved", "items": [ITEM, ITEM]}),
         ):
@@ -194,6 +197,7 @@ class Wires(unittest.TestCase):
         )
         hello = json.loads(get_line(process.stdout))
         self.assertIn("tools", hello["result"]["capabilities"])
+        self.assertEqual(hello["result"]["serverInfo"]["version"], PLUGIN_VERSION)
         process.stdin.write(line({"jsonrpc": "2.0", "method": "notifications/initialized"}))
         process.stdin.write(line(rpc("tools/list", 2)))
         tools = json.loads(get_line(process.stdout))["result"]["tools"]
@@ -317,6 +321,70 @@ class Wires(unittest.TestCase):
                 self.assertEqual(json.loads(get_line(process.stdout))["error"]["code"], -32602)
         self.assertFalse(select.select([self.listener], [], [], 0)[0])
 
+    def test_cli_rejects_repeated_constraints_before_connecting(self):
+        for flags in (
+            ["--source", "codex", "--source=claude"],
+            ["--max-chars=256", "--max-chars", "16000"],
+            ["--scope", "session", "--scope", "all"],
+            ["--limit", "1", "--limit", "20"],
+        ):
+            with self.subTest(flags=flags):
+                process = self.start(COMMAND + ["read", "--purpose", "续接", "--query", "排练", *flags])
+                out, _ = process.communicate(timeout=5)
+                self.assertEqual(process.returncode, 2)
+                self.assertFalse(out)
+                self.assertFalse(select.select([self.listener], [], [], 0)[0])
+
+    def test_mcp_rejects_misplaced_and_duplicate_constraints(self):
+        process = self.mcp()
+        args = dict(ARGUMENTS, source="manual", max_chars=256)
+        call = line(rpc("tools/call", 8, name="context_read", arguments=args))
+        for payload, code in (
+            (line(rpc("tools/call", 8, name="context_read", arguments=ARGUMENTS, source="codex")), -32602),
+            (line(rpc("tools/call", 8, name="context_read", arguments=ARGUMENTS, max_chars=256)), -32602),
+            (line(dict(rpc("tools/call", 8, name="context_read", arguments=ARGUMENTS), source="codex")), -32602),
+            (call.replace(b'"max_chars": 256', b'"max_chars":256,"max_chars":16000'), -32700),
+            (call.replace(b'"source": "manual"', b'"source":"codex","source":"claude"'), -32700),
+        ):
+            process.stdin.write(payload)
+            self.assertNotIn(self.listener, select.select([self.listener, process.stdout], [], [], 5)[0])
+            response = json.loads(get_line(process.stdout))
+            self.assertEqual(response["error"]["code"], code)
+            self.assertNotIn("codex", str(response))
+        process.stdin.write(call)
+        peer, request = self.accept()
+        self.assertEqual(request, dict(client="Fixture", operation="source-v1", **args))
+        peer.sendall(line(OK))
+        self.assertEqual(json.loads(get_line(process.stdout))["result"]["structuredContent"], OK)
+
+    def test_mcp_oversized_line_does_not_end_other_approvals_or_parse_its_tail(self):
+        process = self.mcp()
+        process.stdin.write(line(rpc("tools/call", 3, name="context_read", arguments=ARGUMENTS)))
+        peer, _ = self.accept()
+        tail = line(rpc("tools/call", 4, name="context_read", arguments=ARGUMENTS))
+        process.stdin.write(b" " * (65536 + 1))
+        self.assertEqual(json.loads(get_line(process.stdout))["error"]["code"], -32600)
+        process.stdin.write(tail + line(rpc("ping", 5)))
+        self.assertEqual(json.loads(get_line(process.stdout))["id"], 5)
+        peer.sendall(line(OK))
+        reply = json.loads(get_line(process.stdout))
+        self.assertEqual(reply["id"], 3)
+        self.assertEqual(reply["result"]["structuredContent"], OK)
+        self.assertFalse(select.select([self.listener], [], [], 0)[0])
+
+    def test_mcp_codex_alias_preserves_signed_plugin_identity(self):
+        identifier, key = str(uuid4()).upper(), secrets.token_bytes(32)
+        self.env["PERSONOS_CODEX_TOKEN"] = identifier + "." + base64.b64encode(key).decode()
+        process = self.mcp(COMMAND + ["mcp", "--codex-plugin"])
+        process.stdin.write(line(rpc("tools/call", 3, name="context_read", arguments=ARGUMENTS)))
+        self.signed(process, "Codex", identifier, key, "codex")
+        self.assertEqual(json.loads(get_line(process.stdout))["result"]["structuredContent"], OK)
+        conflict = self.start(COMMAND + ["mcp", "--codex-plugin", "--plugin", "claude"])
+        out, err = conflict.communicate(timeout=5)
+        self.assertEqual(conflict.returncode, 2)
+        self.assertNotIn(identifier.encode(), out + err)
+        self.assertNotIn(base64.b64encode(key), out + err)
+
     def test_older_host_cannot_ignore_an_unsigned_context_budget(self):
         process = self.start(COMMAND + ["read", "--purpose", "核对花期", "--query", "花期", "--max-chars", "1000"])
         peer, request = self.accept()
@@ -339,6 +407,7 @@ class Wires(unittest.TestCase):
         self.assertFalse(select.select([self.listener], [], [], 0)[0])
 
     def test_cli_context_budget_over_all_approved_excerpts(self):
+        mcp = self.mcp(COMMAND + ["mcp", "--client", "CLI"])
         for last, status in (("🌱", "approved"), ("🌱🌱", "unavailable")):
             process = self.start(COMMAND + [
                 "read", "--purpose", "继续排练", "--query", "夏夜演出", "--scope", "session",
@@ -348,11 +417,45 @@ class Wires(unittest.TestCase):
             self.assertEqual(request, dict(client="CLI", purpose="继续排练", query="夏夜演出",
                 scope="session", source="codex", operation="source-v1", context_type="session",
                 intent="continue", limit=5, max_chars=256))
-            items = [dict(ITEM, text="人" * 255), dict(ITEM, id="sample-2", text=last)]
-            peer.sendall(line({"status": "approved", "items": items}))
+            item = dict(ITEM, kind="session", title="夏夜演出", source="Codex")
+            items = [dict(item, text="人" * 255), dict(item, id="sample-2", text=last)]
+            reply = line({"status": "approved", "items": items})
+            peer.sendall(reply)
             out, err = process.communicate(timeout=5)
             self.assertFalse(err)
             self.assertEqual(json.loads(out), dict(status=status, items=items if status == "approved" else []))
+            args = dict(purpose="继续排练", query="夏夜演出", scope="session", source="codex",
+                        context_type="session", intent="continue", max_chars=256)
+            mcp.stdin.write(line(rpc("tools/call", status, name="context_read", arguments=args)))
+            peer, mcp_request = self.accept()
+            self.assertEqual(mcp_request, request)
+            peer.sendall(reply)
+            result = json.loads(get_line(mcp.stdout))["result"]
+            self.assertEqual(result["structuredContent"], json.loads(out))
+            self.assertEqual(result["isError"], bool(process.returncode))
+
+    def test_mcp_continuation_enforces_both_excerpt_and_total_budgets(self):
+        process = self.mcp()
+        for n, (options, lengths, approved) in enumerate((
+            ({}, (3999, 2), False),
+            ({}, (3999, 1), True),
+            ({"max_chars": 256}, (255, 2), False),
+            ({"max_chars": 16000}, (8001, 1), False),
+            ({"max_chars": 16000}, (8000, 8000), True),
+        ), start=3):
+            args = dict(purpose="续接", query="夏夜演出", scope="session", source="codex",
+                        intent="continue", context_type="session", limit=2, **options)
+            process.stdin.write(line(rpc("tools/call", n, name="context_read", arguments=args)))
+            peer, request = self.accept()
+            self.assertEqual(request, dict(client="Fixture", operation="source-v1", **args))
+            items = [dict(ITEM, kind="session", id=str(i), source="Codex", text="🌱" * length)
+                     for i, length in enumerate(lengths)]
+            peer.sendall(line({"status": "approved", "items": items}))
+            result = json.loads(get_line(process.stdout))["result"]
+            expected = {"status": "approved", "items": items} if approved else {"status": "unavailable", "items": []}
+            self.assertEqual(result["isError"], not approved)
+            self.assertEqual(result["structuredContent"], expected)
+            self.assertEqual(json.loads(result["content"][0]["text"]), expected)
 
     def test_a2a_typed_context_keeps_protobuf_integer_fields(self):
         self.start_agent()
@@ -534,8 +637,8 @@ class Wires(unittest.TestCase):
         self.plugin(host)
         data = json.loads(cli("list", "--json"))
         installed = data["installed"] if host == "codex" else data
-        self.assertEqual([row["version"] for row in installed if row["enabled"]], ["2.2.0"])
-        cache = self.home / ("." + host) / "plugins/cache/personos-local/personos-sync/2.2.0"
+        self.assertEqual([row["version"] for row in installed if row["enabled"]], [PLUGIN_VERSION])
+        cache = self.home / ("." + host) / "plugins/cache/personos-local/personos-sync" / PLUGIN_VERSION
         hooks = json.loads((cache / "hooks/hooks.json").read_text())["hooks"]
         self.assertEqual(list(hooks), ["Stop"])
         self.assertEqual(hooks["Stop"][0]["hooks"], [
@@ -588,7 +691,7 @@ class Wires(unittest.TestCase):
             plugin = bundle / "AgentPlugins" / source
             self.assertTrue((plugin / "personos.py").exists())
             meta = json.loads((plugin / ("." + host + "-plugin/plugin.json")).read_text())
-            self.assertEqual(meta["version"], "2.2.0")
+            self.assertEqual(meta["version"], PLUGIN_VERSION)
         entry = bundle / "Connectors/plugins/personos-local/personos.py"
         self.mcp([PYTHON, "-IB", str(entry), "mcp"], self.home)
         self.assertFalse((bundle / "AgentPlugins/tests").exists())
@@ -610,7 +713,7 @@ class Wires(unittest.TestCase):
         config.write_text("[plugins.'personos-context@personos-context-dev']\nenabled = false\n")
         self.plugin("codex")
         self.assertIn("enabled = false", config.read_text())
-        cache = config.parent / "plugins/cache/personos-local/personos-sync/2.2.0/access.py"
+        cache = config.parent / "plugins/cache/personos-local/personos-sync" / PLUGIN_VERSION / "access.py"
         cache.write_text("# user modified")
         self.plugin("codex", "remove", "foreign")
         self.assertTrue(cache.exists())
@@ -631,7 +734,8 @@ class Wires(unittest.TestCase):
                 "Authorization": f"Bearer {TOKEN}",
                 "Content-Type": "application/json",
             }
-            conn.request("POST", "/a2a", json.dumps(payload), {**defaults, **headers})
+            body = payload if isinstance(payload, bytes) else json.dumps(payload)
+            conn.request("POST", "/a2a", body, {**defaults, **headers})
         return conn
 
     def test_agent_auth_and_boundaries(self):
@@ -652,6 +756,8 @@ class Wires(unittest.TestCase):
             self.assertIsNone(response.getheader("Access-Control-Allow-Origin"))
             response.read()
         for msg, headers, expected in (
+            (b'{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"source":"codex","source":"claude"}}',
+             {}, -32700),
             (rpc("SendMessage", 1), {"A2A-Version": ""}, -32009),
             (rpc("SendMessage", 1), {}, -32602),
             (rpc("GetTask", 1), {}, -32601),
