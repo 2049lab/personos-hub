@@ -137,3 +137,19 @@ The scope after `#` is parsed locally. Only fixed API paths on this server recei
 | `repositories` | A string containing a JSON array of absolute repository root paths |
 
 Only `collect.py` runs as the entry point. It checks every selected root before publishing a batch. If any selection becomes unavailable, the run fails without publishing a partial result. A run with no matches succeeds without a feed. Each match uses the commit SHA as its record ID, so a repeated scan or a commit shared across branches keeps the same identity.
+
+## Connection preview
+
+Each collector in this Hub has a sibling `disclosure.json` with three single-line strings. Describe the actual input in `reads` (up to 62 characters), the stored fields in `saves` (66) and one fictional output in `example` (72). Use plain text and the worker's actual scope. Keep setup instructions in the connector guide. External Hubs may omit the file.
+
+The generator writes these values under `index.disclosures[collectorID]` for the row in the same index. They are presentation metadata, separate from the executable manifest and grants. Hosts derive cadence from the active runtime. A local archive can reuse a bundled preview when its entire manifest matches. Editing a description alone does not change a package digest.
+
+## Processing records
+
+A scheduled worker can reuse the original reader and run a [record policy](customize.md) before publishing. The portable interface is a function over a single six-field record. It may drop the record or rewrite its title and text. Identity and event time stay stable. The packaged entry point applies the rule inside the same run. Policy code is part of the reviewed payload and runs with the worker's permissions.
+
+## Mail progress for Mac build 24 and later
+
+The host sets `PERSONOS_MAIL_CURSOR=1` for Gmail, Microsoft 365 and Zoho Office packages that declare `shared/mail/mail_cursor.py`. For new official connections the Mac defaults to subject and receipt time. It sets `PERSONOS_MAIL_SUBJECT_ONLY=1` to omit sender details. In this mode use the title for the required text field. The optional sender setting, existing grants and locally customized policies use the original metadata feed. With mail selected, the worker reads the last accepted `.mail-state.json` in the private output folder, if present, and writes `.mail-next.json` on success, including empty batches. Each file is a JSON object with integer `version` 1, an opaque account identifier `owner`, an object `state` and boolean `more`, up to 160 KiB. Use only paging state, IDs and timestamps. Keep credentials out of progress files.
+
+The host accepts progress after all visible feeds import successfully under the same grant. If a run fails, replay from the last accepted progress using the same record identities. A backlog schedules another check after 30 seconds. Normal checks run every 15 minutes. A new grant starts a fresh seven-day mail window. Older hosts use the existing snapshot interface.

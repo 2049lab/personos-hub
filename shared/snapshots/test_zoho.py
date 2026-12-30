@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "shared/mail"))
 import publish
 
 SPEC = spec_from_file_location("zoho_worker", ROOT / "shared/zoho/collect.py")
@@ -47,6 +49,7 @@ def ok(data):
 
 class TestZoho(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, PERSONOS_MAIL_CURSOR="0"))
         self.folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.calls = []
         self.responses = []
@@ -207,6 +210,163 @@ class TestZoho(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, b"")
         self.assertEqual(result.stderr, b"Zoho sync failed. Check credentials and selected read permissions.\n")
+
+
+class TestZohoInboxProgress(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.dict(os.environ, PERSONOS_MAIL_CURSOR="1"))
+        self.folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.committed = self.folder / ".mail-state.json"
+        self.proposed = self.folder / ".mail-next.json"
+        self.now = NOW
+        self.mail = []
+        self.starts = []
+        self.fail_page = None
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz):
+                return self.now.astimezone(tz)
+
+        self.enterContext(patch.object(zoho, "datetime", Clock))
+        self.enterContext(patch.object(zoho, "request", self.request))
+
+    def request(self, host, path, **params):
+        if path == "/oauth/v2/token":
+            return TOKEN
+        if path == "/api/accounts":
+            return [dict(type="ZOHO_ACCOUNT", accountId="1")]
+        if path == "/api/accounts/1/folders":
+            return [INBOX]
+        if path == "/api/notes/me":
+            raise ValueError("Notes unavailable")
+        self.assertEqual((host, path), ("mail.zoho.com", "/api/accounts/1/messages/view"))
+        self.assertEqual((params["folderId"], params["sortBy"], params["sortorder"], params["threadedMails"]),
+                         ("2", "date", "false", "false"))
+        start, limit = params["start"], params["limit"]
+        self.assertTrue(start >= 1 and 1 <= limit <= 200)
+        self.starts.append(start)
+        if len(self.starts) == self.fail_page:
+            raise TimeoutError
+        return self.mail[start - 1:start - 1 + limit]
+
+    def deliver(self, ids, when):
+        self.mail[:0] = [dict(MAIL, messageId=str(mid), receivedTime=str(int(when.timestamp() * 1000))) for mid in ids]
+
+    def run_mail(self, feeds="mail", *, accept=True):
+        self.starts.clear()
+        output = self.folder / "mail.posfeed"
+        zoho.collect(dict(GRANT, feeds=feeds, output=str(self.folder)))
+        rows = publish.batch(output.read_bytes())[0] if output.exists() else []
+        output.unlink(missing_ok=True)
+        proposal = self.proposed.read_bytes()
+        for secret in (OWNER, SECRET, ACCESS, MAIL["subject"], MAIL["fromAddress"]):
+            self.assertNotIn(secret.encode(), proposal)
+        if accept:
+            self.proposed.replace(self.committed)
+        else:
+            self.proposed.unlink()
+        return [row["id"] for row in rows], json.loads(proposal)["more"]
+
+    @staticmethod
+    def key(mid):
+        return sha256(f"1/{mid}".encode()).hexdigest()
+
+    def test_subject_only(self):
+        self.deliver([1], NOW)
+        with patch.dict(os.environ, PERSONOS_MAIL_SUBJECT_ONLY="1"):
+            zoho.collect(dict(GRANT, feeds="mail", output=str(self.folder)))
+        row, = publish.batch((self.folder / "mail.posfeed").read_bytes())[0]
+        self.assertEqual(row["text"], row["title"])
+        self.assertNotIn(MAIL["fromAddress"], str(row))
+
+    def test_offline_burst_equal_timestamps_and_late_arrival(self):
+        self.deliver([1], NOW - timedelta(days=7, milliseconds=1))
+        self.deliver([2], NOW - timedelta(days=7))
+        self.assertEqual(self.run_mail(), ([self.key(2)], False))
+        self.now += timedelta(days=12)
+        self.deliver(range(3, 156), NOW + timedelta(seconds=1))
+        self.assertEqual(self.run_mail(), ([self.key(i) for i in range(3, 156)], False))
+        self.assertGreater(len(self.starts), 1)
+        self.deliver([156], self.now - timedelta(minutes=5))
+        self.assertEqual(self.run_mail(), ([self.key(156)], False))
+        self.deliver([157], self.now - timedelta(minutes=5))
+        self.assertEqual(self.run_mail(), ([self.key(157)], False))
+        self.assertEqual(self.run_mail(), ([], False))
+
+    def test_resume_with_new_arrivals_and_shifted_offsets(self):
+        self.deliver(range(1, 562), NOW)
+        first, more = self.run_mail()
+        self.assertTrue(more)
+        self.assertLessEqual(len(self.starts), 4)
+        self.now += timedelta(minutes=2)
+        self.deliver([562], self.now)
+        second, more = self.run_mail()
+        self.assertFalse(more)
+        self.assertGreater(self.starts[0], 1)
+        self.assertCountEqual(first + second, [self.key(mid) for mid in range(1, 562)])
+        self.assertEqual(self.run_mail(), ([self.key(562)], True))
+        self.assertEqual(self.run_mail(), ([], False))
+
+    def test_lost_anchor_after_archiving_restarts_at_the_head(self):
+        self.deliver(range(1, 562), NOW)
+        first, more = self.run_mail()
+        self.assertTrue(more)
+        del self.mail[:80]
+        all_ids = list(first)
+        for _ in range(3):
+            ids, more = self.run_mail()
+            all_ids.extend(ids)
+            if not more:
+                break
+        self.assertFalse(more)
+        self.assertCountEqual(all_ids, [self.key(mid) for mid in range(1, 562)])
+
+    def test_new_arrivals_shifting_anchor_by_one_full_step(self):
+        self.deliver(range(1, 416), NOW)
+        first, more = self.run_mail()
+        self.assertTrue(more)
+        self.deliver(range(416, 506), NOW)
+        ids = list(first)
+        for _ in range(3):
+            batch, more = self.run_mail()
+            ids.extend(batch)
+            if not more:
+                break
+        self.assertFalse(more)
+        self.assertCountEqual(ids, [self.key(mid) for mid in range(1, 506)])
+
+    def test_page_feed_and_import_failures_replay_from_committed_progress(self):
+        self.assertEqual(self.run_mail(), ([], False))
+        before = self.committed.read_bytes()
+        self.deliver(range(1, 151), NOW)
+        self.fail_page = 2
+        with self.assertRaises(TimeoutError):
+            self.run_mail()
+        self.fail_page = None
+        with self.assertRaisesRegex(ValueError, "Notes unavailable"):
+            self.run_mail("mail,notes")
+        self.assertEqual(list(self.folder.iterdir()), [self.committed])
+        retry = self.run_mail(accept=False)
+        self.assertEqual(self.committed.read_bytes(), before)
+        self.assertEqual(self.run_mail(), retry)
+        self.assertEqual(retry, ([self.key(mid) for mid in range(1, 151)], False))
+
+    def test_upgrade_preserves_identity_and_rejects_another_accounts_progress(self):
+        self.deliver([41], NOW)
+        grant = dict(GRANT, feeds="mail", output=str(self.folder))
+        output = self.folder / "mail.posfeed"
+        with patch.dict(os.environ, PERSONOS_MAIL_CURSOR="0"):
+            zoho.collect(grant)
+        previous = output.read_bytes()
+        output.unlink()
+        self.assertFalse(self.proposed.exists())
+        zoho.collect(grant)
+        self.assertEqual(output.read_bytes(), previous)
+        self.proposed.replace(self.committed)
+        with self.assertRaises(ValueError):
+            zoho.collect(dict(grant, account="another-label"))
+        self.assertFalse(self.proposed.exists())
 
 
 if __name__ == "__main__":

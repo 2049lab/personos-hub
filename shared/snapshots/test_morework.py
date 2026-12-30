@@ -192,6 +192,8 @@ class TestMoreWork(unittest.TestCase):
     def test_flattened_cli_return_channel_and_late_failure(self):
         for slug in morework.HOSTS:
             spec = json.loads((ROOT / "connectors" / slug / "connector.json").read_bytes())
+            if "shared/morework/collect.py" not in spec["runtime"]["files"]:
+                continue
             for relative, expected in spec["runtime"]["files"].items():
                 payload = (ROOT / relative).read_bytes()
                 self.assertEqual(hashlib.sha256(payload).hexdigest(), expected)

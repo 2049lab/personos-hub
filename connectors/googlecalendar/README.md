@@ -1,15 +1,23 @@
 # Google Calendar
 
-Upcoming events on the primary calendar for the next fourteen days. Install Google Workspace CLI (gws), grant read access, and confirm your primary email. The plugin checks every 15 minutes.
+Every 15 minutes, PersonOS checks your primary calendar for events in progress and those starting in the next 14 days. It saves each occurrence’s title and start time, or its date for an all-day event.
 
-Open **Connectors → PersonOS Hub**, select **Google Calendar**, review the [worker](../../shared/snapshots/google.py), install and choose **Connect**. This Python plugin runs with your user permissions. Stop collection in **Installed**. Saved records remain.
+1. Install the [Google Workspace CLI](https://github.com/googleworkspace/cli) and sign in with read access to your calendar.
+2. Open **Connectors → PersonOS Hub**, install **Google Calendar** and choose **Connect**. Enter your primary email address.
+3. To stop syncing, open **Installed**. PersonOS keeps the records already saved.
 
-[Setup and limits](../task-feed/google.md) · [Manifest](connector.json)
+The [worker](collect.py) uses the [Google reader](../../shared/snapshots/google.py) to follow [Calendar page tokens](https://developers.google.com/workspace/calendar/api/v3/reference/events/list). It checks the account before and after reading. If another page remains after 2,000 events or 50 pages, the sync reports the limit and keeps the last complete result.
+
+[Manifest](connector.json) · [Offline tests](../../tests/test_googlecalendar.py)
 
 ## 中文指南
 
-主日历上未来两周的日程。先安装 Google Workspace CLI（gws），授予只读权限并填写主邮箱。每 15 分钟检查一次。
+PersonOS 每 15 分钟检查一次主日历，同步正在进行和未来 14 天的日程。每场日程保存标题和开始时间，全天日程保存日期，重复日程按场次分别记录。
 
-在「连接器 → PersonOS Hub」找到 **Google Calendar**，检查[插件代码](../../shared/snapshots/google.py)后安装，点「连接」完成配置。Python 插件以当前用户权限执行。可在「已安装」中停止采集，已保存的记录会保留。
+1. 安装 [Google Workspace CLI](https://github.com/googleworkspace/cli)，登录并授予日历读取权限。
+2. 在「连接器 → PersonOS Hub」安装 **Google Calendar**，点「连接」并填写主邮箱地址。
+3. 在「已安装」中可以停止同步，PersonOS 会保留已保存的记录。
 
-[配置步骤和限制](../task-feed/google.md) · [安装清单](connector.json)
+[插件](collect.py)通过 [Google 读取模块](../../shared/snapshots/google.py)逐页获取日程，读取前后会核对账号。读到 2,000 场或 50 页后若还有下一页，本轮会提示超限，并保留上次完整的结果。
+
+[安装清单](connector.json) · [离线测试](../../tests/test_googlecalendar.py)

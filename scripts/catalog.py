@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 FIELDS = {"kind", "collection", "format", "id", "name", "version", "platforms", "capabilities", "permissions", "sources"}
 VOCAB = {
@@ -180,6 +181,18 @@ def collectors(index: dict) -> list[dict]:
     return sorted(rows, key=lambda row: row["id"])
 
 
+def validate_disclosure(value: dict) -> dict:
+    limits = {"reads": 62, "saves": 66, "example": 72}
+    if not isinstance(value, dict) or value.keys() != limits.keys():
+        raise ValueError("Expected reads, saves and example")
+    for name, limit in limits.items():
+        line = value[name]
+        if (not isinstance(line, str) or not line.strip() or line != line.strip() or len(line) > limit
+                or any(unicodedata.category(c) in {"Cc", "Cf", "Cs", "Zl", "Zp"} for c in line)):
+            raise ValueError(f"Invalid preview text for {name}")
+    return value
+
+
 def catalog(root: Path) -> bytes:
     packages = root / "connectors"
     if packages.is_symlink() or not packages.is_dir():
@@ -194,6 +207,14 @@ def catalog(root: Path) -> bytes:
         try:
             row = manifest(path)
             payload(root, row)
+            preview = directory / "disclosure.json"
+            if preview.is_symlink():
+                raise ValueError("Unexpected preview symlink")
+            if preview.exists():
+                if row["kind"] != "collector" or not preview.is_file() or preview.stat().st_size > 4096:
+                    raise ValueError("Expected a regular collector preview up to 4 KiB")
+                content = json.loads(preview.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+                index.setdefault("disclosures", {})[row["id"]] = validate_disclosure(content)
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
         if row["kind"] != "collector":

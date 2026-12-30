@@ -158,6 +158,10 @@ Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS
 
 [Task feed](connectors/task-feed/README.md) imports records produced by an authorized CLI or scheduled job. The job retains its own credentials. PersonOS reads a dedicated local folder once a minute.
 
+## Customize what gets saved
+
+Keep just the subject of each email or filter promotions with a [local record policy](docs/customize.md). Edit one Python function and install the resulting ZIP. The original collector still handles login and pagination. Mac build 24 adds collection previews and resumable inbox sync for Gmail, Microsoft 365 and Zoho Office.
+
 ## Build your own market
 
 Run these commands from the repository root. Add the generated directory to PersonOS or share one installable ZIP.

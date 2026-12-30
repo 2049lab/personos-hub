@@ -129,6 +129,7 @@ async function save(fields, offline, temporary = []) {
 }
 
 const scriptId = site => 'personos-' + site.toLowerCase();
+const siteEnabled = (site, flag) => flag === true || (site === 'WeRead' && flag === 'chapters');
 const permissionFor = site => site === 'bookmarks'
   ? { permissions: ['bookmarks'] } : { origins: sites[site] };
 
@@ -149,7 +150,7 @@ async function restoreWatchers() {
   const switches = await chrome.storage.local.get(Object.keys(sites).map(scriptId));
   for (const site of Object.keys(sites)) {
     const id = scriptId(site);
-    if (switches[id] !== true) continue;
+    if (!siteEnabled(site, switches[id])) continue;
     await navigator.locks.request(id, async () => {
       if (!(await chrome.storage.local.get(id))[id]) return;
       if (!await chrome.permissions.contains(permissionFor(site))) {
@@ -182,9 +183,10 @@ async function currentSettings() {
   const registered = await chrome.scripting.getRegisteredContentScripts();
   const switches = await chrome.storage.local.get(Object.keys(sites).map(scriptId));
   for (const site of Object.keys(sites)) {
-    settings[site] = switches[scriptId(site)] === true && registered.some(script => script.id === scriptId(site)) &&
+    settings[site] = siteEnabled(site, switches[scriptId(site)]) && registered.some(script => script.id === scriptId(site)) &&
       await chrome.permissions.contains(permissionFor(site));
   }
+  settings.wereadChapters = settings.WeRead && switches[scriptId('WeRead')] === 'chapters';
   settings.bookmarks = !!(await chrome.storage.local.get('bookmarks')).bookmarks &&
     await chrome.permissions.contains(permissionFor('bookmarks'));
   return settings;
@@ -202,6 +204,7 @@ async function configure(site, enabled) {
     const id = scriptId(site);
     await navigator.locks.request(id, async () => {
       if (!enabled) await chrome.storage.local.remove(id);
+      if (site === 'WeRead') await chrome.storage.session.remove('wereadState');
       if ((await chrome.scripting.getRegisteredContentScripts({ ids: [id] })).length)
         await chrome.scripting.unregisterContentScripts({ ids: [id] });
       if (enabled) {
@@ -301,12 +304,23 @@ async function syncThread(sender) {
 
 // The domain-only visit grant never authorizes book titles. Check again before the write.
 async function saveReading(request, sender) {
-  const {tab, frameId, url} = sender;
-  if (frameId !== 0 || !tab?.active || tab.incognito || !url || tab.url !== url) return {};
-  const record = await readingRecord(url, request.book, request.title);
-  if (!record) return {};
+  const {tab, frameId} = sender;
+  // Chromium keeps sender.url at injection time after history.pushState().
+  // Check both origins, then bind the book ID to the live tab route.
+  const url = tab?.url;
+  if (frameId !== 0 || !tab?.active || tab.incognito ||
+      sourceFor(sender.url) !== 'WeRead' || sourceFor(url) !== 'WeRead') return {};
   return navigator.locks.request(scriptId('WeRead'), async () => {
-    if (!(await currentSettings()).WeRead) return {inactive:true};
+    const settings = await currentSettings();
+    if (!settings.WeRead) return {inactive:true};
+    if (request.op === 'wereadState') {
+      if (['ready', 'missing', 'pending', 'saved', 'error'].includes(request.state))
+        await chrome.storage.session.set({wereadState:request.state});
+      return {};
+    }
+    if (request.turn !== true || settings.wereadChapters !== (request.chapter !== undefined)) return {};
+    const record = await readingRecord(url, request.book, request.title, new Date(), request.chapter);
+    if (!record) return {};
     const {id} = record;
     const {readingReceipts = []} = await chrome.storage.session.get('readingReceipts');
     if (readingReceipts.includes(id)) return {saved:true};
@@ -330,13 +344,20 @@ async function saveReading(request, sender) {
 
 async function handle(request, sender) {
   if (sender.id !== chrome.runtime.id) throw new Error('无效来源');
-  if (request.op === 'weread') return saveReading(request, sender);
+  if (request.op === 'weread' || request.op === 'wereadState') return saveReading(request, sender);
   if (request.op === 'threadChanged') return syncThread(sender);
   if (sender.url?.split('?')[0] !== panelURL) throw new Error('请从 PersonOS 侧栏操作');
   switch (request.op) {
     case 'read': return readPage(await activeTab(request.target));
     case 'screen': return screenshot(request.target);
     case 'settings': return {...await currentSettings(), visitHosts:await visits.settings()};
+    case 'configureChapters': {
+      const id = scriptId('WeRead');
+      return navigator.locks.request(id, async () => {
+        if (!(await currentSettings()).WeRead) throw new Error('请先开启微信读书');
+        await chrome.storage.local.set({[id]:request.enabled === true ? 'chapters' : true});
+      });
+    }
     case 'configureVisits': return visits.configure(request.enabled === true, request.hosts);
     case 'configure': return configure(request.site, request.enabled === true);
     case 'save': {

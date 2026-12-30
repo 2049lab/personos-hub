@@ -2,7 +2,7 @@
   "format": 1,
   "id": "googlecalendar",
   "name": "Google Calendar",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -24,7 +24,7 @@
   "runtime": {
     "type": "python-worker-v1",
     "files": {
-      "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
+      "connectors/googlecalendar/collect.py": "fbc28375455bfff740c651e0f05e641b752287c3f9ec96e9acb79d4ca5e77193",
       "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9"
     }
   }

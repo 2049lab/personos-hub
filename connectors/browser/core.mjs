@@ -23,18 +23,28 @@ export function sourceFor(raw) {
   } catch { return ''; }
 }
 
-// Only retain the public book link. Chapter suffixes, query strings and fragments are private.
-export async function readingRecord(raw, book, value, now = new Date()) {
-  if (sourceFor(raw) !== 'WeRead' || typeof value !== 'string') return;
+// A book link is stable across chapter routes. Never persist the route suffix.
+function readingLabel(value) {
+  if (typeof value !== 'string') return;
+  const label = value.trim().replace(/\s+/g, ' ');
+  if (label && label.length <= 160 && !/[\x00-\x1f]|https?:\/\/|^(?:微信读书|登录|加载中)/i.test(label))
+    return label;
+}
+
+export async function readingRecord(raw, book, value, now = new Date(), chapter) {
+  if (sourceFor(raw) !== 'WeRead') return;
   const url = new URL(raw);
   const match = /^\/web\/reader\/([0-9a-g]{23,24})(?:k[0-9a-zA-Z]{6,70})?$/.exec(url.pathname);
-  if (!match || url.username || url.password || url.pathname !== '/web/reader/' + book) return;
-  const title = value.trim().replace(/\s+/g,' ');
-  if (!title || title.length > 160 || /[\x00-\x1f]|https?:\/\/|^(?:微信读书|登录|加载中)/i.test(title)) return;
+  if (!match || url.username || url.password || match[1] !== book) return;
+  const title = readingLabel(value);
+  const heading = readingLabel(chapter);
+  if (!title || (chapter !== undefined && !heading)) return;
   const day = [now.getFullYear(),now.getMonth()+1,now.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+  const key = [book, day, heading].filter(Boolean).join('\n');
   return {
-    id: 'weread-' + await digest(match[1] + '\n' + day), kind: 'page', source: '微信读书',
-    url: url.origin + '/web/reader/' + match[1], title, text: day + ' · 打开《' + title + '》'
+    id: 'weread-' + await digest(key), kind: 'page', source: '微信读书',
+    url: url.origin + '/web/reader/' + book, title,
+    text: [day, '《' + title + '》', '前台翻页', heading].filter(Boolean).join(' · ')
   };
 }
 

@@ -434,7 +434,10 @@ try {
     await openFixture(route, [
       '<meta property="og:title" content="' + title + '">',
       '<main><a class="readerTopBar_title_link">' + title + '</a>',
-      '<p>正文不能采集</p><textarea>笔记不能采集</textarea></main>'
+      '<div class="renderTargetContainer"><div class="renderTargetPageInfo_header_chapterTitle">章节甲</div>',
+      '<div class="renderTargetContent"><div class="contentWrapper">正文不能采集</div>',
+      '<div class="contentWrapper" hidden>正文不能采集</div></div>',
+      '<button class="renderTarget_pager_content">翻页</button></div><textarea>笔记不能采集</textarea></main>'
     ].join(''));
     await sample.waitForFunction(() => document.hasFocus() && !document.hidden);
   };
@@ -451,8 +454,24 @@ try {
   assert.equal(await panel.isChecked('#visit-toggle'), false);
   assert.equal((await panel.evaluate(() => chrome.storage.local.get('visitAccess'))).visitAccess, undefined);
   await readBook(bookURL + '?tracking=private', bookTitle);
-  await sample.waitForTimeout(13000);
-  assert.deepEqual(await books(), [], 'a brief foreground visit must not save a reading record');
+  const readingStatus = (expected, timeout = 7000) => panel.waitForFunction(label =>
+    document.querySelector('#weread-state').textContent.includes(label),expected,{polling:200,timeout});
+  const nextChapter = async (chapter, suffix) => sample.evaluate(([chapter,suffix]) => {
+    document.querySelector('.renderTargetPageInfo_header_chapterTitle').textContent = chapter;
+    history.pushState({}, '', location.pathname.split('k')[0] + suffix + '?tracking=private');
+  }, [chapter,suffix]);
+  await readingStatus('等待翻页');
+  await sample.keyboard.press('ArrowRight');
+  await sample.waitForTimeout(5300);
+  await sample.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));
+  await nextChapter('章节乙', 'k123abc');
+  await sample.waitForTimeout(16500);
+  assert.deepEqual(await books(), [], 'idle tabs, unconfirmed keys and synthetic turns are not reading');
+  await sample.keyboard.press('ArrowRight');
+  await nextChapter('章节丙', 'k123def');
+  await readingStatus('已翻页');
+  await sample.waitForTimeout(10500);
+  assert.deepEqual(await books(), [], 'the new chapter must stay in the foreground for 15 seconds');
   const deadline = Date.now() + 12000;
   while (!(await books()).length && Date.now() < deadline) await sample.waitForTimeout(300);
   const collected = await books();
@@ -462,23 +481,49 @@ try {
   assert.match(firstBook.id, /^weread-[a-f0-9]{64}$/);
   assert.equal(firstBook.title, bookTitle);
   assert.equal(firstBook.url, bookURL);
+  assert.match(firstBook.text,/前台翻页/);
+  assert.doesNotMatch(JSON.stringify(firstBook),/章节[甲乙丙]|k123def/);
   assert.doesNotMatch(JSON.stringify(firstBook), /tracking|private|纸灯笼|Paper Lanterns|正文不能采集|笔记不能采集/);
   const readingLog = () => panel.evaluate(async () => (await chrome.storage.local.get('log')).log);
   const firstLog = await readingLog();
   await readBook(bookURL + 'kAB12cd34?tracking=reopened', bookTitle);
-  await sample.waitForTimeout(16500);
+  await readingStatus('等待翻页');
+  await sample.keyboard.press('ArrowRight');
+  await nextChapter('章节丁', 'kabcdef');
+  await readingStatus('已翻页');
+  await readingStatus('今日已记录', 23000);
   assert.deepEqual(await books(), collected, 'reopening a book on the same local day must not resave it');
   assert.deepEqual(await readingLog(), firstLog, 'the second visit must not dispatch another save');
+  assert.equal(await panel.isChecked('#weread-chapters'), false);
+  await click('weread-chapters');
+  await wait(() => document.querySelector('#weread-chapters').checked && !document.querySelector('#weread-chapters').disabled);
+  await readBook(bookURL, bookTitle);
+  await readingStatus('等待翻页');
+  await sample.locator('.renderTarget_pager_content').click();
+  await sample.evaluate(() => {
+    for (const wrapper of document.querySelectorAll('.contentWrapper')) wrapper.hidden = !wrapper.hidden;
+  });
+  await readingStatus('已翻页');
+  await sample.waitForTimeout(16400);
+  const withChapter = await books();
+  assert.equal(withChapter.length,2);
+  assert.match(withChapter[0].text, /前台翻页 · 章节甲/);
+  assert.equal(withChapter[0].url,bookURL);
+  assert.doesNotMatch(JSON.stringify(withChapter), /正文不能采集|笔记不能采集/);
+  await sample.evaluate(() => document.querySelector('.renderTargetContainer').hidden = true);
+  await readingStatus('未识别到章节');
   await click('weread-toggle');
   await wait(() => !document.querySelector('#weread-toggle').checked && !document.querySelector('#weread-toggle').disabled);
   assert.deepEqual(await readerScripts(), []);
   assert.deepEqual(await unusedReaderOrigin(), ['https://weread.qq.com/*']);
   await readBook('https://weread.qq.com/web/reader/fedcba9876543210fedcbaa', '关闭后的书名');
+  await sample.keyboard.press('ArrowRight');
+  await nextChapter('关闭后的章节', 'k321abc');
   await sample.waitForTimeout(16500);
-  assert.deepEqual(await books(), collected, 'a disabled reader must not save another book');
+  assert.deepEqual(await books(), withChapter, 'a disabled reader must not save another book');
   assert.equal((await visits()).length, 1, 'book collection must not enable general website visits');
   assert.equal(errors.length, 0, errors.join('\n'));
-  console.log('PASS WeRead foreground dwell, metadata only, same-day deduplication and independent opt-out');
+  console.log('PASS WeRead verified turns, chapter opt-in, idle rejection, privacy, daily deduplication and opt-out');
   if (bridge) {
     assert.equal((await configure('Gemini', true)).ok, true);
     await browser.close();

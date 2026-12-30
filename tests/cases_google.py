@@ -24,9 +24,13 @@ def cases():
             ("gmail users messages get", dict(id="mail", internalDate="1775001000000", labelIds=["INBOX"],
                                               payload=dict(headers=[dict(name="Subject", value="Watering day")]))),
             gmail]),
-        "googlecalendar": dict(job=job, expected="Repot lilies", cli=[
-            calendar, calendar, ("calendar events list", dict(items=[
-                dict(id="1", summary="Repot lilies", start=dict(dateTime=stamp), status="confirmed")])), calendar]),
+        "googlecalendar": dict(job=job, expected=["Inspect trays", "Repot lilies"], cli=[
+            calendar,
+            ("calendar events list", dict(nextPageToken="more", items=[
+                dict(id=str(i), summary="Inspect trays", start=dict(dateTime=stamp), status="confirmed")
+                for i in range(50)])),
+            ("calendar events list", dict(items=[
+                dict(id="50", summary="Repot lilies", start=dict(dateTime=stamp), status="confirmed")])), calendar]),
         "googledrive": checked(drive, ("drive files list", dict(files=[
             dict(id="file", name="Watering chart", modifiedTime=stamp, mimeType="text/plain", trashed=False)])),
             expected="Watering chart"),

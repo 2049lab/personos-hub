@@ -24,6 +24,10 @@ python3 -IB scripts/connector.py init ../my-calendar garden-calendar --extension
 python3 -IB scripts/connector.py pack ../my-calendar garden-calendar
 ```
 
+## Customize an existing collector
+
+Use a [record policy](customize.md) to select records and change their title or text while reusing authentication, pagination and retries. To change the connection preview, edit [disclosure.json](format.md#connection-preview) and regenerate the index.
+
 ## Change the behavior
 
 Edit `connectors/garden-log/collect.py`. A selected-file worker reads one JSON object from stdin. The Mac supplies `id`, an absolute `input` path, an opaque `account` label and a private `output` directory. Only read the selected input. Write visible, regular `.posfeed` files using the [six-field snapshot contract](../connectors/task-feed/README.md). Keep identities stable across retries. Never log message contents, paths or credentials.

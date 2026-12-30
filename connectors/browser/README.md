@@ -16,11 +16,11 @@ A manual page clip preserves Markdown, links, headings, code, captions and avail
 
 Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
 
-## WeRead book titles
+## WeRead page turns
 
-In **More → Automatic saving**, turn on **微信读书 · 记录书名** and allow access to `https://weread.qq.com/*`. Open a book in the web reader and keep the page in focus for 15 consecutive seconds. PersonOS saves the title and public reader link at most once per book per local calendar day. It skips book text and notes and does not estimate progress or reading time.
+Enable **微信读书 · 记录翻页** under **More → Automatic saving** and grant access to `https://weread.qq.com/*`. In the web reader’s paginated view, use the page controls or navigation keys. A visible chapter or page change followed by 15 seconds of uninterrupted foreground focus saves the book title, public book link and local date once per book per day. **按章记录，保存章节名** adds the visible heading and groups entries by book and chapter name per day. Existing title-only grants stay title-only.
 
-Book titles and site visits are independent and off by default. Turning either off keeps existing records.
+The extension reads the toolbar title, chapter heading and which page slots are visible. A title alone, an idle tab, or a key press without a visible change never qualifies. A sample gap over 2.5 seconds resets the timer. A turn records an observed interaction, with no estimate of completion or time spent reading. Only the canonical book link is retained. Text, notes, chapter URLs and login data are excluded. The independent site-visit setting records domains.
 
 ## Optional site visits
 
@@ -61,9 +61,11 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 微信读书
 
-在「更多 → 自动保存设置」开启「微信读书 · 记录书名」，授权访问 `https://weread.qq.com/*`。在网页版打开一本书，让阅读页保持前台焦点连续 15 秒。只保存书名和公开阅读页链接，按本地自然日每本书最多一条。不保存正文或笔记，不推算进度或阅读时长。
+在「更多 → 自动保存设置」开启「微信读书 · 记录翻页」，授权访问 `https://weread.qq.com/*`。打开网页版的横向翻页模式，用左右方向键、Page Up / Page Down 或页面翻页按钮切换。检测到页或章的变化后，当前章节在前台连续停留 15 秒，记录当天日期、书名和书籍链接。切到后台会重新计时。
 
-记录书名和网站访问分别控制，默认都关闭。关闭任一开关，已保存的记录都会保留。
+- 默认每天每本书一条。开启「按章记录，保存章节名」后，每天按书和可见章名去重。关闭微信读书开关后，再开启时恢复为按书记录。
+- 可以在设置里查看识别状态。若提示未识别到章节，请打开正文并切换到横向翻页模式。
+- 条目示例为「2026-08-21 · 《纸船与远岸》 · 前台翻页 · 第 1 章」。只保留书籍链接，去掉章节路径、查询参数和锚点。读取范围为工具栏书名、可见章名和页面容器的显示状态。网站访问记录独立开启。
 
 ## 网站访问
 
@@ -71,7 +73,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 - 仅保存主机名和 UTC 分钟。同一域名同一分钟内的多次访问共用一条记录。不会补录已有历史，不保存页面标题、正文、路径、查询参数或片段。扩展只把记录送到本机桥接程序，不主动加载网站。
 - 只记录授权之后，普通窗口前台标签页成功加载的顶层 HTTPS GET。跳过隐私窗口、表单 POST、可识别的登录与支付等敏感路径、常见文件路径、已观察到的重定向和子框架。访问记录可能不完整，不能推算停留时长。
-- 「＋ 填入微信读书域名」只填入 `weread.qq.com`。需另行开启网站访问，不会开启书名记录。单页应用内的翻页和切换可能没有新的顶层请求。
+- 「＋ 填入微信读书域名」只填入 `weread.qq.com`。需另行开启网站访问，不会开启翻页记录。单页应用内的翻页和切换可能没有新的顶层请求。
 - 关闭后清空名单，释放未被其他功能使用的站点权限。需更换站点时，先关闭再重新填写并授权。浏览器撤销所需权限后停止记录，已有剪藏保留。应用暂停、未连接或浏览器不支持所需能力时，不会缓存访问地址等待补传。
 
 ## 文章与图片

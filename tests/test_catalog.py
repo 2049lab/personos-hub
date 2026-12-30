@@ -40,6 +40,27 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
         return result.stderr
 
+    def test_connection_preview_is_bound_to_the_current_catalog_row(self):
+        path = self.package / "disclosure.json"
+        preview = dict(reads="Input records", saves="Title and date", example="Plant basil")
+        path.write_text(json.dumps(preview))
+        index = json.loads(catalog(self.root))
+        self.assertEqual(index["disclosures"], {self.package.name: preview})
+        self.assertNotIn("disclosure", collectors(index)[0])
+        for invalid in ([], {}, preview | {"extra": 1}, preview | {"reads": "a" * 63},
+                        preview | {"saves": " "}, preview | {"example": "one\ntwo"}):
+            path.write_text(json.dumps(invalid))
+            with self.assertRaises(ValueError):
+                catalog(self.root)
+        path.unlink()
+        path.symlink_to(self.manifest)
+        with self.assertRaises(ValueError):
+            catalog(self.root)
+
+    def test_official_previews_cover_all_collectors(self):
+        index = json.loads((SCRIPTS.parent / "index.json").read_bytes())
+        self.assertEqual(set(index["disclosures"]), {r["id"] for r in collectors(index)})
+
     def test_host_selection(self):
         self.cli("--write")
         self.cli("--require", "sample-1")

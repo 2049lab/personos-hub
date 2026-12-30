@@ -2,27 +2,31 @@
 
 # Microsoft 365
 
-Install this package in a Mac client with Microsoft sign-in support. Choose **Connect**, enter the application (client) ID for your own [public desktop application](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-desktop-app-registration), and select only the feeds you want. Enable public client flows in Microsoft Entra and support the account type you plan to use. Organizations can disable device sign-in. No application secret is required.
+Install this package in a Mac client with Microsoft sign-in support. Choose **Connect**, enter the application (client) ID for your own [public desktop application](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-desktop-app-registration), and select only the feeds you want. In Microsoft Entra, enable public client flows and select the account type you plan to use.
 
-The Mac initiates [Microsoft device authorization](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code). Enter only a code displayed by your own Mac in the Microsoft sign-in page. Check the application and account before confirming. The client requests User.Read, offline_access and the selected delegated scopes. It stores the refresh token in Keychain. The worker receives a short-lived Graph access token, an account pin and the selected feeds during each run.
+Use the code displayed on your Mac to [sign in with Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code). The client requests User.Read, offline_access and the permissions for your selected feeds. It stores the refresh token in Keychain.
 
-| Optional feed | Read permission | Data retained per check |
+| Optional feed | Read permission | What PersonOS saves |
 | --- | --- | --- |
-| [Inbox](https://learn.microsoft.com/en-us/graph/api/mailfolder-list-messages) | Mail.ReadBasic | Up to 50 recent message subjects, senders and received times |
+| [Outlook Inbox](https://learn.microsoft.com/en-us/graph/api/message-delta) | Mail.ReadBasic | Subject and received time, with optional sender name |
 | [Calendar](https://learn.microsoft.com/en-us/graph/api/user-list-calendarview) | Calendars.ReadBasic | Up to 100 upcoming occurrences in the next 14 days, subject and UTC times |
 | [Contacts](https://learn.microsoft.com/en-us/graph/api/user-list-contacts) | Contacts.Read | Up to 100 names and modification times in the default folder |
-| [OneDrive](https://learn.microsoft.com/en-us/graph/api/driveitem-list-children) | Files.Read | Up to 100 root files and modification times, no file contents |
+| [OneDrive](https://learn.microsoft.com/en-us/graph/api/driveitem-list-children) | Files.Read | Names and modification times for up to 100 files in the root folder |
 | [OneNote](https://learn.microsoft.com/en-us/graph/api/onenote-list-pages) | Notes.Read | Up to 50 page titles and modification times |
 | [To Do](https://learn.microsoft.com/en-us/graph/api/todotasklist-list-tasks) | Tasks.Read | Up to 100 task titles and statuses in the default list |
-| [Teams](https://learn.microsoft.com/en-us/graph/api/chat-list-messages) | Chat.Read | Up to 50 recent text messages in one selected chat. The permission covers your chats. Only archive conversations you may retain. Work or school account required |
+| [Teams](https://learn.microsoft.com/en-us/graph/api/chat-list-messages) | Chat.Read | Up to 50 recent text messages in one selected chat, work or school accounts only |
 | [Planner](https://learn.microsoft.com/en-us/graph/api/planneruser-list-tasks) | Tasks.Read | Up to 100 assigned tasks, progress and creation times, work or school accounts only |
 
-PersonOS checks every 15 minutes while running. A bounded snapshot can miss records outside its window. It does not mirror deletions. Disable unavailable feeds by disconnecting and reconnecting. Disconnect removes the local grant and credentials, preserving imported items. Revoke the application in Microsoft account settings for remote revocation. A worker is executable code. Review the package before granting access.
+PersonOS checks the selected feeds every 15 minutes while running. Outlook starts with the past seven days in your Inbox. [Microsoft Graph delta](https://learn.microsoft.com/en-us/graph/delta-query-messages) then delivers new mail in pages. After time offline, PersonOS resumes from the last saved page and matches messages by their [immutable IDs](https://learn.microsoft.com/en-us/graph/outlook-immutable-id).
+
+Disconnecting clears local credentials and keeps your saved records. Reconnect to change the selected feeds. You can revoke the app in Microsoft account settings.
 
 ## 中文指南
 
-安装后填写自己的 Microsoft Entra 公共客户端应用 ID，在应用注册中启用公共客户端流并选择合适的账号类型。只勾选要同步的项目，按 Mac 显示的设备码在微软页面授权。无需应用密钥。组织策略可能禁止设备码登录。
+在 Microsoft Entra 注册桌面应用，启用公共客户端流并选择账号类型。在 PersonOS 点击**连接**，填写应用 ID，勾选要同步的项目，再用 Mac 显示的设备码登录微软账号。刷新令牌保存在本机钥匙串中。
 
-PersonOS 运行时每 15 分钟同步一次。支持收件箱主题和发件人、未来两周日程、默认通讯录姓名、OneDrive 根目录文件名、OneNote 标题、默认待办列表、一个指定的 Teams 聊天以及分配给本人的 Planner 任务。每项有数量上限，见上表。只保存所列摘要，邮件正文和文件内容不在范围内。
+PersonOS 运行时每 15 分钟检查一次。Outlook 首次同步收件箱最近 7 天的邮件，保存主题和收件时间，可选保存发件人姓名。之后按页同步新邮件，离线后从上次保存的位置继续，按邮件 ID 去重。
 
-停止采集会清除本机凭证并保留已保存的记录。更换范围请重新连接。可在 Microsoft 账号中撤销授权。
+其他可选项目包括未来两周的日程、默认通讯录、OneDrive 根目录文件名、OneNote 页面标题、默认待办列表、指定的 Teams 聊天和分配给本人的 Planner 任务。各项权限和范围见上表。
+
+断开连接会清除本机凭证，保留已保存的记录。重新连接可调整范围。可在 Microsoft 账号中撤销授权。

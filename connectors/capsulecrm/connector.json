@@ -2,7 +2,7 @@
   "format": 1,
   "id": "capsulecrm",
   "name": "Capsule CRM",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -23,8 +23,7 @@
   "runtime": {
     "type": "python-worker-v1",
     "files": {
-      "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
-      "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
+      "connectors/capsulecrm/collect.py": "c74ea822f63c1af2081d7dd2641ece0a717bdb421ad87168e54e268f1bbf756b",
       "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
     }
   }

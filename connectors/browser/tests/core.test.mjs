@@ -238,16 +238,16 @@ test('revoking visit permission stops saves and preserves independent conversati
   assert.deepEqual(await worker.settings(),[]);
 });
 
-test('WeRead only saves the book title and a public link per local day', async () => {
+test('WeRead saves page-turn evidence under the public book URL per local day', async () => {
   const {readingRecord} = await import('../core.mjs');
   const id = 'abcdef0123456789abcdefg';
   const url = 'https://weread.qq.com/web/reader/' + id;
   const day = new Date(2026, 7, 21, 23, 59);
   const row = await readingRecord(url + '?private=value#anchor', id, 'A book', day);
   assert.deepEqual(row, {id: 'weread-' + await digest(id + '\n2026-08-21'), kind:'page',
-    title:'A book', url, source:'微信读书', text:'2026-08-21 · 打开《A book》'});
+    title:'A book', url, source:'微信读书', text:'2026-08-21 · 《A book》 · 前台翻页'});
   assert.equal(isThread(url), false);
-  assert.deepEqual(await readingRecord(url + 'kabc012', id + 'kabc012', 'A book', day), row);
+  assert.deepEqual(await readingRecord(url + 'kabc012', id, 'A book', day), row);
   assert.notEqual((await readingRecord(url, id, 'A book', new Date(2026,7,22))).id,row.id);
   for (const other of [url.replace('https:', 'http:'), url.replace('.com', '.com.invalid'),
       url.replace('reader', 'account'), url.replace('://', '://login@'), url + 'x']) {
@@ -255,4 +255,22 @@ test('WeRead only saves the book title and a public link per local day', async (
   }
   for (const label of ['', null, 'https://example.org', '加载中', 'x'.repeat(161)])
     assert.equal(await readingRecord(url,id,label), undefined);
+});
+
+test('WeRead opt-in chapters deduplicate across private routes and reject invalid labels', async () => {
+  const {readingRecord} = await import('../core.mjs');
+  const id = '0123456701234567ag01325a';
+  const url = 'https://weread.qq.com/web/reader/' + id;
+  const now = new Date(2026, 7, 21);
+  const read = (chapter, suffix = '') =>
+    readingRecord(url + suffix + '?private=yes#secret', id, '书', now, chapter);
+  const row = await read('第 1 章', 'k1234567');
+  assert.equal(row.text, '2026-08-21 · 《书》 · 前台翻页 · 第 1 章');
+  assert.equal(row.url, url);
+  assert.deepEqual(await read('  第  1 章 '), row);
+  assert.notEqual((await read('第 2 章')).id, row.id);
+  assert.notEqual((await read()).id, row.id);
+  assert.doesNotMatch(JSON.stringify(row), /secret|private|k1234567/);
+  for (const chapter of [null, '', 'https://example.org', '加载中', 'x'.repeat(161), 'x\x00y'])
+    assert.equal(await read(chapter), undefined);
 });
