@@ -27,7 +27,7 @@ Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonO
     <td width="50%" valign="top">
       <p><a href="connectors/browser/README.md"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Browser clips</strong></a></p>
       <p>Save pages and selections locally. Optionally save chats and new bookmarks.
-      <br><sub>Chrome and Dia · <a href="docs/browser-privacy.md#chrome-extension-privacy-policy">Chrome extension privacy policy (0.5.2)</a></sub></p>
+      <br><sub>Chrome and Dia · <a href="docs/browser-privacy.md#chrome-extension-privacy-policy">Chrome extension privacy policy (0.5.2–0.5.3)</a></sub></p>
     </td>
   </tr>
   <tr>

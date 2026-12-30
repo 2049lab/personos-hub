@@ -1,4 +1,4 @@
-[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南) · [Chrome extension privacy policy (0.5.2)](../../docs/browser-privacy.md)
+[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南) · [Chrome extension privacy policy (0.5.2–0.5.3)](../../docs/browser-privacy.md)
 
 # Browser clips
 
@@ -34,7 +34,7 @@ Run `/bin/bash prepare-browser.sh /absolute/path/to/Browser` here with Node.js a
 
 ## 中文指南
 
-[返回采集器目录](../../README.zh-CN.md) · [扩展隐私政策（0.5.2）](../../docs/browser-privacy.md#personos-浏览器扩展隐私政策)
+[返回采集器目录](../../README.zh-CN.md) · [扩展隐私政策（0.5.2–0.5.3）](../../docs/browser-privacy.md#personos-浏览器扩展隐私政策)
 
 Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的浏览器上尝试打开独立小窗。网页内容只通过 Native Messaging 发送给这台 Mac 的 PersonOS。无需登录。网页正文提取和 Markdown 排版使用随扩展打包的 Defuddle 和 markdown-it。
 

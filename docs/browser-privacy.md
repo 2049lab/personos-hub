@@ -2,7 +2,7 @@
 
 [简体中文](#personos-浏览器扩展隐私政策)
 
-PersonOS · Chrome extension 0.5.2 · Updated December 30, 2026
+PersonOS · Chrome extension 0.5.2–0.5.3 · Updated December 30, 2026
 
 This policy covers only the official PersonOS Chrome extension, its local connector and optional clip sync. It excludes other PersonOS modules and third-party modifications.
 
@@ -53,7 +53,7 @@ For general questions, use [PersonOS Hub Issues](https://github.com/2049lab/pers
 
 [English](#chrome-extension-privacy-policy)
 
-PersonOS · Chrome 扩展 0.5.2 · 2026 年 12 月 30 日更新
+PersonOS · Chrome 扩展 0.5.2–0.5.3 · 2026 年 12 月 30 日更新
 
 本政策仅涵盖 PersonOS 官方 Chrome 扩展、本机连接器及可选剪藏同步，不适用于其他模块或第三方修改版。
 
