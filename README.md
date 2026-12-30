@@ -5,8 +5,9 @@
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="docs/develop.md">Build a collector</a> &nbsp;·&nbsp;
+  <a href="docs/format.md">Protocol v1</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/personos-hub/issues/new?template=publish.yml">Publish a collector</a> &nbsp;·&nbsp;
-  <a href="index.json">Catalog</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -14,7 +15,7 @@
 
 Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is built in. You can also add a trusted Git repository or drop a [local ZIP](docs/format.md#installable-packages) to review it before installation.
 
-[Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [Account connections](#scheduled-account-connections) · [File imports](#file-imports) · [Build a market](#build-your-own-market)
+[Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [Account connections](#scheduled-account-connections) · [File imports](#file-imports) · [Build a market](#build-your-own-market) · [Catalog](index.json)
 
 <table>
   <tr>

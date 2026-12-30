@@ -5,8 +5,9 @@
 <p align="center">
   <a href="README.md">English</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="docs/develop.md#中文速览">开发采集器</a> &nbsp;·&nbsp;
+  <a href="docs/format.md">协议 v1</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/personos-hub/issues/new?template=publish.yml">发布我的采集器</a> &nbsp;·&nbsp;
-  <a href="index.json">采集目录</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.zh-CN.md">贡献指南</a>
 </p>
 
@@ -14,7 +15,7 @@
 
 在 [Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → PersonOS Hub」。公开源已内置，也可以添加信任的 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情后安装。
 
-[本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [账号直连](#账号直连) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场)
+[本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [账号直连](#账号直连) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场) · [采集目录](index.json)
 
 <table>
   <tr>
@@ -173,7 +174,7 @@ python3.11 -IB scripts/connector.py check ../my-hub
 python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 ```
 
-[开发指南](docs/develop.md) · [申请新采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [反馈问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
+[开发指南](docs/develop.md#中文速览) · [申请新采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [反馈问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
 
 ## 贡献采集器
 
