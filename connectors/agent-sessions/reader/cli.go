@@ -43,11 +43,12 @@ func cliSource(path string) (parser.AgentType, string) {
 	return "", ""
 }
 
-// The reader may receive a Foundation-normalized /var path in a temporary
+// The reader may receive a Foundation-normalized /var or /tmp path in a temporary
 // home. Reject redirection through links within a selected transcript tree.
 func regularCLIPath(path string) bool {
 	real, err := filepath.EvalSymlinks(path)
-	return err == nil && (real == path || (strings.HasPrefix(path, "/var/") && real == "/private"+path))
+	systemAlias := strings.HasPrefix(path, "/var/") || strings.HasPrefix(path, "/tmp/")
+	return err == nil && (real == path || (systemAlias && real == "/private"+path))
 }
 
 // The two formats can revise earlier messages or put several records in one

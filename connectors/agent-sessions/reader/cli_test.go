@@ -104,3 +104,28 @@ func TestSkipOtherCLIPaths(t *testing.T) {
 		}
 	}
 }
+
+func TestTemporaryHomeAlias(t *testing.T) {
+	if real, err := filepath.EvalSymlinks("/tmp"); err != nil || real != "/private/tmp" {
+		t.Skip("No macOS temporary directory alias")
+	}
+	dir, err := os.MkdirTemp("/tmp", "agent-reader-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(dir)
+	path := filepath.Join(dir, "session-demo.json")
+	if err := os.WriteFile(path, []byte(geminiChat), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if !regularCLIPath(path) {
+		t.Fatal("Rejected a file under the system alias")
+	}
+	link := filepath.Join(dir, "session-link.json")
+	if err := os.Symlink(path, link); err != nil {
+		t.Fatal(err)
+	}
+	if regularCLIPath(link) {
+		t.Fatal("Accepted a linked transcript")
+	}
+}
