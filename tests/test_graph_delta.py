@@ -21,7 +21,7 @@ HOST = "https://graph.microsoft.com"
 INBOX = "/v1.0/me/mailFolders/inbox/messages/delta"
 OWNER = "garden-user"
 ACCOUNT = sha256(OWNER.encode()).hexdigest()
-NOW = datetime.now(timezone.utc).replace(microsecond=0)
+NOW = datetime(2026, 6, 12, 10, tzinfo=timezone.utc)
 TOKEN = "synthetic-access-token"
 
 
@@ -33,6 +33,12 @@ def message(key, when=NOW):
 def page(*items, skip=None, delta="done", route=INBOX):
     key, parameter, token = ("nextLink", "$skiptoken", skip) if skip else ("deltaLink", "$deltatoken", delta)
     return {"value": items, "@odata." + key: HOST + route + "?" + parameter + "=" + token}
+
+
+class Clock(datetime):
+    @classmethod
+    def now(cls, tz):
+        return NOW.astimezone(tz)
 
 
 class Response(io.BytesIO):
@@ -86,7 +92,7 @@ class GraphDeltaTests(unittest.TestCase):
                 pass
 
         collect = self.worker["collect"]
-        with patch.dict(collect.__globals__, HTTPSConnection=Connection), patch.dict(
+        with patch.dict(collect.__globals__, HTTPSConnection=Connection, datetime=Clock), patch.dict(
                 os.environ, PERSONOS_MAIL_CURSOR="1" if enabled else "0"):
             collect(dict(id="microsoft-365", token=TOKEN, account=account, output=str(folder), feeds=feeds))
         self.assertIsNone(next(responses, None))
@@ -122,7 +128,7 @@ class GraphDeltaTests(unittest.TestCase):
         params = parse_qs(url.query)
         self.assertEqual(params["$select"], ["id,subject,from,receivedDateTime"])
         start = datetime.fromisoformat(params["$filter"][0].removeprefix("receivedDateTime ge "))
-        self.assertAlmostEqual((NOW - start).total_seconds(), 7 * 86400, delta=10)
+        self.assertEqual(NOW - start, timedelta(days=7))
         pages = [page(*(message(i) for i in range(n, n + 40)), skip=str(n + 40)) for n in range(0, 160, 40)]
         burst = self.sync(*pages)
         self.assertEqual(self.requests[3], INBOX + "?$deltatoken=first")
