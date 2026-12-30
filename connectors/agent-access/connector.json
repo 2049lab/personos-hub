@@ -2,7 +2,7 @@
   "format": 1,
   "id": "agent-access",
   "name": "Agent access",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "access",
   "collection": [],
   "platforms": [

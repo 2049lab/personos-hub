@@ -232,7 +232,7 @@ class Wires(unittest.TestCase):
         self.assertEqual(json.loads(get_line(process.stdout))["error"]["code"], -32602)
         self.assertFalse(select.select([self.listener], [], [], 0)[0])
 
-    def signed(self, process, client, identifier, key, plugin=None):
+    def signed(self, process, client, identifier, key, plugin=None, *, context=None, suffix=()):
         peer, _ = self.listener.accept()
         self.addCleanup(peer.close)
         peer.settimeout(3)
@@ -257,12 +257,80 @@ class Wires(unittest.TestCase):
         if plugin:
             self.assertEqual(request.pop("plugin"), plugin)
             fields.append(plugin)
+        fields.extend(suffix)
         mac = hmac.digest(key, "\n".join(fields).encode(), "sha256")
         self.assertEqual(
             request.pop("authentication"), {"id": identifier, "signature": base64.b64encode(mac).decode()}
         )
-        self.assertEqual(request, dict(client=client, **ARGUMENTS))
+        self.assertEqual(request, dict(client=client, **ARGUMENTS, **(context or {})))
         peer.sendall(line(OK))
+
+    def test_mcp_context_signature_and_legacy_compatibility(self):
+        identifier, key = str(uuid4()).upper(), secrets.token_bytes(32)
+        self.env["PERSONOS_FIXTURE_TOKEN"] = identifier + "." + base64.b64encode(key).decode()
+        for plugin in (None, "claude"):
+            command = COMMAND + ["mcp", "--credential-env", "PERSONOS_FIXTURE_TOKEN"]
+            process = self.mcp(command + (["--plugin", plugin] if plugin else []))
+            process.stdin.write(line(rpc("tools/list", 3)))
+            tool, = json.loads(get_line(process.stdout))["result"]["tools"]
+            schema = tool["inputSchema"]["properties"]
+            self.assertIn("session", schema["context_type"]["enum"])
+            self.assertIn("continue", schema["intent"]["enum"])
+            self.assertEqual((schema["max_chars"]["minimum"], schema["max_chars"]["maximum"]), (256, 16000))
+            for options, suffix in (
+                ({}, ()),
+                ({"intent": "continue"}, ("context-v1", "auto", "continue", "4000")),
+                ({"context_type": "auto"}, ("context-v1", "auto", "auto", "4000")),
+                ({"max_chars": 16000}, ("context-v1", "auto", "auto", "16000")),
+                ({"context_type": "decision", "intent": "verify", "max_chars": 600},
+                 ("context-v1", "decision", "verify", "600")),
+            ):
+                args = dict(ARGUMENTS, **options)
+                process.stdin.write(line(rpc("tools/call", 4, name="context_read", arguments=args)))
+                self.signed(process, "Claude Code" if plugin else "Fixture", identifier, key, plugin,
+                            context=options, suffix=suffix)
+                self.assertEqual(json.loads(get_line(process.stdout))["result"]["structuredContent"], OK)
+
+    def test_invalid_context_never_connects_or_falls_back(self):
+        process = self.mcp()
+        for bad in (
+            {"context_type": "sessions"}, {"intent": None}, {"intent": "resume"},
+            {"max_chars": True}, {"max_chars": 256.5}, {"max_chars": 255}, {"max_chars": 16001},
+            {"scope": "day"}, {"scope": "memory"}, {"scope": "library"}, {"scope": "person"},
+            {"query": ""}, {"query": " #展览"}, {"query": "＃展览"}, {"query": "/tmp/demo"},
+            {"query": "~demo/资料"}, {"query": "~/资料"}, {"query": " @PersonOS/handoff:demo"},
+        ):
+            with self.subTest(bad=bad):
+                args = {**ARGUMENTS, "intent": "research", **bad}
+                process.stdin.write(line(rpc("tools/call", 4, name="context_read", arguments=args)))
+                self.assertEqual(json.loads(get_line(process.stdout))["error"]["code"], -32602)
+        self.assertFalse(select.select([self.listener], [], [], 0)[0])
+
+    def test_cli_context_budget_over_all_approved_excerpts(self):
+        for last, status in (("🌱", "approved"), ("🌱🌱", "unavailable")):
+            process = self.start(COMMAND + [
+                "read", "--purpose", "继续排练", "--query", "夏夜演出", "--scope", "session",
+                "--context-type", "session", "--intent", "continue", "--max-chars", "256",
+            ])
+            peer, request = self.accept()
+            self.assertEqual(request, dict(client="CLI", purpose="继续排练", query="夏夜演出",
+                scope="session", context_type="session", intent="continue", limit=5, max_chars=256))
+            items = [dict(ITEM, text="人" * 255), dict(ITEM, id="sample-2", text=last)]
+            peer.sendall(line({"status": "approved", "items": items}))
+            out, err = process.communicate(timeout=5)
+            self.assertFalse(err)
+            self.assertEqual(json.loads(out), dict(status=status, items=items if status == "approved" else []))
+
+    def test_a2a_typed_context_keeps_protobuf_integer_fields(self):
+        self.start_agent()
+        args = dict(ARGUMENTS, context_type="knowledge", intent="research", max_chars=900.0, limit=1.0)
+        msg = {"role": "ROLE_USER", "messageId": "test", "parts": [{"data": args}]}
+        conn = self.send(rpc("SendMessage", 7, message=msg))
+        peer, request = self.accept()
+        self.assertEqual(request, dict(client="A2A", **args))
+        self.assertIs(type(request["max_chars"]), int)
+        peer.sendall(line(OK))
+        self.assertEqual(json.loads(conn.getresponse().read())["result"]["message"]["parts"][0]["data"], OK)
 
     def test_mcp_auth_and_generated_configuration(self):
         name, identifier, key = "PERSONOS_FIXTURE_TOKEN", str(uuid4()).upper(), secrets.token_bytes(32)
@@ -433,8 +501,8 @@ class Wires(unittest.TestCase):
         self.plugin(host)
         data = json.loads(cli("list", "--json"))
         installed = data["installed"] if host == "codex" else data
-        self.assertEqual([row["version"] for row in installed if row["enabled"]], ["2.1.1"])
-        cache = self.home / ("." + host) / "plugins/cache/personos-local/personos-sync/2.1.1"
+        self.assertEqual([row["version"] for row in installed if row["enabled"]], ["2.2.0"])
+        cache = self.home / ("." + host) / "plugins/cache/personos-local/personos-sync/2.2.0"
         hooks = json.loads((cache / "hooks/hooks.json").read_text())["hooks"]
         self.assertEqual(list(hooks), ["Stop"])
         self.assertEqual(hooks["Stop"][0]["hooks"], [
@@ -487,7 +555,7 @@ class Wires(unittest.TestCase):
             plugin = bundle / "AgentPlugins" / source
             self.assertTrue((plugin / "personos.py").exists())
             meta = json.loads((plugin / ("." + host + "-plugin/plugin.json")).read_text())
-            self.assertEqual(meta["version"], "2.1.1")
+            self.assertEqual(meta["version"], "2.2.0")
         entry = bundle / "Connectors/plugins/personos-local/personos.py"
         self.mcp([PYTHON, "-IB", str(entry), "mcp"], self.home)
         self.assertFalse((bundle / "AgentPlugins/tests").exists())
@@ -509,7 +577,7 @@ class Wires(unittest.TestCase):
         config.write_text("[plugins.'personos-context@personos-context-dev']\nenabled = false\n")
         self.plugin("codex")
         self.assertIn("enabled = false", config.read_text())
-        cache = config.parent / "plugins/cache/personos-local/personos-sync/2.1.1/access.py"
+        cache = config.parent / "plugins/cache/personos-local/personos-sync/2.2.0/access.py"
         cache.write_text("# user modified")
         self.plugin("codex", "remove", "foreign")
         self.assertTrue(cache.exists())

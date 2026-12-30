@@ -7,7 +7,7 @@
     {
       "name": "personos-sync",
       "source": "./plugins/personos-local",
-      "version": "2.1.1"
+      "version": "2.2.0"
     }
   ],
   "description": "Local PersonOS integration for Mac."
