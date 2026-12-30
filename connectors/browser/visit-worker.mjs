@@ -16,6 +16,26 @@ export async function unusedOrigins(origins) {
   return origins.filter(origin => !used.has(origin));
 }
 
+// The retired script had a persistent registration and an optional site grant.
+// Serialize with visit settings so an independent opt-in always keeps its grant.
+export function retireLegacyWatcher() {
+  return navigator.locks.request(key, async () => {
+    const id = 'personos-weread';
+    const filter = {ids:[id]};
+    const registered = await chrome.scripting.getRegisteredContentScripts(filter);
+    const state = await chrome.storage.local.get(id);
+    await chrome.storage.session.remove(['wereadState', 'readingReceipts']);
+    if (!registered.length && !Object.hasOwn(state, id)) return;
+    await chrome.storage.local.remove(id);
+    if (registered.length) await chrome.scripting.unregisterContentScripts(filter);
+    const origins = await unusedOrigins(['https://weread.qq.com/*']);
+    if (origins.length && (await chrome.permissions.getAll()).origins?.includes(origins[0])) {
+      // A managed browser may retain access. There is no handler for the old messages.
+      await chrome.permissions.remove({origins}).catch(() => {});
+    }
+  });
+}
+
 export function visitWorker(save) {
   const filter = {urls:['https://*/*'], types:['main_frame']};
   const tracker = visitTracker(capture);

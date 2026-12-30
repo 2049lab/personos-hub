@@ -36,9 +36,11 @@ cp "$source_dir"/package{,-lock}.json "$work/"
 )
 
 mkdir -p "$target/icons" "$target/vendor"
-install -m 644 "$source_dir"/{article,extract,watch,worker,weread}.js "$source_dir"/{core,images,native,visits,visit-worker}.mjs \
+install -m 644 "$source_dir"/{article,extract,watch,worker}.js "$source_dir"/{core,images,native,visits,visit-worker}.mjs \
     "$source_dir"/{panel,reader}.{js,css,html} "$source_dir/manifest.json" "$target/"
 install -m 644 "$source_dir"/icons/personos-{16,32,48,128}.png "$source_dir/icons/mark.svg" "$target/icons/"
 install -m 644 "$work/node_modules/defuddle/dist/index.full.js" "$target/vendor/defuddle.js"
 install -m 644 "$work/node_modules/markdown-it/dist/markdown-it.min.js" "$target/vendor/markdown-it.js"
 install -m 644 "$work/NOTICES.txt" "$target/vendor/NOTICES.txt"
+# Rebuilding in place must also retire the previous content script.
+rm -f -- "$target/weread.js"

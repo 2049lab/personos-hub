@@ -395,18 +395,12 @@ function showVisits(hosts) {
   visitInput.value = hosts.join('\n');
   visitToggle.checked = enabled;
   visitToggle.disabled = false;
-  visitInput.disabled = $('visit-weread').disabled = enabled;
+  visitInput.disabled = enabled;
   $('visit-state').textContent = enabled ? '已开启。关闭后可重新选择站点。' : '未开启。只支持完整域名，不含子域名。';
 }
-$('visit-weread').onclick = () => {
-  try {
-    visitInput.value = visitHosts(visitInput.value + '\nweread.qq.com').join('\n');
-    visitInput.focus();
-  } catch (error) { notice(error.message); }
-};
 visitToggle.onchange = async () => {
   const enabled = visitToggle.checked;
-  visitToggle.disabled = visitInput.disabled = $('visit-weread').disabled = true;
+  visitToggle.disabled = visitInput.disabled = true;
   notice();
   try {
     const hosts = enabled ? visitHosts(visitInput.value) : [];
@@ -428,41 +422,6 @@ chrome.storage.onChanged.addListener((change, area) => {
     showVisits(change.visitAccess.newValue?.hosts || []);
 });
 
-function showReadingState(state) {
-  const messages = {
-    missing: '未识别到章节，请切到网页版横屏翻页模式。',
-    ready: '等待翻页',
-    pending: '已翻页，等待前台停留 15 秒',
-    saved: '今日已记录',
-    error: '保存失败，请检查 PersonOS 浏览器连接。'
-  };
-  $('weread-state').textContent = messages[state] || '';
-  $('weread-state').hidden = $('weread-options').hidden || !messages[state];
-}
-
-function showReadingOptions(enabled, chapters) {
-  $('weread-options').hidden = !enabled;
-  $('weread-chapters').checked = chapters;
-  $('weread-help').textContent = '网页版翻页后，在前台停留 15 秒，保存书名和书籍链接。' +
-    (chapters ? '每天每章一条。' : '每天每本书一条。');
-  showReadingState();
-}
-
-$('weread-chapters').onchange = async event => {
-  const toggle = event.currentTarget;
-  toggle.disabled = true;
-  try {
-    await call('configureChapters', {enabled:toggle.checked});
-    showReadingOptions(true, toggle.checked);
-  } catch (error) {
-    toggle.checked = !toggle.checked;
-    notice(error.message);
-  } finally { toggle.disabled = false; }
-};
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'session' && changes.wereadState) showReadingState(changes.wereadState.newValue);
-});
-
 async function preferences() {
   navigate('preferences');
   try {
@@ -470,20 +429,12 @@ async function preferences() {
     showVisits(settings.visitHosts);
     $('providers').replaceChildren();
     $('bookmark-setting').replaceChildren();
-    $('weread-control').replaceChildren();
-    showReadingOptions(settings.WeRead, settings.wereadChapters);
-    if (settings.WeRead) showReadingState((await chrome.storage.session.get('wereadState')).wereadState);
     for (const site of [...Object.keys(sites), 'bookmarks']) {
       const bookmark = site === 'bookmarks';
-      const reading = site === 'WeRead';
-      const label = node('label', reading ? '微信读书 · 记录翻页' : bookmark ? '自动保存新增书签' : site, 'option');
+      const label = node('label', bookmark ? '自动保存新增书签' : site, 'option');
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.setAttribute('role', 'switch');
-      if (reading) {
-        toggle.id = 'weread-toggle';
-        toggle.setAttribute('aria-describedby', 'weread-help');
-      }
       toggle.checked = !!settings[site];
       toggle.onchange = async () => {
         const enabled = toggle.checked;
@@ -494,7 +445,6 @@ async function preferences() {
           if (enabled && !await chrome.permissions.request(permission))
             throw new Error('未授权，自动保存保持关闭');
           const result = await call('configure', { site, enabled });
-          if (reading) showReadingOptions(enabled, false);
           if (result?.warning) notice(result.warning);
         } catch (error) {
           toggle.checked = !enabled;
@@ -502,7 +452,7 @@ async function preferences() {
         } finally { toggle.disabled = false; }
       };
       label.append(toggle);
-      $(reading ? 'weread-control' : bookmark ? 'bookmark-setting' : 'providers').append(label);
+      $(bookmark ? 'bookmark-setting' : 'providers').append(label);
     }
   } catch (error) { notice(error.message); }
 }

@@ -68,7 +68,7 @@ def extract(slug, target, request, profile):
     height = int(cells[4]) - int(cells[2]) + 1
     require(isinstance(rows, list) and len(rows) <= height)
     require(all(isinstance(row, list) and len(row) <= width for row in rows))
-    return area + "\n" + "\n".join("\t".join(map(str, row)) for row in rows)
+    return "\n".join("\t".join("" if cell is None else str(cell) for cell in row) for row in rows)
 
 
 def records(request, profile):
@@ -83,8 +83,15 @@ def records(request, profile):
                 and item["mimeType"] == "application/vnd.google-apps." + FORMATS[slug])
         content = extract(slug, target, request, profile)
         require(metadata() == item)
-        key = target + ("/" + request["range"].strip() if slug == "googlesheets" else "")
-        yield key, item["name"], item["modifiedTime"], content.strip() or "(No text)"
+        # A range label alone must never replace a previously collected value.
+        if not any(c.isprintable() and not c.isspace() for c in content):
+            return
+        key = target
+        if slug == "googlesheets":
+            area = request["range"].strip()
+            key += "/" + area
+            content = area + "\n" + content
+        yield key, item["name"], item["modifiedTime"], content.strip()
     elif slug == "googlemeet":
         page = read(profile, "meet conferenceRecords list", pageSize=50,
                     fields="conferenceRecords(name,space,startTime,endTime),nextPageToken")

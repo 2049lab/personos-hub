@@ -79,6 +79,12 @@ git commit -m "fix(v2ex): keep record IDs stable across retries"
 git push -u origin HEAD
 ```
 
+## Reviewing collector quality
+
+- Show a fictional record from a concrete use case and explain what someone can recall or find from it. A page visit, a visible meeting or an owned file does not establish reading, attendance or authorship.
+- Test the first read, changed input, replay and revocation. Check actual fields. Empty content, placeholder bodies and polling timestamps must not appear as new activity.
+- Distinguish connected accounts, local data, automatically mirrored files and manual exports. List packages that require repeated exports under file imports. Document coverage, known gaps and the test method.
+
 ## What happens next
 
 Maintainers check scope, implementation, verification and compatibility. Respond in the same PR so the updated checks and review stay together. A compatible package becomes discoverable on market refresh after merge. Users choose when to install and authorize it. Host changes and the offline catalog ship with a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md).

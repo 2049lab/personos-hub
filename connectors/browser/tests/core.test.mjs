@@ -123,10 +123,10 @@ test('visit allowlist requires exact HTTPS hosts and the separate optional grant
     'accounts.example.org', 'private.local', '127.0.0.1', 'localhost', 'host.org:443',
     'host.org?query', 'test@host.org', 'a..example.org'])
     assert.throws(() => visitHosts(invalid));
-  const hosts = visitHosts('Book.Example.org, book.example.org\nweread.qq.com');
-  assert.deepEqual(hosts, ['book.example.org', 'weread.qq.com']);
+  const hosts = visitHosts('Book.Example.org, book.example.org\nnews.example.org');
+  assert.deepEqual(hosts, ['book.example.org', 'news.example.org']);
   assert.deepEqual(visitPermission(hosts), {
-    permissions:['webRequest'], origins:['https://book.example.org/*','https://weread.qq.com/*']
+    permissions:['webRequest'], origins:['https://book.example.org/*','https://news.example.org/*']
   });
 });
 
@@ -238,39 +238,48 @@ test('revoking visit permission stops saves and preserves independent conversati
   assert.deepEqual(await worker.settings(),[]);
 });
 
-test('WeRead saves page-turn evidence under the public book URL per local day', async () => {
-  const {readingRecord} = await import('../core.mjs');
-  const id = 'abcdef0123456789abcdefg';
-  const url = 'https://weread.qq.com/web/reader/' + id;
-  const day = new Date(2026, 7, 21, 23, 59);
-  const row = await readingRecord(url + '?private=value#anchor', id, 'A book', day);
-  assert.deepEqual(row, {id: 'weread-' + await digest(id + '\n2026-08-21'), kind:'page',
-    title:'A book', url, source:'微信读书', text:'2026-08-21 · 《A book》 · 前台翻页'});
-  assert.equal(isThread(url), false);
-  assert.deepEqual(await readingRecord(url + 'kabc012', id, 'A book', day), row);
-  assert.notEqual((await readingRecord(url, id, 'A book', new Date(2026,7,22))).id,row.id);
-  for (const other of [url.replace('https:', 'http:'), url.replace('.com', '.com.invalid'),
-      url.replace('reader', 'account'), url.replace('://', '://login@'), url + 'x']) {
-    assert.equal(await readingRecord(other,id,'A book'), undefined);
+test('upgrade removes obsolete registrations and flags without converting them into site visits', async t => {
+  const { retireLegacyWatcher } = await import('../visit-worker.mjs');
+  const id = 'personos-weread';
+  const origin = 'https://weread.qq.com/*';
+  const state = { bookmarks:true, 'personos-claude':true, [id]:'chapters' };
+  const session = { wereadState:'saved', readingReceipts:['old'], recentVisits:['kept'] };
+  const storage = data => ({
+    get: async () => ({...data}),
+    remove: async keys => { for (const key of [keys].flat()) delete data[key]; }
+  });
+  const registered = new Set([id, 'personos-claude']);
+  const revoked = [];
+  const chrome = {
+    storage:{local:storage(state), session:storage(session)},
+    scripting:{
+      getRegisteredContentScripts:async ({ids}) => ids.filter(id => registered.has(id)).map(id => ({id})),
+      unregisterContentScripts:async ({ids}) => { for (const id of ids) assert.ok(registered.delete(id)); }
+    },
+    permissions:{
+      getAll:async () => ({origins:[origin, 'https://claude.ai/*']}),
+      remove:async grant => { revoked.push(grant); return true; }
+    }
+  };
+  for (const [key, value] of Object.entries({chrome, navigator:{locks:{request:(_,fn) => fn()}}})) {
+    const prior = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, {value, configurable:true});
+    t.after(() => prior ? Object.defineProperty(globalThis, key, prior) : delete globalThis[key]);
   }
-  for (const label of ['', null, 'https://example.org', '加载中', 'x'.repeat(161)])
-    assert.equal(await readingRecord(url,id,label), undefined);
-});
+  await retireLegacyWatcher();
+  await retireLegacyWatcher();
+  assert.deepEqual(state, {bookmarks:true, 'personos-claude':true});
+  assert.deepEqual(session, {recentVisits:['kept']});
+  assert.deepEqual([...registered], ['personos-claude']);
+  assert.deepEqual(revoked, [{origins:[origin]}]);
+  assert.equal(sourceFor('https://weread.qq.com/web/reader/demo'), '');
+  assert.equal(isThread('https://weread.qq.com/web/reader/demo'), false);
 
-test('WeRead opt-in chapters deduplicate across private routes and reject invalid labels', async () => {
-  const {readingRecord} = await import('../core.mjs');
-  const id = '0123456701234567ag01325a';
-  const url = 'https://weread.qq.com/web/reader/' + id;
-  const now = new Date(2026, 7, 21);
-  const read = (chapter, suffix = '') =>
-    readingRecord(url + suffix + '?private=yes#secret', id, '书', now, chapter);
-  const row = await read('第 1 章', 'k1234567');
-  assert.equal(row.text, '2026-08-21 · 《书》 · 前台翻页 · 第 1 章');
-  assert.equal(row.url, url);
-  assert.deepEqual(await read('  第  1 章 '), row);
-  assert.notEqual((await read('第 2 章')).id, row.id);
-  assert.notEqual((await read()).id, row.id);
-  assert.doesNotMatch(JSON.stringify(row), /secret|private|k1234567/);
-  for (const chapter of [null, '', 'https://example.org', '加载中', 'x'.repeat(161), 'x\x00y'])
-    assert.equal(await read(chapter), undefined);
+  const visits = {hosts:['weread.qq.com', 'news.example.org'], since:42};
+  state.visitAccess = structuredClone(visits);
+  state[id] = true; // Some browsers discard registrations on reload.
+  await retireLegacyWatcher();
+  assert.equal(state[id], undefined);
+  assert.deepEqual(state.visitAccess, visits);
+  assert.equal(revoked.length, 1, 'independently granted site visits keep shared access');
 });

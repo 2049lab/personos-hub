@@ -20,7 +20,11 @@ const shellQuote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 let browser;
 
 try {
+  await mkdir(extension);
+  const obsolete = join(extension, 'weread.js');
+  await writeFile(obsolete, '// obsolete script left by a prior install');
   execFileSync('/bin/bash', [join(src, 'prepare-browser.sh'), extension], {stdio:'inherit'});
+  await assert.rejects(readFile(obsolete), {code:'ENOENT'});
   await mkdir(join(extension, 'tests'));
   // Use a unique host name in the test copy so it cannot call an installed connector.
   const host = 'com.personos.test_' + process.pid;
@@ -181,7 +185,9 @@ try {
   await click('back');
   await click('more');
   await click('settings');
-  assert.equal(await panel.locator('#providers input').count(), 3);
+  await wait(() => document.querySelectorAll('#providers input').length === 3);
+  assert.equal(await panel.locator('#preferences input').count(), 5);
+  assert.equal(await panel.locator('#preferences button').count(), 0);
   assert.equal(await panel.locator('#preferences .option input:checked').count(), 0);
   if (process.env.PERSONOS_GUIDE_DIR) await panel.screenshot({path: join(process.env.PERSONOS_GUIDE_DIR, 'browser-settings.png')});
   await click('back');
@@ -375,22 +381,19 @@ try {
   await click('settings');
   await wait(() => !document.querySelector('#visit-toggle').disabled);
   const visits = async () => (await list()).filter(row => row.id.startsWith('visit-'));
-  const unusedReaderOrigin = () => panel.evaluate(async () => {
+  const unusedVisitOrigin = () => panel.evaluate(async () => {
     const { unusedOrigins } = await import('./visit-worker.mjs');
-    return unusedOrigins(['https://weread.qq.com/*']);
+    return unusedOrigins(['https://journal.example.org/*']);
   });
   assert.equal(await panel.inputValue('#visit-hosts'), '');
   assert.equal(await panel.isChecked('#visit-toggle'), false);
-  await click('visit-weread');
-  assert.equal(await panel.inputValue('#visit-hosts'), 'weread.qq.com');
-  assert.equal(await panel.isChecked('#visit-toggle'), false);
   await sample.bringToFront();
-  await openFixture('https://weread.qq.com/web/reader/old', '<main>Before consent</main>');
-  await panel.fill('#visit-hosts', 'weread.qq.com\nnotyet.invalid');
+  await openFixture('https://journal.example.org/articles/old', '<main>Before consent</main>');
+  await panel.fill('#visit-hosts', 'journal.example.org\nnotyet.invalid');
   await click('visit-toggle');
   await wait(() => document.querySelector('#visit-state').textContent.startsWith('已开启'));
   await sample.bringToFront();
-  assert.deepEqual(await unusedReaderOrigin(), [], 'a visit grant keeps the shared host permission');
+  assert.deepEqual(await unusedVisitOrigin(), [], 'a visit grant keeps the shared host permission');
   await openFixture('https://notyet.invalid/login', '<main>Sign in</main>');
   await openFixture('https://other.invalid/page', '<main>Not allowed</main>');
   assert.equal((await visits()).length, 0);
@@ -401,15 +404,15 @@ try {
       if (area === 'local' && latest?.kind === 'visit' && latest.ok) window.visitSaved = true;
     });
   });
-  await openFixture('https://weread.qq.com/web/reader/fiction?id=123&token=private', '<main>Hidden reading position</main>');
+  await openFixture('https://journal.example.org/articles/fiction?id=123&token=private', '<main>Hidden page content</main>');
   await wait(() => window.visitSaved);
-  const [reading] = await visits();
-  assert.equal(reading.title, 'weread.qq.com');
-  assert.equal(reading.url, 'https://weread.qq.com/');
-  assert.equal(reading.source, '浏览器访问');
-  assert.match(reading.id, /^visit-[a-f0-9]{64}$/);
-  assert.doesNotMatch(JSON.stringify(reading), /reader|private|fiction|position|Paper Lanterns|id=123/);
-  await sample.evaluate(() => history.pushState({}, '', '/web/reader/second#private'));
+  const [visit] = await visits();
+  assert.equal(visit.title, 'journal.example.org');
+  assert.equal(visit.url, 'https://journal.example.org/');
+  assert.equal(visit.source, '浏览器访问');
+  assert.match(visit.id, /^visit-[a-f0-9]{64}$/);
+  assert.doesNotMatch(JSON.stringify(visit), /articles|private|fiction|content|Paper Lanterns|id=123/);
+  await sample.evaluate(() => history.pushState({}, '', '/articles/second#private'));
   await click('visit-toggle');
   await wait(() => !document.querySelector('#visit-toggle').checked && !document.querySelector('#visit-toggle').disabled);
   await sample.bringToFront();
@@ -418,132 +421,44 @@ try {
   assert.equal((await visits()).length, 1);
   const state = await panel.evaluate(async () => chrome.storage.local.get(['visitAccess', 'log']));
   assert.equal(state.visitAccess, undefined);
-  assert.doesNotMatch(JSON.stringify(state.log), /weread|notyet|private|fiction/);
+  assert.doesNotMatch(JSON.stringify(state.log), /journal|notyet|private|fiction/);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('PASS opt-in host visits, WeRead domain only, private paths, no backfill and stop');
-  // The throwaway manifest pre-grants host access. The book switch must still
-  // register only its reader origin, independently from the domain visit grant.
-  const readerScripts = () => panel.evaluate(() =>
-    chrome.scripting.getRegisteredContentScripts({ids:['personos-weread']}));
-  const books = async () => (await list()).filter(row => row.source === '微信读书');
-  const bookURL = 'https://weread.qq.com/web/reader/abcdef0123456789abcdefg';
-  const bookTitle = '纸船与远岸';
-  const readBook = async (route, title) => {
-    await sw.evaluate(windowId => chrome.windows.update(windowId, {focused:true}), target.window);
-    await sample.bringToFront();
-    await openFixture(route, [
-      '<meta property="og:title" content="' + title + '">',
-      '<main><a class="readerTopBar_title_link">' + title + '</a>',
-      '<div class="renderTargetContainer"><div class="renderTargetPageInfo_header_chapterTitle">章节甲</div>',
-      '<div class="renderTargetContent"><div class="contentWrapper">正文不能采集</div>',
-      '<div class="contentWrapper" hidden>正文不能采集</div></div>',
-      '<button class="renderTarget_pager_content">翻页</button></div><textarea>笔记不能采集</textarea></main>'
-    ].join(''));
-    await sample.waitForFunction(() => document.hasFocus() && !document.hidden);
-  };
-  await wait(() => !document.querySelector('#weread-toggle').disabled);
-  assert.equal(await panel.isChecked('#weread-toggle'), false);
-  assert.deepEqual(await readerScripts(), []);
-  assert.deepEqual(await books(), []);
-  assert.deepEqual(await unusedReaderOrigin(), ['https://weread.qq.com/*']);
-  await click('weread-toggle');
-  await wait(() => document.querySelector('#weread-toggle').checked && !document.querySelector('#weread-toggle').disabled);
-  const [readerScript] = await readerScripts();
-  assert.deepEqual(readerScript.matches, ['https://weread.qq.com/*']);
-  assert.deepEqual(await unusedReaderOrigin(), [], 'a reading grant keeps the shared host permission');
-  assert.equal(await panel.isChecked('#visit-toggle'), false);
-  assert.equal((await panel.evaluate(() => chrome.storage.local.get('visitAccess'))).visitAccess, undefined);
-  await readBook(bookURL + '?tracking=private', bookTitle);
-  const readingStatus = (expected, timeout = 7000) => panel.waitForFunction(label =>
-    document.querySelector('#weread-state').textContent.includes(label),expected,{polling:200,timeout});
-  const nextChapter = async (chapter, suffix) => sample.evaluate(([chapter,suffix]) => {
-    document.querySelector('.renderTargetPageInfo_header_chapterTitle').textContent = chapter;
-    history.pushState({}, '', location.pathname.split('k')[0] + suffix + '?tracking=private');
-  }, [chapter,suffix]);
-  await readingStatus('等待翻页');
-  await sample.keyboard.press('ArrowRight');
-  await sample.waitForTimeout(5300);
-  await sample.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));
-  await nextChapter('章节乙', 'k123abc');
-  await sample.waitForTimeout(16500);
-  assert.deepEqual(await books(), [], 'idle tabs, unconfirmed keys and synthetic turns are not reading');
-  await sample.keyboard.press('ArrowRight');
-  await nextChapter('章节丙', 'k123def');
-  await readingStatus('已翻页');
-  await sample.waitForTimeout(10500);
-  assert.deepEqual(await books(), [], 'the new chapter must stay in the foreground for 15 seconds');
-  const deadline = Date.now() + 12000;
-  while (!(await books()).length && Date.now() < deadline) await sample.waitForTimeout(300);
-  const collected = await books();
-  assert.equal(collected.length, 1, 'a continuous 15-second reading session should be saved');
-  const [firstBook] = collected;
-  assert.equal(firstBook.kind, 'page');
-  assert.match(firstBook.id, /^weread-[a-f0-9]{64}$/);
-  assert.equal(firstBook.title, bookTitle);
-  assert.equal(firstBook.url, bookURL);
-  assert.match(firstBook.text,/前台翻页/);
-  assert.doesNotMatch(JSON.stringify(firstBook),/章节[甲乙丙]|k123def/);
-  assert.doesNotMatch(JSON.stringify(firstBook), /tracking|private|纸灯笼|Paper Lanterns|正文不能采集|笔记不能采集/);
-  const readingLog = () => panel.evaluate(async () => (await chrome.storage.local.get('log')).log);
-  const firstLog = await readingLog();
-  await readBook(bookURL + 'kAB12cd34?tracking=reopened', bookTitle);
-  await readingStatus('等待翻页');
-  await sample.keyboard.press('ArrowRight');
-  await nextChapter('章节丁', 'kabcdef');
-  await readingStatus('已翻页');
-  await readingStatus('今日已记录', 23000);
-  assert.deepEqual(await books(), collected, 'reopening a book on the same local day must not resave it');
-  assert.deepEqual(await readingLog(), firstLog, 'the second visit must not dispatch another save');
-  assert.equal(await panel.isChecked('#weread-chapters'), false);
-  await click('weread-chapters');
-  await wait(() => document.querySelector('#weread-chapters').checked && !document.querySelector('#weread-chapters').disabled);
-  await readBook(bookURL, bookTitle);
-  await readingStatus('等待翻页');
-  await sample.locator('.renderTarget_pager_content').click();
-  await sample.evaluate(() => {
-    for (const wrapper of document.querySelectorAll('.contentWrapper')) wrapper.hidden = !wrapper.hidden;
+  console.log('PASS opt-in host visits, domains only, private paths, no backfill and stop');
+  // Simulate an upgrade. A previous script ID might survive even after the
+  // package drops the file. An unrelated conversation watcher must still work.
+  assert.equal((await configure('WeRead', true)).ok, false);
+  assert.equal((await configure('Gemini', true)).ok, true);
+  await sw.evaluate(async () => {
+    await chrome.storage.local.set({'personos-weread':'chapters'});
+    await chrome.scripting.registerContentScripts([{
+      id:'personos-weread', matches:['https://weread.qq.com/*'], js:['watch.js'], persistAcrossSessions:true
+    }]);
   });
-  await readingStatus('已翻页');
-  await sample.waitForTimeout(16400);
-  const withChapter = await books();
-  assert.equal(withChapter.length,2);
-  assert.match(withChapter[0].text, /前台翻页 · 章节甲/);
-  assert.equal(withChapter[0].url,bookURL);
-  assert.doesNotMatch(JSON.stringify(withChapter), /正文不能采集|笔记不能采集/);
-  await sample.evaluate(() => document.querySelector('.renderTargetContainer').hidden = true);
-  await readingStatus('未识别到章节');
-  await click('weread-toggle');
-  await wait(() => !document.querySelector('#weread-toggle').checked && !document.querySelector('#weread-toggle').disabled);
-  assert.deepEqual(await readerScripts(), []);
-  assert.deepEqual(await unusedReaderOrigin(), ['https://weread.qq.com/*']);
-  await readBook('https://weread.qq.com/web/reader/fedcba9876543210fedcbaa', '关闭后的书名');
-  await sample.keyboard.press('ArrowRight');
-  await nextChapter('关闭后的章节', 'k321abc');
-  await sample.waitForTimeout(16500);
-  assert.deepEqual(await books(), withChapter, 'a disabled reader must not save another book');
-  assert.equal((await visits()).length, 1, 'book collection must not enable general website visits');
-  assert.equal(errors.length, 0, errors.join('\n'));
-  console.log('PASS WeRead verified turns, chapter opt-in, idle rejection, privacy, daily deduplication and opt-out');
+  await browser.close();
+  browser = await launch();
+  browser.setDefaultTimeout(7500);
+  await browser.route(/^https?:/, route => route.abort());
+  sample = browser.pages()[0];
+  const inspector = await browser.newPage();
+  await inspector.goto(origin + 'tests/blank.html');
+  assert.equal(await inspector.evaluate(async () => Object.keys(await chrome.storage.session.get()).length), 0);
+  const restored = await inspector.evaluate(async () => {
+    const deadline = Date.now() + 5000;
+    do {
+      const active = await chrome.scripting.getRegisteredContentScripts();
+      const old = await chrome.storage.local.get('personos-weread');
+      if (active.some(script => script.id === 'personos-gemini') &&
+          !active.some(script => script.id === 'personos-weread') && !Object.keys(old).length) return true;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    } while (Date.now() < deadline);
+    return false;
+  });
+  assert.ok(restored, 'a previously enabled watcher with existing permission must resume');
+  assert.equal(await inspector.evaluate(async () =>
+    (await chrome.scripting.getRegisteredContentScripts({ids:['personos-weread']})).length), 0);
+  assert.deepEqual(await inspector.evaluate(() => chrome.storage.local.get(['personos-weread', 'visitAccess'])), {});
+  console.log('PASS restart removes obsolete switch and script, preserves the enabled conversation watcher');
   if (bridge) {
-    assert.equal((await configure('Gemini', true)).ok, true);
-    await browser.close();
-    browser = await launch();
-    browser.setDefaultTimeout(7500);
-    await browser.route(/^https?:/, route => route.abort());
-    sample = browser.pages()[0];
-    const inspector = await browser.newPage();
-    await inspector.goto(origin + 'tests/blank.html');
-    assert.equal(await inspector.evaluate(async () => Object.keys(await chrome.storage.session.get()).length), 0);
-    const restored = await inspector.evaluate(async () => {
-      const deadline = Date.now() + 5000;
-      do {
-        const active = await chrome.scripting.getRegisteredContentScripts();
-        if (active.some(script => script.id === 'personos-gemini')) return true;
-        await new Promise(resolve => setTimeout(resolve, 100));
-      } while (Date.now() < deadline);
-      return false;
-    });
-    assert.ok(restored, 'a previously enabled watcher with existing permission must resume');
     await inspector.evaluate(() => {
       window.observed = [];
       chrome.storage.onChanged.addListener((changes, area) => {

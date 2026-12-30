@@ -109,16 +109,16 @@
 | 用途 | 采集器 |
 | --- | --- |
 | 自建服务 | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
-| 学习、稍后读与社区 | [WaniKani](connectors/wanikani/) · [简悦](connectors/simpread/) · [V2EX](connectors/v2ex/) |
+| 学习、稍后读与社区 | [WaniKani](connectors/wanikani/) · [简悦](connectors/simpread/) · [V2EX 回复与提及提醒](connectors/v2ex/) |
 | 办公与会议 · 本机 CLI | [飞书](connectors/feishu/) · [钉钉](connectors/dingtalk/) · [企业微信](connectors/wecom/) · [腾讯会议](connectors/tencent-meeting/) |
 | 笔记与学习 · 本机 API | [思源笔记](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | 清单与完成记录 | [滴答清单](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| 笔记与创作 | [语雀](connectors/yuque/) · [flomo（实验性）](connectors/flomo/) · [知乎](connectors/zhihu/) |
-| 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
+| 笔记与创作 | [语雀文档更新标题](connectors/yuque/) · [flomo（实验性）](connectors/flomo/) · [知乎](connectors/zhihu/) |
+| 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft 与 Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive 文件动态](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Classroom](connectors/googleclassroom/) |
 | Google 文档编辑 | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
-| 日程与会议 | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
+| 日程与会议 | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom 主持会议的计划时间](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
 | 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | 计划与习惯 | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
 | 代码与评审 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
@@ -132,6 +132,16 @@
 | 时间分配 | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
 | 运动与健康 | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) |
 | 共同开支 | [Splitwise](connectors/splitwise/) |
+
+### 补充记录
+
+以下三项只提供有限的线索。在 Mac 上可按名称搜索，已安装的版本仍可使用。
+
+| 来源 | 实际保存内容 |
+| --- | --- |
+| [Google Meet](connectors/googlemeet/) | 可见会议的空间标识和起止时间，无法确认本人是否出席 |
+| [Dropbox](connectors/dropbox-live/) | 根目录文件名、标识和服务器修改时间，修改者可能是协作者 |
+| [Box](connectors/box-live/) | 每个最近访问文件的名称、最后一种操作及时间，评论只记录动作 |
 
 ## 文件导入
 

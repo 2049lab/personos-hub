@@ -1,6 +1,6 @@
 # V2EX
 
-Find recent replies and mentions in your V2EX inbox. Each record contains the notification type, topic title when safe, time in UTC, a link rebuilt from the numeric topic ID and the notification ID. Repeated checks reuse the same record. The account label is a digest of the member ID, so replacing a token for the same account keeps its history together.
+See which V2EX topics triggered a reply or mention notification. The plugin saves the notification type, topic title when safe, time in UTC, a link rebuilt from the numeric topic ID and the notification ID. It discards reply text and sender details. Repeated checks reuse the same record. The account label is a digest of the member ID, so replacing a token for the same account keeps its history together.
 
 1. Create a **regular** [personal access token](https://www.v2ex.com/settings/tokens) in V2EX. Copy it while it is visible. See [token lifetime and revocation](https://www.v2ex.com/help/personal-access-token).
 2. In **PersonOS Hub** install **V2EX**, choose **Connect**, and paste only the token. The Mac stores it in Keychain. A token has broader permissions than this worker uses. Review the [manifest](connector.json), [reader](collect.py) and [publisher](../../shared/snapshots/publish.py). Python runs with your user permissions.
@@ -12,7 +12,7 @@ Find recent replies and mentions in your V2EX inbox. Each record contains the no
 
 ## 中文指南
 
-查看最近在 V2EX 收到的回复与提及。每条记录包含提醒类型、可安全保留的主题标题、UTC 时间、根据主题编号重新生成的链接和提醒编号。重复采集时复用同一条记录。账号标识由会员 ID 计算摘要，同一账号更换令牌后仍能接续原有记录。
+查看最近哪些 V2EX 主题触发了回复或提及提醒。每条记录包含提醒类型、可安全保留的主题标题、UTC 时间、根据主题编号重新生成的链接和提醒编号，不保存回复正文或发件人资料。重复采集时复用同一条记录。账号标识由会员 ID 计算摘要，同一账号更换令牌后仍能接续原有记录。
 
 1. 在 V2EX [令牌管理](https://www.v2ex.com/settings/tokens)中创建 **regular** 类型的个人访问令牌，在完整令牌可见期间复制。有效期和撤销方式见[官方帮助](https://www.v2ex.com/help/personal-access-token)。
 2. 在 PersonOS Hub 安装 **V2EX**，点「连接」，只粘贴令牌。Mac 将令牌保存在钥匙串。令牌本身的权限比插件使用的范围更广。安装前可查看[清单](connector.json)、[读取逻辑](collect.py)及[写入逻辑](../../shared/snapshots/publish.py)。Python 以当前用户权限运行。

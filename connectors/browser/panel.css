@@ -157,11 +157,7 @@ select { font-size: 12px; cursor: pointer; padding: 4px 1px; }
 .option input:checked::before { transform: translateX(13px); }
 #preferences h3 { font-size: 16px; }
 #preferences p, #activity p { font-size: 13px; line-height: 1.65; }
-#bookmarks, #weread-setting, #visit-setting { margin: 28px 0 12px; }
-#weread-control .option { font-size: 16px; font-weight: 600; padding: 0; border: 0; }
-#weread-toggle { flex: none; }
+#bookmarks, #visit-setting { margin: 28px 0 12px; }
 #visit-setting > label[for] { font-size: 13px; font-weight: 500; }
 #visit-hosts { display: block; width: 100%; margin: 6px 0; padding: 9px 11px; border-radius: 10px;
   color: var(--body); background: var(--soft); font-size: 13px; resize: vertical; }
-#visit-weread { padding: 4px 0; color: var(--accent); font-size: 13px; }
-#visit-weread:disabled { display: none; }

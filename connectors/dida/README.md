@@ -12,7 +12,9 @@ Read your open tasks and completions from the last seven days. No file exports, 
 
 Every 15 minutes while PersonOS runs, the worker sends two read-only POST searches to `api.dida365.com` and checks list membership with GET. Each search covers up to 200 results across accessible lists, including shared ones. In addition to the inbox, the first 20 distinct lists encountered are checked. Lists with other members contribute only tasks explicitly assigned to the signed-in member. A completion describes a task’s status. Another member may have checked it off.
 
-The worker saves titles, task IDs, status and available start and due dates. It skips notes, abandoned tasks, descriptions, checklist contents and member details. An open task uses the local observation date at midnight because its edit time is unavailable. Completed occurrences use their actual completion times. An open snapshot and each completion have separate IDs, so repeated polls do not duplicate an occurrence. Editing a completion time can create another record.
+The worker saves titles, task IDs, status and available start and due dates. It skips notes, abandoned tasks, descriptions, checklist contents and member details.
+
+**Timeline dates.** An open task has no reliable edit time. Each day the plugin sees it, it moves the same record to local midnight on that day, even if the task is unchanged. Each completion gets a separate record with the actual completion time. The last open snapshot remains. Editing a completion time can create another record.
 
 Items outside the limits and changes between checks may be missed. Failures publish nothing. Reconnect if the token expires. Stop in **Installed** and revoke the token at the source. Saved records remain even if the task leaves a list.
 
@@ -28,7 +30,9 @@ Items outside the limits and changes between checks may be missed. Failures publ
 
 PersonOS 运行时每 15 分钟向 `api.dida365.com` 发送两次只读 POST 查询，用 GET 确认清单成员。每项查询最多返回 200 条，范围包括可访问的共享清单。除收集箱外，每轮检查最先遇到的 20 个不同清单。有其他成员时只保存明确分配给本人的任务。完成状态可能由协作者勾选。
 
-保存标题、任务 ID、状态及可用的起止时间。跳过笔记、已放弃任务、描述、检查项内容及成员资料。待办缺少可靠的编辑时间，按本地采集日期零点标记。完成记录使用实际完成时间。待办快照与每次完成分别标识，多次同步同一次完成只留一条。修改完成时间可能产生另一条记录。
+保存标题、任务 ID、状态及已有的开始时间和截止时间。跳过笔记、已放弃任务、描述、检查项内容及成员资料。
+
+**时间线上的日期。** 未完成任务缺少可靠的编辑时间。每次跨日再次采集时，即使任务没有变化，原记录也会移到本机采集当天的零点。每次完成会按实际完成时间另存一条，最近一次未完成的记录仍会保留。修改完成时间可能产生另一条记录。
 
 超出范围或两次检查之间的变化可能遗漏。失败时整批不写入。令牌过期需重新连接。可在「已安装」中停止采集，并在服务端撤销令牌。已保存的记录会保留，即使任务已从清单移除。
 

@@ -109,16 +109,16 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 | Purpose | Connectors |
 | --- | --- |
 | Self-hosted services | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
-| Study, reading and community | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) · [V2EX](connectors/v2ex/) |
+| Study, reading and community | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) · [V2EX reply and mention alerts](connectors/v2ex/) |
 | Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
 | Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
 | Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| Personal writing | [Yuque](connectors/yuque/) · [flomo (experimental)](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
-| Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Box Live](connectors/box-live/) · [Dropbox Live](connectors/dropbox-live/) · [Pushbullet](connectors/pushbullet/) |
+| Personal writing | [Yuque document title updates](connectors/yuque/) · [flomo (experimental)](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
+| Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Pushbullet](connectors/pushbullet/) |
 | Microsoft and Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Meet](connectors/googlemeet/) · [Google Classroom](connectors/googleclassroom/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive file metadata](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Classroom](connectors/googleclassroom/) |
 | Google editors | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
-| Scheduling and meetings | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
+| Scheduling and meetings | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom hosted meeting schedules](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
 | Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
 | Planning and habits | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
 | Code and reviews | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
@@ -132,6 +132,16 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 | Time tracking | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
 | Exercise and health | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) |
 | Shared expenses | [Splitwise](connectors/splitwise/) |
+
+### Supplementary records
+
+These sources provide limited metadata. Search by name on Mac or manage an existing installation in **Installed**.
+
+| Source | What gets saved |
+| --- | --- |
+| [Google Meet](connectors/googlemeet/) | Space IDs and times for visible conferences. Visibility does not establish attendance. |
+| [Dropbox](connectors/dropbox-live/) | Root file names, IDs and server modification times, including changes by collaborators. |
+| [Box](connectors/box-live/) | File name, last interaction and time per recent file. A comment records the action only. |
 
 ## File imports
 

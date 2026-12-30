@@ -83,19 +83,12 @@
         <p>授权后，只保存新增书签的标题和网址。</p>
         <div id="bookmark-setting"></div>
       </div>
-      <div id="weread-setting">
-        <div id="weread-control"></div>
-        <p id="weread-help">网页版翻页后，停留 15 秒，保存书名和书籍链接。每天每本书一条。</p>
-        <label id="weread-options" class="option" hidden>按章记录，保存章节名<input id="weread-chapters" type="checkbox" role="switch"></label>
-        <p id="weread-state" class="dim" role="status" hidden></p>
-      </div>
       <div id="visit-setting">
         <h3>网站访问</h3>
-        <p id="visit-help">只保存新访问的域名和时间，每个域名每分钟最多一条。可与书名记录分别开启。</p>
+        <p id="visit-help">只保存新访问的域名和时间，每个域名每分钟最多一条。不读取过往历史、标题或正文。</p>
         <label for="visit-hosts">允许记录的域名</label>
         <textarea id="visit-hosts" rows="2" maxlength="2048" spellcheck="false" autocapitalize="none"
           placeholder="每行一个，例如 example.org" aria-describedby="visit-help"></textarea>
-        <button id="visit-weread" type="button">＋ 填入微信读书域名</button>
         <label class="option">记录这些站点的新访问<input id="visit-toggle" type="checkbox" role="switch" disabled></label>
         <p class="dim" id="visit-state" role="status"></p>
       </div>

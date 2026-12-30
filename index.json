@@ -385,7 +385,7 @@
         "chrome",
         "dia"
       ],
-      "version": "0.5.0"
+      "version": "0.5.1"
     },
     {
       "capabilities": [
@@ -1276,14 +1276,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googlechat"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1309,14 +1309,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googleclassroom"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1375,14 +1375,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googledocs"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1441,14 +1441,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googlemeet"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1474,14 +1474,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googlesheets"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -1507,14 +1507,14 @@
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
           "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
           "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "4508fe460c89eea247fe6d66af5009394be79063bbcd2dcceb8f233529b49425"
+          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
         },
         "type": "python-worker-v1"
       },
       "sources": [
         "googleslides"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -3343,7 +3343,7 @@
     "attio": {
       "example": "整理试用反馈 · 明天下午截止 · 待完成",
       "reads": "指定工作区成员名下最近创建的 100 项任务",
-      "saves": "任务正文、完成状态、创建时间和截止时间"
+      "saves": "指定成员的任务正文、完成状态、创建时间和截止时间"
     },
     "audiobookshelf": {
       "example": "播客《慢行笔记》· 海边散步 · 收听 18 分钟",
@@ -3372,13 +3372,13 @@
     },
     "box-live": {
       "example": "周三上午 · 预览《季度调研报告》",
-      "reads": "当前账号最近 100 项活动中的文件预览、打开、上传、评论和修改操作",
-      "saves": "文件名、操作类型和发生时间"
+      "reads": "当前账号最近访问列表中每个文件的最后一次操作，最多 100 项",
+      "saves": "文件名、操作类型和时间，评论仅记操作类型"
     },
     "browser": {
-      "example": "微信读书 · 《山间来信》 · 第三章",
-      "reads": "剪藏的网页、选文、截图和对话，可开启书签、站点访问和微信读书翻页记录",
-      "saves": "图文、链接、对话、书签、访问域名和时间，阅读记录含书名、书籍链接和可选章名"
+      "example": "网页剪藏 · 城市公园里的候鸟观察笔记",
+      "reads": "剪藏的网页、选文、截图和对话，可另行开启新增书签和指定站点访问记录",
+      "saves": "图文、链接、对话、书签，以及访问的域名和时间"
     },
     "calcom": {
       "example": "周三下午 2 点至 2 点半 · 使用访谈 · 已确认",
@@ -3433,7 +3433,7 @@
     "confluence": {
       "example": "上线检查表 · 摘要提到回滚步骤和监控负责人",
       "reads": "我创建的页面中最近修改的 25 页，限定当前版本及活跃空间",
-      "saves": "页面标题、最近修改时间和搜索结果中的正文摘要，最多 2000 字符"
+      "saves": "页面标题、最近修改时间及可用的搜索摘要，最多 2000 字符"
     },
     "contact-exports": {
       "example": "社区图书馆 · 咨询台 · 湖畔路 18 号",
@@ -3463,7 +3463,7 @@
     "dida": {
       "example": "预订返程车票 · 周四截止 · 周三已完成",
       "reads": "收集箱及最多 20 个清单中的个人待办、我负责的共享任务和近 7 天已完成的任务",
-      "saves": "标题、状态、开始及截止时间、完成时间或待办采集日期"
+      "saves": "标题、状态、开始和截止时间。未完成记录即使无变化也会移到最新采集日零点，完成后按实际完成时间另存"
     },
     "dingtalk": {
       "example": "周四下午 4 点 · 提交活动排期 · 待完成",
@@ -3481,9 +3481,9 @@
       "saves": "频道名、发言者用户名、消息正文和发送时间"
     },
     "dropbox-live": {
-      "example": "周一晚 · 更新《年度预算表》",
-      "reads": "账号可见根目录中最近修改的 100 个文件",
-      "saves": "文件名、文件标识和服务器修改时间"
+      "example": "年度预算表.xlsx · 服务器修改时间 5 月 18 日 16:20",
+      "reads": "授权根目录下最近修改的 100 个文件，限当前层级",
+      "saves": "文件名、文件标识和服务器修改时间。修改者可能是其他协作者"
     },
     "eventbrite": {
       "example": "周二报名《城市自然观察》· 活动周六上午开始",
@@ -3498,7 +3498,7 @@
     "fathom": {
       "example": "产品评审 · 摘要提到本周先完成导入预览",
       "reads": "指定录制者近 7 天创建且已结束的会议录制，取首批最多 10 场",
-      "saves": "会议标题、录制起止时间和生成的会议摘要正文"
+      "saves": "会议标题、录制起止时间和可用的会议摘要"
     },
     "feishu": {
       "example": "校对会议纪要 · 今天上午已完成 · 原定周五截止",
@@ -3537,12 +3537,12 @@
     },
     "githubnotifications": {
       "example": "移动端仓库 · 拉取请求「优化首屏」 · 请求评审 · 未读",
-      "reads": "我参与的项目讨论中最近 50 条通知，含已读和未读",
+      "reads": "我参与或被提及的最近 50 个通知线程，含已读和未读",
       "saves": "仓库、主题、类型、通知原因、已读状态和更新时间"
     },
     "gitlab": {
-      "example": "搜索结果排序 · 我评审的合并请求 · 15:08 已合并",
-      "reads": "分配给我的议题、我发起或负责评审的合并请求，在所选站点各取最近更新的 100 项",
+      "example": "搜索结果排序 · 指定我评审的合并请求 · 15:08 已合并",
+      "reads": "分配给我的议题、我发起的合并请求、指定我评审的合并请求，在所选站点各取最近更新的 100 项",
       "saves": "标题、类型、我的角色、状态、更新时间和合并时间"
     },
     "gmail": {
@@ -3556,9 +3556,9 @@
       "saves": "日程标题、开始时间或全天日期"
     },
     "googlechat": {
-      "example": "10:26 · 设计组 · 新版原型已上传，下午一起看",
+      "example": "10:26 · 小林 · 新版原型已上传，下午一起看",
       "reads": "所选聊天空间最近 50 条消息中的文字消息",
-      "saves": "发送者显示名、消息正文和发送时间"
+      "saves": "消息正文、发送时间，以及接口提供的发送者显示名（如有）"
     },
     "googleclassroom": {
       "example": "自然观察作业 · 连续一周记录幼苗高度",
@@ -3577,13 +3577,13 @@
     },
     "googledrive": {
       "example": "昨日 16:20 · 发布计划表 · 电子表格",
-      "reads": "当前账号云端硬盘中最近修改的 100 个文件",
+      "reads": "账号可见的最近修改的 100 个文件，包括他人修改的共享文件",
       "saves": "文件名、文件类型、打开链接和修改时间"
     },
     "googlemeet": {
-      "example": "会议空间 302 · 09:00 至 09:45",
-      "reads": "当前账号可查看的最近 50 场视频会议",
-      "saves": "会议空间标识、开始时间和结束时间或进行中状态"
+      "example": "spaces/abc · 09:00 至 09:45",
+      "reads": "当前账号可查看的最近 50 场视频会议，无法判断本人是否出席",
+      "saves": "会议空间标识和起止时间。会议可见不代表本人出席"
     },
     "googlesheets": {
       "example": "季度预算 · 差旅表第 2 行 · 交通费 380 元",
@@ -3612,8 +3612,8 @@
     },
     "harvest": {
       "example": "6 月 8 日 · 阅读器改版 · 原型评审 · 1.5 小时",
-      "reads": "当前账号近 7 天已结束的工时记录，每个工作区最多 200 条",
-      "saves": "项目、任务、工作日期、工时、备注正文和更新时间"
+      "reads": "令牌授权的各 Harvest 账号中，本人近 7 个 UTC 自然日已结束的工时记录，每个账号最多 200 条",
+      "saves": "项目、任务、工作日期、工时和备注正文，按最后更新时间显示"
     },
     "hevy": {
       "example": "18:40 开始 · 训练 46 分钟 · 5 个动作 · 18 组",
@@ -3707,7 +3707,7 @@
     },
     "microsoft-365": {
       "example": "周四 10:00 至 10:30 · 新功能体验会",
-      "reads": "按选择读取收件箱近 7 天及新增邮件、未来 14 天日程、联系人、网盘根目录、笔记、任务和指定聊天",
+      "reads": "可选收件箱近 7 天及新增邮件、未来两周日程、联系人姓名、网盘根目录文件名、笔记标题、任务和指定聊天最近 50 条消息",
       "saves": "邮件主题和可选发件人、日程标题和时间、联系人姓名、文件名、笔记标题、任务名称和进度、聊天发送者与正文及对应时间"
     },
     "miniflux": {
@@ -3757,7 +3757,7 @@
     },
     "raindrop": {
       "example": "城市徒步地图 · #旅行 · 记得下载离线版",
-      "reads": "Raindrop 最近 50 条收藏中由我添加的网页",
+      "reads": "Raindrop 最近 50 条网页收藏，按添加者筛选本人记录，缺少添加者时按所有者筛选",
       "saves": "网页标题、链接、标签、备注和收藏时间"
     },
     "readwise": {
@@ -3777,7 +3777,7 @@
     },
     "safari": {
       "example": "5 月 18 日 · 把《城市观鸟手册》加入阅读列表",
-      "reads": "所选 Safari 书签文件中带添加日期的阅读列表条目",
+      "reads": "自行准备的 Safari Bookmarks.plist 副本中带添加日期的阅读列表条目",
       "saves": "网页标题、链接和加入阅读列表的时间"
     },
     "sentry": {
@@ -3832,7 +3832,7 @@
     },
     "telegram": {
       "example": "读书会 · 成员甲 · 18:30 · 本周读到第四章",
-      "reads": "所选 Telegram 导出文件中各会话的普通文字消息",
+      "reads": "Telegram 单个会话的普通文字消息。选择完整导出时会读取聊天列表中除验证码专用会话外的所有会话",
       "saves": "会话名称、发送者、消息正文和发送时间"
     },
     "tencent-meeting": {
@@ -3848,16 +3848,16 @@
     "ticktick": {
       "example": "提交周报 · 5 月 18 日 18:00 到期 · 17:42 完成",
       "reads": "TickTick 收件箱和最多 20 个项目中，我的未完成任务及近 7 天完成的任务",
-      "saves": "任务标题、状态、开始和截止时间，以及完成时间或待办查看日期"
+      "saves": "标题、状态、开始和截止时间。未完成记录即使无变化也会移到最新采集日零点，完成后按实际完成时间另存"
     },
     "todoist": {
       "example": "整理访谈笔记 · 标出重复出现的需求 · 5 月 20 日到期",
-      "reads": "Todoist 前 100 项待办中，分给我或由我创建且尚未指派的任务",
-      "saves": "任务标题、说明前 4096 字、截止日期和更新时间"
+      "reads": "Todoist 前 100 项待办中分给我或由我创建且未指派的任务。个人令牌可写，插件仅读取",
+      "saves": "任务标题、说明前 4096 字、截止日期和更新时间，缺少更新时间时用创建时间"
     },
     "toggl": {
       "example": "整理访谈录音 · 14:00 至 14:45 · 2,700 秒",
-      "reads": "Toggl Track 中近 7 天内开始并结束的个人计时记录",
+      "reads": "Toggl Track 中近 7 天内开始并结束的个人计时记录。个人令牌可写，插件仅读取",
       "saves": "计时说明、开始时间、结束时间和持续时长"
     },
     "trae": {
@@ -3878,7 +3878,7 @@
     "v2ex": {
       "example": "10:25 · 在《如何整理桌面线材》中收到回复",
       "reads": "V2EX 最新一页通知中，回复我或提及我的主题提醒",
-      "saves": "回复或提及类型、主题标题、主题链接和通知时间"
+      "saves": "提醒类型、主题标题或编号、主题链接和通知时间，不含回复正文或发件人资料"
     },
     "vnote": {
       "example": "整理旅行相册 · 重要 · 5 月 18 日列入我的一天 · 20:30 完成",
@@ -3912,7 +3912,7 @@
     },
     "whatsapp": {
       "example": "周末出游 · 成员乙 · 09:15 · 十点在南门集合",
-      "reads": "所选 WhatsApp 聊天导出文件中的文字消息，按指定时区和日期顺序解析",
+      "reads": "所选 WhatsApp 聊天导出文件中的文字消息，按连接时 Mac 的时区和所选日期顺序解析",
       "saves": "会话名称、发送者、消息正文和发送时间"
     },
     "wordpress": {
@@ -3933,7 +3933,7 @@
     "yuque": {
       "example": "《用户访谈提纲》 · 5 月 18 日 14:25 更新",
       "reads": "所选语雀知识库近 7 天更新的前 100 篇文档中，由我最后编辑的已发布文档",
-      "saves": "文档标题和正文更新时间"
+      "saves": "文档标题和正文更新时间，按文档 ID 更新记录，不含正文或编辑历史"
     },
     "zhihu": {
       "example": "5 月 18 日 · 《怎样整理读书笔记》 · 先用问题把摘录串起来",
@@ -3947,8 +3947,8 @@
     },
     "zoom": {
       "example": "周例会 · 5 月 18 日 10:00 · 计划 30 分钟",
-      "reads": "Zoom 近 7 天的首批 100 场历史会议中，我主持的预约会议和周期会议",
-      "saves": "会议主题、计划开始时间和预定时长"
+      "reads": "Zoom 近 7 天的首批 100 条过往日程中，主持人是我的预约会议和固定时间的周期会议",
+      "saves": "会议主题、计划开始时间和预定时长，无法确认会议是否召开或我是否出席"
     },
     "zotero": {
       "example": "城市交通研究 · #出行 · 短途骑行比例在春季上升",

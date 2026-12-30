@@ -27,6 +27,6 @@ Disconnecting clears local credentials and keeps your saved records. Reconnect t
 
 PersonOS 运行时每 15 分钟检查一次。Outlook 首次同步收件箱最近 7 天的邮件，保存主题和收件时间，可选保存发件人姓名。之后按页同步新邮件，离线后从上次保存的位置继续，按邮件 ID 去重。
 
-其他可选项目包括未来两周的日程、默认通讯录、OneDrive 根目录文件名、OneNote 页面标题、默认待办列表、指定的 Teams 聊天和分配给本人的 Planner 任务。各项权限和范围见上表。
+还可选择未来两周的日程和默认待办列表。通讯录、OneDrive 和 OneNote 仅保存默认通讯录中的姓名、根目录文件名、笔记页面标题及各自的修改时间。工作或学校账号还可选一个 Teams 聊天的最近 50 条消息和分配给本人的 Planner 任务。各项权限和上限见上表。
 
 断开连接会清除本机凭证，保留已保存的记录。重新连接可调整范围。可在 Microsoft 账号中撤销授权。
