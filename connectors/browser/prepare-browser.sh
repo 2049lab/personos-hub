@@ -18,7 +18,7 @@ while [[ ! -d "$parent" ]]; do parent="$(dirname "$parent")"; done
 case "$(cd "$parent" && pwd -P)/" in
     "$hub/"*) echo "Choose a destination outside the Hub checkout." >&2; exit 2 ;;
 esac
-for folder in "$target" "$target/icons" "$target/vendor"; do
+for folder in "$target" "$target/icons" "$target/vendor" "$target/_locales" "$target/_locales/en" "$target/_locales/zh_CN"; do
     if [[ -L "$folder" ]]; then echo "Refusing a symlink as output directory." >&2; exit 2; fi
 done
 
@@ -36,11 +36,16 @@ cp "$source_dir"/package{,-lock}.json "$work/"
 )
 
 mkdir -p "$target/icons" "$target/vendor"
-install -m 644 "$source_dir"/{article,extract,watch,worker}.js "$source_dir"/{core,images,native,visits,visit-worker}.mjs \
+install -m 644 "$hub/LICENSE" "$target/"
+for locale in en zh_CN; do
+    mkdir -p "$target/_locales/$locale"
+    install -m 644 "$source_dir/_locales/$locale/messages.json" "$target/_locales/$locale/"
+done
+install -m 644 "$source_dir"/{article,extract,watch,worker}.js "$source_dir"/{core,images,native,i18n}.mjs \
     "$source_dir"/{panel,reader}.{js,css,html} "$source_dir/manifest.json" "$target/"
 install -m 644 "$source_dir"/icons/personos-{16,32,48,128}.png "$source_dir/icons/mark.svg" "$target/icons/"
 install -m 644 "$work/node_modules/defuddle/dist/index.full.js" "$target/vendor/defuddle.js"
 install -m 644 "$work/node_modules/markdown-it/dist/markdown-it.min.js" "$target/vendor/markdown-it.js"
 install -m 644 "$work/NOTICES.txt" "$target/vendor/NOTICES.txt"
-# Rebuilding in place must also retire the previous content script.
-rm -f -- "$target/weread.js"
+# Remove scripts left by earlier builds.
+rm -f -- "$target/weread.js" "$target/visits.mjs" "$target/visit-worker.mjs"

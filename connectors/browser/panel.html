@@ -12,56 +12,56 @@
 </head>
 <body>
   <header>
-    <button class="icon" id="back" data-icon="back" title="返回" hidden></button>
-    <button id="brand" title="打开 PersonOS"><img src="icons/mark.svg" width="23" height="23" alt="">PersonOS</button>
+    <button class="icon" id="back" data-icon="back" data-i18n-title="panelBack" title="返回" hidden></button>
+    <button id="brand" data-i18n-title="panelOpen" title="打开 PersonOS"><img src="icons/mark.svg" width="23" height="23" alt="">PersonOS</button>
     <h1 id="name" hidden></h1>
-    <button class="icon" id="history" data-icon="history" title="剪藏历史"></button>
-    <button class="icon" id="more" data-icon="more" title="更多" popovertarget="options"></button>
+    <button class="icon" id="history" data-icon="history" data-i18n-title="panelHistory" title="剪藏历史"></button>
+    <button class="icon" id="more" data-icon="more" data-i18n-title="panelMore" title="更多" popovertarget="options"></button>
     <div id="options" popover>
-      <button id="refresh" data-icon="refresh">刷新预览</button>
-      <button id="screen" data-icon="screen">截取可见区域</button>
-      <label id="image-option" class="option" hidden><span data-icon="photo">离线保存图片</span><input id="offline" type="checkbox" role="switch" checked></label>
-      <button id="settings" data-icon="settings">自动保存设置</button>
-      <button id="log" data-icon="pulse">保存日志</button>
-      <div class="line connection"><button id="open">打开 PersonOS</button><span id="status" class="dim">正在连接</span></div>
+      <button id="refresh" data-icon="refresh" data-i18n="panelRefresh">刷新预览</button>
+      <button id="screen" data-icon="screen" data-i18n="panelCapture">截取可见区域</button>
+      <label id="image-option" class="option" hidden><span data-icon="photo" data-i18n="panelOfflineImages">离线保存图片</span><input id="offline" type="checkbox" role="switch" checked></label>
+      <button id="settings" data-icon="settings" data-i18n="panelSettings">自动保存设置</button>
+      <button id="log" data-icon="pulse" data-i18n="panelLog">保存日志</button>
+      <div class="line connection"><button id="open" data-i18n="panelOpen">打开 PersonOS</button><span id="status" class="dim" data-i18n="panelConnecting">正在连接</span></div>
     </div>
   </header>
   <div id="notice" role="status" hidden></div>
   <main>
     <section id="home">
-      <div id="loading" role="status">正在读取网页…</div>
+      <div id="loading" role="status" data-i18n="panelReading">正在读取网页…</div>
       <div id="blocked" class="empty" hidden>
         <span data-icon="page"></span>
-        <strong>打开网页后即可剪藏</strong>
+        <strong data-i18n="panelOpenPage">打开网页后即可剪藏</strong>
         <p id="reason"></p>
       </div>
       <div id="compose" hidden>
         <div class="origin"><span data-icon="web"></span><span id="site"></span><span id="count"></span></div>
         <h2 id="title"></h2>
         <div id="byline" class="dim" hidden></div>
-        <button id="full" class="text" data-icon="back" hidden>返回全文</button>
-        <label id="selection" class="choice" hidden><input id="quote" type="checkbox">仅保存选中内容</label>
+        <button id="full" class="text" data-icon="back" hidden data-i18n="panelFullText">返回全文</button>
+        <label id="selection" class="choice" hidden><input id="quote" type="checkbox"><span data-i18n="panelOnlySelection">仅保存选中内容</span></label>
         <div id="moment" hidden></div>
         <article id="preview"></article>
-        <img id="screen-preview" alt="可见区域截图" hidden>
+        <img id="screen-preview" data-i18n-alt="panelScreenshotAlt" alt="可见区域截图" hidden>
       </div>
       <div id="recent" hidden>
-        <div class="line"><h3>最近剪藏</h3><button id="all" class="text">查看全部</button></div>
+        <div class="line"><h3 data-i18n="panelRecent">最近剪藏</h3><button id="all" class="text" data-i18n="panelViewAll">查看全部</button></div>
         <div id="recent-list"></div>
       </div>
     </section>
     <section id="archive" hidden>
       <label class="input search"><span data-icon="search"></span>
-        <input type="search" id="query" placeholder="搜索标题、正文或标签" aria-label="搜索最近剪藏">
+        <input type="search" id="query" data-i18n-placeholder="panelSearch" placeholder="搜索标题、正文或标签" data-i18n-aria-label="panelSearchRecent" aria-label="搜索最近剪藏">
       </label>
       <div class="line">
         <span id="results" class="dim"></span>
-        <select id="filter" aria-label="筛选来源">
-          <option value="">全部来源</option>
+        <select id="filter" data-i18n-aria-label="panelFilter" aria-label="筛选来源">
+          <option value="" data-i18n="panelAllSources">全部来源</option>
           <option>ChatGPT</option><option>Claude</option><option>Gemini</option>
-          <option value="page">网页</option><option value="highlight">划线</option>
-          <option value="video">视频此刻</option><option value="visit">网站访问</option>
-          <option value="screenshot">截图</option><option value="bookmark">书签</option>
+          <option value="page" data-i18n="panelPage">网页</option><option value="highlight" data-i18n="panelHighlight">划线</option>
+          <option value="video" data-i18n="panelVideo">视频此刻</option>
+          <option value="screenshot" data-i18n="panelScreenshot">截图</option><option value="bookmark" data-i18n="panelBookmark">书签</option>
         </select>
       </div>
       <div id="items"></div>
@@ -75,41 +75,32 @@
       <article id="body"></article>
     </section>
     <section id="preferences" hidden>
-      <h3>自动保存对话</h3>
-      <p>按站点开启。对话停止更新后，保存当前页面已加载的消息。</p>
+      <h3 data-i18n="panelSaveChats">自动保存对话</h3>
+      <p data-i18n="panelChatsHelp">按站点开启。对话停止更新后，保存当前页面已加载的消息。</p>
       <div id="providers"></div>
       <div id="bookmarks">
-        <h3>浏览器书签</h3>
-        <p>授权后，只保存新增书签的标题和网址。</p>
+        <h3 data-i18n="panelBookmarks">浏览器书签</h3>
+        <p data-i18n="panelBookmarksHelp">授权后，只保存新增书签的标题和网址。</p>
         <div id="bookmark-setting"></div>
       </div>
-      <div id="visit-setting">
-        <h3>网站访问</h3>
-        <p id="visit-help">只保存新访问的域名和时间，每个域名每分钟最多一条。不读取过往历史、标题或正文。</p>
-        <label for="visit-hosts">允许记录的域名</label>
-        <textarea id="visit-hosts" rows="2" maxlength="2048" spellcheck="false" autocapitalize="none"
-          placeholder="每行一个，例如 example.org" aria-describedby="visit-help"></textarea>
-        <label class="option">记录这些站点的新访问<input id="visit-toggle" type="checkbox" role="switch" disabled></label>
-        <p class="dim" id="visit-state" role="status"></p>
-      </div>
-      <p>关闭任一开关，已有记录都会保留。</p>
+      <p data-i18n="panelKeepExisting">关闭任一开关，已有记录都会保留。</p>
     </section>
     <section id="activity" hidden>
-      <p>仅在此浏览器保留最近 40 次保存结果。记录不包含网页标题、网址或正文。</p>
+      <p data-i18n="panelLogHelp">仅在此浏览器保留最近 40 次保存结果。记录不包含网页标题、网址或正文。</p>
       <div id="logs"></div>
     </section>
   </main>
   <footer id="actions" hidden>
     <p id="hint" class="dim" role="status" hidden></p>
-    <textarea id="note" maxlength="30000" rows="3" aria-label="批注" placeholder="写下想法…" hidden></textarea>
-    <input id="tags" maxlength="500" placeholder="添加标签，用空格分隔" aria-label="添加标签，用空格分隔" hidden>
+    <textarea id="note" maxlength="30000" rows="3" data-i18n-aria-label="panelNote" aria-label="批注" data-i18n-placeholder="panelWriteNote" placeholder="写下想法…" hidden></textarea>
+    <input id="tags" maxlength="500" data-i18n-placeholder="panelWriteTags" placeholder="添加标签，用空格分隔" data-i18n-aria-label="panelWriteTags" aria-label="添加标签，用空格分隔" hidden>
     <div class="tools">
-      <button id="annotate" data-icon="pen" aria-expanded="false" aria-controls="note">批注</button>
-      <button id="tag" data-icon="tag" aria-expanded="false" aria-controls="tags">标签</button>
-      <button id="save" class="primary" aria-keyshortcuts="Meta+Enter Control+Enter" aria-live="polite" disabled>剪藏</button>
+      <button id="annotate" data-icon="pen" aria-expanded="false" aria-controls="note" data-i18n="panelNote">批注</button>
+      <button id="tag" data-icon="tag" aria-expanded="false" aria-controls="tags" data-i18n="panelTags">标签</button>
+      <button id="save" class="primary" aria-keyshortcuts="Meta+Enter Control+Enter" aria-live="polite" disabled data-i18n="panelSave">剪藏</button>
     </div>
   </footer>
-  <footer id="detail-tools" hidden><button id="open-item" data-icon="arrow">在 PersonOS 中查看</button></footer>
+  <footer id="detail-tools" hidden><button id="open-item" data-icon="arrow" data-i18n="panelViewInApp">在 PersonOS 中查看</button></footer>
   <script type="module" src="panel.js"></script>
 </body>
 </html>

@@ -1,0 +1,500 @@
+{
+  "actionTitle": {
+    "message": "Save to PersonOS"
+  },
+  "bookmarkSource": {
+    "message": "Browser bookmarks"
+  },
+  "extensionSummary": {
+    "message": "Save articles, selections, screenshots and AI chats to PersonOS on your Mac for offline reading."
+  },
+  "hostAccess": {
+    "message": "Check the file permissions for your local library."
+  },
+  "hostArticle": {
+    "message": "Refresh the preview or save a smaller selection."
+  },
+  "hostBusy": {
+    "message": "Your local library is busy. Try again shortly."
+  },
+  "hostChanged": {
+    "message": "The page changed. Refresh the preview first."
+  },
+  "hostChat": {
+    "message": "Could not identify the conversation. Refresh the page and retry."
+  },
+  "hostConflict": {
+    "message": "This clip conflicts with another record. Refresh the preview."
+  },
+  "hostFailure": {
+    "message": "Could not complete the request. Check PersonOS on this Mac and try again."
+  },
+  "hostImage": {
+    "message": "An image could not be saved. Refresh the preview or save without images."
+  },
+  "hostLong": {
+    "message": "Open this long clip in PersonOS on your Mac."
+  },
+  "hostMissing": {
+    "message": "This clip is no longer available."
+  },
+  "hostPaused": {
+    "message": "Browser access is paused. Resume it in PersonOS on your Mac."
+  },
+  "hostReload": {
+    "message": "Reload PersonOS in the extensions manager, then refresh the conversation."
+  },
+  "hostReopen": {
+    "message": "Reopen this clip to load the latest copy."
+  },
+  "hostRestart": {
+    "message": "Reopen PersonOS on this Mac and try again."
+  },
+  "hostSelection": {
+    "message": "Select the text again and retry."
+  },
+  "hostUnsafe": {
+    "message": "Not saved. This chat contains system text, possible credentials or empty messages. Select the text you want to save instead."
+  },
+  "hostVerify": {
+    "message": "Could not verify the saved copy. Check your library on this Mac."
+  },
+  "hostVersion": {
+    "message": "Update PersonOS on your Mac and reconnect the extension."
+  },
+  "hostWeb": {
+    "message": "Open a regular web page to save a clip."
+  },
+  "panelAllSources": {
+    "message": "All sources"
+  },
+  "panelArticleChars": {
+    "message": "$ARG1$ characters",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelAttachmentError": {
+    "message": "Attachment unavailable. Showing text and links to the original images."
+  },
+  "panelAutoBookmarks": {
+    "message": "Save new bookmarks"
+  },
+  "panelBack": {
+    "message": "Back"
+  },
+  "panelBookmark": {
+    "message": "Bookmark"
+  },
+  "panelBookmarks": {
+    "message": "Browser bookmarks"
+  },
+  "panelBookmarksHelp": {
+    "message": "With your permission, PersonOS saves only the title and URL of each new bookmark."
+  },
+  "panelCapture": {
+    "message": "Capture visible area"
+  },
+  "panelChars": {
+    "message": "$ARG1$ characters",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelChatsHelp": {
+    "message": "Choose which sites to enable. When a conversation stops updating, PersonOS saves the messages loaded on the page."
+  },
+  "panelConnected": {
+    "message": "Connected"
+  },
+  "panelConnecting": {
+    "message": "Connecting"
+  },
+  "panelConnectionLost": {
+    "message": "Connection lost. Reopen the side panel."
+  },
+  "panelDetails": {
+    "message": "Clip details"
+  },
+  "panelDisconnected": {
+    "message": "Disconnected"
+  },
+  "panelFilter": {
+    "message": "Filter by source"
+  },
+  "panelFoundCount": {
+    "message": "$ARG1$ found",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelFullText": {
+    "message": "Back to full text"
+  },
+  "panelHighlight": {
+    "message": "Highlight"
+  },
+  "panelHistory": {
+    "message": "Clip history"
+  },
+  "panelImagePermission": {
+    "message": "Requesting access to image sites for this save only."
+  },
+  "panelImages": {
+    "message": "$ARG1$ images",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelKeepExisting": {
+    "message": "Turning off a switch keeps your existing clips."
+  },
+  "panelKeptOriginal": {
+    "message": "Original kept. Save a copy manually."
+  },
+  "panelLoading": {
+    "message": "Loading…"
+  },
+  "panelLog": {
+    "message": "Save log"
+  },
+  "panelLogFailed": {
+    "message": "Save failed"
+  },
+  "panelLogHelp": {
+    "message": "This browser keeps the last 40 save results. The log excludes page titles, URLs and content."
+  },
+  "panelLogSaved": {
+    "message": "Saved"
+  },
+  "panelMessages": {
+    "message": "$ARG1$ messages",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelMore": {
+    "message": "More"
+  },
+  "panelNoClips": {
+    "message": "No clips yet"
+  },
+  "panelNoLog": {
+    "message": "No save attempts yet"
+  },
+  "panelNoMatches": {
+    "message": "No matching clips"
+  },
+  "panelNoText": {
+    "message": "No readable text found. Only the title and link will be saved."
+  },
+  "panelNote": {
+    "message": "Note"
+  },
+  "panelOfflineCount": {
+    "message": "$ARG1$ of $ARG2$ images saved offline",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "panelOfflineImages": {
+    "message": "Save images offline"
+  },
+  "panelOneArticleChar": {
+    "message": "1 character"
+  },
+  "panelOneChar": {
+    "message": "1 character"
+  },
+  "panelOneImage": {
+    "message": "1 image"
+  },
+  "panelOneMessage": {
+    "message": "1 message"
+  },
+  "panelOnlySelection": {
+    "message": "Save selection only"
+  },
+  "panelOpen": {
+    "message": "Open PersonOS"
+  },
+  "panelOpenPage": {
+    "message": "Open a page to clip it"
+  },
+  "panelPage": {
+    "message": "Web page"
+  },
+  "panelPartialImages": {
+    "message": "Images · $ARG1$ saved offline · $ARG2$ linked",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "panelPaused": {
+    "message": "Paused"
+  },
+  "panelPausedHelp": {
+    "message": "Browser access is paused. Resume it in PersonOS."
+  },
+  "panelPermissionDenied": {
+    "message": "Permission denied. Automatic saving is still off."
+  },
+  "panelPlainOnly": {
+    "message": "Formatting unavailable. Only text and links will be saved."
+  },
+  "panelReading": {
+    "message": "Reading page…"
+  },
+  "panelRecent": {
+    "message": "Recent clips"
+  },
+  "panelRecentCount": {
+    "message": "$ARG1$ recent",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelReconnect": {
+    "message": "Reconnect"
+  },
+  "panelRefresh": {
+    "message": "Refresh preview"
+  },
+  "panelSave": {
+    "message": "Save"
+  },
+  "panelSaveChats": {
+    "message": "Save conversations"
+  },
+  "panelSaved": {
+    "message": "Saved"
+  },
+  "panelSavedImages": {
+    "message": "$ARG1$ images saved offline",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelSavedOneImage": {
+    "message": "1 image saved offline"
+  },
+  "panelSavedView": {
+    "message": "Saved. View in PersonOS"
+  },
+  "panelSaving": {
+    "message": "Saving…"
+  },
+  "panelSavingImages": {
+    "message": "Saving $ARG1$ images…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelSavingLinks": {
+    "message": "Saving text and image links…"
+  },
+  "panelSavingOneImage": {
+    "message": "Saving 1 image…"
+  },
+  "panelScreenshot": {
+    "message": "Screenshot"
+  },
+  "panelScreenshotAlt": {
+    "message": "Screenshot of the visible area"
+  },
+  "panelScreenshotSaved": {
+    "message": "Open PersonOS on this Mac to view the screenshot."
+  },
+  "panelSearch": {
+    "message": "Search titles, text or tags"
+  },
+  "panelSearchRecent": {
+    "message": "Search recent clips"
+  },
+  "panelSettings": {
+    "message": "Automatic saving"
+  },
+  "panelSettingsTitle": {
+    "message": "Automatic saving"
+  },
+  "panelShortcut": {
+    "message": "$ARG1$ (⌘ Return)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelTagLimit": {
+    "message": "Use up to 20 tags, each 60 characters or fewer."
+  },
+  "panelTags": {
+    "message": "Tags"
+  },
+  "panelVideo": {
+    "message": "Video moment"
+  },
+  "panelViewAll": {
+    "message": "View all"
+  },
+  "panelViewInApp": {
+    "message": "View in PersonOS"
+  },
+  "panelVisibleArea": {
+    "message": "Visible area"
+  },
+  "panelVisibleOnly": {
+    "message": "Only the visible area will be saved."
+  },
+  "panelWaiting": {
+    "message": "Connecting…"
+  },
+  "panelWriteNote": {
+    "message": "Add a note…"
+  },
+  "panelWriteTags": {
+    "message": "Separate tags with spaces"
+  },
+  "readerClose": {
+    "message": "Close"
+  },
+  "readerImage": {
+    "message": "Article image"
+  },
+  "readerMissing": {
+    "message": "Image unavailable"
+  },
+  "readerOriginal": {
+    "message": "View original image"
+  },
+  "readerTitle": {
+    "message": "Saved article"
+  },
+  "readerZoom": {
+    "message": "Zoom in on $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "roleSelf": {
+    "message": "You"
+  },
+  "uiLanguage": {
+    "message": "en"
+  },
+  "visitSource": {
+    "message": "Site visits"
+  },
+  "workerArticleOnMac": {
+    "message": "Read the full article on your Mac."
+  },
+  "workerBookmark": {
+    "message": "Bookmark"
+  },
+  "workerCancelScreenshot": {
+    "message": "The page changed, so the screenshot was canceled."
+  },
+  "workerConversation": {
+    "message": "Conversation"
+  },
+  "workerDisconnected": {
+    "message": "Lost connection to this Mac."
+  },
+  "workerGrantAccess": {
+    "message": "Click the PersonOS icon in the browser toolbar to allow access to this page."
+  },
+  "workerHighlight": {
+    "message": "Highlight"
+  },
+  "workerImage": {
+    "message": "Image"
+  },
+  "workerInvalidSource": {
+    "message": "Invalid source."
+  },
+  "workerMacUnavailable": {
+    "message": "Couldn’t connect to this Mac. Check the PersonOS browser connector."
+  },
+  "workerNoResponse": {
+    "message": "PersonOS didn’t return a result."
+  },
+  "workerNote": {
+    "message": "Note"
+  },
+  "workerPage": {
+    "message": "Web page"
+  },
+  "workerPageChanged": {
+    "message": "The page changed. Refresh the preview."
+  },
+  "workerPermissionDenied": {
+    "message": "The browser hasn’t granted permission."
+  },
+  "workerPermissionRetained": {
+    "message": "Automatic saving is off. The browser still allows access. Review permissions in your extension settings."
+  },
+  "workerPrivateWindow": {
+    "message": "Clipping is unavailable in private windows."
+  },
+  "workerRefreshScreenshot": {
+    "message": "The page changed. Refresh the preview before taking a screenshot."
+  },
+  "workerScreenshot": {
+    "message": "Screenshot"
+  },
+  "workerSizeLimit": {
+    "message": "This clip exceeds 12 MB. Select less text or capture a smaller area."
+  },
+  "workerStandardPage": {
+    "message": "Only standard web pages are supported."
+  },
+  "workerTabChanged": {
+    "message": "The active tab changed. Click PersonOS again on the page you want to clip."
+  },
+  "workerUnknownAction": {
+    "message": "Unknown action."
+  },
+  "workerUnknownSource": {
+    "message": "Unknown source."
+  },
+  "workerUnreadablePage": {
+    "message": "Couldn’t read this page. Click the PersonOS icon on a page the extension can access."
+  },
+  "workerUseSidePanel": {
+    "message": "Use the PersonOS side panel for this action."
+  },
+  "workerVerifyConversation": {
+    "message": "Couldn’t verify the conversation. Refresh the preview."
+  },
+  "workerVideo": {
+    "message": "Video moment"
+  }
+}

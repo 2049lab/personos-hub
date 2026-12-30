@@ -2,7 +2,7 @@
   "format": 1,
   "id": "browser",
   "name": "Browser clipper",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "kind": "collector",
   "collection": [
     "triggered",

@@ -1,3 +1,4 @@
+import { t } from './i18n.mjs';
 import { checkSize } from './core.mjs';
 
 const host = 'com.personos.local';
@@ -8,9 +9,9 @@ export function sendLocal(fields) {
   return new Promise((resolve, reject) => {
     chrome.runtime.sendNativeMessage(host, request, result => {
       if (chrome.runtime.lastError)
-        return reject(new Error('未连接到这台 Mac，请检查 PersonOS 浏览器连接器'));
+        return reject(new Error(t('workerMacUnavailable')));
       if (!result?.ok) {
-        const error = new Error(result?.error || 'PersonOS 没有返回结果');
+        const error = new Error(result?.error || t('workerNoResponse'));
         error.code = result?.code;
         return reject(error);
       }
@@ -26,10 +27,10 @@ export function readArticle(item) {
     const chunks = [];
     let offset = 0;
     const next = () => port.postMessage({v:1, action:'articleChunk', id:item.id, version:item.version, offset});
-    port.onDisconnect.addListener(() => reject(new Error(chrome.runtime.lastError?.message || '本机连接中断')));
+    port.onDisconnect.addListener(() => reject(new Error(chrome.runtime.lastError?.message || t('workerDisconnected'))));
     port.onMessage.addListener(reply => {
       if (!reply.ok || !reply.data || offset > 16_000_000) {
-        reject(new Error(reply.error || '请在 Mac 上查看长文。'));
+        reject(new Error(reply.error || t('workerArticleOnMac')));
         port.disconnect();
         return;
       }

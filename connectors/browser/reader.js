@@ -1,6 +1,15 @@
 // One renderer for the isolated panel and the Mac's non-persistent WebView.
 // Never feed captured HTML to either view. Remote images in saved clips require a click.
 (() => {
+  // The standalone Mac reader uses this script without the Chrome APIs.
+  const i18n = globalThis.chrome?.i18n;
+  const message = (key, fallback, value) => i18n?.getMessage(key, value) || fallback;
+  if (i18n) {
+    document.documentElement.lang = i18n.getMessage('uiLanguage');
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.querySelector('article.clip-body')) document.title = i18n.getMessage('readerTitle');
+    }, {once: true});
+  }
   function remote(raw) {
     try {
       const url = new URL(raw);
@@ -17,7 +26,7 @@
     full.alt = img.alt;
     const close = document.createElement('button');
     close.type = 'button';
-    close.textContent = '关闭';
+    close.textContent = message('readerClose', '关闭');
     close.onclick = () => dialog.close();
     dialog.onclick = e => {
       if (e.target === full) full.classList.toggle('actual');
@@ -33,7 +42,7 @@
     const wrap = document.createElement('span');
     wrap.className = 'clip-image';
     const img = new Image();
-    img.alt = alt || '文章配图';
+    img.alt = alt || message('readerImage', '文章配图');
     img.loading = 'lazy';
     img.referrerPolicy = 'no-referrer';
     const url = remote(source);
@@ -42,16 +51,16 @@
       if (url) {
         const link = document.createElement('a');
         link.href = url;
-        link.textContent = alt ? '查看原图 · ' + alt : '查看原图';
+        link.textContent = message('readerOriginal', '查看原图') + (alt ? ' · ' + alt : '');
         link.target = '_blank';
         link.rel = 'noreferrer noopener';
         wrap.replaceChildren(link);
-      } else wrap.textContent = alt || '图片不可用';
+      } else wrap.textContent = alt || message('readerMissing', '图片不可用');
     }
     if (raster || loadImage && url.startsWith('https://')) {
       const open = document.createElement('button');
       open.type = 'button';
-      open.setAttribute('aria-label', '放大' + img.alt);
+      open.setAttribute('aria-label', message('readerZoom', '放大' + img.alt, img.alt));
       open.onclick = () => zoom(img);
       img.onerror = fallback;
       if (raster) img.src = source;
