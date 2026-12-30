@@ -100,8 +100,9 @@ class CommunityTests(unittest.TestCase):
                 community_docs.example_case(json.dumps(dict(self.example, **fields)).encode())
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             community_docs.example_case(b'{"input": "a", "input": "b"}')
-        with self.assertRaisesRegex(ValueError, "flat example"):
-            community_docs.example_case(b"[" * 3000 + b"]" * 3000)
+        for depth in (1, 3000):
+            with self.subTest(depth=depth), self.assertRaisesRegex(ValueError, "flat example"):
+                community_docs.example_case(b"[" * depth + b"]" * depth)
         case = community_docs.example_case(json.dumps(self.example).encode())
         self.assertEqual(case, dict(job={}, file=("garden.json", b'{"text":"Sample"}'), expected="Sample"))
 

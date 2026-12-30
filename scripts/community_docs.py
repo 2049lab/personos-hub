@@ -37,7 +37,9 @@ def example_case(data: bytes) -> dict:
         value = json.loads(data.decode("utf-8"), object_pairs_hook=catalog.unique_object)
     except RecursionError as exc:
         raise ValueError("Expected a flat example.json object") from exc
-    if (not isinstance(value, dict) or set(value) != {"filename", "input", "expected"}
+    if not isinstance(value, dict):
+        raise ValueError("Expected a flat example.json object")
+    if (set(value) != {"filename", "input", "expected"}
             or not all(isinstance(field, str) and field.strip() for field in value.values())):
         raise ValueError("Expected filename, input and expected text in example.json")
     name = value["filename"]
