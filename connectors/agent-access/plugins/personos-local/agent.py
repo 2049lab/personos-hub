@@ -16,6 +16,7 @@ from access import (
     INTENTS,
     MAX_BODY,
     SCOPES,
+    SOURCES,
     TOOL,
     VERSION,
     encode,
@@ -46,7 +47,8 @@ def card(authority: str) -> dict:
                 "name": "Request context",
                 "description": (
                     f"Send one data part with purpose and optional query, scope ({', '.join(SCOPES)}) and limit (1–20). "
-                    f"For a topic in original sources add context_type ({', '.join(CONTEXT_TYPES)}), "
+                    f"For a topic, optionally restrict original sources with source ({', '.join(SOURCES)}). "
+                    f"Choose context_type ({', '.join(CONTEXT_TYPES)}), "
                     f"intent ({', '.join(INTENTS)}) or max_chars (256–16000 total). "
                     "A plain text part supplies only the search query."
                 ),

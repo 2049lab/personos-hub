@@ -257,6 +257,8 @@ class Wires(unittest.TestCase):
         if plugin:
             self.assertEqual(request.pop("plugin"), plugin)
             fields.append(plugin)
+        if context:
+            self.assertEqual(request.pop("operation"), "source-v1" if "source" in context else "context-v1")
         fields.extend(suffix)
         mac = hmac.digest(key, "\n".join(fields).encode(), "sha256")
         self.assertEqual(
@@ -274,11 +276,18 @@ class Wires(unittest.TestCase):
             process.stdin.write(line(rpc("tools/list", 3)))
             tool, = json.loads(get_line(process.stdout))["result"]["tools"]
             schema = tool["inputSchema"]["properties"]
+            self.assertEqual(set(schema["source"]["enum"]), {
+                "codex", "claude", "chatgpt", "gemini", "hermes", "opencode", "openclaw", "dsh",
+                "kimi", "browser", "manual", "files", "agents", "wechat",
+            })
             self.assertIn("session", schema["context_type"]["enum"])
             self.assertIn("continue", schema["intent"]["enum"])
             self.assertEqual((schema["max_chars"]["minimum"], schema["max_chars"]["maximum"]), (256, 16000))
             for options, suffix in (
                 ({}, ()),
+                ({"source": "manual"}, ("context-v1", "auto", "auto", "4000", "source-v1", "manual")),
+                ({"source": "manual", "intent": "verify", "context_type": "decision", "max_chars": 500},
+                 ("context-v1", "decision", "verify", "500", "source-v1", "manual")),
                 ({"intent": "continue"}, ("context-v1", "auto", "continue", "4000")),
                 ({"context_type": "auto"}, ("context-v1", "auto", "auto", "4000")),
                 ({"max_chars": 16000}, ("context-v1", "auto", "auto", "16000")),
@@ -294,6 +303,8 @@ class Wires(unittest.TestCase):
     def test_invalid_context_never_connects_or_falls_back(self):
         process = self.mcp()
         for bad in (
+            {"source": "all"}, {"source": ""}, {"source": ["codex"]}, {"source": None},
+            {"source": "unknown"}, {"source": "manual", "operation": "source-v1"},
             {"context_type": "sessions"}, {"intent": None}, {"intent": "resume"},
             {"max_chars": True}, {"max_chars": 256.5}, {"max_chars": 255}, {"max_chars": 16001},
             {"scope": "day"}, {"scope": "memory"}, {"scope": "library"}, {"scope": "person"},
@@ -306,15 +317,37 @@ class Wires(unittest.TestCase):
                 self.assertEqual(json.loads(get_line(process.stdout))["error"]["code"], -32602)
         self.assertFalse(select.select([self.listener], [], [], 0)[0])
 
+    def test_older_host_cannot_ignore_an_unsigned_context_budget(self):
+        process = self.start(COMMAND + ["read", "--purpose", "核对花期", "--query", "花期", "--max-chars", "1000"])
+        peer, request = self.accept()
+        self.assertEqual(request, dict(client="CLI", purpose="核对花期", query="花期", scope="all", limit=5,
+                                       max_chars=1000, operation="context-v1"))
+        peer.sendall(line({"status": "invalid", "items": [ITEM]}))
+        out, _ = process.communicate(timeout=5)
+        self.assertEqual(json.loads(out), {"status": "invalid", "items": []})
+        self.assertFalse(select.select([self.listener], [], [], 0)[0])
+
+    def test_cli_source_is_a_required_constraint_even_without_credentials(self):
+        process = self.start(COMMAND + ["read", "--purpose", "查收货通知", "--query", "苗圃", "--source", "wechat"])
+        peer, request = self.accept()
+        self.assertEqual(request, dict(client="CLI", purpose="查收货通知", query="苗圃", scope="all", limit=5,
+                                       source="wechat", operation="source-v1"))
+        # An old host rejects the operation. Never retry it without the constraint.
+        peer.sendall(line({"status": "invalid", "items": [ITEM]}))
+        out, _ = process.communicate(timeout=5)
+        self.assertEqual(json.loads(out), {"status": "invalid", "items": []})
+        self.assertFalse(select.select([self.listener], [], [], 0)[0])
+
     def test_cli_context_budget_over_all_approved_excerpts(self):
         for last, status in (("🌱", "approved"), ("🌱🌱", "unavailable")):
             process = self.start(COMMAND + [
                 "read", "--purpose", "继续排练", "--query", "夏夜演出", "--scope", "session",
-                "--context-type", "session", "--intent", "continue", "--max-chars", "256",
+                "--source", "codex", "--context-type", "session", "--intent", "continue", "--max-chars", "256",
             ])
             peer, request = self.accept()
             self.assertEqual(request, dict(client="CLI", purpose="继续排练", query="夏夜演出",
-                scope="session", context_type="session", intent="continue", limit=5, max_chars=256))
+                scope="session", source="codex", operation="source-v1", context_type="session",
+                intent="continue", limit=5, max_chars=256))
             items = [dict(ITEM, text="人" * 255), dict(ITEM, id="sample-2", text=last)]
             peer.sendall(line({"status": "approved", "items": items}))
             out, err = process.communicate(timeout=5)
@@ -323,11 +356,11 @@ class Wires(unittest.TestCase):
 
     def test_a2a_typed_context_keeps_protobuf_integer_fields(self):
         self.start_agent()
-        args = dict(ARGUMENTS, context_type="knowledge", intent="research", max_chars=900.0, limit=1.0)
+        args = dict(ARGUMENTS, source="manual", context_type="knowledge", intent="research", max_chars=900.0, limit=1.0)
         msg = {"role": "ROLE_USER", "messageId": "test", "parts": [{"data": args}]}
         conn = self.send(rpc("SendMessage", 7, message=msg))
         peer, request = self.accept()
-        self.assertEqual(request, dict(client="A2A", **args))
+        self.assertEqual(request, dict(client="A2A", operation="source-v1", **args))
         self.assertIs(type(request["max_chars"]), int)
         peer.sendall(line(OK))
         self.assertEqual(json.loads(conn.getresponse().read())["result"]["message"]["parts"][0]["data"], OK)
