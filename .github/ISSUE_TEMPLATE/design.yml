@@ -1,0 +1,35 @@
+name: Propose a contract change / 设计提案
+description: Discuss new permissions, wider access, record identity, runtime or client changes.
+title: "[Design] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Existing contracts cover most collectors. [Open a PR directly](https://github.com/2049lab/personos-hub/compare) for a normal addition or fix.
+        普通新增和修复可以直接提 PR。提案用虚构记录说明，安全问题请按[私下报告流程](https://github.com/2049lab/personos-hub/security/policy)处理。
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User need / 解决什么问题
+      description: Which existing contract falls short? Give one source event and one expected record.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Proposed contract / 建议的接口
+      description: Describe trigger, owner, fields, required access and which parts run on the host.
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Upgrade and recovery / 升级与恢复
+      description: What happens to old clients, saved records, existing grants, retries and disconnect?
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification / 验证方法
+      description: How can another contributor verify the change with a temporary library?

@@ -33,6 +33,9 @@ def check(root: Path) -> None:
     rows = collectors(json.loads((root / "index.json").read_bytes()))
     homes = {root / "README.md", *root.glob("README.zh-CN.md")}
     pages = homes | set(root.glob("CONTRIBUTING.md")) | set(root.glob("docs/*.md"))
+    pages.update(root.glob("CONTRIBUTING.*.md"))
+    pages.update(root.glob("SECURITY.md"))
+    pages.update(root.glob(".github/pull_request_template.md"))
     pages.update(root.glob("connectors/*/README.md"))
     pages.update(root.glob("connectors/task-feed/*.md"))
     for item in rows:

@@ -98,7 +98,7 @@ GitLab.com is selected by default. For **GitLab Self-Managed**, choose the self-
 
 ### Scheduled account connections
 
-These 93 packages check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
+The packages below check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
 
 Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
 
@@ -167,18 +167,18 @@ Keep just the subject of each email or filter promotions with a [local record po
 Run these commands from the repository root. Add the generated directory to PersonOS or share one installable ZIP.
 
 ```sh
-python3 -IB scripts/connector.py init ../my-hub garden-log
-python3 -IB scripts/connector.py check ../my-hub
-python3 -IB scripts/connector.py pack ../my-hub garden-log
+python3.11 -IB scripts/connector.py init ../my-hub garden-log
+python3.11 -IB scripts/connector.py check ../my-hub
+python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 ```
 
 [Developer guide](docs/develop.md) · [Request a collector](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [Report an issue](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
 
 ## Contribute a connector
 
-Use the [file importer manifest](connectors/file-import/connector.json) as a starting point. Describe what triggers a capture, which records it saves and how people can stop it. Include tests with synthetic data.
+**Anyone can open a PR.** [Fork the Hub](https://github.com/2049lab/personos-hub/fork) to fix a bug, add a test or ship a collector using an existing contract. Maintainers review submissions for the default market. [Discuss the design](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) first for new permissions, wider access, identity changes or host contracts.
 
-[Development guide](CONTRIBUTING.md) · [Manifest format](docs/format.md) · [Automated checks](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
+[First contribution](CONTRIBUTING.md) · [Manifest format](docs/format.md) · [Review and maintenance](docs/review.md) · [Open a PR](https://github.com/2049lab/personos-hub/compare) · [Automated checks](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
 ---
 

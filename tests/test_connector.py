@@ -18,12 +18,13 @@ class StandaloneHubTests(unittest.TestCase):
         self.slug = "demo-garden"
         self.source = self.root / "connectors" / self.slug
         self.manifest = self.source / "connector.json"
+        self.preview = self.source / "disclosure.json"
         self.worker = self.source / "collect.py"
         self.expected = self.root / "fixtures" / self.slug / "expected.posfeed"
         self.index = self.root / "index.json"
 
-    def cli(self, *args, ok=True):
-        result = subprocess.run([sys.executable, "-IB", TOOL, *args], cwd=self.work,
+    def cli(self, *args, ok=True, cwd=None):
+        result = subprocess.run([sys.executable, "-IB", TOOL, *args], cwd=cwd or self.work,
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)
@@ -59,6 +60,59 @@ class StandaloneHubTests(unittest.TestCase):
         next_zip = Path(self.cli("pack", self.root, self.slug, "--output", self.work / "packages"))
         self.assertEqual(next_zip.name, "demo-garden-0.1.1.zip")
 
+    def test_documented_sibling_hub_and_preview_updates(self):
+        tools = self.work / "tools"
+        tools.mkdir()
+        self.cli("init", "../hub", self.slug, cwd=tools)
+        self.cli("check", "../hub", cwd=tools)
+        preview = json.loads(self.preview.read_bytes())
+        self.assertIn("JSON", preview["reads"])
+        self.assertIn(json.loads(self.expected.read_bytes())[0]["title"], preview["example"])
+        self.assertEqual(json.loads(self.index.read_bytes())["disclosures"], {self.slug: preview})
+        archive = Path(self.cli("pack", "../hub", self.slug, cwd=tools))
+        original = archive.read_bytes()
+        preview["example"] = "Window garden · Check soil moisture."
+        self.preview.write_text(json.dumps(preview))
+        self.cli("check", "../hub", ok=False, cwd=tools)
+        self.cli("update", "../hub", cwd=tools)
+        self.assertEqual(json.loads(self.index.read_bytes())["disclosures"], {self.slug: preview})
+        self.cli("pack", "../hub", self.slug, cwd=tools)
+        self.assertEqual(archive.read_bytes(), original)
+        self.cli("check", "../hub/connectors/..", cwd=tools, ok=False)
+
+    def test_existing_hub_without_preview_remains_compatible(self):
+        self.init()
+        self.preview.unlink()
+        self.cli("update", self.root)
+        self.assertNotIn("disclosures", json.loads(self.index.read_bytes()))
+        self.cli("check", self.root)
+        self.cli("test", self.root, self.slug, "--trust-worker")
+        archive = Path(self.cli("pack", self.root, self.slug))
+        with ZipFile(archive) as bundle:
+            self.assertNotIn("disclosure.json", bundle.namelist())
+
+    def test_invalid_preview_blocks_manifest_and_index_changes(self):
+        self.init()
+        before = self.manifest.read_bytes(), self.index.read_bytes()
+        self.worker.write_bytes(self.worker.read_bytes() + b"\n")
+        self.preview.write_text('{"reads":"Selected files"}')
+        self.cli("update", self.root, ok=False)
+        self.assertEqual((self.manifest.read_bytes(), self.index.read_bytes()), before)
+        self.preview.unlink()
+        self.preview.symlink_to(self.work / "missing.json")
+        self.cli("update", self.root, ok=False)
+        self.assertEqual((self.manifest.read_bytes(), self.index.read_bytes()), before)
+
+    def test_profile_previews_follow_the_exact_selection(self):
+        for extension in "eml mbox ics vcf vcard md markdown enex vtt srt csv tsv html htm posfeed".split():
+            with self.subTest(extension=extension):
+                root = self.work / extension
+                self.cli("init", root, self.slug, "--extensions", extension)
+                disclosure = json.loads((root / "index.json").read_bytes())["disclosures"][self.slug]
+                self.assertIn("." + extension, disclosure["reads"].split())
+                self.assertTrue((root / "fixtures" / self.slug / ("sample." + extension)).is_file())
+                self.cli("check", root)
+
     def test_repository_scope_never_uses_the_single_file_runner(self):
         self.init()
         scope = self.source / "repository_scope.py"
@@ -73,6 +127,9 @@ class StandaloneHubTests(unittest.TestCase):
     def test_profile_has_no_python_payload(self):
         self.init("--extensions", "csv", "tsv")
         self.assertFalse(self.worker.exists())
+        reads = json.loads(self.preview.read_bytes())["reads"]
+        self.assertIn(".csv", reads)
+        self.assertIn(".tsv", reads)
         self.assertTrue((self.root / "fixtures" / self.slug / "sample.csv").is_file())
         self.cli("update", self.root)
         archive = Path(self.cli("pack", self.root, self.slug))

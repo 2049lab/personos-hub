@@ -1,10 +1,12 @@
-name: Request a collector
+name: Request a collector / 申请采集器
 description: Describe a personal record and a repeatable way to collect it.
 title: "[Collector] "
 body:
   - type: markdown
     attributes:
-      value: "Use invented examples only. Omit credentials, account identifiers and private URLs. 请只使用虚构示例。"
+      value: |
+        Already building it? [Contribute directly](https://github.com/2049lab/personos-hub/blob/main/CONTRIBUTING.md).
+        有现成实现可以[直接提 PR](https://github.com/2049lab/personos-hub/blob/main/CONTRIBUTING.zh-CN.md)。请只使用虚构示例。
   - type: input
     id: source
     attributes:
@@ -22,11 +24,13 @@ body:
   - type: dropdown
     id: mode
     attributes:
-      label: Collection mode / 采集方式
+      label: How the record becomes available / 记录从哪里来
       options:
         - Scheduled / 定时
         - Triggered / 事件触发
         - Continuous / 持续
+        - User-provided export / 用户提供导出文件
+        - Help identify an interface / 希望协助确认接口
     validations:
       required: true
   - type: textarea

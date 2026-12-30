@@ -6,7 +6,7 @@
   <a href="README.md">English</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
   <a href="index.json">采集目录</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">贡献指南</a>
+  <a href="CONTRIBUTING.zh-CN.md">贡献指南</a>
 </p>
 
 ## 选择采集器
@@ -98,7 +98,7 @@
 
 ### 账号直连
 
-以下 93 个安装包在 PersonOS 运行时定时检查。多数每 15 分钟一次，知乎需确认计费提示，每 24 小时最多请求一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、简悦、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
+以下采集器在 PersonOS 运行时定时检查。多数每 15 分钟一次，知乎需确认计费提示，每 24 小时最多请求一次。首次连接可使用令牌、OAuth 或本机命令行工具的登录状态。思源笔记、简悦、Joplin 和 Anki 的网络权限仅用于访问 `127.0.0.1`，请保持对应的本机服务运行。
 
 连接前请查看各插件的权限、采集上限和可能产生的 API 费用。测试使用模拟记录，真实账号的读取范围取决于套餐和组织权限。
 
@@ -167,18 +167,18 @@
 从本仓库根目录运行以下命令，生成一个独立的示例市场。可直接把目录加到客户端，也可以只分享打包好的插件。
 
 ```sh
-python3 -IB scripts/connector.py init ../my-hub garden-log
-python3 -IB scripts/connector.py check ../my-hub
-python3 -IB scripts/connector.py pack ../my-hub garden-log
+python3.11 -IB scripts/connector.py init ../my-hub garden-log
+python3.11 -IB scripts/connector.py check ../my-hub
+python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 ```
 
 [开发指南](docs/develop.md) · [申请新采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [反馈问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml)
 
 ## 贡献采集器
 
-参考[文件导入清单](connectors/file-import/connector.json)，说明什么事件会触发采集、保存哪些记录，以及用户如何停止。用虚构数据验证重试和撤销。
+**任何人都可以直接提 PR。** 修复、测试和沿用现有协议的新采集器都可以从 [Fork](https://github.com/2049lab/personos-hub/fork) 开始。维护者审核通过后进入默认市场。新增权限、扩大读取范围、调整记录身份或修改客户端协议，请先[讨论设计](https://github.com/2049lab/personos-hub/issues/new?template=design.yml)。
 
-[开发指南](CONTRIBUTING.md) · [清单规范](docs/format.md) · [自动检查](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
+[中文贡献指南](CONTRIBUTING.zh-CN.md) · [清单规范](docs/format.md) · [评审与维护](docs/review.md#中文速览) · [提交 PR](https://github.com/2049lab/personos-hub/compare) · [自动检查](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
 ---
 

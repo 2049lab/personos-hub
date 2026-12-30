@@ -47,7 +47,17 @@ def git_repositories(folder, commits):
             "commit", "--allow-empty", "-m", "Other contributor")
 
 
-def inventory():
+def inventory(only=None):
+    index = json.loads((ROOT / "index.json").read_bytes())
+    rows = index["connectors"] + index.get("scoped", [])
+    if only is not None:
+        selected = next((row for row in rows if row["id"] == only), None)
+        if selected is None:
+            raise ValueError(f"Unknown collector {only!r}. Regenerate index.json after adding a collector.")
+        files = selected.get("runtime", {}).get("files", {})
+        if not any(path.endswith("/collect.py") for path in files):
+            raise ValueError(f"{only!r} is not a snapshot worker. Run its host tests instead.")
+
     cases = {"git-activity": dict(job=dict(account=GIT_AUTHOR), repositories=GIT_COMMITS,
                                   expected=list(GIT_COMMITS.values()))}
     for path in sorted(HERE.glob("cases_*.py")):
@@ -56,8 +66,11 @@ def inventory():
         if duplicates:
             raise AssertionError(f"Duplicate connector fixtures in {path.name}: {sorted(duplicates)}")
         cases.update(additions)
-    index = json.loads((ROOT / "index.json").read_bytes())
-    rows = index["connectors"] + index.get("scoped", [])
+    if only is not None:
+        if only not in cases:
+            raise ValueError(f"Missing fixture for {only!r}. Add it to tests/cases_<group>.py.")
+        return {only: cases[only]}
+
     # These go through separate host tests. A new or reclassified entry must have a test owner.
     native = {"agent-sessions", "app-activity", "apple-health", "apple-planner",
               "browser", "file-import", "local-folder"}
@@ -208,8 +221,9 @@ def exercise(slug, case, save):
         return len(rows)
 
 
-def verify(test, save=None):
-    cases = inventory()
+def verify(test, save=None, *, cases=None):
+    if cases is None:
+        cases = inventory()
     total = 0
     with ThreadPoolExecutor(max_workers=4) as pool:
         runs = {slug: pool.submit(exercise, slug, case, save) for slug, case in sorted(cases.items())}
@@ -226,9 +240,18 @@ class SnapshotContract(unittest.TestCase):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--feeds", type=Path, help="Save synthetic feeds for the Mac importer tests")
+    parser.add_argument("--only", metavar="ID", help="Exercise one scheduled worker, e.g. gmail")
+    parser.add_argument("--feeds", type=Path, help="Save synthetic feeds in a new directory")
     args = parser.parse_args()
-    if args.feeds:
-        args.feeds.mkdir()
-    packages, rows = verify(unittest.TestCase(), args.feeds)
-    print(f"PASS {packages} snapshot ZIPs, {rows} synthetic records, stable replay and denied access")
+    if sys.version_info < (3, 11):
+        parser.error("Use Python 3.11 or newer with SQLite serialization support.")
+    try:
+        cases = inventory(args.only)
+        if args.feeds:
+            args.feeds.mkdir()
+    except (FileExistsError, ValueError) as error:
+        parser.error(str(error))
+    packages, rows = verify(unittest.TestCase(), args.feeds, cases=cases)
+    summary = f"{args.only} snapshot ZIP" if args.only else f"{packages} snapshot ZIPs"
+    unit = "record" if rows == 1 else "records"
+    print(f"PASS {summary}, {rows} synthetic {unit}, stable replay and denied access")

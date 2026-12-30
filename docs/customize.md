@@ -15,7 +15,7 @@ def transform(record):
 ```
 
 ```sh
-python3 -IB scripts/customize.py gmail --policy record_policy.py --output .build/packages
+python3.11 -IB scripts/customize.py gmail --policy record_policy.py --output .build/packages
 ```
 
 In **Connectors → Local install**, select the ZIP at the printed path and connect the account. The package keeps the original ID and replaces that collector. If the original is installed from a different source, remove it first. Previously imported records stay in your library.
@@ -23,7 +23,7 @@ In **Connectors → Local install**, select the ZIP at the printed path and conn
 Each build defaults to the next patch of the source version. Use `--version` for subsequent edits and `--root` to read another Hub checkout.
 
 ```sh
-python3 -IB scripts/customize.py gmail --root ../personos-hub --policy record_policy.py --version 0.3.0 --output .build/packages
+python3.11 -IB scripts/customize.py gmail --root ../personos-hub --policy record_policy.py --version 0.3.0 --output .build/packages
 ```
 
 ## Filter promotional mail
@@ -52,7 +52,7 @@ def transform(record):
 在 Mac 上用一段 Python 决定哪些记录写入 PersonOS，以及标题和内容如何保存。原采集器负责登录和读取数据，规则在数据写入前执行。
 
 1. 在 Hub 仓库下新建 `record_policy.py`，选择上方一个示例。第一个示例只保留标题，将内容也设为标题。第二个示例按发件人和主题过滤 Gmail 推广邮件。
-2. 用 Python 3.11 或更新版本运行 `python3 -IB scripts/customize.py gmail --policy record_policy.py --output .build/packages`。
+2. 用 Python 3.11 或更新版本运行 `python3.11 -IB scripts/customize.py gmail --policy record_policy.py --output .build/packages`。
 3. 在「连接器」里选择本地安装，打开命令输出的 ZIP，再连接账号。定制包沿用原插件 ID。若已从其他来源安装同名插件，先卸载原插件。已导入的记录会保留。
 4. 再次改动规则时，用 `--version` 指定更高版本。可用 `--root` 指向另一个 Hub 仓库。
 

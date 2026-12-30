@@ -63,7 +63,11 @@ def encode(value):
 
 
 def safe_path(path):
-    path = path.absolute()
+    # Support sibling checkouts while retaining the link checks on the remaining path.
+    parent = Path.cwd()
+    while path.parts[:1] == ("..",):
+        parent, path = parent.parent, Path(*path.parts[1:])
+    path = parent / path
     if sys.platform == "darwin" and path.parts[1:2] in (("tmp",), ("var",)):
         path = Path("/private", *path.parts[1:])
     if path.resolve() != path:
@@ -117,6 +121,36 @@ def profile_fixture(ext):
     }[ext]
 
 
+def starter_preview(extensions):
+    sample = f"{EXAMPLE['title']} · {EXAMPLE['text']}"
+    if not extensions:
+        return dict(reads="One record from a selected JSON file up to 8 MiB",
+                    saves="Title, text, event time, source, account label and record ID",
+                    example=sample)
+    formats = " ".join("." + ext for ext in extensions)
+    ext = extensions[0]
+    if ext in {"eml", "mbox"}:
+        saves = "Subject, sender, recipients, date and message text"
+        example = "Garden · club@example.invalid · Plant basil."
+    elif ext == "ics":
+        saves, example = "Event title, times, location, notes and recurrence rule", "09:00 UTC · Plant basil"
+    elif ext in {"vcf", "vcard"}:
+        saves, example = "Name, organization, phones, emails and addresses", "Garden Club · club@example.invalid"
+    elif ext in {"md", "markdown", "enex"}:
+        saves, example = "Note title, text and creation time when available", "Garden · Plant basil."
+    elif ext in {"vtt", "srt"}:
+        saves, example = "Filename, caption text and cue times", "00:01–00:03 · Plant basil."
+    elif ext in {"csv", "tsv"}:
+        saves, example = "Column names, cell values and recognized dates", "Garden · Plant basil · 2026-04-02"
+    elif ext in {"html", "htm"}:
+        saves, example = "Bookmark title and URL", "Garden · https://example.invalid/"
+    elif ext == "posfeed":
+        saves, example = "Source, title, text and event time", sample
+    else:
+        raise ValueError(f"Missing sample preview for {ext}.")
+    return dict(reads=f"{formats} files in the selected folder (top level)", saves=saves, example=example)
+
+
 def init(root, slug, extensions):
     official = json.loads((TOOLS.parent / "index.json").read_bytes())
     if any(item["id"] == slug for item in catalog.collectors(official) + official["support"]):
@@ -138,14 +172,17 @@ def init(root, slug, extensions):
                sources=[slug], runtime=runtime)
     catalog.validate(row)
     files[f"connectors/{slug}/connector.json"] = encode(row)
+    files[f"connectors/{slug}/disclosure.json"] = encode(catalog.validate_disclosure(starter_preview(extensions)))
     if extensions:
         files[f"fixtures/{slug}/sample.{extensions[0]}"] = profile_fixture(extensions[0])
     else:
         files[f"fixtures/{slug}/input.json"] = encode(EXAMPLE)
         files[f"fixtures/{slug}/expected.posfeed"] = encode([dict(EXAMPLE, source=slug, account="demo")])
     files["README.md"] = (f"# {row['name']}\n\n"
-                          f"[Manifest](connectors/{slug}/connector.json) · [Catalog](index.json)\n\n"
-                          "Document the input, saved fields, permission scope and disconnection steps before sharing.\n").encode()
+                          f"[Source](connectors/{slug}/) · [Manifest](connectors/{slug}/connector.json) · "
+                          f"[Connection preview](connectors/{slug}/disclosure.json) · [Catalog](index.json)\n\n"
+                          "Keep the preview and synthetic fixtures in sync with the collector. "
+                          "Document how to connect, verify a record and disconnect before sharing.\n").encode()
     root.mkdir(mode=0o700)
     for relative, data in files.items():
         path = root / relative
@@ -180,6 +217,9 @@ def update(root):
             if files and catalog.manifest(path) != row:
                 pending[path] = encode(row)
             dest.write_bytes(pending.get(path) or read(path, 65536))
+            preview = directory / "disclosure.json"
+            if preview.exists() or preview.is_symlink():
+                dest.with_name(preview.name).write_bytes(read(preview, 4096))
         index = catalog.catalog(stage)
     target = root / "index.json"
     if target.is_symlink() or (target.exists() and (not target.is_file() or target.stat().st_nlink != 1)):

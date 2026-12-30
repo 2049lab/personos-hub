@@ -1,57 +1,75 @@
-[PersonOS Hub](README.md) · [Format v1](docs/format.md) · [Catalog](index.json)
+[PersonOS Hub](README.md) · [简体中文](CONTRIBUTING.zh-CN.md) · [Collector protocol](docs/format.md) · [Review guide](docs/review.md)
 
-# Contributing a connector
+# Contribute to PersonOS Hub
 
-Start with the [standalone Hub scaffold](docs/develop.md) or an existing package. Keep each collector focused on one useful operation. For example, an importer reads one user-selected file. A recurring sync also needs a scope, a durable cursor and a replay test. Advance a cursor only after accepted writes. A scheduled snapshot that can only read a bounded window must disclose the window and any gaps. Label it as a snapshot and never claim complete incremental coverage on the strength of replay tests. Use synthetic fixtures throughout.
+**Anyone can open a pull request against `main`.** A fix, a better test, a translation or a new collector using a supported connection can go straight to review. English and Chinese are both welcome. You can also test someone else's PR with fictional records and share the result.
 
-1. Pick a stable lowercase ID. Create `connectors/<id>/connector.json` using the [format](docs/format.md). The [file importer](connectors/file-import/connector.json) is a small example. Keep the package version independent of any upstream tool or nested extension.
-2. Put the adapter and its tests in that directory. Document setup, permissions, saved records and how to stop collection. Link the guide from both the [English](README.md) and [Chinese](README.zh-CN.md) homepages. Retain dependency and license notices.
-3. Test invalid input, permission loss and repeated calls offline. Use a temporary home and a fake service for account flows.
-4. Run the checks below and send a pull request with the manifest, index, implementation and tests. Explain the scope and list any device or account checks you could not run. Avoid real exports, private endpoints, tokens, screenshots of user data and machine-specific paths.
+| I want to… | Start here |
+| --- | --- |
+| Fix a collector or add one within an existing contract | [Fork the Hub](https://github.com/2049lab/personos-hub/fork), make one focused change and [open a PR](https://github.com/2049lab/personos-hub/compare). An issue is optional. |
+| Request a source or report a missing record | [Request a collector](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) or [report a problem](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml). Include a fictional example. |
+| Introduce a permission, expand an existing grant, change a record identity or add host behavior | Start a [design discussion](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) with the proposed input, output and migration. A draft PR can accompany it. |
+| Filter my mail, try an experiment or share with a team | [Add a record policy](docs/customize.md), [build a ZIP or publish an independent Hub](docs/develop.md). Choose a distinct ID for an independent source. These paths need no public review. |
+| Report unexpected access or exposure | Use the [private reporting instructions](SECURITY.md). |
 
-A catalog entry does not install code or grant access. For an existing [installable format](docs/format.md#installable-packages), validate the manifest, increment its version and test a local ZIP. New native interfaces require a change in [PersonOS](https://github.com/2049lab/PersonOS/tree/feat/personos-hub#build-from-source) that binds the adapter and pins its reviewed commit in the `Hub` submodule. Review the source diff, the permission change and the host tests together. An earlier pin restores the previous sources.
+## Your first change
 
-## Admission
-
-A collector must identify the personal record, owner, time and minimum authorized scope. Show how a new event or interval leads to a stored record without a model or chat prompt. Imports and clips require an explicit user action. For a recurring source, document how a retry, account switch, edit, cancellation and permission loss affect the next batch. Persist progress only after acceptance. A listing, login or sample response alone stays outside the collector index.
-
-## Check your changes
-
-Use Python 3.11+, Node.js 22+ and Git 2.30+ at `/usr/bin/git` from the repository root. Regenerate the index after editing a manifest.
+Use Python 3.11+, Node.js 22+ and Git 2.30+ on macOS or Linux. The Git Activity tests use `/usr/bin/git`. In your fork, start from the current upstream branch. Add the remote once. Examples below use the existing V2EX worker.
 
 ```sh
-python3 -IB scripts/catalog.py --write
-python3 -IB scripts/checks.py
+git remote add upstream https://github.com/2049lab/personos-hub.git
+git fetch upstream main
+git switch --no-track -c fix/v2ex-replay upstream/main
+python3.11 -IB tests/test_worker_contract.py --only v2ex
 ```
 
-For a documentation-only change, run `python3 -IB scripts/check_docs.py`. It verifies local file links, artwork and a homepage entry for each collector. To validate a separate Hub with the same tools, add `--root /path/to/checkout` to the catalog or documentation check.
+For a documentation fix, edit the guide and run `python3.11 -IB scripts/check_docs.py`. You can skip the worker steps. A change to `disclosure.json` also needs a regenerated index.
 
-## Prove collection before listing
+### Add a collector
 
-Run `python3 -IB scripts/connector.py check .` to validate this checkout without executing a worker. The same command accepts a local checkout of another Hub. Run executable tests only in a reviewed checkout.
+Look for an [existing package](connectors/) or [open proposal](https://github.com/2049lab/personos-hub/issues) first. Extend the existing collector when the account and records are the same. A new package should capture one useful personal record end to end.
 
-For a public snapshot worker, add a synthetic case to `tests/cases_<group>.py`. [The package tests](tests/test_worker_contract.py) discover these files automatically. Each file exports a `cases()` function returning a dictionary keyed by unique package ID. Each case supplies the fields sent by the Mac, an ordered sequence of expected HTTPS or CLI responses or a selected input file, and a distinctive piece of expected content. Use [the Google examples](tests/cases_google.py) or [the file and API examples](tests/cases_media.py). Keep extra reader checks in `tests/test_<group>.py` so the offline suite can run them alongside the shared checks. The test builds a ZIP, stages only its declared modules, and runs the entry point with a fresh output directory each time. It requires useful nonempty output, declared sources, valid records, identical replay and no publication on denied access or missing input. A production run with no new records may still succeed.
-
-Add a matching host test for a file profile, native collector or local client bridge. The Mac suite also imports the synthetic snapshots and repeats the import to check deduplication. Record live authorization and device tests separately. Fixtures alone do not verify a provider's current behavior, token lifetime or uninterrupted operation.
-
-## Where to test
-
-| Surface | Check |
+| Path in your fork | What to contribute |
 | --- | --- |
-| Catalog, browser core, agent clients, WeFlow, cloud icons | `python3 -IB scripts/checks.py` from this checkout |
-| Local agent reader | `python3 connectors/agent-sessions/build.py` on macOS with Git, Xcode and Go 1.27.3+ |
-| Browser integration | [Temporary Chrome profile and native bridge](connectors/browser/README.md#测试) |
-| Swift imports and local sync | `bash Tests/run.sh --imports` and `bash Tests/run.sh` from the PersonOS checkout |
-| Cloud and Sayver | `bash Tests/run.sh --cloud` from PersonOS. The host stages the Node adapters together with its locked dependencies and a mock endpoint |
-| Agent approval | `bash Tests/run.sh --access` and `bash Tests/run.sh --trust` from PersonOS |
-| Mac app activity | [Offline counter checks](connectors/app-activity/README.md#test-the-counter) on macOS 26 with Xcode |
-| HealthKit | Generate the iPhone project from PersonOS and build for the simulator. Exercise permission, interruption and resume on a test device |
+| `connectors/<id>/connector.json` | [Manifest](docs/format.md), stable ID, version, trigger, sources, smallest usable permissions and any runtime files. |
+| `connectors/<id>/collect.py` | For a scheduled Python worker, read the granted input and emit [six-field records](connectors/task-feed/README.md). Compare [V2EX](connectors/v2ex/) for an account, [KOReader](connectors/koreader/) for a directory, [Gmail](connectors/gmail/) for a host-supported checkpoint. |
+| `connectors/<id>/disclosure.json` | Write [the three preview fields](docs/format.md#connection-preview) in plain language for the Mac UI. Give a fictional example with only the fields the worker saves. |
+| `connectors/<id>/README.md` | Describe connection, prerequisites, saved fields, schedule, window, pagination, edits, disconnect and any provider fees. For an unofficial interface, explain how to reproduce a read and detect a session change. |
+| `tests/cases_<group>.py` | Add one entry to `cases()` for every scheduled worker. See [a single service](tests/cases_v2ex.py) and [a group](tests/cases_media.py). Put edge cases in `tests/test_<group>.py`. |
+| [English](README.md) and [Chinese](README.zh-CN.md) homepages | Link the guide in both. For `network` packages add the directory link exactly once in each account table. Put manual exports under file imports. Update [legacy coverage](docs/coverage.zh-CN.md) only when a legacy entry changes. |
 
-The [Git Activity](connectors/git-activity/README.md) contract uses real Git commands against disposable local repositories. It exercises author selection, replay and the loss of one repository in a multi-repository grant. The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
+For a separate playground, follow the [standalone tutorial](docs/develop.md). When moving a worker into this fork, bring its declared modules, preview and guide. Reuse [the shared publisher](shared/snapshots/publish.py) where possible. Generate the public index from this fork. Keep the playground's index, credentials, fixtures with personal data and ZIPs out of the PR.
 
-For a security report, follow the [PersonOS security policy](https://github.com/2049lab/PersonOS/security/policy). Keep sensitive details out of public issues.
+### Verify and submit
 
+Increase the package version before changing installable behavior. Review every affected package if a helper is shared. The update command recomputes the hashes of **declared** files and the catalog. For a new file, declare its path with 64 zeros first. Use `scripts/catalog.py --write` when only catalog text changed.
 
-## Test a distribution
+```sh
+python3.11 -IB scripts/connector.py update .
+python3.11 -IB scripts/review_changes.py --base "$(git rev-parse upstream/main)"
+python3.11 -IB tests/test_worker_contract.py --only v2ex
+mkdir -p .build/preview
+python3.11 -IB scripts/connector.py pack . v2ex --output .build/preview
+python3.11 -IB scripts/checks.py
+git status --short
+```
 
-Run `python3 -IB scripts/bundle.py --output .build/packages` with a new output path. Each archive contains one manifest and its declared files. Verify the archive set with `cd .build/packages && shasum -a 256 -c SHA256SUMS`. On pushes to main, the Checks workflow stores the ZIP set and checksums for that revision for 30 days. CI packaging never executes an installation script.
+Replace `v2ex` with your ID. Test the ZIP in a disposable library. Include the regenerated `index.json`, implementation, declared helpers, guide and tests in your commit. Push your branch to your fork and open a PR against `2049lab/personos-hub:main`. The [template](.github/pull_request_template.md) asks for one example and evidence. Use a draft for work in progress.
+
+A reviewer should be able to reproduce the result from the ZIP. Include first capture, unchanged replay, an edit or new event, denied access and account isolation where relevant. Separate fixture results from tests with a device or live account. Share only synthetic records and redacted counts.
+
+[Try a new collector in a disposable fork](docs/develop.md#try-the-public-package-test). For a V2EX fix, stage the changed paths and adjust the example for your tests and documentation. Check that `origin` is your fork.
+
+```sh
+git add -- connectors/v2ex tests/cases_v2ex.py index.json
+git diff --cached --check
+git diff --cached
+git commit -m "fix(v2ex): keep record IDs stable across retries"
+git push -u origin HEAD
+```
+
+## What happens next
+
+Maintainers check scope, implementation, verification and compatibility. Respond in the same PR so the updated checks and review stay together. A compatible package becomes discoverable on market refresh after merge. Users choose when to install and authorize it. Host changes and the offline catalog ship with a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md).
+
+See [review, maintenance and retirement](docs/review.md) for the full process. Contributions use the repository's [MIT license](LICENSE). Submit work you can share under that license and preserve [third-party notices](docs/credits.md). Git history and the merged PR credit authors and reviewers.

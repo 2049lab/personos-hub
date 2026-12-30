@@ -18,6 +18,24 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Review collector changes against the target branch
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          summary="$RUNNER_TEMP/collector-review.txt"
+          result=0
+          python3 -IB scripts/review_changes.py --base "$BASE_SHA" > "$summary" || result=$?
+          cat "$summary"
+          {
+            echo '### Collector changes'
+            echo '```text'
+            cat "$summary"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
       - run: python3 -IB scripts/checks.py
       - name: Parse Swift sources individually
         shell: bash

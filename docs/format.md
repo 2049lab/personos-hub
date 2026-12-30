@@ -36,7 +36,7 @@ A native `local-client` collector can expose multiple independently authorized s
 
 ## Index
 
-Run `python3 -IB scripts/catalog.py --write` to regenerate `index.json`. The top-level `format` stays at 1. The generator groups packages by their declared runtime files. Each row repeats the manifest fields and adds the relative `manifest` path. Each array is ordered by ID, and an ID may occur only once in the entire index.
+Run `python3.11 -IB scripts/catalog.py --write` to regenerate `index.json`. The top-level `format` stays at 1. The generator groups packages by their declared runtime files. Each row repeats the manifest fields and adds the relative `manifest` path. Each array is ordered by ID, and an ID may occur only once in the entire index.
 
 | Array | Contents |
 | --- | --- |
@@ -60,8 +60,8 @@ Hosts that predate the optional runtime field must keep their previous Hub pin. 
 The Mac reads the default index from the app while offline. Refreshing retrieves the public repository index and any user-added HTTPS Git repositories or local checkouts. Installation checks the SHA-256 of the sorted, compact UTF-8 manifest without the index-only path, then checks every declared worker file. A checksum identifies the reviewed bytes. It cannot establish publisher identity. Review the source before installing executable workers.
 
 ```sh
-python3 -IB scripts/catalog.py --write
-python3 -IB scripts/package.py --output .build/packages mail-exports weflow
+python3.11 -IB scripts/catalog.py --write
+python3.11 -IB scripts/package.py --output .build/packages mail-exports weflow
 ```
 
 Each ZIP contains a root `connector.json` and only the listed payloads at their original paths. No extraction scripts are supported. The host also accepts a local manifest or its parent directory. Use a higher version for changed bytes. Updates require confirmation and a new connection. Removing a source keeps installed packages. Uninstalling stops the collector and preserves previously saved records.
@@ -71,7 +71,7 @@ Do not put credentials, account details, local profiles, private service endpoin
 
 ### Host integrations
 
-Every Python package must match one complete entry protocol. The catalog validator, community tool and Mac share the manifest checks. A host must also recognize the exact integration ID and file set before installation. Satisfying the file layout alone never authorizes execution.
+Every Python package must match one complete entry protocol. The catalog validator, community tool and Mac share the manifest checks. For host-specific bridges, the host must also recognize the exact integration ID and file set before installation. Satisfying the file layout alone never authorizes execution.
 
 | Integration | Required modules | Modes and permissions |
 | --- | --- | --- |
@@ -153,3 +153,13 @@ A scheduled worker can reuse the original reader and run a [record policy](custo
 The host sets `PERSONOS_MAIL_CURSOR=1` for Gmail, Microsoft 365 and Zoho Office packages that declare `shared/mail/mail_cursor.py`. For new official connections the Mac defaults to subject and receipt time. It sets `PERSONOS_MAIL_SUBJECT_ONLY=1` to omit sender details. In this mode use the title for the required text field. The optional sender setting, existing grants and locally customized policies use the original metadata feed. With mail selected, the worker reads the last accepted `.mail-state.json` in the private output folder, if present, and writes `.mail-next.json` on success, including empty batches. Each file is a JSON object with integer `version` 1, an opaque account identifier `owner`, an object `state` and boolean `more`, up to 160 KiB. Use only paging state, IDs and timestamps. Keep credentials out of progress files.
 
 The host accepts progress after all visible feeds import successfully under the same grant. If a run fails, replay from the last accepted progress using the same record identities. A backlog schedules another check after 30 seconds. Normal checks run every 15 minutes. A new grant starts a fresh seven-day mail window. Older hosts use the existing snapshot interface.
+
+## Compatibility and versioning
+
+The [public submission process](../CONTRIBUTING.md) uses this v1 contract. Anyone can implement a compatible collector without an agent SDK. Choose a [record policy](customize.md) to change which records to keep, a scheduled worker to read a new source through a supported connection, or a profile to reuse a file parser. Discovery reads the index and manifests without running the collector. A listing, example or ZIP grants no access.
+
+Keep the package ID stable across releases. Record identity must survive retries and remain scoped to the authorized account. Preserve the meanings of the source, account and record ID. Review a migration before changing them. Document whether a source is an import, bounded snapshot or incremental sync. A checkpoint represents accepted writes.
+
+Use a numeric `major.minor.patch` package version independent of the catalog format and upstream version. Increment the patch for a compatible fix, minor for a compatible feature and major for an incompatible contract change with a migration. A major version cannot grant new access. Any wider scope needs a design review and explicit user approval before collection.
+
+For public PRs, the [change check](../scripts/review_changes.py) rejects collector downgrades and requires a higher version for changes to an installable collector's manifest fields other than its display name. This includes hashes of shared files. Guide and connection preview edits alone can keep the version. Regenerate the index after manifest or preview edits. New collectors need a preview, and removing an existing preview fails the check. Reviewers assess changes to actual behavior and any removals using the [review guide](review.md).

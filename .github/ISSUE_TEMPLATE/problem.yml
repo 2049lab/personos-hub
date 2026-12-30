@@ -1,10 +1,10 @@
-name: Report a collector problem
+name: Report a problem / 报告问题
 description: Report installation, permissions, duplicates or missing records with synthetic examples.
 title: "[Collector bug] "
 body:
   - type: markdown
     attributes:
-      value: "Never paste a real export, private repository URL, access token or unredacted log. Report security issues privately."
+      value: "Never paste a real export, private repository URL, access token or unredacted log. Report security issues [privately](https://github.com/2049lab/personos-hub/security/policy)."
   - type: input
     id: package
     attributes:
