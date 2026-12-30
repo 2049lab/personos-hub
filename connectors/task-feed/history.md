@@ -28,7 +28,7 @@ python3.11 -IB history.py safari Bookmarks.plist "$out/reading.posfeed" --accoun
 python3.11 -IB history.py strava activities.csv "$out/sports.posfeed" --account a1
 ```
 
-需要定时运行时，使用绝对路径，将上游导出完成作为运行前提，在 PersonOS 用「定时任务」授权输出目录。连接了对应的导出文件插件时，无需为相同数据重复设置任务。
+如果插件已直接读取这份导出文件，无需再设定时任务。否则，如需定时运行，请在 PersonOS 用「定时任务」授权输出目录。等上游导出完成后，再用绝对路径执行命令。
 
 单个输入上限 128 MiB。脚本复用 [本地导出工具](local.md) 的分片和重放规则，每片最多 2,000 条、8 MiB。空结果或格式错误会保留已有快照。修改标题后，能匹配原始标识的记录会更新。断开采集器可停止读取，既有记录继续保留；自行设置的定时任务需另外关闭。
 

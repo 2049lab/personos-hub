@@ -13,9 +13,9 @@
 
 ## 独立脚本
 
-以下命令在仓库的 `shared/snapshots/` 目录中运行。独立脚本保持原有范围，`apps.py github` 只读取分配给我的 Issue 和 PR，`apps.py gitlab` 只读取分配给我的 Issue。
+GitHub 和 GitLab 的独立脚本仍按原有范围读取。`apps.py github` 只读取分配给我的 Issue 和 PR，`apps.py gitlab` 只读取分配给我的 Issue。
 
-每次运行只连接指定的一项服务。使用 Python 3.11 及以上版本和同目录的 [publish.py](../../shared/snapshots/publish.py)，无需 Agent、SDK 或模型。以下步骤适合希望自己安排定时任务的用户。
+在仓库的 `shared/snapshots/` 目录中运行以下命令。每次只连接指定的一项服务。脚本需要 Python 3.11 及以上版本和同目录的 [publish.py](../../shared/snapshots/publish.py)，无需 Agent、SDK 或模型。
 
 1. 按下表在对应服务创建个人凭证，只给需要的账号、项目和阅读范围。部分服务签发的个人令牌权限可能超过读取所需，请在服务端核对。
 2. 用密码管理器给当前任务注入指定的环境变量。不要把密钥写进命令行参数、仓库、任务日志或导出目录。

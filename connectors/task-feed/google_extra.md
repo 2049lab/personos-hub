@@ -2,13 +2,11 @@
 
 # Google 云端硬盘、任务和联系人
 
-安装并登录 Google Workspace CLI 后，在「连接器 → PersonOS Hub」找到需要的服务，安装后点「连接」并确认主邮箱。Mac 每 15 分钟检查一次。在「已安装」中停止对应服务的采集。如果你只使用市场安装，下面的命令可以跳过。
+安装并登录 Google Workspace CLI 后，在「连接器 → PersonOS Hub」安装需要的服务，点「连接」并确认主邮箱。Mac 每 15 分钟检查一次。可在「已安装」中停止采集。使用市场版可跳过下方的独立脚本。
 
 ## 独立脚本
 
-以下命令在仓库的 `shared/snapshots/` 目录中运行。
-
-每次只读一个服务。运行环境需要 Python 3.11 及以上版本、同目录的 [google.py](../../shared/snapshots/google.py) 和 [publish.py](../../shared/snapshots/publish.py)，以及已登录的 [Google Workspace CLI](https://github.com/googleworkspace/cli)。不使用 Gmail 或日历授权。
+脚本每次只读一个服务，不使用 Gmail 或日历授权。请在仓库的 `shared/snapshots/` 目录中运行。需要 Python 3.11 及以上版本、同目录的 [google.py](../../shared/snapshots/google.py) 和 [publish.py](../../shared/snapshots/publish.py)，以及已登录的 [Google Workspace CLI](https://github.com/googleworkspace/cli)。
 
 | 服务名 | Google 只读范围 | 保存的内容 |
 | --- | --- | --- |

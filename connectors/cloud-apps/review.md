@@ -2,11 +2,11 @@
 
 # Legacy route review
 
-For current personal collections, see the [standalone packages](../../README.md#install-from-personos-hub). This table evaluates only the original preview requests.
+For current collectors, see the [standalone packages](../../README.md#install-from-personos-hub).
 
-This audit covers every service under [providers](providers/). Each link opens the actual request definition. The sample column describes what that request **asks for**, including alternate hosted routes where relevant. The last column records the missing personal data or the reason to retire the route. No live account was queried.
+The tables cover the original preview requests for every service in [providers](providers/), excluding the reserved Sayver fixture. Each service links to its request definition. The sample column shows what the request asks for, including any alternate hosted routes. No live account was queried.
 
-These are compatibility records. The host must never infer consent, a schedule or an installable package from this list. Local file exports follow a separate path. The reserved Sayver fixture is excluded.
+The host must never infer consent, a schedule or an installable package from these compatibility records. Local file exports follow a separate path.
 
 ## Shortlist for account sync (2)
 
@@ -19,7 +19,7 @@ Both routes have an identifiable record and time. The [candidate file](candidate
 
 ## Record samples (16)
 
-There is a plausible unit of personal history. Reconsider once reads can be restricted to the owner and repeated safely. A sample gives no evidence of full coverage.
+Reconsider these requests once reads can be limited to the owner and repeated safely. Individual records in a sample cannot establish full coverage.
 
 | Service | Configured sample | Decision or missing work |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ There is a plausible unit of personal history. Reconsider once reads can be rest
 
 ## Work and planning directories (31)
 
-A directory could help choose a scope. A useful collector still needs the user’s records inside it. Do not treat membership as activity.
+Use directories to select a workspace or project. Membership alone says nothing about what the user did there.
 
 | Service | Configured sample | Decision or missing work |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ A channel list or template says little about what a user sent or received. Bot a
 
 ## Financial directories (11)
 
-Personal expenses and time series may be useful, but balances and transactions require a separate, deliberately limited scope.
+Balances and transactions require a separate, narrowly defined scope.
 
 | Service | Configured sample | Decision or missing work |
 | --- | --- | --- |

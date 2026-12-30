@@ -2,7 +2,7 @@
 
 # Hub catalog v1
 
-A Hub is a Git repository or a local checkout. Each immediate child of `connectors/` is one source package with a `connector.json`. An adapter may support several upstream services. A provider with two capabilities can appear in more than one package. A package ID is unique within its repository. Consumers must keep the repository and revision alongside the ID.
+A Hub is a Git repository or local checkout. Each package has a manifest at `connectors/<id>/connector.json`. IDs are unique within a repository, so clients must store the repository and revision with the ID. One adapter can serve multiple providers, and separate packages can support different features of the same provider.
 
 | Field | Required value |
 | --- | --- |
@@ -18,7 +18,7 @@ A Hub is a Git repository or a local checkout. Each immediate child of `connecto
 | `runtime` | Optional for macOS collectors. Supported contracts are listed below. Omit for host-native packages. |
 | `sources` | Nonempty list of upstream identifiers. Start with a lowercase letter or digit and use lowercase letters, digits, underscores or hyphens. For scheduled snapshots include each emitted `source` value. Keep any upstream aliases needed for discovery. Source-specific catalogs may list their individual services separately. |
 
-Use a regular UTF-8 file up to 64 KiB. Duplicate keys and symbolic links are rejected. Names contain printable characters with no surrounding whitespace. Lists contain unique strings. Additional fields require a new format.
+Save the manifest as a regular UTF-8 file of at most 64 KiB. The validator rejects symbolic links and duplicate keys. Use printable names without leading or trailing whitespace, and unique strings in each list. New fields require a new format.
 
 ## What starts collection
 
@@ -28,11 +28,11 @@ Use a regular UTF-8 file up to 64 KiB. Duplicate keys and symbolic links are rej
 | `scheduled` | Recurring reconciliation within an authorized scope | A foreground HealthKit poll, WeFlow sync or local Git scan |
 | `continuous` | A live subscription that stops with the source or permission | Folder change stream, page observer or [foreground app changes](../connectors/app-activity/README.md) |
 
-A collector can use multiple modes, such as a folder watcher backed by a periodic scan. A request to a model, a search, a setup preview or an account check cannot be a collection mode. The host owns scheduling, permission checks, checkpoints and cancellation. A manual retry of scheduled work does not create a new mode.
+A collector can use multiple modes. For example, a folder watcher with a periodic scan declares both `continuous` and `scheduled`. A manual retry still counts as scheduled work. Model requests, searches, setup previews and account checks are outside collection. The host handles scheduling, permission checks, checkpoints and cancellation.
 
-Use `import` for explicit input, `sync` for ongoing collection and `clip` for browser capture. Access clients may signal the host with `notify`. Pair `request-read` with `approved-excerpts` in both directions. Only the host may release approved excerpts. Permissions describe expected access, they grant none.
+Use `import` for explicit input, `sync` for ongoing collection and `clip` for browser capture. Access clients may signal the host with `notify`. Always declare `request-read` and `approved-excerpts` together. The manifest describes the access a package needs. It grants no permissions. Only the host can release approved excerpts.
 
-A native `local-client` collector can expose multiple independently authorized sources. [Apple Calendar and Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection grants access to no items. The catalog declares no executable runtime for this integration.
+A native `local-client` collector can expose multiple independently authorized sources. [Apple Calendar and Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection returns no items. The catalog declares no executable runtime for this integration.
 
 ## Index
 
@@ -44,7 +44,7 @@ Run `python3.11 -IB scripts/catalog.py --write` to regenerate `index.json`. The 
 | `scoped` | Collectors requiring a [build 22 connection form](#connection-forms-in-mac-build-22). Omit this array if it would be empty. |
 | `support` | Access clients and compatibility adapters. Always present, even when empty. |
 
-Older Mac clients can continue reading `connectors` and ignore the optional `scoped` array. Compatible clients combine both arrays for discovery, installation and updates. Python tools use `catalog.collectors(index)` to obtain the combined list sorted by ID. A repository with no scoped workers can omit the `scoped` array. Keep `scoped`, [`disclosures`](#connection-preview) and [`listings`](#community-listings) at the index level.
+Older Mac clients can ignore `scoped` and keep reading `connectors`. Newer clients combine `connectors` and `scoped` for discovery, installation and updates. In Python, `catalog.collectors(index)` returns both lists together, sorted by ID. Keep `scoped`, [`disclosures`](#connection-preview) and [`listings`](#community-listings) at the top level.
 
 Pass a repository root with `--root PATH`. A host can require packages across all three arrays with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
 
@@ -63,7 +63,7 @@ The default market can distribute a collector released by another GitHub user or
 
 The generator puts these objects into the optional top-level `listings` map keyed by collector ID. It omits the map when empty. Each key must identify a collector with a connection preview and either a file profile or a scheduled snapshot worker. The mirror stores runtime files within the package directory, preserving their bytes and unique filenames. Paths in the mirror may differ from those upstream, so compute the digest after generating the mirror.
 
-A client can install a reviewed package entirely from the selected market. Keep its distribution source separate from the publisher's repository. Existing clients that ignore `listings` can still read v1 collector entries. A catalog's choice of labels cannot confer official status, publishing rights or a data grant. Keep the installed version's provenance with the receipt and require explicit user action before changing sources. See [review and transfers](review.md#release-and-maintenance).
+Clients install the reviewed copy from the selected market. Keep the installed version’s origin with the receipt and distinguish the market from the publisher’s repository. Require the user to confirm any change of source. Catalog labels alone grant no official status, publishing rights or data access. Older clients can ignore `listings` and still read v1 entries. See [review and transfers](review.md#release-and-maintenance).
 
 ## Installable packages
 
@@ -84,7 +84,6 @@ python3.11 -IB scripts/package.py --output .build/packages mail-exports weflow
 Each ZIP contains a root `connector.json` and only the listed payloads at their original paths. No extraction scripts are supported. The host also accepts a local manifest or its parent directory. Use a higher version for changed bytes. Updates require confirmation and a new connection. Removing a source keeps installed packages. Uninstalling stops the collector and preserves previously saved records.
 
 Do not put credentials, account details, local profiles, private service endpoints or raw exports in catalog fields or fixtures.
-
 
 ### Host integrations
 
@@ -157,13 +156,19 @@ Only `collect.py` runs as the entry point. It checks every selected root before 
 
 ## Connection preview
 
-Each collector in this Hub has a sibling `disclosure.json` with three single-line strings. Describe the actual input in `reads` (up to 62 characters), the stored fields in `saves` (66) and one fictional output in `example` (72). Use plain text and the worker's actual scope. Keep setup instructions in the connector guide. External Hubs may omit the file.
+In this Hub, place `disclosure.json` beside each collector’s manifest. Other Hubs may omit it. Write one line of plain text per field and keep setup instructions in the guide.
 
-The generator writes these values under `index.disclosures[collectorID]` for the row in the same index. They are presentation metadata, separate from the executable manifest and grants. Hosts derive cadence from the active runtime. A local archive can reuse a bundled preview when its entire manifest matches. Editing a description alone does not change a package digest.
+| Field | What to show | Character limit |
+| --- | --- | ---: |
+| `reads` | What the worker actually reads | 62 |
+| `saves` | Fields saved to the library | 66 |
+| `example` | One fictional record using those fields | 72 |
+
+The generator stores the preview in `index.disclosures[collectorID]`. Editing it alone leaves the package digest and permissions unchanged. The host reads the schedule from the active runtime. A local ZIP can reuse a bundled preview only when the full manifest matches.
 
 ## Processing records
 
-A scheduled worker can reuse the original reader and run a [record policy](customize.md) before publishing. The portable interface is a function over a single six-field record. It may drop the record or rewrite its title and text. Identity and event time stay stable. The packaged entry point applies the rule inside the same run. Policy code is part of the reviewed payload and runs with the worker's permissions.
+A scheduled worker can apply a [record policy](customize.md) to each six-field record before publishing. The function may skip a record or rewrite its title and text. It must preserve the record ID, source, account and timestamp. The policy ships with the reviewed package and runs with the worker’s permissions.
 
 ## Mail progress for Mac build 24 and later
 

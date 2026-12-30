@@ -1,16 +1,17 @@
-[PersonOS Hub](../README.md) · [中文指南](#中文指南) · [Publication form](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml) · [Release proposals](https://github.com/2049lab/personos-hub/actions/workflows/submissions.yml)
+[PersonOS Hub](../README.md) · [Publication form](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml) · [Release proposals](https://github.com/2049lab/personos-hub/actions/workflows/submissions.yml)
+
+<a name="中文指南"></a>
 
 # Publish a community collector
 
-Your GitHub repository is the place to develop, review fixes and publish releases. A Hub maintainer reviews specific versions for distribution in the default market. Users can install your ZIP or add [an independent source](develop.md) at any time. Contribute to an official package through [a Hub PR](../CONTRIBUTING.md).
+You review fixes and publish releases in your GitHub repository. Hub maintainers review each version for the default market. For personal or team use, you can [share a ZIP or run your own Hub](develop.md#share) directly. Send changes to official packages through [a Hub PR](../CONTRIBUTING.md).
 
 ## Author checklist
 
-1. Start with the [independent Hub tutorial](develop.md). Choose an unused stable ID. One repository can hold several packages. A subdirectory can contain a complete Hub.
-2. Put a setup guide in the Hub root `README.md`. Describe what the user selects, how records change, the capture schedule, how to stop, and which fields are saved. Keep the three [connection preview](format.md#connection-preview) fields in sync. Include the Hub's [MIT terms](../LICENSE) in `LICENSE` with your own copyright and preserve upstream notices. Use LF text. Keep copyright and license notices in distributed code as well, since standalone ZIPs include only the manifest and declared files.
-3. To authorize distribution of **one package**, rename its generated `PERSONOS.example.json` to `PERSONOS.json` beside `connector.json`. For an existing project, add the following file using your own ID. Each submission requires permission from the upstream repository.
-4. Run the [package tests](#evidence), commit the changes and publish a stable GitHub release. Keep the numeric package version in `connector.json` independent of repository tags.
-5. In PersonOS on Mac, choose the market menu → **发布我的采集器…**, or [open the form](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml). Enter the canonical public repository URL, ID, tag and optional directory containing `connectors/`. Use `latest` for the latest stable GitHub release or supply a full lowercase commit. Add your results, keep the `[Publish]` title prefix and submit on GitHub. Never attach personal exports, credentials or private source addresses.
+1. [Create a Hub](develop.md#first-collector) at the repository root or in a subdirectory. Each collector needs an unused, stable ID, a manifest and a [connection preview](format.md#connection-preview).
+2. Write a `README.md` at the Hub root. Explain what users select, when collection runs, which fields it saves, how updates affect records and how to stop. Keep the three preview fields current.
+3. Add a `LICENSE` with the [Hub's MIT terms](../LICENSE) and your copyright. Preserve upstream notices. Include license notices in the distributed code, since ZIPs contain only the manifest and declared files. Use LF line endings.
+4. To authorize the Hub to distribute **one collector**, rename `connectors/<id>/PERSONOS.example.json` to `PERSONOS.json`. For an existing package, create the file beside `connector.json` using your own ID.
 
 ```json
 {
@@ -20,52 +21,64 @@ Your GitHub repository is the place to develop, review fixes and publish release
 }
 ```
 
-The upstream reader verifies the public repository owner and checks that the commit is reachable from the default branch or matches a stable release among the latest five releases. A submission links to a pinned snapshot, including the guide, permission file and license. The generated mirror moves helpers under the package's directory without changing their bytes. Its [listing](format.md#community-listings) identifies the publisher, exact revision and resulting manifest.
+Run the [package tests](#evidence), commit your changes and publish a stable GitHub release. The numeric version in `connector.json` is independent of the repository tag.
+
+### Submit the release
+
+Open the form from the market menu on Mac or [on GitHub](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml). Keep the `[Publish]` title prefix.
+
+| Field | What to enter |
+| --- | --- |
+| Repository | Canonical public URL, such as `https://github.com/owner/my-hub` |
+| Collector ID | The ID in `connector.json`, such as `garden-log` |
+| Release | `latest` for the latest stable release, a tag or a full 40-character lowercase commit SHA |
+| Directory | Path containing `connectors/`, such as `tools/reading`. Leave blank for the repository root. |
+| Verification | [Test results](#evidence). Exclude personal exports, credentials and private source addresses. |
+
+Choose a commit reachable from the default branch or a stable release among the five most recent releases. The workflow checks ownership, permission and file hashes, then prepares a [listing](format.md#community-listings) with the publisher, revision and manifest digest. The mirror includes the pinned guide, permission file and license. It moves helpers into the package directory without changing their bytes.
+
+After a maintainer merges the PR, users can refresh the default market, install the collector and grant access without adding your repository. For updates, raise the package version and publish a new stable release upstream.
 
 ## Evidence
 
-Use synthetic inputs for automated tests. Include a short report of first capture, unchanged replay, denied access and any relevant interrupted-page or account-switch test. For live trials, provide only the version, environment and redacted counts.
+Use fictional data. Show the first capture, an unchanged replay and a denied read. Test interrupted pages and account switches where relevant. For live trials, report only the version, environment and redacted counts.
 
-- The [selected-file starter](develop.md) provides `connectors/<id>/example.json` for the ZIP runner. Supply a plain data filename, an input string and a short marker expected in the title or text. This file is limited to 64 KiB. Run `python3.11 -IB scripts/connector.py test ../my-hub garden-log --trust-worker` from a trusted Hub checkout after reviewing the worker.
-- Network, directory and CLI workers need a reviewed synthetic case in the market's [test suite](../tests/test_worker_contract.py). Share fictional responses so the maintainer can add it with your PR. Automation never copies test programs from upstream.
-- Declarative profiles use the host's file parser. Include a sample accepted by that parser and demonstrate the import in a disposable library. New native bridges go through a [design proposal](https://github.com/2049lab/personos-hub/issues/new?template=design.yml).
+- **Selected file** — The [starter](develop.md#first-collector) includes an optional `connectors/<id>/example.json` for the ZIP runner. Provide a plain data filename, an input string and a short marker expected in the title or text. Keep the file within 64 KiB. After reviewing the worker, run `python3.11 -IB scripts/connector.py test ../my-hub garden-log --trust-worker` from a trusted Hub checkout.
+- **Network, directory or CLI** — Share synthetic responses so a maintainer can add a reviewed case to the [Hub test suite](../tests/test_worker_contract.py) with the PR. Automation never copies upstream test programs.
+- **File profile** — Include a sample the host parser accepts and demonstrate the import in a disposable library. For a new native bridge, start with a [design proposal](https://github.com/2049lab/personos-hub/issues/new?template=design.yml).
 
 ## Review a release
 
-Opening, reopening or editing a publication issue triggers the [read-only workflow](../.github/workflows/submissions.yml). A daily scan and manual runs check the latest stable releases of listed packages. Each proposed change is a standalone Git patch available for 14 days in the workflow artifacts. Preparations read package files as data. No issue can merge code or install a package. A failed preparation can be retried by editing the issue after fixing the upstream release.
+The [read-only workflow](../.github/workflows/submissions.yml) runs when someone opens, reopens or edits a publication issue. Daily and manual runs check for stable updates. Each proposal stays available as a Git patch for 14 days. The workflow never runs, installs or merges packages. If preparation fails, fix the upstream release and edit the issue to retry.
 
-Use a clean checkout on a new branch. Inspect a proposal with `git apply --stat <id>.patch` and read the diff before applying it with `git apply --index <id>.patch`. Alternatively, reproduce the proposal locally. Run these commands at the Hub root with Python 3.11+. Replace the sample values.
+Start in a clean Hub checkout with Python 3.11 or newer. Replace the sample values with the release under review.
 
 ```sh
 git fetch origin main
 git switch --no-track -c review/garden-log origin/main
+```
+
+Inspect the workflow artifact with `git apply --stat garden-log.patch` and read the diff before running `git apply --index garden-log.patch`. To reproduce the proposal locally instead, run these commands.
+
+```sh
 python3.11 -IB scripts/submit.py prepare garden-log --repository https://github.com/owner/my-hub --ref v1.0.0
 git add -- connectors/garden-log listings/garden-log.json index.json README.md README.zh-CN.md
+```
+
+For either path, review the staged changes and verify the mirror against the pinned commit.
+
+```sh
 git diff --cached --check
 git diff --cached
 python3.11 -IB scripts/submit.py verify --base "$(git rev-parse origin/main)"
 ```
 
-Review the worker before running it, including file access, subprocesses, hosts and account isolation. In a disposable environment run the [package and host checks](review.md#reproduce-the-change). Include the original issue, test results and any additional fixtures in a PR. CI reconstructs changed mirrors from the pinned commit. Maintainers decide which reviewed versions to merge. A public listing doesn't grant access to user records.
+Inspect file access, subprocesses, network hosts and account isolation before running the [package and host checks](review.md#reproduce-the-change) in a disposable environment. Link the issue and include results and fixtures in the PR. CI rebuilds changed mirrors from the pinned commit.
 
 | Task | Command from a clean Hub checkout |
 | --- | --- |
-| New proposal without modifying files | Add `--patch /tmp/garden-log.patch` to `prepare`. Use a new filename. |
+| Save a proposal without changing the checkout | Add `--patch /tmp/garden-log.patch` to `prepare`. Use a new filename. |
 | Update one listing | `python3.11 -IB scripts/submit.py prepare garden-log` |
 | Scan stable releases | `python3.11 -IB scripts/submit.py updates --output .build/proposals` |
-| Transfer after confirming both parties in Hub issue 42 | `python3.11 -IB scripts/submit.py prepare garden-log --repository https://github.com/new-owner/my-hub --directory "" --transfer 42` |
-| Withdraw and reserve the ID | `python3.11 -IB scripts/submit.py retire garden-log` |
 
-A transfer requires a higher version, a new commit and a record under `transfers/`. Verify both parties' consent in the linked Hub issue before merging. The client requires an explicit uninstall, install and new authorization when publishers change. A withdrawn ID remains reserved under `retired/`. Removal from the catalog leaves installed copies under the user's control. Publish a fork under a new ID with its original attribution.
-
-## 中文指南
-
-**作者维护和发版，Hub 审核收录，用户决定安装与授权。** 其他人改进社区插件，请向作者仓库提 PR。官方维护的采集器按[中文贡献指南](../CONTRIBUTING.zh-CN.md)提交。只在自己或团队内使用时，直接分享 ZIP 或自建市场即可。
-
-1. 用[脚手架](develop.md#中文速览)新建独立仓库，或在已有仓库的子目录维护多个采集器。每个包有独立 ID、清单和连接预览。根目录提供 `README.md` 和带自己署名的 [MIT 许可证](../LICENSE)，代码保留许可声明。文件使用 LF 换行。
-2. 准备公开分发时，在 `connectors/<id>/` 把 `PERSONOS.example.json` 改名为 `PERSONOS.json`。已有项目可照上方 JSON 填写自己的 ID。这个文件只授权该插件进入默认市场。
-3. 用虚构数据验证首次采集、重放和拒绝读取。选定文件的采集器可带 `example.json`。账号、目录和 CLI 采集器请提供虚构响应，便于维护者补充受审测试。设备或账号实测只附环境和计数。
-4. 在自己的 GitHub 仓库发布正式版。Mac 客户端打开市场名称菜单 → **发布我的采集器…**，也可[直接申请收录](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)。填公开仓库、ID、版本和可选子目录。默认 `latest` 表示最新正式版，也可填标签或完整提交号。保留标题前缀，在 GitHub 补充实测结果后提交。
-5. [收录工作流](https://github.com/2049lab/personos-hub/actions/workflows/submissions.yml)核对公开仓库、提交归属、授权和文件摘要，生成待审补丁。维护者复核并提 PR。审核通过后用户刷新默认市场即可看到。无需添加作者仓库。
-
-后续升级请在作者仓库提高插件版本并发布新的 GitHub 正式版。每日检查会为可用更新准备独立补丁。维护者可以用[上面的命令](#review-a-release)手动指定版本、复核、移交或下架。发布主体变更要由双方确认，用户手动切换并重新授权。下架会保留原 ID，已有安装由用户决定是否移除。独立分叉使用新 ID 并保留署名。
+See [transfer and retirement commands](review.md#transfer-or-retire-a-community-package) to change publishers, move a package or withdraw it.
