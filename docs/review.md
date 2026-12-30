@@ -2,14 +2,23 @@
 
 # Reviewing a collector
 
-Anyone can submit a PR, reproduce a change or review its behavior. A Hub maintainer decides whether to merge it into the default catalog. Keep discussion and test results on the PR so another contributor can pick up an unfinished change.
+Anyone can reproduce a change or review its behavior. The publisher chooses which fixes to merge and when to release them. A Hub maintainer decides whether a specific version enters the default catalog. Keep evidence with the issue or PR where the decision was made.
 
 | Change | Review path |
 | --- | --- |
-| A fix, test, guide, or collector using an existing contract | Review the PR directly. Scope checks to the change. A spelling fix needs no account test. |
+| Official collector, test or guide | Review the Hub PR directly. Scope checks to the change. A spelling fix needs no account test. |
+| New collector offered for official maintenance | Confirm the contributor requested shared maintenance and PersonOS accepts responsibility. Otherwise direct the author to [independent publishing](publishing.md). |
+| Community integration | Review the [registration and pinned mirror](format.md#community-listings). Send code changes to the upstream publisher. |
 | New permission, expanded access, identity migration, new runtime or host integration | Agree on the [design and migration](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) first. Link the host change and have a host maintainer verify compatibility before listing. |
 | Personal filter, experiment or team integration | Use a [record policy](customize.md), local ZIP or [independent Hub](develop.md). A public submission is optional. |
 | Exposure of records, credentials or unexpected access | Follow the [private reporting process](../SECURITY.md). |
+
+## Review a community release
+
+1. Confirm the publisher controls the GitHub repository. Check the exact commit, the upstream Hub directory and the matching `connectors/<id>/PERSONOS.json` authorization. Anyone may suggest a useful project. Recommending it confers no right to publish under its identity.
+2. Verify attribution and the MIT license. Compare the generated mirror against the pinned source. Check worker bytes, connection form, preview and test evidence. Keep the author’s guide with the mirror. Resolve discrepancies upstream and regenerate the mirror.
+3. Check the ID against active and retired entries. Several collectors may cover one service. Each independently maintained fork needs its own ID, attribution and link to the original.
+4. For updates, compare the previous reviewed release with the candidate. Review new dependencies, account scope, permissions, destinations and record identity. A stable release can trigger preparation of an update patch. It still needs review before distribution.
 
 ## Decide what belongs in the catalog
 
@@ -32,15 +41,33 @@ Start with one fictional event. Can a user tell whose record this is, when it ha
 
 A merge to `main` publishes the catalog for compatible clients on refresh. Installation and granting access are separate user actions. The bundled catalog and native changes ship through a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md). Check the release artifact against its checksum and verify the changed ZIP on a compatible host.
 
-Anyone can maintain a collector, including after the original author leaves. Link the previous issue or PR, preserve attribution, and add a regression case for the failure. Keep unrelated changes separate.
+For an **official package**, contributors can continue work in the Hub when the original contributor leaves. Preserve attribution, link previous work and add a regression case for a fix.
+
+For a **community package**, send issues and code changes to the publisher. The publisher can authorize other maintainers. A merged patch gives its contributor credit. Only an explicit grant gives that contributor release rights.
+
+### Transfer or retire a community package
+
+A change of publisher, repository or upstream directory requires a transfer review. Record both parties' consent in a Hub issue and verify the destination, release rights, new commit and higher version. A team can change collaborators while retaining its publishing identity.
+
+For example, to prepare a transfer of `reading-log` approved in issue 42 to a new repository with the Hub at its root, run the following in a clean Hub checkout. Replace the example values with the approved change.
+
+```sh
+python3.11 -IB scripts/submit.py prepare reading-log --repository https://github.com/new-owner/reading --directory "" --transfer 42
+```
+
+The tool records the previous and proposed listings and the issue URL in `transfers/<id>/<revision>.json`. Reviewers must read the issue to verify consent. Tell users to uninstall the old package, install the newly reviewed version and grant access again.
+
+If the original publisher cannot be reached, pause updates or delist the package. For an approved removal, run `python3.11 -IB scripts/submit.py retire reading-log` with the affected ID. Preserve the last approved registration in `retired/<id>.json` and reserve the ID permanently. A new maintainer may start an independent fork under a new ID.
 
 When an upstream service closes or a package consistently fails, document the affected versions, evidence and alternatives. Prefer a tested repair. If collection cannot be restored, review a removal PR that updates the index, fixtures, homepages and any host dependencies together. Leave migration instructions in the PR and link a replacement if available. Never reuse a retired ID for another service. Delisting cannot revoke an existing installation or replace an offline catalog. For an urgent incident, coordinate a host fix and tell affected users how to disconnect. Ship a corrected package at a higher version even when reverting code.
 
 ## 中文速览
 
-普通改动直接提 PR，任何人都能复测和参与评审。维护者核对采集结果、读取范围、升级影响和验证记录后合并。新权限、扩大授权、改变记录身份或宿主协议先讨论设计。自动检查会列出变更，真实账号或设备的验证结果单列，附环境和计数即可。
+官方采集器的改动直接向 Hub 提 PR。新包若要纳入官方维护，需要作者明确提出、PersonOS 同意承担维护责任。社区采集器由发布者决定合并与发版。其他人向发布者仓库提交修复，贡献署名和发布权限分别管理。
 
-合并后，兼容客户端刷新市场即可看到新版本。安装和授权由用户决定。旧维护者离开后，其他人可以继续修复。持续失效的采集器先尝试修复，确认无法恢复再提下架 PR，写清受影响版本和迁移办法。下架不会停用用户已安装的副本。
+作者[申请收录](publishing.md#中文指南)后，Hub 维护者核对仓库归属、授权文件、MIT 许可、固定提交和镜像内容，复查采集结果、重放和授权范围。新权限、扩大授权、改变记录标识或宿主协议先讨论设计。自动检查和真实账号或设备验证分开记录，实测附环境和计数即可。后续稳定版的更新补丁也要审核。
+
+合并后，兼容客户端刷新市场即可看到新版本。安装和授权由用户决定。更换发布者、仓库或上游子目录时，双方需在 Hub Issue 中确认，维护者核对新提交和更高版本，单独[审核移交](#transfer-or-retire-a-community-package)。用户先卸载原包，再安装并重新授权。原发布者失联时可以暂停更新或下架。下架后永久保留原 ID。独立分叉使用新 ID 并保留署名。下架时写清受影响版本和迁移办法，已安装的副本仍需用户自行停用。
 
 ## Where to test
 
@@ -55,7 +82,7 @@ When an upstream service closes or a package consistently fails, document the af
 | Mac app activity | [Offline counter checks](../connectors/app-activity/README.md#test-the-counter) on macOS 26 with Xcode |
 | HealthKit | Generate the iPhone project from PersonOS and build for the simulator. Exercise permission, interruption and resume on a test device |
 
-The [Git Activity](../connectors/git-activity/README.md) contract uses real Git commands against disposable local repositories. It exercises author selection, replay and the loss of one repository in a multi-repository grant. The catalog checks do not contact upstream accounts. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
+The [Git Activity](../connectors/git-activity/README.md) contract uses real Git commands against disposable local repositories. It exercises author selection, replay and the loss of one repository in a multi-repository grant. Offline catalog checks need no account. Verifying a new or updated community listing also reads its public GitHub source. Go and host builds may download dependencies. Source packages share the host's existing interfaces. A Swift adapter can depend on host types and a Python worker can expect the archive API at runtime. Keep account secrets, user approvals and durable storage in PersonOS.
 
 ## Test a distribution
 
@@ -63,4 +90,4 @@ Run `python3.11 -IB scripts/bundle.py --output .build/packages` with a new outpu
 
 ## Design references
 
-[Raycast](https://developers.raycast.com/basics/publish-an-extension) uses pull requests for extensions. [HACS](https://www.hacs.xyz/docs/publish/include/) separates inclusion in the default catalog from [custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/). [ClawHub](https://docs.openclaw.ai/clawhub/publishing) checks the published package. PersonOS uses a single public PR for source and catalog, plus independent distribution for local use.
+[Raycast](https://developers.raycast.com/basics/publish-an-extension) uses pull requests for extensions. [HACS](https://www.hacs.xyz/docs/publish/include/) separates inclusion in the default catalog from [custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/). [ClawHub](https://docs.openclaw.ai/clawhub/publishing) checks the published package. The [DSH community directory](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) accepts an entry pointing at the publisher’s repository. PersonOS maintains official source code in the Hub and distributes reviewed mirrors of community releases.

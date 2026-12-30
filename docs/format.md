@@ -44,9 +44,26 @@ Run `python3.11 -IB scripts/catalog.py --write` to regenerate `index.json`. The 
 | `scoped` | Collectors requiring a [build 22 connection form](#connection-forms-in-mac-build-22). Omit this array if it would be empty. |
 | `support` | Access clients and compatibility adapters. Always present, even when empty. |
 
-Older Mac clients can continue reading `connectors` and ignore the optional `scoped` array. Compatible clients combine both arrays for discovery, installation and updates. Python tools use `catalog.collectors(index)` to obtain the combined list sorted by ID. A repository with no scoped workers keeps its existing index structure. Never add a `scoped` field to a package manifest.
+Older Mac clients can continue reading `connectors` and ignore the optional `scoped` array. Compatible clients combine both arrays for discovery, installation and updates. Python tools use `catalog.collectors(index)` to obtain the combined list sorted by ID. A repository with no scoped workers can omit the `scoped` array. Keep `scoped`, [`disclosures`](#connection-preview) and [`listings`](#community-listings) at the index level.
 
 Pass a repository root with `--root PATH`. A host can require packages across all three arrays with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
+
+## Community listings
+
+The default market can distribute a collector released by another GitHub user or organization. The [publishing workflow](publishing.md) pins the upstream release, creates a mirror under `connectors/<id>/` and writes one `listings/<id>.json` file. A registration is a regular UTF-8 JSON file up to 4 KiB. It has exactly these six string fields.
+
+| Field | Meaning |
+| --- | --- |
+| `publisher` | GitHub user or organization that owns the release repository. Match the owner in `repository` exactly. |
+| `repository` | Public `https://github.com/owner/repo` URL, without credentials, a `.git` suffix, query or fragment. |
+| `directory` | Path to the upstream Hub root within the repository, or `""` at the repository root. For `packages/reading/connectors/bookmarks/connector.json`, use `packages/reading`. |
+| `revision` | Full upstream commit ID, 40 lowercase hexadecimal digits. The review applies to these bytes even if a branch or tag moves. |
+| `version` | Version in the mirrored `connector.json`. |
+| `digest` | Lowercase SHA-256 of the canonical mirrored manifest. Omit the index-only `manifest` path, sort object keys recursively, use compact separators and encode as UTF-8 with non-ASCII text preserved. See `manifest_digest` in the [validator](../scripts/catalog.py). |
+
+The generator puts these objects into the optional top-level `listings` map keyed by collector ID. It omits the map when empty. Each key must identify a collector with a connection preview and either a file profile or a scheduled snapshot worker. The mirror stores runtime files within the package directory, preserving their bytes and unique filenames. Paths in the mirror may differ from those upstream, so compute the digest after generating the mirror.
+
+A client can install a reviewed package entirely from the selected market. Keep its distribution source separate from the publisher's repository. Existing clients that ignore `listings` can still read v1 collector entries. A catalog's choice of labels cannot confer official status, publishing rights or a data grant. Keep the installed version's provenance with the receipt and require explicit user action before changing sources. See [review and transfers](review.md#release-and-maintenance).
 
 ## Installable packages
 
@@ -162,4 +179,4 @@ Keep the package ID stable across releases. Record identity must survive retries
 
 Use a numeric `major.minor.patch` package version independent of the catalog format and upstream version. Increment the patch for a compatible fix, minor for a compatible feature and major for an incompatible contract change with a migration. A major version cannot grant new access. Any wider scope needs a design review and explicit user approval before collection.
 
-For public PRs, the [change check](../scripts/review_changes.py) rejects collector downgrades and requires a higher version for changes to an installable collector's manifest fields other than its display name. This includes hashes of shared files. Guide and connection preview edits alone can keep the version. Regenerate the index after manifest or preview edits. New collectors need a preview, and removing an existing preview fails the check. Reviewers assess changes to actual behavior and any removals using the [review guide](review.md).
+For public PRs, the [change check](../scripts/review_changes.py) rejects collector downgrades and requires a higher version for changes to an installable collector's manifest fields other than its display name. This includes hashes of shared files. For official packages, guide and connection preview edits alone can keep the version. For a community update, publish a higher version upstream and follow the [listing workflow](publishing.md). Regenerate the index after manifest or preview edits. New collectors need a preview, and removing an existing preview fails the check. Reviewers assess changes to actual behavior and any removals using the [review guide](review.md).

@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import collectors
+import community_docs
 
 ROOT = Path(__file__).resolve().parents[1]
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)", re.M | re.S)
@@ -30,6 +31,10 @@ def destinations(page: Path):
 
 
 def check(root: Path) -> None:
+    try:
+        community_docs.render(root, check=True)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
     rows = collectors(json.loads((root / "index.json").read_bytes()))
     homes = {root / "README.md", *root.glob("README.zh-CN.md")}
     pages = homes | set(root.glob("CONTRIBUTING.md")) | set(root.glob("docs/*.md"))

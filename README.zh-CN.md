@@ -5,6 +5,7 @@
 <p align="center">
   <a href="README.md">English</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="https://github.com/2049lab/personos-hub/issues/new?template=publish.yml">发布我的采集器</a> &nbsp;·&nbsp;
   <a href="index.json">采集目录</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.zh-CN.md">贡献指南</a>
 </p>
@@ -176,9 +177,11 @@ python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 
 ## 贡献采集器
 
-**任何人都可以直接提 PR。** 修复、测试和沿用现有协议的新采集器都可以从 [Fork](https://github.com/2049lab/personos-hub/fork) 开始。维护者审核通过后进入默认市场。新增权限、扩大读取范围、调整记录身份或修改客户端协议，请先[讨论设计](https://github.com/2049lab/personos-hub/issues/new?template=design.yml)。
+**[发布我的采集器](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)** · 在自己的 GitHub 仓库发版，向 Hub 申请收录。你决定何时发布，Hub 维护者审核哪些版本进入默认市场。[发布指南](docs/publishing.md#中文指南)
 
-[中文贡献指南](CONTRIBUTING.zh-CN.md) · [清单规范](docs/format.md) · [评审与维护](docs/review.md#中文速览) · [提交 PR](https://github.com/2049lab/personos-hub/compare) · [自动检查](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
+改进社区采集器，请到发布者的仓库提 PR。改进官方采集器，可以直接[向 Hub 提 PR](https://github.com/2049lab/personos-hub/compare)。新增权限、扩大读取范围、调整记录标识或修改客户端协议，请先[讨论设计](https://github.com/2049lab/personos-hub/issues/new?template=design.yml)。
+
+[中文贡献指南](CONTRIBUTING.zh-CN.md) · [清单规范](docs/format.md) · [评审与维护](docs/review.md#中文速览) · [自动检查](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
 ---
 

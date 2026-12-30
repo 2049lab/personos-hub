@@ -2,17 +2,28 @@
 
 # 参与 PersonOS Hub
 
-**任何人都可以直接向 `main` 提 PR。** 修复采集器、补测试、改文档，以及用现有接口接入新来源，都可以直接开始。中英文都欢迎。没有开发环境，也可以在 Issue 里提供一个可复现的例子，或帮别人验证 PR。
+**在自己的仓库发布采集器。** 想让用户在默认市场找到它，可以[申请收录](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)。中英文都欢迎。
 
 | 想做的事 | 入口 |
 | --- | --- |
-| 新增采集器，或改进别人写的采集器 | [Fork 仓库](https://github.com/2049lab/personos-hub/fork)，在自己的分支开发，完成后[提 PR](https://github.com/2049lab/personos-hub/compare)。普通改动可跳过 Issue。 |
-| 希望接入某个应用，或遇到漏采、重复 | [申请采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [报告问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml) |
+| 发布自己的采集器 | 按[发布指南](docs/publishing.md#中文指南)登记。你负责源码和发版，Hub 维护者审核具体版本。 |
+| 修复社区采集器，或反馈漏采、重复 | 在采集器详情里打开发布者的仓库，把 Issue 或 PR 提到那里。Hub 中的副本由工具生成。 |
+| 改进官方采集器、补测试或改文档 | [Fork Hub](https://github.com/2049lab/personos-hub/fork)，直接向 `main` [提 PR](https://github.com/2049lab/personos-hub/compare)。普通改动可跳过 Issue。 |
+| 希望 PersonOS 共同维护新采集器 | 向 Hub 提 PR，明确申请纳入官方维护，说明你愿意负责哪些工作、希望项目接手哪些工作。 |
+| 希望接入某个应用，或报告市场问题 | [申请新采集器](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) · [报告问题](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml) |
 | 新增权限、扩大已有授权、改记录标识或改客户端协议 | 先发[设计提案](https://github.com/2049lab/personos-hub/issues/new?template=design.yml)，说明输入、输出和旧数据如何接续。可以同时开草稿 PR。 |
-| 只想调整自己的邮件筛选，或在团队内分享 | [改写一条记录](docs/customize.md#中文指南) · [打包 ZIP 或自建市场](docs/develop.md#中文速览)。独立市场使用独立 ID，可以直接分发。 |
+| 调整自己的邮件筛选，或在团队内分享 | [改写一条记录](docs/customize.md#中文指南) · [打包 ZIP 或自建市场](docs/develop.md#中文速览)。这几种方式都可以自行分发。 |
 | 发现越权读取或资料泄露 | 按[安全报告指引](SECURITY.md)私下联系维护者。 |
 
+## 从自己的仓库发布
+
+举例来说，小林在自己的 GitHub 仓库里维护一个读书划线采集器。发版时准备好使用指南、MIT 许可证和测试，在 `connectors/<id>/PERSONOS.json` 中授权 Hub 分发。申请收录后，Hub 工具生成[登记文件](docs/format.md#community-listings)和待审副本。一个仓库可以维护多个采集器，每个采集器单独登记。
+
+小凯发现有重复记录，向小林的仓库提交修复。小林合并并发版，Hub 检测到新稳定版后准备更新补丁，交给维护者审核。小凯获得贡献署名，发布权仍由小林和授权的协作者掌握。更新流程见[发布指南](docs/publishing.md#中文指南)，更换发布者请参阅[移交规则](docs/review.md#中文速览)。
+
 ## 第一次贡献
+
+以下步骤适用于**官方项目**。改进社区包时，请按发布者仓库的贡献指南操作。
 
 准备 macOS 或 Linux、Python 3.11 以上、Node.js 22 以上和 Git 2.30 以上。Git Activity 测试会调用 `/usr/bin/git`。克隆自己的 Fork，在仓库根目录执行以下命令。第一行只需执行一次。这里用现有的 V2EX 采集器示范。
 

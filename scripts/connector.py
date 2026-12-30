@@ -173,16 +173,31 @@ def init(root, slug, extensions):
     catalog.validate(row)
     files[f"connectors/{slug}/connector.json"] = encode(row)
     files[f"connectors/{slug}/disclosure.json"] = encode(catalog.validate_disclosure(starter_preview(extensions)))
+    files[f"connectors/{slug}/PERSONOS.example.json"] = encode(
+        dict(id=slug, market="2049lab/personos-hub", license="MIT")
+    )
     if extensions:
         files[f"fixtures/{slug}/sample.{extensions[0]}"] = profile_fixture(extensions[0])
     else:
         files[f"fixtures/{slug}/input.json"] = encode(EXAMPLE)
         files[f"fixtures/{slug}/expected.posfeed"] = encode([dict(EXAMPLE, source=slug, account="demo")])
+        files[f"connectors/{slug}/example.json"] = encode(
+            dict(filename="plant.json", input=encode(EXAMPLE).decode(), expected=EXAMPLE["text"])
+        )
     files["README.md"] = (f"# {row['name']}\n\n"
                           f"[Source](connectors/{slug}/) · [Manifest](connectors/{slug}/connector.json) · "
                           f"[Connection preview](connectors/{slug}/disclosure.json) · [Catalog](index.json)\n\n"
                           "Keep the preview and synthetic fixtures in sync with the collector. "
-                          "Document how to connect, verify a record and disconnect before sharing.\n").encode()
+                          "Document how to connect, verify a record and disconnect before sharing.\n\n"
+                          "## Optional community submission\n\n"
+                          "You can install this Hub locally or share your own releases. "
+                          "The example registration grants no permission to publish.\n\n"
+                          "To authorize distribution by PersonOS Hub under MIT, add your MIT `LICENSE` "
+                          "beside this README and preserve attribution. For Python workers, include "
+                          "the license notice in a declared Python file as well so it travels with the ZIP. "
+                          f"Review `connectors/{slug}/PERSONOS.example.json` and rename it to `PERSONOS.json` "
+                          "in the same directory. Commit your release, then "
+                          "[apply for inclusion](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml).\n").encode()
     root.mkdir(mode=0o700)
     for relative, data in files.items():
         path = root / relative
@@ -220,6 +235,10 @@ def update(root):
             preview = directory / "disclosure.json"
             if preview.exists() or preview.is_symlink():
                 dest.with_name(preview.name).write_bytes(read(preview, 4096))
+        for registration in catalog.listing_files(root):
+            dest = stage / "listings" / registration.name
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes(read(registration, 4096))
         index = catalog.catalog(stage)
     target = root / "index.json"
     if target.is_symlink() or (target.exists() and (not target.is_file() or target.stat().st_nlink != 1)):

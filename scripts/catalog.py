@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 import hashlib
 import json
 from pathlib import Path
@@ -44,13 +45,18 @@ def manifest(path: Path) -> dict:
     return data
 
 
+def validate_slug(slug: str) -> str:
+    if not isinstance(slug, str) or len(slug) > 80 or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", slug):
+        raise ValueError("Invalid id or directory mismatch")
+    return slug
+
+
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"runtime"}):
         raise ValueError("Expected exactly the v1 fields in docs/format.md")
     if type(data["format"]) is not int or data["format"] != 1:
         raise ValueError("Unsupported format")
-    if not isinstance(data["id"], str) or len(data["id"]) > 80 or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", data["id"]):
-        raise ValueError("Invalid id or directory mismatch")
+    validate_slug(data["id"])
     name = data["name"]
     if not isinstance(name, str) or not name.strip() or name.strip() != name or not name.isprintable():
         raise ValueError("Invalid name")
@@ -193,6 +199,71 @@ def validate_disclosure(value: dict) -> dict:
     return value
 
 
+def validate_origin(repository: str, directory: str, revision: str) -> str:
+    """Check a pinned GitHub origin before any network or filesystem access."""
+    if not isinstance(repository, str) or len(repository) > 160:
+        raise ValueError("Expected a GitHub repository URL")
+    match = re.fullmatch(r"https://github[.]com/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/([A-Za-z0-9._-]{1,100})",
+                         repository)
+    if (not match or len(match[1]) > 39 or match[2] in {".", ".."} or match[2].lower().endswith(".git")):
+        raise ValueError("Expected https://github.com/owner/repo")
+    if not isinstance(directory, str) or len(directory) > 255:
+        raise ValueError("Expected an empty or relative upstream directory")
+    if directory and any(not re.fullmatch("[A-Za-z0-9._-]+", part) or part.lower() in {".", "..", ".git"}
+                         for part in directory.split("/")):
+        raise ValueError("Invalid upstream directory")
+    if not isinstance(revision, str) or not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError("Expected a full lowercase Git commit SHA")
+    return match[1]
+
+
+def manifest_digest(row: dict) -> str:
+    """Use the same bytes as the Mac installation receipt, excluding the index path."""
+    spec = {key: value for key, value in row.items() if key != "manifest"}
+    data = json.dumps(spec, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def validate_listing(value: dict, row: dict) -> dict:
+    """Bind one community release to the exact manifest served by this Hub."""
+    fields = {"publisher", "repository", "directory", "revision", "version", "digest"}
+    if not isinstance(value, dict) or set(value) != fields:
+        raise ValueError("Expected the six community listing fields")
+    owner = validate_origin(value["repository"], value["directory"], value["revision"])
+    if value["publisher"] != owner:
+        raise ValueError("Publisher must match the GitHub owner")
+    spec = dict(row)
+    path = spec.pop("manifest", None)
+    validate(spec)
+    prefix = f"connectors/{spec['id']}/"
+    if "manifest" in row and path != prefix + "connector.json":
+        raise ValueError("Unexpected listing manifest path")
+    runtime = spec.get("runtime", {})
+    files = runtime.get("files", {})
+    if runtime.get("type") != "file-profile-v1" and (
+        "collect.py" not in {Path(file).name for file in files}
+        or any(not file.startswith(prefix) for file in files)
+    ):
+        raise ValueError("Community packages require a file profile or self-contained snapshot worker")
+    if value["version"] != spec["version"] or value["digest"] != manifest_digest(spec):
+        raise ValueError("Listing version or digest does not match the mirrored manifest")
+    return value
+
+
+def listing_files(root: Path) -> Iterator[Path]:
+    """Read only ordinary, uniquely named registration files."""
+    directory = root / "listings"
+    if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+        raise ValueError("Expected an unlinked listings directory")
+    if directory.is_dir():
+        for path in sorted(directory.iterdir()):
+            if (path.suffix != ".json" or path.is_symlink() or not path.is_file()
+                    or path.stat().st_nlink != 1 or path.stat().st_size > 4096):
+                raise ValueError("Expected listings/<id>.json files up to 4 KiB")
+            validate_slug(path.stem)
+            yield path
+
+
 def catalog(root: Path) -> bytes:
     packages = root / "connectors"
     if packages.is_symlink() or not packages.is_dir():
@@ -226,6 +297,13 @@ def catalog(root: Path) -> bytes:
         index.setdefault(group, []).append(dict(row, manifest=path.relative_to(root).as_posix()))
     if not (index["connectors"] or index["support"] or index.get("scoped")):
         raise ValueError("No connectors found")
+    by_id = {item["id"]: item for item in collectors(index)}
+    for listing in listing_files(root):
+        slug = listing.stem
+        if slug not in by_id or slug not in index.get("disclosures", {}):
+            raise ValueError(f"{listing}: expected a mirrored collector and connection preview")
+        value = json.loads(listing.read_bytes(), object_pairs_hook=unique_object)
+        index.setdefault("listings", {})[slug] = validate_listing(value, by_id[slug])
     return (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
 
 

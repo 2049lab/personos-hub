@@ -1,0 +1,40 @@
+name: Community releases
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  schedule:
+    - cron: "27 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[Publish]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare a review patch from publisher-controlled commits
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/proposals"
+          if [[ "$GITHUB_EVENT_NAME" = issues ]]; then
+            python3 -IB scripts/submit.py issue "$GITHUB_EVENT_PATH" --output "$out"
+          else
+            python3 -IB scripts/submit.py updates --output "$out"
+          fi
+      - name: Save release proposals for maintainers
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: community-proposals-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proposals/*.patch
+          if-no-files-found: ignore
+          retention-days: 14

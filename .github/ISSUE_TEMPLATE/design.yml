@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Existing contracts cover most collectors. [Open a PR directly](https://github.com/2049lab/personos-hub/compare) for a normal addition or fix.
-        普通新增和修复可以直接提 PR。提案用虚构记录说明，安全问题请按[私下报告流程](https://github.com/2049lab/personos-hub/security/policy)处理。
+        Existing contracts cover most collectors. [Open a PR directly](https://github.com/2049lab/personos-hub/compare) for a Hub-maintained package.
+        官方维护的采集器可直接提代码 PR，独立插件请[提交收录](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)。提案用虚构记录说明，安全问题请按[私下报告流程](https://github.com/2049lab/personos-hub/security/policy)处理。
   - type: textarea
     id: outcome
     attributes:

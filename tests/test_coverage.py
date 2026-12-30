@@ -46,8 +46,10 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(providers, seen)
 
     def test_installation_tables_only_link_accounts(self):
-        packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
-        network = {p["id"] for p in packages if "network" in p["permissions"]}
+        index = json.loads((ROOT / "index.json").read_bytes())
+        packages = collectors(index)
+        community = set(index.get("listings", {}))
+        network = {p["id"] for p in packages if "network" in p["permissions"]} - community
         for row in packages:
             slug = row["id"]
             guide = ROOT / "connectors" / slug / "README.md"
@@ -56,7 +58,10 @@ class CoverageTest(unittest.TestCase):
             ("README.md", "Scheduled account connections"),
             ("README.zh-CN.md", "账号直连"),
         ]:
-            listing = (ROOT / name).read_text().split("### " + section + "\n", 1)[1].split("\n## ", 1)[0]
+            text = (ROOT / name).read_text()
+            listing = text.split("### " + section + "\n", 1)[1].split("\n## ", 1)[0]
+            for slug in community:
+                self.assertEqual(text.count(f"](connectors/{slug}/)"), 1, slug)
             links = re.findall(r"\]\(connectors/([a-z0-9-]+)/\)", listing)
             self.assertEqual(set(links), network)
             self.assertEqual(len(links), len(network))

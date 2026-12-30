@@ -33,6 +33,21 @@ class StandaloneHubTests(unittest.TestCase):
     def init(self, *args):
         self.cli("init", self.root, self.slug, *args)
 
+    def test_submission_requires_the_author_to_opt_in(self):
+        self.init()
+        self.assertFalse((self.source / "PERSONOS.json").exists())
+        self.assertFalse((self.root / "LICENSE").exists())
+        self.assertNotIn("listings", json.loads(self.index.read_bytes()))
+        self.assertEqual(json.loads((self.source / "PERSONOS.example.json").read_bytes()),
+                         dict(id=self.slug, market="2049lab/personos-hub", license="MIT"))
+        guide = (self.root / "README.md").read_text()
+        for part in ["PERSONOS.example.json", "PERSONOS.json", "MIT", "LICENSE", "template=publish.yml"]:
+            self.assertIn(part, guide)
+        example = json.loads((self.source / "example.json").read_bytes())
+        self.assertEqual(example["filename"], "plant.json")
+        self.assertEqual(example["input"], self.expected.with_name("input.json").read_text())
+        self.assertEqual(example["expected"], json.loads(self.expected.read_bytes())[0]["text"])
+
     def test_worker_lifecycle_and_immutable_zip(self):
         self.init()
         self.cli("check", self.root)
@@ -127,6 +142,9 @@ class StandaloneHubTests(unittest.TestCase):
     def test_profile_has_no_python_payload(self):
         self.init("--extensions", "csv", "tsv")
         self.assertFalse(self.worker.exists())
+        self.assertTrue((self.source / "PERSONOS.example.json").exists())
+        self.assertFalse((self.source / "PERSONOS.json").exists())
+        self.assertFalse((self.source / "example.json").exists())
         reads = json.loads(self.preview.read_bytes())["reads"]
         self.assertIn(".csv", reads)
         self.assertIn(".tsv", reads)

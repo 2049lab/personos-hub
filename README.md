@@ -5,6 +5,7 @@
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
   <a href="https://github.com/2049lab/PersonOS">PersonOS</a> &nbsp;·&nbsp;
+  <a href="https://github.com/2049lab/personos-hub/issues/new?template=publish.yml">Publish a collector</a> &nbsp;·&nbsp;
   <a href="index.json">Catalog</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -176,9 +177,11 @@ python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 
 ## Contribute a connector
 
-**Anyone can open a PR.** [Fork the Hub](https://github.com/2049lab/personos-hub/fork) to fix a bug, add a test or ship a collector using an existing contract. Maintainers review submissions for the default market. [Discuss the design](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) first for new permissions, wider access, identity changes or host contracts.
+**[Publish your collector](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml)** from your own GitHub repository. You choose what to release. Hub maintainers review which versions to list in the default market. [Publishing guide](docs/publishing.md)
 
-[First contribution](CONTRIBUTING.md) · [Manifest format](docs/format.md) · [Review and maintenance](docs/review.md) · [Open a PR](https://github.com/2049lab/personos-hub/compare) · [Automated checks](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
+To improve a community collector, send changes to its publisher's repository. For an official collector, [open a Hub PR](https://github.com/2049lab/personos-hub/compare). [Discuss the design](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) first for new permissions, wider access, identity changes or host contracts.
+
+[First contribution](CONTRIBUTING.md) · [Manifest format](docs/format.md) · [Review and maintenance](docs/review.md) · [Automated checks](https://github.com/2049lab/personos-hub/actions/workflows/checks.yml)
 
 ---
 

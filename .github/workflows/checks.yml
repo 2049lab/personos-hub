@@ -27,7 +27,7 @@ jobs:
         run: |
           summary="$RUNNER_TEMP/collector-review.txt"
           result=0
-          python3 -IB scripts/review_changes.py --base "$BASE_SHA" > "$summary" || result=$?
+          python3 -IB scripts/submit.py verify --base "$BASE_SHA" > "$summary" || result=$?
           cat "$summary"
           {
             echo '### Collector changes'

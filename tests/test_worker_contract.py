@@ -18,6 +18,8 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(HERE), str(ROOT / "scripts"), str(ROOT / "shared/snapshots")]
+import catalog
+from community_docs import EXAMPLE_LIMIT, example_case, is_single_file
 from package import build
 from publish import batch
 
@@ -47,6 +49,31 @@ def git_repositories(folder, commits):
             "commit", "--allow-empty", "-m", "Other contributor")
 
 
+def community_fixtures(index, cases, only=None):
+    """Preserve the reviewed host and service cases. Only single-file workers accept literal samples."""
+    profiles = set()
+    for row in catalog.collectors(index):
+        slug = row["id"]
+        if slug not in index.get("listings", {}) or (only is not None and slug != only):
+            continue
+        catalog.validate_listing(index["listings"][slug], row)
+        if row["runtime"]["type"] == "file-profile-v1":
+            # Declarative profiles can select only known host parsers. Check their actual archive.
+            with tempfile.TemporaryDirectory() as folder:
+                with ZipFile(build(ROOT, Path(folder), slug)) as archive:
+                    manifest = {k: v for k, v in row.items() if k != "manifest"}
+                    if archive.namelist() != ["connector.json"] or json.loads(archive.read("connector.json")) != manifest:
+                        raise AssertionError(f"Unexpected profile ZIP for {slug}")
+            profiles.add(slug)
+        elif slug not in cases:
+            sample = ROOT / "connectors" / slug / "example.json"
+            if not (is_single_file(row) and sample.is_file() and sample.resolve() == sample
+                    and sample.stat().st_nlink == 1 and sample.stat().st_size <= EXAMPLE_LIMIT):
+                raise ValueError(f"Missing fixture for {slug!r}. Add a reviewed case to tests/cases_<group>.py.")
+            cases[slug] = example_case(sample.read_bytes())
+    return profiles
+
+
 def inventory(only=None):
     index = json.loads((ROOT / "index.json").read_bytes())
     rows = index["connectors"] + index.get("scoped", [])
@@ -66,6 +93,7 @@ def inventory(only=None):
         if duplicates:
             raise AssertionError(f"Duplicate connector fixtures in {path.name}: {sorted(duplicates)}")
         cases.update(additions)
+    listed_profiles = community_fixtures(index, cases, only)
     if only is not None:
         if only not in cases:
             raise ValueError(f"Missing fixture for {only!r}. Add it to tests/cases_<group>.py.")
@@ -75,7 +103,7 @@ def inventory(only=None):
     native = {"agent-sessions", "app-activity", "apple-health", "apple-planner",
               "browser", "file-import", "local-folder"}
     profiles = {"calendar-exports", "contact-exports", "mail-exports", "note-exports",
-                "table-exports", "task-feed", "transcript-exports"}
+                "table-exports", "task-feed", "transcript-exports"} | listed_profiles
     expected = {slug: None for slug in native} | {slug: "file-profile-v1" for slug in profiles}
     expected.update({slug: "python-worker-v1" for slug in [*cases, "weflow"]})
     actual = {row["id"]: row.get("runtime", {}).get("type") for row in rows}

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,7 +13,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from catalog import catalog
+from catalog import catalog, manifest_digest
 
 PREVIEW = dict(reads="Calendar", saves="Titles and dates", example="::warning::Example")
 PROFILE = dict(format=1, kind="collector", collection=["scheduled"], id="garden", name="Garden",
@@ -34,7 +35,7 @@ class ReviewChangesTest(unittest.TestCase):
         return subprocess.check_output(["git", *args], cwd=self.root, env=self.env, timeout=10, text=True).strip()
 
     def commit_index(self):
-        self.git("add", "index.json")
+        self.git("add", "index.json", *(folder for folder in ("retired", "transfers") if (self.root / folder).exists()))
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "Fixture")
         return self.git("rev-parse", "HEAD")
 
@@ -96,7 +97,7 @@ class ReviewChangesTest(unittest.TestCase):
         self.assertIn("UPDATED garden", self.check())
 
     def test_new_collector_needs_a_preview_and_removal_is_visible(self):
-        (self.root / "connectors/garden").rename(self.root / "retired")
+        (self.root / "connectors/garden").rename(self.root / "archive")
         other = dict(PROFILE, id="herbs")
         self.write(other, preview=None)
         self.assertIn("disclosure.json", self.check(1))
@@ -142,6 +143,112 @@ class ReviewChangesTest(unittest.TestCase):
         loop.unlink()
         loop.symlink_to(loop.name)
         self.assertIn("Invalid current catalog", self.check(1))
+
+    def community(self, version="1.0.0", revision="a", owner="First", directory="", slug="herbs"):
+        row = dict(PROFILE, id=slug, version=version)
+        self.write(row)
+        listing = dict(publisher=owner, repository=f"https://github.com/{owner}/flowers", directory=directory,
+                       revision=revision * 40, version=version, digest=manifest_digest(row))
+        self.write_record(f"listings/{slug}.json", listing)
+        return listing
+
+    def write_record(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data))
+        return path
+
+    def save(self):
+        self.index.write_bytes(catalog(self.root))
+        self.base = self.commit_index()
+
+    def test_new_listing_and_pinned_release_updates(self):
+        self.community()
+        self.assertIn("PUBLISHER herbs First", self.check())
+        self.save()
+        self.write_record("connectors/herbs/disclosure.json", dict(PREVIEW, saves="More fields"))
+        self.assertIn("upstream", self.check(1))
+        self.community(revision="b")
+        self.assertIn("higher version", self.check(1))
+        self.community(version="1.0.1")
+        self.assertIn("new revision", self.check(1))
+        self.community(version="1.0.1", revision="b")
+        self.assertIn("PUBLISHER herbs First", self.check())
+
+    def test_official_and_community_ids_are_disjoint(self):
+        self.community(slug="garden")
+        self.assertIn("official", self.check(1))
+        (self.root / "listings/garden.json").unlink()
+        self.community()
+        self.save()
+        (self.root / "listings/herbs.json").unlink()
+        self.assertIn("official", self.check(1))
+        support = dict(PROFILE, id="herbs", kind="adapter", collection=[], capabilities=[])
+        support.pop("runtime")
+        self.write(support, preview=None)
+        (self.root / "connectors/herbs/disclosure.json").unlink()
+        self.assertIn("official", self.check(1))
+        self.save()
+        self.community(version="2.0.0")
+        self.assertIn("official", self.check(1))
+
+    def test_retirement_requires_exact_tombstone_and_reserves_id(self):
+        original = self.community()
+        self.save()
+        (self.root / "listings/herbs.json").unlink()
+        shutil.rmtree(self.root / "connectors/herbs")
+        self.assertIn("retired/herbs.json", self.check(1))
+        self.write_record("retired/herbs.json", dict(original, version="9.0.0"))
+        self.check(1)
+        marker = self.write_record("retired/herbs.json", original)
+        self.assertIn("RETIRED herbs", self.check())
+        self.save()
+        self.check()
+        self.community(version="2.0.0", revision="c")
+        self.assertIn("reserved", self.check(1))
+        (self.root / "listings/herbs.json").unlink()
+        self.assertIn("reserved", self.check(1))
+        shutil.rmtree(self.root / "connectors/herbs")
+        marker.write_bytes(marker.read_bytes() + b"\n")
+        self.assertIn("immutable", self.check(1))
+        marker.unlink()
+        self.assertIn("immutable", self.check(1))
+
+    def test_transfer_requires_both_releases_and_a_review_issue(self):
+        original = self.community()
+        self.save()
+        updated = self.community("1.1.0", "b", owner="Other")
+        path = f"transfers/herbs/{updated['revision']}.json"
+        self.assertIn(path, self.check(1))
+        approval = "https://github.com/2049lab/personos-hub/issues/42"
+        for invalid in ("::warning::", approval + "?x", approval[:-2] + "0", approval.replace("2049lab", "else")):
+            self.write_record(path, {"from": original, "to": updated, "approval": invalid})
+            self.check(1)
+        self.write_record(path, {"from": updated, "to": original, "approval": approval})
+        self.check(1)
+        record = self.write_record(path, {"from": original, "to": updated, "approval": approval})
+        self.assertIn("TRANSFER herbs First -> Other", self.check())
+        self.save()
+        self.check()
+        record.unlink()
+        self.assertIn("immutable", self.check(1))
+
+    def test_directory_changes_are_transfers_even_for_the_same_owner(self):
+        self.community()
+        self.save()
+        self.community("1.1.0", "b", directory="another")
+        self.assertIn("transfers/herbs/", self.check(1))
+
+    def test_history_rejects_unrelated_records_and_links(self):
+        original = self.community()
+        path = self.write_record("retired/unrelated.json", original)
+        self.check(1)
+        path.unlink()
+        path.symlink_to(self.root / "listings/herbs.json")
+        self.check(1)
+        path.unlink()
+        self.write_record("transfers/herbs/" + "a" * 40 + ".json", original)
+        self.check(1)
 
 
 if __name__ == "__main__":

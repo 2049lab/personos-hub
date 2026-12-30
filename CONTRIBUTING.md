@@ -2,17 +2,28 @@
 
 # Contribute to PersonOS Hub
 
-**Anyone can open a pull request against `main`.** A fix, a better test, a translation or a new collector using a supported connection can go straight to review. English and Chinese are both welcome. You can also test someone else's PR with fictional records and share the result.
+**Keep your own repository and release schedule.** To reach users of the default market, [submit a collector](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml) for review. English and Chinese are welcome.
 
 | I want to… | Start here |
 | --- | --- |
-| Fix a collector or add one within an existing contract | [Fork the Hub](https://github.com/2049lab/personos-hub/fork), make one focused change and [open a PR](https://github.com/2049lab/personos-hub/compare). An issue is optional. |
-| Request a source or report a missing record | [Request a collector](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) or [report a problem](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml). Include a fictional example. |
-| Introduce a permission, expand an existing grant, change a record identity or add host behavior | Start a [design discussion](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) with the proposed input, output and migration. A draft PR can accompany it. |
-| Filter my mail, try an experiment or share with a team | [Add a record policy](docs/customize.md), [build a ZIP or publish an independent Hub](docs/develop.md). Choose a distinct ID for an independent source. These paths need no public review. |
+| Publish my own collector | Follow the [publishing guide](docs/publishing.md). Hub reviews one version at a time. You keep control of the source and releases. |
+| Fix a community collector or report missing records | Open the publisher's repository from the collector's details. Send the issue or PR there. The Hub copy is generated. |
+| Improve an official collector, guide or test | [Fork the Hub](https://github.com/2049lab/personos-hub/fork) and [open a PR](https://github.com/2049lab/personos-hub/compare) against `main`. An issue is optional. |
+| Offer a new collector for official maintenance | Open a Hub PR explicitly asking PersonOS to share maintenance. Describe what you will maintain and what the project would take on. |
+| Suggest a source or report a Hub issue | [Request a collector](https://github.com/2049lab/personos-hub/issues/new?template=connector.yml) or [report a problem](https://github.com/2049lab/personos-hub/issues/new?template=problem.yml). Include a fictional example. |
+| Introduce a permission, expand an existing grant, change record identity or add host behavior | Start a [design discussion](https://github.com/2049lab/personos-hub/issues/new?template=design.yml) with the proposed input, output and migration. A draft PR can accompany it. |
+| Filter my mail, experiment or share with a team | [Add a record policy](docs/customize.md), [build a ZIP or publish an independent Hub](docs/develop.md). These paths need no public review. |
 | Report unexpected access or exposure | Use the [private reporting instructions](SECURITY.md). |
 
+## Publish from your own repository
+
+For example, Lin maintains a reading highlights collector in one subdirectory of a GitHub repository. Lin publishes a release with a guide, MIT license, tests, and permission to distribute that collector in `connectors/<id>/PERSONOS.json`. Once Lin applies, Hub tools generate a [registration](docs/format.md#community-listings) and prepare a mirror for review. Lin can release other collectors from the same repository.
+
+Kai finds a duplicate record and submits a fix to Lin. Lin merges the change and publishes a new version. Hub checks for stable releases and prepares an update for review. Kai gets credit for the contribution. Lin and authorized collaborators retain publishing rights. See the [publishing guide](docs/publishing.md) for updates and the [transfer rules](docs/review.md#transfer-or-retire-a-community-package) for changes of publisher.
+
 ## Your first change
+
+The steps below are for **official Hub contributions**. For a community package, use the publisher's contribution instructions.
 
 Use Python 3.11+, Node.js 22+ and Git 2.30+ on macOS or Linux. The Git Activity tests use `/usr/bin/git`. In your fork, start from the current upstream branch. Add the remote once. Examples below use the existing V2EX worker.
 
