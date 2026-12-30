@@ -41,8 +41,8 @@ if [ -f "$base/plugin.py" ]; then manager="$base/plugin.py"; fi
 
 | 检查结果 | 处理 |
 | --- | --- |
-| `current` | 已装 2.1.1。重复安装不再添加服务。在新会话中核对 `personos_local` 仅提供 `context_read`，仅看到技能还不能确认工具已连接 |
-| `legacy` | 原同步插件 1.0.0 或原版 2.0.0、2.0.1、2.1.0。沿用 `personos-sync@personos-local` 和应用内市场，升级后支持后台提醒 |
+| `current` | 已装 2.2.0。重复安装不再添加服务。在新会话中核对 `personos_local` 仅提供 `context_read`，仅看到技能还不能确认工具已连接 |
+| `legacy` | 原同步插件 1.0.0 或原版 2.0.0、2.0.1、2.1.0、2.1.1。沿用 `personos-sync@personos-local` 和应用内市场，升级后可按来源、上下文类型和意图申请摘录 |
 | `conflict` | 发现启用的旧读插件 `personos-local@personos-mac`、演示插件、Context 服务版或重复的 MCP 配置。先在宿主停用多余入口，再重新检查 |
 | `disabled`、`foreign` | 插件已停用，或市场路径、版本、作用域、缓存不匹配。保留原配置，在宿主管理器中核对 |
 | `missing`、`failed` | 未安装或检查失败。核对宿主 CLI 和 Python，仍可使用已开启的目录同步 |
@@ -84,7 +84,7 @@ Context 服务版面向已经选择独立账号服务的客户端。旧版 `pers
   --purpose '准备春季养护计划' --query '#花园/花期' --scope note --limit 3
 ```
 
-- 自动读取要求同一凭据、自报名称、用途、查询、范围和上限完全一致。每次重新搜索并核对本次选中摘录的内容和可见性。以 `#花园/花期` 为例，候选包含 `#花园/花期/春` 等下级标签。只放行先前勾选的摘录，未勾选的、新加入的或变更的摘录不会自动发出。如果原选项消失、被隐藏、超出上限或内容改变，会结束该次限时授权并请求重新审批。
+- 自动读取要求同一凭据、自报名称、用途、查询、范围、上下文选项和上限完全一致。每次重新搜索并核对本次选中摘录的内容和可见性。以 `#花园/花期` 为例，候选包含 `#花园/花期/春` 等下级标签。只放行先前勾选的摘录，未勾选的、新加入的或变更的摘录不会自动发出。如果原选项消失、被隐藏、超出上限或内容改变，会结束该次限时授权并请求重新审批。
 - 空查询、记忆和自动整理范围、无凭据请求及 A2A 均逐次审批。A2A 的共享 Bearer 令牌只用于访问回环服务。使用 `--credential-env` 后若变量不可用、格式错误或签名不匹配，请求会失败。
 - 在 Mac 打开「审计 → 授权记录」，按 ⌘ F 搜索申请方、用途、标题或授权编号。展开记录可核对凭据身份、人工或自动允许的结果和已选标题。原件未变且仍可见时，可点「核对摘录」。授权日志写入失败会阻止交付。
 
@@ -99,9 +99,30 @@ MCP 的 `context_read` 和 A2A 的结构化输入共用以下参数。
 | 参数 | 含义 |
 | --- | --- |
 | `purpose` | 必填，用途，单行 1 至 300 字 |
-| `query` | 搜索词，单行最多 256 字。查原件时可用空格分开 2 至 6 个关键词，同一条原件须含全部词，连续匹配优先。省略或留空时取最近资料 |
+| `query` | 单行最多 256 字。优先选辨识度高的主题，可加限定词。省略或留空时取最近资料 |
 | `scope` | 默认 `all`，涵盖手记 `note`、网页剪藏 `web`、文件 `file`、录音 `audio` 和 AI 会话 `session`。手工记忆和主线选 `memory`，其他范围有连接器资料 `library`、事项 `matter`、目标 `goal`、人物 `person`、按天回顾 `day` |
 | `limit` | 候选条数，默认 5，范围 1 至 20 |
+| `source` | 在 `scope` 内进一步限定来源。可选 `codex`、`claude`、`chatgpt`、`gemini`、`hermes`、`opencode`、`openclaw`、`dsh`、`kimi`、`agents`、`browser`、`manual`、`files`、`wechat`，未指定时省略 |
+| `context_type` | 想要的证据类型。会话 `session`、项目 `project`、决策 `decision`、人物 `person`、事件 `event`、知识 `knowledge`、偏好 `preference`、原件 `original`，默认 `auto` |
+| `intent` | 使用意图。续接 `continue`、回顾 `review`、研究 `research`、核实 `verify`，默认 `auto` |
+| `max_chars` | 所有摘录正文共用的 Unicode 标量上限，256 至 16000，默认 4000。标题和来源不计入 |
+
+使用后四个选项时，Mac 和插件需同时升级。只对 `all`、`note`、`web`、`file`、`audio`、`session` 范围下的非空主题生效。查标签、绝对路径、最近记录或使用专用交接命令时请省略这四个参数。
+
+`scope` 选择资料范围，`source` 进一步指定来源，取两者与授权范围的交集。`agents` 表示本机 Agent 会话，`browser` 表示浏览器采集，`manual` 表示手动记录，`files` 表示文件来源。`chatgpt`、`claude` 和 `gemini` 也匹配浏览器采集的对应平台会话。`wechat` 仅限本机逐次审批，配对设备不能申请。没有匹配或未获批准时，不要移除来源条件重试。
+
+例如，在另一位 Agent 中接续 Codex 关于“夏夜演出”的讨论，可先申请两条合计最多 1800 字的摘录。引用标题、来源和日期，只根据获准原文说明目标、结论和下一步。材料不足时标出缺口。
+
+```sh
+/usr/bin/python3 -IB "$entry" read --purpose '续接夏夜演出排练计划' --query '夏夜演出' --scope session \
+  --source codex --context-type session --intent continue --limit 2 --max-chars 1800
+```
+
+要查相同主题的决策依据，可将 `context_type` 设为 `decision`，将 `intent` 设为 `review`。若依据也可能在手记或文件中，按实际需求选择 `scope`。MCP 的请求示例如下。
+
+```json
+{"purpose":"回顾演出场地选择依据","query":"夏夜演出","scope":"all","context_type":"decision","intent":"review","limit":2,"max_chars":1200}
+```
 
 对本机原件使用 `#项目/设计` 可按标签路径匹配，包含下级。连接器资料和自动整理的内容使用「记忆」中已就绪的本地索引。
 
@@ -144,9 +165,9 @@ unset token server_pid
 
 ## 本机签名协议
 
-未配置凭据时仍使用单行 JSON。凭据保存在 Mac 钥匙串，连接器只在内存中使用。显式设置 `PERSONOS_HOME` 的隔离运行使用临时凭据，不访问系统钥匙串。
+未配置凭据时仍使用单行 JSON。连接器为指定来源的请求附加 `operation=source-v1`，为仅指定类型、意图或预算的请求附加 `operation=context-v1`。旧版 Mac 会拒绝不支持的操作，避免忽略限制。凭据保存在 Mac 钥匙串，连接器只在内存中使用。显式设置 `PERSONOS_HOME` 的隔离运行使用临时凭据，不访问系统钥匙串。
 
-认证连接先发送 `PERSONOS-AUTH-1` 和一个换行符。Mac 回送本连接专属的一次性 UUID 和换行符。连接器用 32 字节凭据密钥计算 HMAC-SHA256，输入依次为协议标记、挑战 UUID、十进制进程号、凭据 UUID、`client`、`purpose`、`query`、`scope` 和十进制 `limit`。统一插件的读取请求在最后附加一行宿主标识 `plugin`，通用客户端不附加。以 UTF-8 编码，字段间为 LF，末尾无 LF。连接器把 `authentication` 对象加入请求，含 `id`（凭据 UUID）和 `signature`（标准 Base64），再发送单行 JSON。Mac 以系统返回的对端进程号校验签名。密钥、签名和挑战不会写入授权记录。实现使用 [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac) 和 [Python hmac](https://docs.python.org/3/library/hmac.html)。
+认证连接先发送 `PERSONOS-AUTH-1` 和一个换行符。Mac 回送本连接专属的一次性 UUID 和换行符。连接器用 32 字节凭据密钥计算 HMAC-SHA256，输入依次为协议标记、挑战 UUID、十进制进程号、凭据 UUID、`client`、`purpose`、`query`、`scope` 和十进制 `limit`。统一插件的读取请求在最后附加一行宿主标识 `plugin`，通用客户端不附加。若提供了任一上下文选项，接着附加四行，依次为 `context-v1`、`context_type`、`intent` 和十进制 `max_chars`，缺省值依次为 `auto`、`auto` 和 `4000`。指定 `source` 时在四行之后再附加两行，依次为 `source-v1` 和来源标识。四个选项都省略时保持原签名。以 UTF-8 编码，字段间为 LF，末尾无 LF。连接器把 `authentication` 对象加入请求，含 `id`（凭据 UUID）和 `signature`（标准 Base64），再发送单行 JSON。Mac 以系统返回的对端进程号校验签名。密钥、签名和挑战不会写入授权记录。实现使用 [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac) 和 [Python hmac](https://docs.python.org/3/library/hmac.html)。
 
 ## 开发验证
 

@@ -12,7 +12,11 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from access import (
+    CONTEXT_TYPES,
+    INTENTS,
     MAX_BODY,
+    SCOPES,
+    SOURCES,
     TOOL,
     VERSION,
     encode,
@@ -42,8 +46,11 @@ def card(authority: str) -> dict:
                 "id": TOOL["name"],
                 "name": "Request context",
                 "description": (
-                    "Send one data part with purpose and optional query, scope (all, note, web, file, "
-                    "audio, session, memory, library, matter, goal, person, day), limit (1–20). A plain text part is a literal search query."
+                    f"Send one data part with purpose and optional query, scope ({', '.join(SCOPES)}) and limit (1–20). "
+                    f"For a topic, optionally restrict original sources with source ({', '.join(SOURCES)}). "
+                    f"Choose context_type ({', '.join(CONTEXT_TYPES)}), "
+                    f"intent ({', '.join(INTENTS)}) or max_chars (256–16000 total). "
+                    "A plain text part supplies only the search query."
                 ),
                 "tags": ["context", "read", "approval"],
             }
@@ -87,8 +94,11 @@ def message_response(rpc: dict, version: str, client: str, disconnected) -> dict
     if content == {"data"}:
         args = part["data"]
         # google.protobuf.Value represents all numbers as doubles (e.g. 1.0).
-        if isinstance(args, dict) and isinstance(args.get("limit"), float) and args["limit"].is_integer():
-            args = {**args, "limit": int(args["limit"])}
+        if isinstance(args, dict):
+            for field in ("limit", "max_chars"):
+                value = args.get(field)
+                if isinstance(value, float) and value.is_integer():
+                    args = {**args, field: int(value)}
     elif content == {"text"} and valid_text(part["text"], 256):
         args = {"purpose": "根据 Agent 提供的关键词查找相关资料", "query": part["text"]}
     else:

@@ -14,9 +14,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
 from access import (  # noqa: E402 - import relative to the isolated launcher
+    CONTEXT_FIELDS,
+    CONTEXT_TYPES,
     HOSTS,
+    INTENTS,
     MAX_BODY,
     SCOPES,
+    SOURCES,
     TOOL,
     VERSION,
     empty,
@@ -234,6 +238,11 @@ def main() -> int:
     read.add_argument("--query", default="")
     read.add_argument("--scope", choices=SCOPES, default="all")
     read.add_argument("--limit", type=int, default=5)
+    group = read.add_argument_group("Context options for a topic in original sources")
+    for field, choices in (("source", SOURCES), ("context_type", CONTEXT_TYPES),
+                           ("intent", INTENTS), ("max_chars", None)):
+        group.add_argument("--" + field.replace("_", "-"), choices=choices, type=int if field == "max_chars" else str,
+                           help=TOOL["inputSchema"]["properties"][field]["description"], default=argparse.SUPPRESS)
     mcp = commands.add_parser("mcp", help="Serve MCP over stdio")
     setup = commands.add_parser("config", help="Print MCP configuration without changing any files")
     setup.add_argument("--format", choices=("json", "vscode", "codex"), default="json")
@@ -272,6 +281,7 @@ def main() -> int:
                     "scope": args.scope,
                     "query": args.query,
                     "limit": args.limit,
+                    **{k: vars(args)[k] for k in CONTEXT_FIELDS if k in vars(args)},
                 },
             )
         except ValueError as exc:
