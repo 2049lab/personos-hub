@@ -1,4 +1,4 @@
-[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南)
+[PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南) · [Chrome extension privacy policy / 扩展隐私政策 (0.5.2)](../../docs/browser-privacy.md)
 
 # Browser clips
 
@@ -17,6 +17,8 @@ A manual page clip preserves Markdown, links, headings, code, captions and avail
 Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
 
 ## Optional site visits
+
+This section applies to 0.5.1. The Chrome Web Store build (0.5.2) removes site visit recording and the `webRequest` permission. Previously saved visits remain in your local library.
 
 In **More → Automatic saving → Site visits**, enter up to 20 exact hostnames, then turn on visit recording and approve the requested sites. The initial list is empty and recording is off. Site visits save only the hostname and UTC minute to PersonOS, at most one entry per site per minute. The library's existing access and sync settings apply.
 
@@ -55,6 +57,8 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 网站访问
 
+本节适用于 0.5.1。Chrome 商店版 0.5.2 已移除网站访问记录功能和 `webRequest` 权限。原有记录仍保留在本机资料库中。
+
 默认关闭，允许记录的域名为空。在「更多 → 自动保存设置 → 网站访问」输入 1 至 20 个完整域名，每行一个。只匹配填写的域名，子域名需单独填写。打开「记录这些站点的新访问」并在浏览器中授权。记录出现在「剪藏历史 → 网站访问」，来源为「浏览器访问」，遵循 PersonOS 原件库现有授权和同步设置。
 
 - 仅保存主机名和 UTC 分钟。同一域名同一分钟内的多次访问共用一条记录。不会补录已有历史，不保存页面标题、正文、路径、查询参数或片段。扩展只把记录送到本机桥接程序，不主动加载网站。
@@ -71,7 +75,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 权限与限制
 
-- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
+- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。0.5.1 的网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
 - 不读取用户账户、登录凭据、私有 API 或网页表单值。网址去除片段和大部分查询参数，只保留部分常见内容标识，因此部分网页链接可能需要重新定位。浏览器系统页、隐私窗口和受限页面不支持剪藏。
 - 视频进度仅读取当前标签页主文档中已加载、位于可见区域的 HTML5 视频。优先选取正在播放的视频，其次按可见面积选择。不跨入内嵌网页，不读取媒体流地址，不下载音视频或截取画面。只读取播放器当前显示的标准字幕轨，未开启字幕、画面内嵌字幕或网站自行绘制字幕时仅记录时间点。
 - 浏览器重启或扩展更新后，仅在本机已保存开启状态且浏览器仍授予对应权限时恢复自动监听。自动保存对话更新前按 ID 向本机回读原记录。只有新内容在完整消息边界内包含原文，才允许扩展已有记录。虚拟滚动导致历史缺页、修改旧消息、切换分支或原文达到连接器的 780,000 字节回读上限时，保留原记录并在保存日志中提示手动另存。

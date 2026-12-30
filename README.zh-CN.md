@@ -26,8 +26,8 @@
     </td>
     <td width="50%" valign="top">
       <p><a href="connectors/browser/README.md#中文指南"><img src="docs/images/browser.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>浏览器剪藏</strong></a></p>
-      <p>在 Chrome 和 Dia 剪藏网页，按需开启对话保存和指定站点的访问记录。
-      <br><sub>浏览器 · 手动或自动</sub></p>
+      <p>将网页和选文存入本机，按需开启对话和新增书签的自动保存。
+      <br><sub>Chrome 和 Dia · <a href="docs/browser-privacy.md">浏览器扩展隐私政策（0.5.2）</a></sub></p>
     </td>
   </tr>
   <tr>
