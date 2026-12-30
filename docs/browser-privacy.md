@@ -1,4 +1,55 @@
-# PersonOS 浏览器扩展隐私政策
+# Chrome extension privacy policy
+
+[简体中文](#personos-浏览器扩展隐私政策)
+
+PersonOS · Chrome extension 0.5.2 · Updated December 30, 2026
+
+This policy covers only the official PersonOS Chrome extension, its local connector and optional clip sync. It excludes other PersonOS modules and third-party modifications.
+
+Chrome Native Messaging connects the extension to the authorized connector on this Mac. Clips are saved locally first. No PersonOS sign-in or paired device is required. This version does not read Chrome browsing history or log ordinary site visits.
+
+### Previews and manual clips
+
+Clicking the toolbar icon opens a preview of the authorized page. The side panel may refresh the preview when tabs change or a page loads. It may read the full article even when saving a selection. Manual clips require confirmation.
+
+- Clips may include the title, text, author, publication date, images, links, notes, tags and source URL. The extension removes fragments and most query parameters. Paths and content IDs may remain.
+- Selections include brief surrounding text to locate the passage. Screenshots capture the visible tab area. Check for sensitive information before saving.
+- Video clips may include playback position and current captions. The extension does not download media streams. Conversation clips may include loaded messages, roles and order.
+
+Previews may request images over HTTPS before saving. Image hosts see the image URL and source IP address. Requests omit credentials and the referring page and reject redirects. Manual clips try to save images offline by default. The extension requests temporary site access as needed and attempts to release unused permissions afterward. Disabling offline images under More → Save images offline (更多 → 离线保存图片) does not stop preview requests.
+
+### Automatic saving
+
+Both features are off by default. Authorize or disable each separately under More → Automatic saving (更多 → 自动保存设置).
+
+- <strong>Conversations.</strong> Approve ChatGPT, Claude or Gemini individually. The extension monitors the active conversation for changes. When updates stop, it checks the saved version and attempts to save the title, URL and loaded messages. Unloaded messages may be missing.
+- <strong>New bookmarks.</strong> Only the title and cleaned URL of each new web bookmark are saved. The extension does not scan existing bookmarks or open bookmarked pages.
+
+### Local storage and access
+
+Chrome stores settings and a log of the last 40 save attempts locally until changed, overwritten or removed with the extension. The log contains time, type, outcome and applicable chat service, excluding titles, URLs and content. Deduplication hashes and IDs clear on restart. If a local save fails, the extension does not persist the content for retry.
+
+The connector logs access. The authorized side panel can search up to 50 recent browser clips, retrieve details and open originals. Upgrades preserve older records, including previously saved visits that the panel may still retrieve. Authorized apps and devices can access records under library permissions. The app lock protects only the interface. Programs with file access may still read the library.
+
+### Optional personal host sync
+
+PersonOS Node sends eligible manual clips in the background only after separate host pairing, permission to receive clips and activation of clip sync. Only new manual clips are included by default. Earlier clips are optional. Local saving continues offline and Node retries when the connection returns.
+
+Sync may include titles, URLs, content, notes, tags and archived attachments from Chrome and Dia clips in the same library. Automatically saved conversations and new bookmarks are excluded. Disable sync on the sending Mac or revoke permission on the host. Read access is managed separately.
+
+### Permissions and deletion
+
+Revoke permissions in Chrome or pause connector access on the Mac under Authorization → Access permissions → Browser extension (授权 → 访问权限 → 浏览器插件). Previews remain available while paused. Removing the extension clears its local storage. Disabling or uninstalling it leaves library records in place until deleted on the Mac under Record actions → Delete (记录操作 → 删除).
+
+Local deletion or disabling sync cannot recall shared or exported copies. Delete copies separately on each current or previously paired host. Backups, other devices and older attachments may need separate cleanup.
+
+### Limited Use and contact
+
+The extension complies with the Limited Use requirements of the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies). Chrome user data is used only for clipping, retrieval and authorized sync. It is never sold, used for advertising, credit assessment or lending decisions, or provided to developers for human review.
+
+For general questions, use [PersonOS Hub Issues](https://github.com/2049lab/personos-hub/issues). For privacy or security concerns, follow the [private reporting guidance](https://github.com/2049lab/personos-hub/security/policy). Keep clips, screenshots, credentials and logs private.
+
+## PersonOS 浏览器扩展隐私政策
 
 [English](#chrome-extension-privacy-policy)
 
@@ -48,52 +99,3 @@ Chrome 本地保存设置和最近 40 次保存日志，直至更改、覆盖或
 扩展遵循 [Chrome Web Store 用户数据政策](https://developer.chrome.com/docs/webstore/program-policies/policies)的有限使用要求。Chrome 用户数据仅用于上述剪藏、查阅及授权同步，不出售，不用于广告、信用评估或贷款决策，不交由开发者人工阅读。
 
 一般问题请访问 [PersonOS Hub](https://github.com/2049lab/personos-hub/issues)。隐私或安全问题请按[私下报告指引](https://github.com/2049lab/personos-hub/security/policy)反馈，勿公开剪藏、截图、凭据或日志。
-
-## Chrome extension privacy policy
-
-PersonOS · Chrome extension 0.5.2 · Updated December 30, 2026
-
-This policy covers only the official PersonOS Chrome extension, its local connector and optional clip sync. It excludes other PersonOS modules and third-party modifications.
-
-Chrome Native Messaging connects the extension to the authorized connector on this Mac. Clips are saved locally first. No PersonOS sign-in or paired device is required. This version does not read Chrome browsing history or log ordinary site visits.
-
-### Previews and manual clips
-
-Clicking the toolbar icon opens a preview of the authorized page. The side panel may refresh the preview when tabs change or a page loads. It may read the full article even when saving a selection. Manual clips require confirmation.
-
-- Clips may include the title, text, author, publication date, images, links, notes, tags and source URL. The extension removes fragments and most query parameters. Paths and content IDs may remain.
-- Selections include brief surrounding text to locate the passage. Screenshots capture the visible tab area. Check for sensitive information before saving.
-- Video clips may include playback position and current captions. The extension does not download media streams. Conversation clips may include loaded messages, roles and order.
-
-Previews may request images over HTTPS before saving. Image hosts see the image URL and source IP address. Requests omit credentials and the referring page and reject redirects. Manual clips try to save images offline by default. The extension requests temporary site access as needed and attempts to release unused permissions afterward. Disabling offline images under 更多 → 离线保存图片 does not stop preview requests.
-
-### Automatic saving
-
-Both features are off by default. Authorize or disable each separately under 更多 → 自动保存设置.
-
-- <strong>Conversations.</strong> Approve ChatGPT, Claude or Gemini individually. The extension monitors the active conversation for changes. When updates stop, it checks the saved version and attempts to save the title, URL and loaded messages. Unloaded messages may be missing.
-- <strong>New bookmarks.</strong> Only the title and cleaned URL of each new web bookmark are saved. The extension does not scan existing bookmarks or open bookmarked pages.
-
-### Local storage and access
-
-Chrome stores settings and a log of the last 40 save attempts locally until changed, overwritten or removed with the extension. The log contains time, type, outcome and applicable chat service, excluding titles, URLs and content. Deduplication hashes and IDs clear on restart. If a local save fails, the extension does not persist the content for retry.
-
-The connector logs access. The authorized side panel can search up to 50 recent browser clips, retrieve details and open originals. Upgrades preserve older records, including previously saved visits that the panel may still retrieve. Authorized apps and devices can access records under library permissions. The app lock protects only the interface. Programs with file access may still read the library.
-
-### Optional personal host sync
-
-PersonOS Node sends eligible manual clips in the background only after separate host pairing, permission to receive clips and activation of clip sync. Only new manual clips are included by default. Earlier clips are optional. Local saving continues offline and Node retries when the connection returns.
-
-Sync may include titles, URLs, content, notes, tags and archived attachments from Chrome and Dia clips in the same library. Automatically saved conversations and new bookmarks are excluded. Disable sync on the sending Mac or revoke permission on the host. Read access is managed separately.
-
-### Permissions and deletion
-
-Revoke permissions in Chrome or pause connector access on the Mac under 授权 → 访问权限 → 浏览器插件. Previews remain available while paused. Removing the extension clears its local storage. Disabling or uninstalling it leaves library records in place until deleted on the Mac under 记录操作 → 删除.
-
-Local deletion or disabling sync cannot recall shared or exported copies. Delete copies separately on each current or previously paired host. Backups, other devices and older attachments may need separate cleanup.
-
-### Limited Use and contact
-
-The extension complies with the Limited Use requirements of the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies). Chrome user data is used only for clipping, retrieval and authorized sync. It is never sold, used for advertising, credit assessment or lending decisions, or provided to developers for human review.
-
-For general questions, use [PersonOS Hub Issues](https://github.com/2049lab/personos-hub/issues). For privacy or security concerns, follow the [private reporting guidance](https://github.com/2049lab/personos-hub/security/policy). Keep clips, screenshots, credentials and logs private.
