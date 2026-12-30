@@ -1,7 +1,8 @@
 import { labels, sites, splitTags, filterHistory, displayKind } from './core.mjs';
-import { visitHosts, visitPermission } from './visits.mjs';
 import { imageOrigins, previewLoader } from './images.mjs';
+import { t, localize, language, displayError, displayText } from './i18n.mjs';
 
+localize();
 let previews;
 const $ = id => document.getElementById(id);
 const glyphs = {
@@ -51,7 +52,7 @@ function notice(message = '') {
 }
 async function call(op, args = {}) {
   const result = await chrome.runtime.sendMessage({ op, ...args });
-  if (!result?.ok) throw new Error(result?.error || '扩展连接中断，请重新打开侧栏');
+  if (!result?.ok) throw new Error(result?.error ? displayError(result.error) : t('panelConnectionLost'));
   return result.value;
 }
 
@@ -90,7 +91,8 @@ function navigate(page) {
   main.scrollTop = page === 'detail' ? 0 : positions[page] || 0;
   syncActions();
   $('name').textContent = ({
-    home: 'PersonOS', archive: '剪藏历史', preferences: '自动保存', activity: '保存日志', detail: '剪藏详情'
+    home: 'PersonOS', archive: t('panelHistory'), preferences: t('panelSettingsTitle'),
+    activity: t('panelLog'), detail: t('panelDetails')
   })[page];
   $('brand').hidden = page !== 'home';
   $('name').hidden = page === 'home';
@@ -113,11 +115,11 @@ async function connect() {
   try {
     const info = await call('ping');
     connected = info.enabled !== false;
-    state(connected ? '本机已连接' : '已暂停', connected ? 'good' : 'bad');
-    if (!connected) notice('浏览器连接已暂停，可在 PersonOS 中恢复');
+    state(connected ? t('panelConnected') : t('panelPaused'), connected ? 'good' : 'bad');
+    if (!connected) notice(t('panelPausedHelp'));
   } catch (error) {
     connected = false;
-    state('未连接', 'bad');
+    state(t('panelDisconnected'), 'bad');
     notice(error.message);
   }
   connecting = false;
@@ -132,9 +134,10 @@ function updateButton() {
     $(key).classList.toggle('filled', !!$(field).value.trim());
   }
   button.classList.toggle('done', !!savedId);
-  const action = busy ? '剪藏中…' : savedId ? '已剪藏' : connecting ? '连接中…' : connected ? '剪藏' : '重新连接';
-  button.title = savedId ? '在 PersonOS 中查看' : action + '（⌘ Return）';
-  button.setAttribute('aria-label', savedId ? '已剪藏，在 PersonOS 中查看' : action);
+  const action = busy ? t('panelSaving') : savedId ? t('panelSaved') : connecting ? t('panelWaiting')
+    : connected ? t('panelSave') : t('panelReconnect');
+  button.title = savedId ? t('panelViewInApp') : t('panelShortcut', action);
+  button.setAttribute('aria-label', savedId ? t('panelSavedView') : action);
   button.replaceChildren(icon(savedId ? 'check' : 'save'), action);
   if (connected && !busy && !savedId) button.append(node('kbd', '⌘↵'));
 }
@@ -149,6 +152,26 @@ function hint(text) {
   $('hint').hidden = !text;
 }
 
+function previewCount(thread, article, text, images) {
+  if (mode === 'screen') return t('panelVisibleArea');
+  if (thread) {
+    const n = current.messages.length;
+    return n === 1 ? t('panelOneMessage') : t('panelMessages', String(n));
+  }
+  const n = article ? current.characters : text.length;
+  const count = n?.toLocaleString(language);
+  const chars = article
+    ? n && (n === 1 ? t('panelOneArticleChar') : t('panelArticleChars', count))
+    : n === 1 ? t('panelOneChar') : t('panelChars', count);
+  const photos = images === 1 ? t('panelOneImage') : images && t('panelImages', String(images));
+  return [chars, photos].filter(Boolean).join(' · ');
+}
+
+// Translate only the generated heading. Captions and the stored text stay intact.
+function momentForDisplay(value) {
+  return value.replace(/^视频此刻(?= · \d{2,}:\d\d:\d\d(?:\n|$))/, t('panelVideo'));
+}
+
 function updatePreview() {
   const thread = current.messages.length && mode === 'full';
   const article = mode === 'full' && current.article;
@@ -157,13 +180,11 @@ function updatePreview() {
   const text = mode === 'quote' ? current.quote.text : current.text;
   const body = mode === 'full' && current.moment ? text.slice(current.moment.length).trimStart() : text;
   $('title').textContent = current.title;
-  $('count').textContent = mode === 'screen' ? '可见区域' : thread ? current.messages.length + ' 条消息'
-    : [article ? current.characters && current.characters.toLocaleString() + ' 字' : text.length.toLocaleString() + ' 字符',
-       pictures.length && pictures.length + ' 张图'].filter(Boolean).join(' · ');
+  $('count').textContent = previewCount(thread, article, text, pictures.length);
   $('byline').textContent = byline(article);
   $('byline').hidden = !$('byline').textContent;
   $('moment').hidden = !current.moment || mode !== 'full';
-  $('moment').textContent = current.moment || '';
+  $('moment').textContent = momentForDisplay(current.moment || '');
   $('screen-preview').hidden = mode !== 'screen';
   $('selection').hidden = !current.quote || mode === 'screen';
   $('quote').checked = mode === 'quote';
@@ -175,20 +196,21 @@ function updatePreview() {
   if (thread) {
     for (const message of current.messages) {
       const turn = node('div', '', 'turn');
-      turn.append(node('strong', message.role), message.text);
+      const role = message.role === '我' ? displayText(message.role) : message.role;
+      turn.append(node('strong', role), message.text);
       preview.append(turn);
     }
   } else if (article) {
     previews = previewLoader();
     clipReader.render(preview, body, pictures, previews.load);
   } else if (mode !== 'screen') {
-    preview.textContent = body || (current.moment ? '' : '本页没有可读取的正文，将保存标题和链接');
+    preview.textContent = body || (current.moment ? '' : t('panelNoText'));
   }
   positions.home = 0;
   if (view === 'home') main.scrollTop = 0;
   syncActions();
-  if (!savedId) hint(mode === 'screen' ? '仅保存当前可见区域' : current.degraded && mode === 'full'
-    ? '未能提取文章格式，本次仅保存文字和链接' : '');
+  if (!savedId) hint(mode === 'screen' ? t('panelVisibleOnly') : current.degraded && mode === 'full'
+    ? t('panelPlainOnly') : '');
   updateButton();
 }
 
@@ -282,7 +304,7 @@ async function save() {
     text: mode === 'quote' ? page.quote.text : mode === 'screen' ? '' : page.text
   };
   if (fields.tags.length > 20 || fields.tags.some(x => x.length > 60))
-    return notice('最多添加 20 个标签，每个标签不超过 60 个字符');
+    return notice(t('panelTagLimit'));
   if (kind === 'conversation') fields.messages = page.messages;
   if (kind === 'page' && page.article) fields.article = page.article;
   if (mode === 'screen') fields.image = screenshot;
@@ -299,17 +321,20 @@ async function save() {
       const origins = imageOrigins(fields.article, page.url).filter(origin =>
         !granted.origins.includes(origin) && !granted.origins.includes('<all_urls>'));
       if (origins.length) {
-        hint('仅为本次保存请求图片站点权限');
+        hint(t('panelImagePermission'));
         if (await chrome.permissions.request({origins}).catch(() => false)) temporary = origins;
         else offline = false;
       }
     }
-    if (count) hint(offline ? '正在保存 ' + count + ' 张图片…' : '正在保存正文和图片链接…');
+    if (count) hint(offline
+      ? count === 1 ? t('panelSavingOneImage') : t('panelSavingImages', String(count))
+      : t('panelSavingLinks'));
     const result = await call('save', { fields, offline, temporary, tabId: page.tabId });
     savedId = result.id;
     if (count) {
       const saved = result.offline;
-      hint(saved === count ? count + ' 张图已离线保存' : saved + ' 张图已离线保存，' + (count-saved) + ' 张仅保留链接');
+      hint(saved === count ? savedImages(count)
+        : t('panelPartialImages', [String(saved), String(count - saved)]));
     }
     if (view === 'archive') await loadHistory();
   } catch (error) {
@@ -321,14 +346,22 @@ async function save() {
     updateButton();
   }
 }
-const date = ms => ms ? new Date(ms).toLocaleString('zh-CN', {
+function savedImages(count) {
+  return count === 1 ? t('panelSavedOneImage') : t('panelSavedImages', String(count));
+}
+const date = ms => ms ? new Date(ms).toLocaleString(language, {
   month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
 }) : '';
-const sourceLabel = item => [item.source, labels[displayKind(item)]].filter(Boolean).join(' · ');
+function sourceLabel(item) {
+  const fixed = (item.kind === 'bookmark' && item.source === '浏览器书签') ||
+    (item.kind === 'page' && item.source === '浏览器访问');
+  const source = fixed ? displayText(item.source) : item.source;
+  return [source, labels[displayKind(item)]].filter(Boolean).join(' · ');
+}
 function row(item) {
   const entry = node('button', '', 'row');
   const thumb = node('span', '', 'thumb');
-  thumb.append(icon(({ highlight: 'pen', screenshot: 'screen', bookmark: 'save', visit: 'history' })[item.kind] || displayKind(item)));
+  thumb.append(icon(({ highlight: 'pen', screenshot: 'screen', bookmark: 'save' })[item.kind] || displayKind(item)));
   const meta = node('span', '', 'meta');
   meta.append(node('span', item.title || item.url), node('span', sourceLabel(item) + '  ' + date(item.updatedAt), 'dim'));
   entry.append(thumb, meta);
@@ -338,10 +371,11 @@ function row(item) {
 function renderHistory() {
   const items = filterHistory(history, $('query').value, $('filter').value);
   syncActions();
-  $('results').textContent = (items.length === history.length ? '最近 ' : '找到 ') + items.length + ' 条';
+  $('results').textContent = items.length === history.length
+    ? t('panelRecentCount', String(items.length)) : t('panelFoundCount', String(items.length));
   $('items').replaceChildren(...items.map(row));
   $('recent-list').replaceChildren(...history.slice(0, 4).map(row));
-  if (!items.length) $('items').append(node('p', history.length ? '没有匹配的剪藏' : '暂时没有剪藏'));
+  if (!items.length) $('items').append(node('p', history.length ? t('panelNoMatches') : t('panelNoClips')));
 }
 async function loadHistory() {
   const seq = ++listRequest;
@@ -349,7 +383,7 @@ async function loadHistory() {
   history = [];
   $('items').replaceChildren();
   $('recent').hidden = true;
-  $('results').textContent = '正在读取…';
+  $('results').textContent = t('panelLoading');
   try {
     const result = connected ? await call('list') : null;
     if (seq !== listRequest) return;
@@ -374,12 +408,13 @@ async function showItem(item) {
     $('detail-tags').textContent = (data.tags || []).map(t => '#' + t).join('  ');
     $('body').classList.remove('clip-body');
     const info = data.article;
-    const photos = info?.count ? (info.offline === info.count ? info.count + ' 张图已离线保存'
-      : info.offline + ' / ' + info.count + ' 张图已离线保存') : '';
+    const photos = info?.count ? (info.offline === info.count ? savedImages(info.count)
+      : t('panelOfflineCount', [String(info.offline), String(info.count)])) : '';
     $('detail-byline').textContent = [byline(info), photos].filter(Boolean).join(' · ');
-    if (data.article) clipReader.render($('body'), data.text);
-    else $('body').textContent = data.kind === 'screenshot' ? '截图保存在这台 Mac，打开 PersonOS 查看。' : data.text || data.url;
-    if (data.attachmentError) notice('附件暂时不可用，已显示正文和原图链接');
+    const text = displayKind(data) === 'video' ? momentForDisplay(data.text || '') : data.text;
+    if (data.article) clipReader.render($('body'), text);
+    else $('body').textContent = data.kind === 'screenshot' ? t('panelScreenshotSaved') : text || data.url;
+    if (data.attachmentError) notice(t('panelAttachmentError'));
     $('open-item').onclick = () => openMac(data.id);
   } catch (error) { if (seq === detailRequest) notice(error.message); }
 }
@@ -388,50 +423,15 @@ async function openMac(id) {
   catch (error) { notice(error.message); }
 }
 
-const visitToggle = $('visit-toggle');
-const visitInput = $('visit-hosts');
-function showVisits(hosts) {
-  const enabled = hosts.length > 0;
-  visitInput.value = hosts.join('\n');
-  visitToggle.checked = enabled;
-  visitToggle.disabled = false;
-  visitInput.disabled = enabled;
-  $('visit-state').textContent = enabled ? '已开启。关闭后可重新选择站点。' : '未开启。只支持完整域名，不含子域名。';
-}
-visitToggle.onchange = async () => {
-  const enabled = visitToggle.checked;
-  visitToggle.disabled = visitInput.disabled = true;
-  notice();
-  try {
-    const hosts = enabled ? visitHosts(visitInput.value) : [];
-    if (enabled && !await chrome.permissions.request(visitPermission(hosts)))
-      throw new Error('未授权，不会记录访问');
-    const result = await call('configureVisits', {enabled, hosts:hosts.join('\n')});
-    showVisits(hosts);
-    if (result?.warning) notice(result.warning);
-  } catch (error) {
-    const draft = visitInput.value;
-    const settings = await call('settings').catch(() => ({}));
-    showVisits(settings.visitHosts || []);
-    if (!visitToggle.checked) visitInput.value = draft;
-    notice(error.message);
-  }
-};
-chrome.storage.onChanged.addListener((change, area) => {
-  if (view === 'preferences' && area === 'local' && change.visitAccess)
-    showVisits(change.visitAccess.newValue?.hosts || []);
-});
-
 async function preferences() {
   navigate('preferences');
   try {
     const settings = await call('settings');
-    showVisits(settings.visitHosts);
     $('providers').replaceChildren();
     $('bookmark-setting').replaceChildren();
     for (const site of [...Object.keys(sites), 'bookmarks']) {
       const bookmark = site === 'bookmarks';
-      const label = node('label', bookmark ? '自动保存新增书签' : site, 'option');
+      const label = node('label', bookmark ? t('panelAutoBookmarks') : site, 'option');
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.setAttribute('role', 'switch');
@@ -443,9 +443,9 @@ async function preferences() {
         try {
           const permission = bookmark ? { permissions: ['bookmarks'] } : { origins: sites[site] };
           if (enabled && !await chrome.permissions.request(permission))
-            throw new Error('未授权，自动保存保持关闭');
+            throw new Error(t('panelPermissionDenied'));
           const result = await call('configure', { site, enabled });
-          if (result?.warning) notice(result.warning);
+          if (result?.warning) notice(displayError(result.warning));
         } catch (error) {
           toggle.checked = !enabled;
           notice(error.message);
@@ -464,11 +464,12 @@ async function activity() {
     const line = node('div', '', 'line record');
     const text = node('div', sourceLabel(event));
     text.append(node('div', date(event.at), 'dim'));
-    const status = event.protectedHistory ? '已保留原记录，可手动另存' : event.ok ? '已保存' : '保存失败';
+    const status = event.protectedHistory ? t('panelKeptOriginal')
+      : event.ok ? t('panelLogSaved') : t('panelLogFailed');
     line.append(text, node('span', status, event.ok ? 'good' : 'bad'));
     return line;
   }));
-  if (!log.length) $('logs').append(node('p', '还没有保存记录'));
+  if (!log.length) $('logs').append(node('p', t('panelNoLog')));
 }
 
 $('brand').onclick = $('open').onclick = () => openMac();

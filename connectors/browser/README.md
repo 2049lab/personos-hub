@@ -6,9 +6,9 @@ Save an article, selection, screenshot or supported conversation to PersonOS on 
 
 ## Get started
 
-1. Open PersonOS from Applications. In **Connectors → Browser clips**, prepare the extension and copy its folder path.
-2. Open the extensions manager in Chrome or Dia. Enable developer mode, choose **Load unpacked** and press **⇧⌘G** to paste the path.
-3. Pin PersonOS and open it on a regular webpage. Open the More menu to check the local connection before saving a clip.
+1. Launch PersonOS from Applications. Allow access in **Connectors → Browser clips → Connection settings** and choose Chrome or Dia. Register each browser separately.
+2. Open the store in that browser and confirm the installation. If unavailable, use the bundled preview or the [public 0.5.3 ZIP](https://github.com/2049lab/PersonOS/releases/download/v0.2.0-preview.4/PersonOS-Chrome-Extension-0.5.3.zip). For manual loading, enable Developer mode in the extensions manager and choose **Load unpacked**. Select the folder containing `manifest.json`.
+3. Open PersonOS from the toolbar on a regular web page. Check **More → Connected**. To retry, check browser access on the Mac, reload the extension and reopen the panel.
 
 ## What gets saved
 
@@ -16,19 +16,13 @@ A manual page clip preserves Markdown, links, headings, code, captions and avail
 
 Automatic bookmark capture and conversation capture require separate opt-ins. Select sites individually. Pause browser access in PersonOS to stop further captures.
 
-## Optional site visits
-
-This section applies to 0.5.1. The Chrome Web Store build (0.5.2) removes site visit recording and the `webRequest` permission. Previously saved visits remain in your local library.
-
-In **More → Automatic saving → Site visits**, enter up to 20 exact hostnames, then turn on visit recording and approve the requested sites. The initial list is empty and recording is off. Site visits save only the hostname and UTC minute to PersonOS, at most one entry per site per minute. The library's existing access and sync settings apply.
-
-The optional [webRequest permission](https://developer.chrome.com/docs/extensions/reference/api/webRequest) checks new, successful top-level HTTPS GET navigations in active, non-private tabs. This feature never queries browser history, contacts a site itself, or stores titles, paths, query strings, fragments or page content. It skips POSTs, common sensitive paths and file links. A visit cannot establish time spent reading, progress or notes. In-page navigation may not make a new request.
-
-Switch it off before changing sites. This clears the list and releases unused grants. Revoking access in the browser stops recording, and previously saved entries stay in PersonOS. Unsupported browsers and paused or unavailable bridges do not queue visits for later capture.
+Version 0.5.3 is available in English and Simplified Chinese. It does not request `webRequest` or record site visits. Previously saved visits remain in the library.
 
 ## Build from source
 
 Run `/bin/bash prepare-browser.sh /absolute/path/to/Browser` here with Node.js and npm. Choose a destination outside the checkout. The script installs locked dependencies in a temporary directory and stages the unpacked extension with its local scripts and license notices. The first build may need network access to the npm registry. With a populated cache, set `npm_config_offline=true` to require an offline build.
+
+The development folder uses ID `fmiijgjgdlcnhfclofbhpmamhhjegbdn`. Run `python3 -IB prepare-preview.py /path/to/new.zip` to rebuild the public preview with its store ID `kcfaekcoilogeijnbcdoimegpgaapcip`. Compare the output with the [published checksum](https://github.com/2049lab/PersonOS/releases/download/v0.2.0-preview.4/PersonOS-Chrome-Extension-0.5.3.zip.sha256). Both builds include third-party notices.
 
 [Extension manifest](manifest.json) · [Native messaging client](native.mjs) · [Browser tests](tests/browser.mjs)
 
@@ -40,11 +34,11 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 安装
 
-1. 将 PersonOS 拖到「应用程序」并从那里打开。在「连接器」找到浏览器剪藏，点击「准备扩展」。应用会为 Chrome 和 Dia 注册本机连接器，不会自动加载扩展或更改浏览器设置。请勿直接从 DMG 注册。
-2. 点击「复制路径」。在 Chrome 或 Dia 的扩展管理页打开开发者模式，选择「加载已解压的扩展程序」。按 ⇧⌘G，粘贴路径，按回车并选择该目录。将 PersonOS 固定到工具栏。
-3. 打开普通网页，点击 PersonOS。展开「更多」可查看本机连接状态。更新应用后，在扩展管理页重新加载 PersonOS。若提示「未连接」，检查本机连接器的注册和可执行路径。若为「已暂停」，检查 Mac 应用里的浏览器访问开关。
+1. 从「应用程序」打开 PersonOS。在「连接器 → 浏览器剪藏 → 连接设置」允许访问，选择 Chrome 或 Dia。两个浏览器需分别注册。
+2. 在所选浏览器的应用商店确认添加。商店不可用时可加载随附预览版，或解压[公开预览包](https://github.com/2049lab/PersonOS/releases/download/v0.2.0-preview.4/PersonOS-Chrome-Extension-0.5.3.zip)。在扩展管理页开启开发者模式，选「加载已解压的扩展程序」，指定包含 `manifest.json` 的目录。随附目录可按 ⇧⌘G 粘贴路径。
+3. 打开普通网页，点击工具栏的 PersonOS，在「更多」查看本机连接。未连接时核对 Mac 上的授权和所选浏览器，重新加载扩展，再打开侧栏。手动加载的副本需要在更新后重新加载。
 
-应用优先使用随包的 `Contents/Resources/Browser`，也支持旧安装脚本复制的 `~/Library/Application Support/PersonOS/Browser`。本机连接器名为 `com.personos.local`，只允许 `chrome-extension://fmiijgjgdlcnhfclofbhpmamhhjegbdn/`。应用会保留匹配的注册文件。若连接器路径或权限有冲突，准备会停止，不覆盖原文件。请检查是否保留了另一份 PersonOS，优先在原安装位置更新。
+商店和预览版共用 ID `kcfaekcoilogeijnbcdoimegpgaapcip`。切换到商店版前先移除预览版，扩展设置和保存日志会清空，已入库的剪藏保留。开发模式构建使用 `fmiijgjgdlcnhfclofbhpmamhhjegbdn`。请只启用一个副本，避免重复自动保存。
 
 ## 操作
 
@@ -55,15 +49,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 - **新增书签** 单独授权后，仅在浏览器新增书签时保存标题和网址。不会扫描存量书签，也不会后台打开网页。有正文需求时请在源页面手动剪藏。
 - **历史与日志** 搜索最近最多 50 条剪藏的标题、正文摘要、来源、批注和标签。筛选后可查看详情，较长正文及截图请在 Mac 应用中查看。「更多 → 保存日志」只保留最近 40 次操作的时间、类型、AI 来源和结果。连接器未成功确认的记录显示失败，不在浏览器持久缓存待发送原文。
 
-## 网站访问
-
-本节适用于 0.5.1。Chrome 商店版 0.5.2 已移除网站访问记录功能和 `webRequest` 权限。原有记录仍保留在本机资料库中。
-
-默认关闭，允许记录的域名为空。在「更多 → 自动保存设置 → 网站访问」输入 1 至 20 个完整域名，每行一个。只匹配填写的域名，子域名需单独填写。打开「记录这些站点的新访问」并在浏览器中授权。记录出现在「剪藏历史 → 网站访问」，来源为「浏览器访问」，遵循 PersonOS 原件库现有授权和同步设置。
-
-- 仅保存主机名和 UTC 分钟。同一域名同一分钟内的多次访问共用一条记录。不会补录已有历史，不保存页面标题、正文、路径、查询参数或片段。扩展只把记录送到本机桥接程序，不主动加载网站。
-- 只记录授权之后，普通窗口前台标签页成功加载的顶层 HTTPS GET。跳过隐私窗口、表单 POST、可识别的登录与支付等敏感路径、常见文件路径、已观察到的重定向和子框架。单页应用内切换页面可能不会发起新请求。访问记录可能不完整，不能推算停留时长。
-- 关闭后清空名单，释放未被其他功能使用的站点权限。需更换站点时，先关闭再重新填写并授权。浏览器撤销所需权限后停止记录，已有剪藏保留。应用暂停、未连接或浏览器不支持所需能力时，不会缓存访问地址等待补传。
+0.5.3 提供英文和简体中文界面，不再请求 `webRequest` 或记录站点访问。旧版已保存的访问记录仍在本机。
 
 ## 文章与图片
 
@@ -75,7 +61,7 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 权限与限制
 
-- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。0.5.1 的网站访问开关另行申请 webRequest 和指定站点权限，用于核验请求方法和前台标签页。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
+- 常驻权限为 activeTab、scripting、nativeMessaging、storage、sidePanel。没有常驻全站访问、浏览历史、Cookie 或剪贴板权限。自动会话开关只申请对应 AI 站点的访问权。新增书签开关使用浏览器提供的 bookmarks 权限，仅监听新增事件。扩展不申请 history 权限，不读取请求头、请求体或响应内容。
 - 不读取用户账户、登录凭据、私有 API 或网页表单值。网址去除片段和大部分查询参数，只保留部分常见内容标识，因此部分网页链接可能需要重新定位。浏览器系统页、隐私窗口和受限页面不支持剪藏。
 - 视频进度仅读取当前标签页主文档中已加载、位于可见区域的 HTML5 视频。优先选取正在播放的视频，其次按可见面积选择。不跨入内嵌网页，不读取媒体流地址，不下载音视频或截取画面。只读取播放器当前显示的标准字幕轨，未开启字幕、画面内嵌字幕或网站自行绘制字幕时仅记录时间点。
 - 浏览器重启或扩展更新后，仅在本机已保存开启状态且浏览器仍授予对应权限时恢复自动监听。自动保存对话更新前按 ID 向本机回读原记录。只有新内容在完整消息边界内包含原文，才允许扩展已有记录。虚拟滚动导致历史缺页、修改旧消息、切换分支或原文达到连接器的 780,000 字节回读上限时，保留原记录并在保存日志中提示手动另存。
@@ -84,16 +70,9 @@ Chrome Manifest V3 扩展。工具栏图标打开侧栏，在不支持侧栏的�
 
 ## 测试
 
-从本目录执行 `/bin/bash prepare-browser.sh /绝对路径/Browser`，目标目录应在 Hub 仓库之外。脚本使用临时目录和锁文件安装 npm 依赖，将扩展、离线脚本与许可证复制到目标目录。首次构建可能需要访问 npm 仓库，已有完整缓存时可设置 `npm_config_offline=true`。Mac 构建和下方两项浏览器测试都会自动执行此步骤。
+从本目录执行 `/bin/bash prepare-browser.sh /绝对路径/Browser`，目标目录应在 Hub 仓库之外。脚本使用临时目录和锁文件安装 npm 依赖，将扩展、离线脚本与许可证复制到目标目录。首次构建可能需要访问 npm 仓库，已有完整缓存时可设置 `npm_config_offline=true`。运行 `python3 -IB prepare-preview.py /路径/新文件.zip` 可从同一源码重建预览 ZIP。脚本只使用公钥，输出文件必须不存在。
 
-在 PersonOS 主仓根目录运行本机注册测试。它使用临时目录模拟安装位置及两个浏览器，检查随包目录优先、旧版回退、来源限制和已有连接器冲突。
-
-```sh
-testdir=$(mktemp -d)
-xcrun swiftc -parse-as-library Mac/App/BrowserExtension.swift Tests/BrowserExtensionCheck.swift -o "$testdir/check"
-"$testdir/check"
-rm "$testdir/check" && rmdir "$testdir"
-```
+在 PersonOS 主仓根目录运行 `bash Tests/browser-extension.sh`，用临时目录检查注册、来源限制与冲突恢复。
 
 运行单元测试需要 Node.js 22 或更新版本。浏览器测试另需本机 Playwright Core 和 Chrome for Testing。在本目录运行以下命令。
 
@@ -118,4 +97,4 @@ xcrun swiftc -parse-as-library Mac/Shared/*.swift Link/ContextTags.swift Tests/W
 PERSONOS_HOME="$work/library" "$work/Helpers/check"
 ```
 
-浏览器测试使用临时用户目录和合成 HTML，拦截全部 HTTP(S) 请求。测试副本预授予页面、书签和 webRequest 权限以模拟浏览器授权，正式 manifest 不含这些预授权。第一轮使用模拟连接器，第二轮使用唯一的临时连接器名和独立 PERSONOS_HOME 调用已编译的本机程序。测试退出时清理临时目录。自动测试覆盖侧栏文档在独立小窗内的工作流程。真实连接器测试还会重启临时 Chrome，验证加载片段、生成中提示和完整对话续写。测试不会触发真实浏览器的授权弹窗、打开 Mac 应用或访问真实 AI 账号。
+浏览器测试使用临时用户目录和合成 HTML，拦截全部 HTTP(S) 请求。测试副本预授予页面和书签权限以模拟浏览器授权，正式 manifest 不含这些预授权。第一轮使用模拟连接器，第二轮使用唯一的临时连接器名和独立 PERSONOS_HOME 调用已编译的本机程序。测试退出时清理临时目录。自动测试覆盖侧栏文档在独立小窗内的工作流程。真实连接器测试还会重启临时 Chrome，验证加载片段、生成中提示和完整对话续写。测试不会触发真实浏览器的授权弹窗、打开 Mac 应用或访问真实 AI 账号。

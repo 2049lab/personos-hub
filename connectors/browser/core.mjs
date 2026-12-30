@@ -1,17 +1,19 @@
-// Pure helpers shared between the panel and its background service worker.
+import { t } from './i18n.mjs';
+
 export const sites = {
   ChatGPT: ['https://chatgpt.com/*', 'https://chat.openai.com/*'],
   Claude: ['https://claude.ai/*'],
   Gemini: ['https://gemini.google.com/*']
 };
 export const labels = {
-  page: '网页', conversation: '对话', highlight: '划线', screenshot: '截图',
-  bookmark: '书签', visit: '网站访问', image: '图片', note: '笔记', video: '视频此刻'
+  page: t('workerPage'), conversation: t('workerConversation'),
+  highlight: t('workerHighlight'), screenshot: t('workerScreenshot'),
+  bookmark: t('workerBookmark'), image: t('workerImage'),
+  note: t('workerNote'), video: t('workerVideo')
 };
 
 // The native protocol stores video moments as ordinary searchable pages.
 export function displayKind(item) {
-  if (item.kind === 'page' && item.id?.startsWith('visit-')) return 'visit';
   return item.kind === 'page' && item.id?.startsWith('video-') ? 'video' : item.kind;
 }
 
@@ -25,7 +27,7 @@ export function sourceFor(raw) {
 export function safeURL(raw) {
   const url = new URL(raw);
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password)
-    throw new Error('仅支持普通网页');
+    throw new Error(t('workerStandardPage'));
   // Avoid retaining URL fragments, tracking parameters and sign-in secrets.
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
@@ -55,7 +57,7 @@ export function dialogueRequest({ messages, text, ...fields }) {
       !Array.isArray(messages) || !messages.length ||
       messages.some(m => !['我', source].includes(m.role) || typeof m.text !== 'string' || !m.text.trim()) ||
       messages.map(m => m.role + '\n' + m.text).join('\n\n') !== text)
-    throw new Error('无法确认对话内容，请刷新预览');
+    throw new Error(t('workerVerifyConversation'));
   const turns = messages.map(m => ({role: m.role === '我' ? 'user' : 'assistant', text: m.text}));
   return { ...fields, action: 'saveDialogue', turns };
 }
@@ -71,7 +73,7 @@ export async function digest(text) {
 
 export function checkSize(payload) {
   if (new TextEncoder().encode(JSON.stringify(payload)).byteLength > 11_900_000)
-    throw new Error('内容超过 12 MB，请选取部分文字或缩小截图范围');
+    throw new Error(t('workerSizeLimit'));
   return payload;
 }
 

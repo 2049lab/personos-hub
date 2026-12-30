@@ -1,10 +1,8 @@
+import { t, displayError } from './i18n.mjs';
 import { autoDecision, dialogueRequest, digest, displayKind, isThread, safeURL, sites, sourceFor } from './core.mjs';
 import { readArticle, sendLocal } from './native.mjs';
 import { archiveImages, imageOrigins } from './images.mjs';
 
-import { retireLegacyWatcher, unusedOrigins, visitWorker } from './visit-worker.mjs';
-
-const visits = visitWorker(save);
 const panelURL = chrome.runtime.getURL('panel.html');
 
 async function openPanel(tab) {
@@ -25,9 +23,9 @@ chrome.action.onClicked.addListener(openPanel);
 async function activeTab(target) {
   const [tab] = await chrome.tabs.query({ active: true, windowId: target.windowId });
   if (!tab || (target.tabId && target.tabId !== tab.id))
-    throw new Error('页面已切换，请在目标页面重新点击 PersonOS');
-  if (tab.incognito) throw new Error('隐私窗口不支持剪藏');
-  if (!tab.url) throw new Error('点击浏览器工具栏中的 PersonOS 图标，授权读取当前页面');
+    throw new Error(t('workerTabChanged'));
+  if (tab.incognito) throw new Error(t('workerPrivateWindow'));
+  if (!tab.url) throw new Error(t('workerGrantAccess'));
   safeURL(tab.url);
   return tab;
 }
@@ -50,16 +48,16 @@ async function readPage(tab, onlyTranscript = false) {
       ...result, source, url: safeURL(result.url), tabId: tab.id,
       title: result.title || new URL(tab.url).hostname
     };
-  } catch { throw new Error('无法读取此页，请在可访问的网页中点击 PersonOS 图标'); }
-  throw new Error('页面发生了变化，请刷新预览');
+  } catch { throw new Error(t('workerUnreadablePage')); }
+  throw new Error(t('workerPageChanged'));
 }
 
 async function screenshot(target) {
   const before = await activeTab(target);
-  if (safeURL(before.url) !== target.url) throw new Error('当前页已改变，请刷新后截图');
+  if (safeURL(before.url) !== target.url) throw new Error(t('workerRefreshScreenshot'));
   const image = await chrome.tabs.captureVisibleTab(before.windowId, { format: 'jpeg', quality: 92 });
   const after = await activeTab(target);
-  if (before.id !== after.id || before.url !== after.url) throw new Error('页面发生了变化，截图已取消');
+  if (before.id !== after.id || before.url !== after.url) throw new Error(t('workerCancelScreenshot'));
   return image;
 }
 
@@ -67,6 +65,7 @@ function momentText(result, pageURL) {
   const { seconds, caption } = result;
   const time = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
     .map(n => String(n).padStart(2, '0')).join(':');
+  // The Mac recognizes this marker in saved video clips, regardless of the UI language.
   const lines = ['视频此刻 · ' + time];
   if (caption) lines.push(caption);
   const url = new URL(pageURL);
@@ -132,6 +131,33 @@ const scriptId = site => 'personos-' + site.toLowerCase();
 const permissionFor = site => site === 'bookmarks'
   ? { permissions: ['bookmarks'] } : { origins: sites[site] };
 
+// A temporary image grant may also be in use by an enabled conversation.
+async function unusedOrigins(origins) {
+  const stored = await chrome.storage.local.get(Object.keys(sites).map(scriptId));
+  const used = new Set(Object.keys(sites).filter(site => stored[scriptId(site)])
+    .flatMap(site => sites[site]));
+  return origins.filter(origin => !used.has(origin));
+}
+
+// The retired script had a persistent registration and an optional site grant.
+function retireLegacyWatcher() {
+  return navigator.locks.request('personos-weread', async () => {
+    const id = 'personos-weread';
+    const filter = {ids:[id]};
+    const registered = await chrome.scripting.getRegisteredContentScripts(filter);
+    const state = await chrome.storage.local.get(id);
+    await chrome.storage.session.remove(['wereadState', 'readingReceipts']);
+    if (!registered.length && !Object.hasOwn(state, id)) return;
+    await chrome.storage.local.remove(id);
+    if (registered.length) await chrome.scripting.unregisterContentScripts(filter);
+    const origins = await unusedOrigins(['https://weread.qq.com/*']);
+    if (origins.length && (await chrome.permissions.getAll()).origins?.includes(origins[0])) {
+      // A managed browser may retain access. There is no handler for the old messages.
+      await chrome.permissions.remove({origins}).catch(() => {});
+    }
+  });
+}
+
 function registerWatcher(site) {
   return chrome.scripting.registerContentScripts([{
     id: scriptId(site), matches: sites[site], js: ['watch.js'], runAt: 'document_idle',
@@ -177,10 +203,10 @@ async function currentSettings() {
 }
 
 async function configure(site, enabled) {
-  if (site !== 'bookmarks' && !Object.hasOwn(sites, site)) throw new Error('未知来源');
+  if (site !== 'bookmarks' && !Object.hasOwn(sites, site)) throw new Error(t('workerUnknownSource'));
   const permission = permissionFor(site);
   if (enabled && !await chrome.permissions.contains(permission))
-    throw new Error('未授予浏览器权限');
+    throw new Error(t('workerPermissionDenied'));
   if (site === 'bookmarks') {
     await chrome.storage.local.set({ bookmarks: enabled });
     if (enabled) subscribeBookmarks();
@@ -211,7 +237,7 @@ async function configure(site, enabled) {
     catch {
       // An enterprise policy or required grant may prevent revocation. The
       // watcher is already unregistered and all automatic saves are disabled.
-      return { warning: '自动保存已关闭。浏览器仍保留权限，可在扩展管理中检查。' };
+      return { warning: t('workerPermissionRetained') };
     }
   }
 }
@@ -286,14 +312,13 @@ async function syncThread(sender) {
 }
 
 async function handle(request, sender) {
-  if (sender.id !== chrome.runtime.id) throw new Error('无效来源');
+  if (sender.id !== chrome.runtime.id) throw new Error(t('workerInvalidSource'));
   if (request.op === 'threadChanged') return syncThread(sender);
-  if (sender.url?.split('?')[0] !== panelURL) throw new Error('请从 PersonOS 侧栏操作');
+  if (sender.url?.split('?')[0] !== panelURL) throw new Error(t('workerUseSidePanel'));
   switch (request.op) {
     case 'read': return readPage(await activeTab(request.target));
     case 'screen': return screenshot(request.target);
-    case 'settings': return {...await currentSettings(), visitHosts:await visits.settings()};
-    case 'configureVisits': return visits.configure(request.enabled === true, request.hosts);
+    case 'settings': return currentSettings();
     case 'configure': return configure(request.site, request.enabled === true);
     case 'save': {
       const result = await save(request.fields, request.offline, request.temporary);
@@ -312,12 +337,12 @@ async function handle(request, sender) {
       return result;
     }
     case 'open': return sendLocal({ action: 'open', id: request.id });
-    default: throw new Error('未知操作');
+    default: throw new Error(t('workerUnknownAction'));
   }
 }
 
 chrome.runtime.onMessage.addListener((request, sender, reply) => {
   handle(request, sender).then(value => reply({ ok: true, value }), error =>
-    reply({ ok: false, error: error.message }));
+    reply({ ok: false, error: displayError(error.message) }));
   return true;
 });

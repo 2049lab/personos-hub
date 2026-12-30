@@ -1,0 +1,500 @@
+{
+  "actionTitle": {
+    "message": "剪藏到 PersonOS"
+  },
+  "bookmarkSource": {
+    "message": "浏览器书签"
+  },
+  "extensionSummary": {
+    "message": "将网页、选文、截图和 AI 对话保存到这台 Mac 的 PersonOS，离线阅读。"
+  },
+  "hostAccess": {
+    "message": "无法打开本地资料，请检查文件权限"
+  },
+  "hostArticle": {
+    "message": "网页格式无效或图片太多，请重新预览。"
+  },
+  "hostBusy": {
+    "message": "本机资料库正忙，请稍后重试。"
+  },
+  "hostChanged": {
+    "message": "预览后资料有变化，请重新预览。"
+  },
+  "hostChat": {
+    "message": "无法识别对话来源或消息，请刷新后重试。"
+  },
+  "hostConflict": {
+    "message": "记录标识冲突，请重新预览。"
+  },
+  "hostFailure": {
+    "message": "操作未完成，请检查本机 PersonOS 后重试。"
+  },
+  "hostImage": {
+    "message": "图片无效或体积过大"
+  },
+  "hostLong": {
+    "message": "请在 Mac 上查看长文。"
+  },
+  "hostMissing": {
+    "message": "没有找到这条剪藏"
+  },
+  "hostPaused": {
+    "message": "浏览器连接已暂停"
+  },
+  "hostReload": {
+    "message": "请在扩展管理页重新加载 PersonOS，再刷新对话页。"
+  },
+  "hostReopen": {
+    "message": "请重新打开这篇剪藏。"
+  },
+  "hostRestart": {
+    "message": "请重新打开本机 PersonOS 后重试。"
+  },
+  "hostSelection": {
+    "message": "选区定位信息无效，请重新选择。"
+  },
+  "hostUnsafe": {
+    "message": "对话含系统包装、疑似凭据或空消息，未保存。可以改用选区保存需要的内容。"
+  },
+  "hostVerify": {
+    "message": "原件保存校验失败"
+  },
+  "hostVersion": {
+    "message": "版本不匹配，请更新 Mac 上的 PersonOS。"
+  },
+  "hostWeb": {
+    "message": "仅支持保存标准网页"
+  },
+  "panelAllSources": {
+    "message": "全部来源"
+  },
+  "panelArticleChars": {
+    "message": "$ARG1$ 字",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelAttachmentError": {
+    "message": "附件暂时不可用，已显示正文和原图链接"
+  },
+  "panelAutoBookmarks": {
+    "message": "自动保存新增书签"
+  },
+  "panelBack": {
+    "message": "返回"
+  },
+  "panelBookmark": {
+    "message": "书签"
+  },
+  "panelBookmarks": {
+    "message": "浏览器书签"
+  },
+  "panelBookmarksHelp": {
+    "message": "授权后，只保存新增书签的标题和网址。"
+  },
+  "panelCapture": {
+    "message": "截取可见区域"
+  },
+  "panelChars": {
+    "message": "$ARG1$ 字符",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelChatsHelp": {
+    "message": "按站点开启。对话停止更新后，保存当前页面已加载的消息。"
+  },
+  "panelConnected": {
+    "message": "本机已连接"
+  },
+  "panelConnecting": {
+    "message": "正在连接"
+  },
+  "panelConnectionLost": {
+    "message": "扩展连接中断，请重新打开侧栏"
+  },
+  "panelDetails": {
+    "message": "剪藏详情"
+  },
+  "panelDisconnected": {
+    "message": "未连接"
+  },
+  "panelFilter": {
+    "message": "筛选来源"
+  },
+  "panelFoundCount": {
+    "message": "找到 $ARG1$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelFullText": {
+    "message": "返回全文"
+  },
+  "panelHighlight": {
+    "message": "划线"
+  },
+  "panelHistory": {
+    "message": "剪藏历史"
+  },
+  "panelImagePermission": {
+    "message": "仅为本次保存请求图片站点权限"
+  },
+  "panelImages": {
+    "message": "$ARG1$ 张图",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelKeepExisting": {
+    "message": "关闭任一开关，已有记录都会保留。"
+  },
+  "panelKeptOriginal": {
+    "message": "已保留原记录，可手动另存"
+  },
+  "panelLoading": {
+    "message": "正在读取…"
+  },
+  "panelLog": {
+    "message": "保存日志"
+  },
+  "panelLogFailed": {
+    "message": "保存失败"
+  },
+  "panelLogHelp": {
+    "message": "仅在此浏览器保留最近 40 次保存结果。记录不包含网页标题、网址或正文。"
+  },
+  "panelLogSaved": {
+    "message": "已保存"
+  },
+  "panelMessages": {
+    "message": "$ARG1$ 条消息",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelMore": {
+    "message": "更多"
+  },
+  "panelNoClips": {
+    "message": "暂时没有剪藏"
+  },
+  "panelNoLog": {
+    "message": "还没有保存记录"
+  },
+  "panelNoMatches": {
+    "message": "没有匹配的剪藏"
+  },
+  "panelNoText": {
+    "message": "本页没有可读取的正文，将保存标题和链接"
+  },
+  "panelNote": {
+    "message": "批注"
+  },
+  "panelOfflineCount": {
+    "message": "$ARG1$ / $ARG2$ 张图已离线保存",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "panelOfflineImages": {
+    "message": "离线保存图片"
+  },
+  "panelOneArticleChar": {
+    "message": "1 字"
+  },
+  "panelOneChar": {
+    "message": "1 字符"
+  },
+  "panelOneImage": {
+    "message": "1 张图"
+  },
+  "panelOneMessage": {
+    "message": "1 条消息"
+  },
+  "panelOnlySelection": {
+    "message": "仅保存选中内容"
+  },
+  "panelOpen": {
+    "message": "打开 PersonOS"
+  },
+  "panelOpenPage": {
+    "message": "打开网页后即可剪藏"
+  },
+  "panelPage": {
+    "message": "网页"
+  },
+  "panelPartialImages": {
+    "message": "$ARG1$ 张图已离线保存，$ARG2$ 张仅保留链接",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "panelPaused": {
+    "message": "已暂停"
+  },
+  "panelPausedHelp": {
+    "message": "浏览器连接已暂停，可在 PersonOS 中恢复"
+  },
+  "panelPermissionDenied": {
+    "message": "未授权，自动保存保持关闭"
+  },
+  "panelPlainOnly": {
+    "message": "未能提取文章格式，本次仅保存文字和链接"
+  },
+  "panelReading": {
+    "message": "正在读取网页…"
+  },
+  "panelRecent": {
+    "message": "最近剪藏"
+  },
+  "panelRecentCount": {
+    "message": "最近 $ARG1$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelReconnect": {
+    "message": "重新连接"
+  },
+  "panelRefresh": {
+    "message": "刷新预览"
+  },
+  "panelSave": {
+    "message": "剪藏"
+  },
+  "panelSaveChats": {
+    "message": "自动保存对话"
+  },
+  "panelSaved": {
+    "message": "已剪藏"
+  },
+  "panelSavedImages": {
+    "message": "$ARG1$ 张图已离线保存",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelSavedOneImage": {
+    "message": "1 张图已离线保存"
+  },
+  "panelSavedView": {
+    "message": "已剪藏，在 PersonOS 中查看"
+  },
+  "panelSaving": {
+    "message": "剪藏中…"
+  },
+  "panelSavingImages": {
+    "message": "正在保存 $ARG1$ 张图片…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelSavingLinks": {
+    "message": "正在保存正文和图片链接…"
+  },
+  "panelSavingOneImage": {
+    "message": "正在保存 1 张图片…"
+  },
+  "panelScreenshot": {
+    "message": "截图"
+  },
+  "panelScreenshotAlt": {
+    "message": "可见区域截图"
+  },
+  "panelScreenshotSaved": {
+    "message": "截图保存在这台 Mac，打开 PersonOS 查看。"
+  },
+  "panelSearch": {
+    "message": "搜索标题、正文或标签"
+  },
+  "panelSearchRecent": {
+    "message": "搜索最近剪藏"
+  },
+  "panelSettings": {
+    "message": "自动保存设置"
+  },
+  "panelSettingsTitle": {
+    "message": "自动保存"
+  },
+  "panelShortcut": {
+    "message": "$ARG1$（⌘ Return）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelTagLimit": {
+    "message": "最多添加 20 个标签，每个标签不超过 60 个字符"
+  },
+  "panelTags": {
+    "message": "标签"
+  },
+  "panelVideo": {
+    "message": "视频此刻"
+  },
+  "panelViewAll": {
+    "message": "查看全部"
+  },
+  "panelViewInApp": {
+    "message": "在 PersonOS 中查看"
+  },
+  "panelVisibleArea": {
+    "message": "可见区域"
+  },
+  "panelVisibleOnly": {
+    "message": "仅保存当前可见区域"
+  },
+  "panelWaiting": {
+    "message": "连接中…"
+  },
+  "panelWriteNote": {
+    "message": "写下想法…"
+  },
+  "panelWriteTags": {
+    "message": "添加标签，用空格分隔"
+  },
+  "readerClose": {
+    "message": "关闭"
+  },
+  "readerImage": {
+    "message": "文章配图"
+  },
+  "readerMissing": {
+    "message": "图片不可用"
+  },
+  "readerOriginal": {
+    "message": "查看原图"
+  },
+  "readerTitle": {
+    "message": "剪藏原文"
+  },
+  "readerZoom": {
+    "message": "放大$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "roleSelf": {
+    "message": "我"
+  },
+  "uiLanguage": {
+    "message": "zh-CN"
+  },
+  "visitSource": {
+    "message": "浏览器访问"
+  },
+  "workerArticleOnMac": {
+    "message": "请在 Mac 上查看长文。"
+  },
+  "workerBookmark": {
+    "message": "书签"
+  },
+  "workerCancelScreenshot": {
+    "message": "页面发生了变化，截图已取消"
+  },
+  "workerConversation": {
+    "message": "对话"
+  },
+  "workerDisconnected": {
+    "message": "本机连接中断"
+  },
+  "workerGrantAccess": {
+    "message": "点击浏览器工具栏中的 PersonOS 图标，授权读取当前页面"
+  },
+  "workerHighlight": {
+    "message": "划线"
+  },
+  "workerImage": {
+    "message": "图片"
+  },
+  "workerInvalidSource": {
+    "message": "无效来源"
+  },
+  "workerMacUnavailable": {
+    "message": "未连接到这台 Mac，请检查 PersonOS 浏览器连接器"
+  },
+  "workerNoResponse": {
+    "message": "PersonOS 没有返回结果"
+  },
+  "workerNote": {
+    "message": "笔记"
+  },
+  "workerPage": {
+    "message": "网页"
+  },
+  "workerPageChanged": {
+    "message": "页面发生了变化，请刷新预览"
+  },
+  "workerPermissionDenied": {
+    "message": "未授予浏览器权限"
+  },
+  "workerPermissionRetained": {
+    "message": "自动保存已关闭。浏览器仍保留权限，可在扩展管理中检查。"
+  },
+  "workerPrivateWindow": {
+    "message": "隐私窗口不支持剪藏"
+  },
+  "workerRefreshScreenshot": {
+    "message": "当前页已改变，请刷新后截图"
+  },
+  "workerScreenshot": {
+    "message": "截图"
+  },
+  "workerSizeLimit": {
+    "message": "内容超过 12 MB，请选取部分文字或缩小截图范围"
+  },
+  "workerStandardPage": {
+    "message": "仅支持普通网页"
+  },
+  "workerTabChanged": {
+    "message": "页面已切换，请在目标页面重新点击 PersonOS"
+  },
+  "workerUnknownAction": {
+    "message": "未知操作"
+  },
+  "workerUnknownSource": {
+    "message": "未知来源"
+  },
+  "workerUnreadablePage": {
+    "message": "无法读取此页，请在可访问的网页中点击 PersonOS 图标"
+  },
+  "workerUseSidePanel": {
+    "message": "请从 PersonOS 侧栏操作"
+  },
+  "workerVerifyConversation": {
+    "message": "无法确认对话内容，请刷新预览"
+  },
+  "workerVideo": {
+    "message": "视频此刻"
+  }
+}
