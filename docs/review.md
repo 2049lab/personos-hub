@@ -39,7 +39,7 @@ Start with one fictional event. Can a user tell whose record this is, when it ha
 
 ## Release and maintenance
 
-A merge to `main` publishes the catalog for compatible clients on refresh. Installation and granting access are separate user actions. The bundled catalog and native changes ship through a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md). Check the release artifact against its checksum and verify the changed ZIP on a compatible host.
+A merge to `main` publishes the catalog for compatible clients on refresh. Installation and granting access are separate user actions. The bundled catalog and native changes ship through a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/main/docs/connector-protocol.md). Check the release artifact against its checksum and verify the changed ZIP on a compatible host.
 
 For an **official package**, contributors can continue work in the Hub when the original contributor leaves. Preserve attribution, link previous work and add a regression case for a fix.
 

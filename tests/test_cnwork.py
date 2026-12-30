@@ -137,8 +137,15 @@ class PersonalSessions(unittest.TestCase):
         ])
         rows = self.collect("feishu")
         self.assertEqual(len(rows), 4)
-        self.assertEqual(rows[1]["timestamp"], f"{day - timedelta(days=1)}T16:00:00Z")
+        midnight = datetime.combine(day, datetime.min.time()).astimezone(timezone.utc)
+        self.assertEqual(rows[1]["timestamp"], midnight.strftime("%Y-%m-%dT%H:%M:%SZ"))
         self.assertIn("全天", rows[1]["text"])
+
+    def test_feishu_all_day_event_honors_explicit_timezone(self):
+        feishu = load_service("feishu")
+        for month, offset in [(1, 8), (7, 7)]:
+            value = dict(date=f"2026-{month:02d}-15", timezone="America/Los_Angeles")
+            self.assertEqual(feishu.event_time(value), datetime(2026, month, 15, offset, tzinfo=timezone.utc))
 
     def test_feishu_paging_and_stable_task_on_completion(self):
         cli = self.cases["feishu"]["cli"]

@@ -10,6 +10,5 @@
   "direct": "sayver.example.invalid",
   "path": "/v1/mcp",
   "scope": "events:read todos:read",
-  "callbackPort": 51892,
-  "consentName": "Codex"
+  "callbackPort": 51892
 }

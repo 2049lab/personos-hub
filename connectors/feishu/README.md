@@ -18,7 +18,7 @@ Find what was on your primary calendar, what you still owe and when you finished
 
 ## What is kept
 
-- [Primary calendar](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/calendar/calendar_agenda.go) events overlapping the previous and next seven days. Each record includes the title, start and end. Cancelled, declined and untitled events are skipped. All-day ranges exclude the end date and default to Asia/Shanghai if the event has no time zone. A window over the service limit of 1,000 instances can fail.
+- [Primary calendar](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/calendar/calendar_agenda.go) events overlapping the previous and next seven days. Each record includes the title, start and end. Cancelled, declined and untitled events are skipped. All-day ranges exclude the end date. They use the event's time zone when supplied and the Mac's local time zone otherwise. A window over the service limit of 1,000 instances can fail.
 - [My tasks](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/task/task_get_my_tasks.go) up to the first 100 open and 100 completed results per pass. Only tasks explicitly assigning you are saved, including joint assignments. Each carries its title, state, creation time for open tasks or completion time for finished tasks, and any due date. All-day deadlines use the Mac's time zone. A completed task updates the same record.
 - Every request uses the user identity. The worker saves hashed identifiers and excludes profile fields, descriptions, meeting links, guest lists, other assignees and attachments. Titles may still contain sensitive text. No messages or documents are queried.
 
@@ -32,7 +32,7 @@ The Python worker runs with your Mac user permissions every 15 minutes while the
 2. 授予日程和任务只读权限，所在组织可能需要审批。使用自建应用时，开启「刷新 user_access_token」并发布新版本，再登录一次。CLI 自动请求 `offline_access`，[仅申请该权限无法保证续期](https://github.com/larksuite/cli/blob/v1.0.102/cmd/auth/login_messages.go)。
 3. 在「连接器 → PersonOS Hub」检查[读取代码](session_scope.py)、[运行代码](../../shared/cnwork/cnwork.py)和[安装清单](connector.json)，安装 **飞书** 后点「连接」。最后一条命令会显示个人资料，只复制 `data.open_id` 的值，保留 `ou_` 前缀。无需填写令牌或应用密钥。
 
-[主日历](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/calendar/calendar_agenda.go)读取过去和未来各七天内的日程，保存标题和起止时间。跳过已取消、已拒绝和无标题项。全天日程不含结束日，缺少时区时按上海时间处理。窗口内超过 1,000 个日程实例时，服务可能拒绝查询。
+[主日历](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/calendar/calendar_agenda.go)读取过去和未来各七天内的日程，保存标题和起止时间。跳过已取消、已拒绝和无标题项。全天日程不含结束日，优先使用日程标明的时区，缺少时区时按 Mac 所在时区处理。窗口内超过 1,000 个日程实例时，服务可能拒绝查询。
 
 [我的任务](https://github.com/larksuite/cli/blob/v1.0.102/shortcuts/task/task_get_my_tasks.go)每次最多取未完成、已完成各前 100 条，只保存明确指派给本人的任务，含共同负责的任务。记录标题、状态、截止日期，以及待办的创建时间或已完成任务的完成时间。全天截止日期按 Mac 所在时区处理。完成任务后原记录会更新。
 

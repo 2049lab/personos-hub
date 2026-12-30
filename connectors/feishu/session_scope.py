@@ -26,8 +26,9 @@ def verify(owner: str) -> None:
 
 def event_time(value: dict) -> datetime:
     if value.get("date"):
-        return datetime.strptime(value["date"], "%Y-%m-%d").replace(
-            tzinfo=ZoneInfo(value.get("timezone") or "Asia/Shanghai"))
+        midnight = datetime.strptime(value["date"], "%Y-%m-%d")
+        zone = value.get("timezone")
+        return midnight.replace(tzinfo=ZoneInfo(zone)) if zone else midnight.astimezone()
     return datetime.fromtimestamp(int(value["timestamp"]), timezone.utc)
 
 

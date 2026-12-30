@@ -76,6 +76,13 @@ class ProviderTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             sync(self.root, write=True)
 
+    def test_catalog_cannot_override_oauth_client_name(self):
+        path = self.fixtures / "sayver.json"
+        row = json.loads(path.read_bytes())
+        path.write_text(json.dumps(dict(row, consentName="Different App")))
+        with self.assertRaisesRegex(ValueError, "Unknown fields"):
+            sync(self.root, write=True)
+
     def test_duplicate_slug_across_directories(self):
         shutil.copyfile(self.providers / "gmail.json", self.fixtures / "gmail.json")
         with self.assertRaisesRegex(ValueError, "Duplicate"):

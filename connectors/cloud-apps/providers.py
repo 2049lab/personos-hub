@@ -13,7 +13,7 @@ CATEGORIES = {
     "social", "marketing", "customers", "finance", "operations", "lifestyle",
 }
 PREVIEW = {"preview", "tool", "args"}
-DIRECT = {"direct", "path", "scope", "oauthHost", "codeOnly", "hosted", "callbackPort", "consentName"}
+DIRECT = {"direct", "path", "scope", "oauthHost", "codeOnly", "hosted", "callbackPort"}
 FIELDS = {"slug", "name", "category"} | PREVIEW | DIRECT
 
 
@@ -71,7 +71,7 @@ def validate(row: dict, path: Path) -> None:
     if DIRECT & row.keys():
         if not text(row.get("direct")) or not text(row.get("path")) or not row["path"].startswith("/"):
             raise ValueError(f"Expected a direct host and path at {path}")
-        for key in {"oauthHost", "consentName", "scope"} & row.keys():
+        for key in {"oauthHost", "scope"} & row.keys():
             if not text(row[key]):
                 raise ValueError(f"Invalid {key} at {path}")
         if "codeOnly" in row and type(row["codeOnly"]) is not bool:

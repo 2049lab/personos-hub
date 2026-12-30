@@ -87,6 +87,6 @@ git push -u origin HEAD
 
 ## 合并与发布
 
-社区成员都可以参与试用和复核。维护者检查采集范围、代码、实测证据和兼容性，在原 PR 里完成修改与合并。兼容的安装包合并后可通过刷新默认市场发现，用户选择安装并授权。原生能力与离线目录随 [PersonOS 客户端](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md)固定版本发布。
+社区成员都可以参与试用和复核。维护者检查采集范围、代码、实测证据和兼容性，在原 PR 里完成修改与合并。兼容的安装包合并后可通过刷新默认市场发现，用户选择安装并授权。原生能力与离线目录随 [PersonOS 客户端](https://github.com/2049lab/PersonOS/blob/main/docs/connector-protocol.md)固定版本发布。
 
 [审核、维护与下架](docs/review.md)列出具体标准。贡献沿用仓库的 [MIT 许可](LICENSE)，请确认有权分享代码并保留[第三方声明](docs/credits.md)。Git 历史和合并记录保留贡献者署名。

@@ -87,6 +87,6 @@ git push -u origin HEAD
 
 ## What happens next
 
-Maintainers check scope, implementation, verification and compatibility. Respond in the same PR so the updated checks and review stay together. A compatible package becomes discoverable on market refresh after merge. Users choose when to install and authorize it. Host changes and the offline catalog ship with a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/feat/personos-hub/docs/connector-protocol.md).
+Maintainers check scope, implementation, verification and compatibility. Respond in the same PR so the updated checks and review stay together. A compatible package becomes discoverable on market refresh after merge. Users choose when to install and authorize it. Host changes and the offline catalog ship with a reviewed [PersonOS pin](https://github.com/2049lab/PersonOS/blob/main/docs/connector-protocol.md).
 
 See [review, maintenance and retirement](docs/review.md) for the full process. Contributions use the repository's [MIT license](LICENSE). Submit work you can share under that license and preserve [third-party notices](docs/credits.md). Git history and the merged PR credit authors and reviewers.

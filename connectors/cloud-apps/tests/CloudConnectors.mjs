@@ -20,7 +20,7 @@ const sayver = direct.find(app => app.slug === 'sayver')
 assert.equal('https://' + sayver.direct + sayver.path, 'https://sayver.example.invalid/v1/mcp')
 assert.equal(sayver.scope, 'events:read todos:read')
 assert.equal(sayver.callbackPort, 51892)
-assert.equal(sayver.consentName, 'Codex')
+assert.ok(!('consentName' in sayver))
 const previous = apps.filter(a => a.hosted).map(a => ({ slug: a.slug, ...a.hosted, hosted: true }))
 assert.equal(previous.length, 15)
 for (const app of [...apps.filter(a => !a.direct), ...previous]) {
@@ -246,7 +246,7 @@ async function mockFetch(input, init) {
       assert.equal(body.client_name, 'PersonOS')
     }
     loginCount++
-    return reply({ ...body, client_name: directApp?.consentName ?? body.client_name, client_id: 'public-client' })
+    return reply({ ...body, client_id: 'public-client' })
   }
   if (url.pathname === '/oauth2/token') {
     const body = new URLSearchParams(await req.text())
@@ -325,12 +325,12 @@ Object.assign(authServer, {
   token_endpoint: origin + '/token', scopes_supported: sayver.scope.split(' '),
   authorization_response_iss_parameter_supported: true,
 })
-for (const rejected of [true, false]) {
+for (const mismatch of [null, { client_name: 'Different App' }, { redirect_uris: ['http://127.0.0.1/other'] }]) {
   await assert.rejects(openClient(sayver, undefined, () => assert.fail('Unexpected browser'), async (input, init) => {
     const request = new Request(input, init)
     if (request.url !== origin + '/register') return mockFetch(input, init)
-    if (rejected) return Response.json({ error: 'invalid_client_metadata' }, { status: 400 })
-    return reply({ ...await request.json(), client_name: 'Different App', client_id: 'wrong-client' })
+    if (!mismatch) return Response.json({ error: 'invalid_client_metadata' }, { status: 400 })
+    return reply({ ...await request.json(), client_id: 'public-client', ...mismatch })
   }), { code: 'CALLBACK_UNREGISTERED' })
 }
 const occupied = createServer()

@@ -30,7 +30,7 @@ Existing accounts retain their original slugs, order and connection definitions 
 ## Maintenance
 
 - [providers/](providers/) contains the legacy definitions keyed by slug. [provider-order.json](provider-order.json) preserves the host order. [Icons](resources/Icons/) match each slug.
-- [fixtures/sayver.json](fixtures/sayver.json) is only for offline tests. Release builds remove this row.
+- [fixtures/sayver.json](fixtures/sayver.json) is only for offline tests. The mock registration must return the requested PersonOS client name and exact loopback callback. Release builds remove this row.
 - [candidates.json](candidates.json) is a human-reviewed shortlist. A new provider does not enter it automatically.
 - [resources/catalog.json](resources/catalog.json) is generated for older hosts. The host stages the three files in [node/](node/) together with [sayver.mjs](../sayver/sayver.mjs) under its Pico resource directory. The host owns dependency versions and credentials.
 

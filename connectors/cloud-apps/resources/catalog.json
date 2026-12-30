@@ -1,7 +1,7 @@
 [
   {"slug":"gmail","category":"communication","name":"Gmail","preview":"收件箱邮件标题","tool":"GMAIL_FETCH_EMAILS","args":{"query":"in:inbox","include_payload":false,"verbose":false,"max_results":5}},
   {"slug":"slack","category":"communication","name":"Slack","preview":"公开频道","tool":"SLACK_LIST_ALL_CHANNELS","args":{"types":"public_channel","limit":10,"exclude_archived":true}},
-  {"slug":"sayver","category":"planning","name":"Sayver","preview":"未完成的录音待办","tool":"list_todos","args":{"status":"open"},"direct":"sayver.example.invalid","path":"/v1/mcp","scope":"events:read todos:read","callbackPort":51892,"consentName":"Codex"},
+  {"slug":"sayver","category":"planning","name":"Sayver","preview":"未完成的录音待办","tool":"list_todos","args":{"status":"open"},"direct":"sayver.example.invalid","path":"/v1/mcp","scope":"events:read todos:read","callbackPort":51892},
   {"slug":"notion","category":"documents","name":"Notion","preview":"最近查看的页面","tool":"notion-list-pages","args":{"source":"recent","limit":5},"direct":"mcp.notion.com","path":"/mcp","scope":"default"},
   {"slug":"googlecalendar","category":"planning","name":"Google Calendar","preview":"日程","tool":"GOOGLECALENDAR_EVENTS_LIST","args":{"maxResults":5,"fields":"items(summary,start,end)"}},
   {"slug":"github","category":"development","name":"GitHub","preview":"仓库","tool":"GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER","args":{"per_page":5}},

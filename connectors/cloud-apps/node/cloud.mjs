@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { directRequest } from './direct.mjs'
 import { mailRequest, mailResults } from './gmail.mjs'
 
+const clientName = 'PersonOS'
 const gateway = new URL('https://connect.composio.dev/mcp')
 const catalog = JSON.parse(readFileSync(new URL('../CloudApps/catalog.json', import.meta.url)))
 const emit = value => process.stdout.write(JSON.stringify(value) + '\n')
@@ -64,7 +65,7 @@ export async function openClient(input, saved, send = emit, fetchOverride = fetc
       resolve(url.searchParams)
     })
   })
-  const client = new Client({ name: 'PersonOS', version: '0.1.0' })
+  const client = new Client({ name: clientName, version: '0.1.0' })
   try {
     // Sayver binds the consent screen's application identity to an exact loopback URI.
     // A token refresh doesn't need to occupy that port.
@@ -76,7 +77,7 @@ export async function openClient(input, saved, send = emit, fetchOverride = fetc
     const provider = {
       redirectUrl,
       clientMetadata: {
-        client_name: 'PersonOS', redirect_uris: [redirectUrl], token_endpoint_auth_method: 'none',
+        client_name: clientName, redirect_uris: [redirectUrl], token_endpoint_auth_method: 'none',
         grant_types: app.codeOnly ? ['authorization_code'] : ['authorization_code', 'refresh_token'],
         response_types: ['code'],
         scope,
@@ -84,7 +85,7 @@ export async function openClient(input, saved, send = emit, fetchOverride = fetc
       state: () => state,
       clientInformation: () => credentials.client,
       saveClientInformation: value => {
-        if (app.slug === 'sayver' && (value.client_name !== (app.consentName ?? app.name) ||
+        if (app.slug === 'sayver' && (value.client_name !== clientName ||
             value.redirect_uris?.length !== 1 || value.redirect_uris[0] !== redirectUrl))
           throw Object.assign(Error('Unexpected Sayver registration'), { code: 'CALLBACK_UNREGISTERED' })
         credentials.client = value

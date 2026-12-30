@@ -13,7 +13,7 @@
 
 ## 选择采集器
 
-在 [Mac 客户端](https://github.com/2049lab/PersonOS/tree/feat/personos-hub)打开「连接器 → PersonOS Hub」。公开源已内置，也可以添加信任的 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情后安装。
+在 [Mac 客户端](https://github.com/2049lab/PersonOS/tree/main)打开「连接器 → PersonOS Hub」。公开源已内置，也可以添加信任的 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情后安装。
 
 [本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [账号直连](#账号直连) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场) · [采集目录](index.json)
 

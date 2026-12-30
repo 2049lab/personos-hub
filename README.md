@@ -13,7 +13,7 @@
 
 ## Choose a connector
 
-Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonOS/tree/feat/personos-hub). The public catalog is built in. You can also add a trusted Git repository or drop a [local ZIP](docs/format.md#installable-packages) to review it before installation.
+Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonOS/tree/main). The public catalog is built in. You can also add a trusted Git repository or drop a [local ZIP](docs/format.md#installable-packages) to review it before installation.
 
 [Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [Account connections](#scheduled-account-connections) · [File imports](#file-imports) · [Build a market](#build-your-own-market) · [Catalog](index.json)
 
