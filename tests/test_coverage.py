@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from catalog import collectors
+from catalog import OFFICIAL_UNLISTED, collectors
 
 
 class CoverageTest(unittest.TestCase):
@@ -40,9 +40,10 @@ class CoverageTest(unittest.TestCase):
             match = re.search(r"connectors/([a-z0-9-]+)/README\.md", line)
             if section == "仍未接入":
                 self.assertIsNone(match, slug)
-            else:
-                self.assertIsNotNone(match, slug)
-                self.assertEqual(match.group(1) in network, section != "需要自行导出", slug)
+                continue
+            self.assertIsNotNone(match, slug)
+            self.assertEqual(match.group(1) in OFFICIAL_UNLISTED, section == "已下架", slug)
+            self.assertEqual(match.group(1) in network, section in {"已实现直连", "重复入口"}, slug)
         self.assertEqual(providers, seen)
 
     def test_installation_tables_only_link_accounts(self):

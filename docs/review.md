@@ -35,7 +35,7 @@ Trace one fictional event through the code and compare it with the connection pr
 
 1. Open **Collector changes** in the PR workflow summary. The [comparison](../scripts/review_changes.py) checks current manifests against the base commit. Review each permission change, deletion and shared helper. Inspect the worker for newly accessed data and changes in field meaning.
 2. Check the [version rules](format.md#compatibility-and-versioning), generated index, guide and offline suite. Record live account or device checks separately.
-3. For a scheduled snapshot, run `python3.11 -IB tests/test_worker_contract.py --only v2ex` with the relevant ID. The [runner](../tests/test_worker_contract.py) builds the ZIP, stages the declared files and checks one useful record, identical replay and a denied or missing input. Live runs may succeed with no new items.
+3. For a scheduled snapshot, run `python3.11 -IB tests/test_worker_contract.py --only wanikani` with the relevant ID. The [runner](../tests/test_worker_contract.py) builds the ZIP, stages the declared files and checks one useful record, identical replay and a denied or missing input. Live runs may succeed with no new items.
 4. Test edits, simultaneous events, interrupted pages and account changes as appropriate. Incremental sync should advance only after accepted writes. Verify revocation stops reads and a failed pass publishes no partial batch. Use the [host checks](#where-to-test) for profiles, bridges and native sources.
 5. Include steps to reproduce any requested changes. Ask for a fresh review if the scope changes. Merge once the relevant checks and review are complete. Automated checks cannot approve or merge a PR.
 

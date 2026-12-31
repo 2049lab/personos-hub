@@ -206,7 +206,7 @@ def stage_change(root, slug, repository=None, directory=None, ref="latest", tran
                     stream.write(data)
             write_json(stage / registration, listing)
             mirror.verify(stage, slug, listing, files)
-        raw = catalog.catalog(stage)
+        raw = catalog.catalog(stage, source=root)
         if len(raw) > 2 ** 20 or len(catalog.collectors(json.loads(raw))) > 512:
             raise ValueError("Catalog exceeds current Mac limits")
         (stage / "index.json").write_bytes(raw)

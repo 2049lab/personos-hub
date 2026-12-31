@@ -36,8 +36,10 @@ class CalendarTests(unittest.TestCase):
         self.feed = self.folder / "calendar.posfeed"
         self.calls = []
         self.enterContext(patch.object(sys, "path", sys.path.copy()))
-        self.enterContext(patch.dict(sys.modules))
-        sys.modules.pop("google", None)
+        previous = sys.modules.pop("google", None)
+        if previous is not None:
+            self.addCleanup(sys.modules.__setitem__, "google", previous)
+        self.addCleanup(sys.modules.pop, "google", None)
         self.worker = runpy.run_path(str(root / "collect.py"))
 
     def sync(self, *pages, switch=False):
@@ -78,6 +80,41 @@ class CalendarTests(unittest.TestCase):
             self.assertTrue(params["singleEvents"])
             self.assertFalse(params["showDeleted"])
             self.assertNotRegex(params["fields"], "description|attendees|location")
+            self.assertIn("end(date,dateTime,timeZone)", params["fields"])
+            self.assertIn("endTimeUnspecified", params["fields"])
+
+    def test_recurring_occurrences_keep_distinct_ids_and_skip_sparse_cancellations(self):
+        first = dict(id="series_1", summary="Review", status="confirmed",
+                     start=dict(dateTime="2026-06-10T14:30:00+08:00"),
+                     end=dict(dateTime="2026-06-10T15:30:00+08:00"))
+        second = dict(first, id="series_2", start=dict(dateTime="2026-06-17T14:30:00", timeZone="Asia/Shanghai"),
+                      end=dict(dateTime="2026-06-17T15:30:00", timeZone="Asia/Shanghai"))
+        self.sync(dict(items=[first], nextPageToken="second"),
+                  dict(items=[dict(id="series_cancelled", status="cancelled"), second]))
+        a, b = json.loads(self.feed.read_bytes())
+        self.assertEqual([a["id"], b["id"]], [sha256(k).hexdigest() for k in (b"series_1", b"series_2")])
+        self.assertEqual(a["text"], "2026-06-10T14:30:00+08:00 – 2026-06-10T15:30:00+08:00")
+        self.assertEqual(b["timestamp"], "2026-06-17T06:30:00+00:00")
+        self.assertIn("15:30:00+08:00", b["text"])
+
+    def test_all_day_end_is_exclusive_and_placeholder_end_is_not_saved(self):
+        single = dict(id="one", status="confirmed", start=dict(date="2026-03-08"), end=dict(date="2026-03-09"))
+        self.sync(dict(timeZone="America/New_York", items=[
+            single, dict(single, id="many", end=dict(date="2026-03-11")),
+            dict(single, id="unknown", endTimeUnspecified=True, end=dict(date="2026-04-02")),
+        ]))
+        one, many, unknown = json.loads(self.feed.read_bytes())
+        self.assertEqual(one["text"], "All day 2026-03-08")
+        self.assertEqual(many["text"], "All day 2026-03-08 – 2026-03-10")
+        self.assertEqual(unknown["text"], one["text"])
+
+    def test_reversed_interval_and_repeated_id_keep_previous_feed(self):
+        self.feed.write_bytes(b"previous")
+        bad = dict(id="bad", status="confirmed", start=dict(date="2026-06-02"), end=dict(date="2026-06-01"))
+        for pages in [[dict(timeZone="UTC", items=[bad])], [events(0, 1, "next"), events(0, 1)]]:
+            with self.assertRaises(self.worker["google"].ExportError):
+                self.sync(*pages)
+            self.assertEqual(self.feed.read_bytes(), b"previous")
 
     def test_exact_limit_is_complete_with_no_token(self):
         self.sync(*(events(i * 100, 100, str(i + 1) if i < 19 else None) for i in range(20)))

@@ -177,7 +177,8 @@ def starter_checks(slug, extensions):
 
 def init(root, slug, extensions):
     official = json.loads((TOOLS.parent / "index.json").read_bytes())
-    if any(item["id"] == slug for item in catalog.collectors(official) + official["support"]):
+    if slug in catalog.OFFICIAL_UNLISTED or any(
+            item["id"] == slug for item in catalog.collectors(official) + official["support"]):
         raise ValueError("Choose an ID distinct from the official Hub.")
     files = {}
     if extensions:
@@ -264,7 +265,7 @@ def update(root):
             dest = stage / "listings" / registration.name
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(read(registration, 4096))
-        index = catalog.catalog(stage)
+        index = catalog.catalog(stage, source=root)
     target = root / "index.json"
     if target.is_symlink() or (target.exists() and (not target.is_file() or target.stat().st_nlink != 1)):
         raise ValueError("Refusing to replace a linked or invalid index.")

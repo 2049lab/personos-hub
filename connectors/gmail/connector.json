@@ -2,7 +2,7 @@
   "format": 1,
   "id": "gmail",
   "name": "Gmail",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "kind": "collector",
   "collection": [
     "scheduled"
@@ -23,7 +23,7 @@
   "runtime": {
     "type": "python-worker-v1",
     "files": {
-      "connectors/gmail/collect.py": "91f7e5e3003b4063c99f7ef4341a58f605cb6e9e16ae35c7b98df9fc3bfe7fae",
+      "connectors/gmail/collect.py": "045e1e18a56a5e8250761e8e2fd943bbe7bdbee1d56d42794f03df46784ba5f1",
       "shared/mail/mail_cursor.py": "89736d4b3ec7c1c40aa0a8bc6589e92d6f7e95968a3e4a3ed8b9c91aae9a1d83",
       "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9"
     }

@@ -9,7 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog import collectors
+from catalog import collectors, unlisted_for
 import community_docs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,7 @@ def check(root: Path) -> None:
         package = root / "connectors" / item["id"]
         if not package.is_dir():
             raise SystemExit(f"Missing collector directory: {package}")
+    unlisted = {root / "connectors" / slug for slug in unlisted_for(root)}
     errors = []
     for page in sorted(pages):
         name = page.relative_to(root)
@@ -64,6 +65,9 @@ def check(root: Path) -> None:
             else:
                 targets.add(target)
         if page in homes:
+            for target in targets:
+                if target in unlisted or target.parent in unlisted:
+                    errors.append(f"{name}: links to an unlisted collector: {target.relative_to(root)}")
             for item in rows:
                 slug = item["id"]
                 package = root / "connectors" / slug

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from unittest import TestCase, main, mock
+from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -155,6 +156,18 @@ class GmailSync(TestCase):
                 return rows
         self.fail("Gmail did not finish paging")
 
+    def assert_message_link(self, row, key, first_line):
+        content, link = row["text"].split("\n")
+        self.assertEqual(content, first_line)
+        self.assertNotIn(ADDRESS, str(row))
+        self.assertEqual(row["id"], digest(key))
+        parts = urlsplit(link)
+        self.assertEqual((parts.scheme, parts.netloc, parts.path, parts.fragment),
+                         ("https", "accounts.google.com", "/AccountChooser", ""))
+        self.assertEqual(parse_qs(parts.query, strict_parsing=True), {
+            "continue": ["https://mail.google.com/mail/#all/" + key],
+        })
+
     def test_seven_day_seed_and_burst_with_equal_timestamps(self):
         for i in range(123):
             self.box.add(f"old{i}", NOW - 7 * DAY)
@@ -162,7 +175,7 @@ class GmailSync(TestCase):
         rows = self.drain()
         self.assertCountEqual([row["id"] for row in rows], [digest(f"old{i}") for i in range(123)])
         self.assertEqual(rows[0]["account"], digest("google/" + ADDRESS))
-        self.assertEqual(rows[0]["text"], "From: River")
+        self.assert_message_link(rows[0], "old0", "From: River")
         query = f"after:{NOW - 7 * DAY - 1} before:{NOW + 1}"
         self.assertEqual({p["q"] for m, p in self.box.calls if m == "messages list"}, {query})
         for i in range(131):
@@ -178,10 +191,30 @@ class GmailSync(TestCase):
         self.box.add("letter")
         with mock.patch.dict(os.environ, PERSONOS_MAIL_SUBJECT_ONLY="1"):
             row, = self.poll()
-        self.assertEqual(row["text"], "Water letter")
+        self.assert_message_link(row, "letter", "Water letter")
         self.assertNotIn("River", str(row))
         self.assertEqual([q["metadataHeaders"] for method, q in self.box.calls if method == "messages get"],
                          [["Subject"]])
+
+    def test_link_uses_only_the_verified_message_id(self):
+        self.poll()
+        key = "19a0000deadbeef0"
+        self.box.change(messagesAdded=[self.box.add(key)])
+        msg = self.box.messages[key]
+        msg.update(threadId="different", labelIds=[])
+        msg["payload"]["headers"][0]["value"] = "Re: notes &continue=https://example.invalid/"
+        row, = self.poll()
+        self.assert_message_link(row, key, "From: River")
+
+    def test_unsafe_link_ids_cannot_publish_or_advance(self):
+        for key in ("m?continue=other", "m&service=other", "../m", "m#drafts", "m%2f", "m\n", "a" * 129):
+            with self.subTest(key=key):
+                self.box.messages.clear()
+                self.box.add(key)
+                with self.assertRaisesRegex(ValueError, "Invalid message ID"):
+                    self.poll()
+                self.assertFalse((self.folder / ".mail-next.json").exists())
+                self.assertFalse((self.folder / "gmail.posfeed").exists())
 
     def test_replay_and_failure_do_not_skip_mail(self):
         self.poll()

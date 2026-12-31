@@ -6,99 +6,51 @@
 
 | 旧入口的处理 | 数量 | 口径 |
 | --- | ---: | --- |
-| 已有直连实现 | 57 | 已有可安装的账号采集路径，范围以说明为准 |
-| 共用已有实现 | 3 | 机器人或重复授权入口，不重复计数 |
+| 已有直连实现 | 27 | 已有可安装的账号采集路径，范围以说明为准 |
+| 共用已有实现 | 1 | 机器人或重复授权入口，不重复计数 |
 | 仅保留文件导入 | 2 | 不能持续自动取数 |
+| 已下架 | 32 | 保留旧包用于兼容和回归测试，公开目录不再提供安装 |
 | 仍未接入 | 96 | 下表逐项说明待验证或需补足的部分 |
 
-[当前账号直连目录](../README.zh-CN.md#账号直连)按插件清单中的 `network` 权限统计，包含通过本机 CLI 登录的服务和访问本机接口的插件。Microsoft 365 插件覆盖多个旧入口，许多新插件也没有对应的旧入口，因此插件数和旧入口数不能相加。
-
-## 新增连接方式
-
-本轮新增 7 个使用网络权限的采集器，包括 Memos、linkding、Home Assistant、简悦、V2EX、Audiobookshelf 和 WaniKani。另有 6 个只读选定目录的采集器，包括 Zotero Local、calibre、KOReader、Logseq、VNote TODO 和 Gadgetbridge。异机使用 KOReader 或 Gadgetbridge 时，需要先配置自动同步。详见[当前采集器目录](../README.zh-CN.md)。
-
-首批采用 [Mac 构建版本 22 新增连接方式](format.md#connection-forms-in-mac-build-22)的 19 个定时采集器中，只有 TickTick 对应旧目录中此前未接入的入口。
-
-| 连接方式 | 采集范围 |
-| --- | --- |
-| 个人令牌 | [滴答清单](../connectors/dida/) 和 [TickTick](../connectors/ticktick/) 各自读取当前待办和近七天的任务完成记录 |
-| 知识与写作 | [语雀](../connectors/yuque/) 读取指定知识库中本人最近编辑的文档标题，[知乎](../connectors/zhihu/) 读取本人发布的内容摘要，[flomo](../connectors/flomo/) 通过 MCP 检索近期笔记 |
-| 本机 CLI 登录 | [飞书](../connectors/feishu/)、[钉钉](../connectors/dingtalk/) 和 [企业微信](../connectors/wecom/) 读取日程与待办，[腾讯会议](../connectors/tencent-meeting/) 读取会议安排、历史会议及可见的本人会后待办 |
-| 本机 API | [思源笔记](../connectors/siyuan/)、[Joplin](../connectors/joplin/) 和 [Anki](../connectors/anki/) 仅连接本机服务，按指定笔记本或牌组采集 |
-| 本机应用 | [Apple 备忘录](../connectors/apple-notes/) 选私有文件夹，[Bear](../connectors/bear/) 选标签，[Things](../connectors/things/) 选项目 |
-| 选定目录 | [Obsidian](../connectors/obsidian/) 读笔记仓库，[Cursor](../connectors/cursor/) 和 [TRAE IDE](../connectors/trae/) 读钩子启用后保存的新对话，[GitHub Copilot](../connectors/copilot/) 读本机会话目录 |
-
-前四组共 12 个包，列入账号直连目录。后两组共 7 个包，无需网络权限。各包定时读取限定范围内的记录，可能漏掉窗口之外的变化。安装、授权和首次成功同步是三个独立状态。
+[当前账号直连目录](../README.zh-CN.md#账号直连)按插件清单中的 `network` 权限统计，包含通过本机 CLI 登录的服务和访问本机接口的插件。多个旧入口可能共用一个插件，许多新插件也没有对应的旧入口，因此插件数和旧入口数不能相加。
 
 ## 已实现直连
 
 | 旧入口 | 旧版预览 | 现在的处理 |
 | --- | --- | --- |
-| [Airtable](../connectors/cloud-apps/providers/airtable.json) | 数据库 | [Airtable](../connectors/airtable/README.md) · 指定表近期新建的记录 |
 | [Asana](../connectors/cloud-apps/providers/asana.json) | 工作区 | [Asana](../connectors/asana/README.md) · 本人负责的任务 |
-| [Attio](../connectors/cloud-apps/providers/attio.json) | 对象类型 | [Attio](../connectors/attio/README.md) · 指定工作区成员的个人任务 |
 | [Bitbucket](../connectors/cloud-apps/providers/bitbucket.json) | 工作区 | [Bitbucket Cloud](../connectors/bitbucket/README.md) · 单仓库本人发起的拉取请求 |
-| [Box](../connectors/cloud-apps/providers/box.json) | 我的资料 | [Box Live](../connectors/box-live/README.md) · 最近访问的项目 |
-| [Cal](../connectors/cloud-apps/providers/cal.json) | 日程类型 | [Cal.com](../connectors/calcom/README.md) · 本人主持的预约 |
 | [Calendly](../connectors/cloud-apps/providers/calendly.json) | 可预约的会议类型 | [Calendly](../connectors/calendly/README.md) · 个人日程 |
 | [Capsule CRM](../connectors/cloud-apps/providers/capsule_crm.json) | 我的资料 | [Capsule CRM](../connectors/capsulecrm/README.md) · 本人负责的任务 |
 | [ClickUp](../connectors/cloud-apps/providers/clickup.json) | 空间 | [ClickUp](../connectors/clickup/README.md) · 本人负责的任务 |
-| [Confluence](../connectors/cloud-apps/providers/confluence.json) | 空间 | [Confluence](../connectors/confluence/README.md) · 本人创建的页面标题和片段 |
 | [Dart](../connectors/cloud-apps/providers/dart.json) | 任务 | [Dart](../connectors/dart/README.md) · 本人负责的任务 |
-| [Discord](../connectors/cloud-apps/providers/discord.json) | 服务器 | [Discord Live](../connectors/discord-live/README.md) · 已授权机器人的指定服务器频道 |
-| [Dropbox](../connectors/cloud-apps/providers/dropbox.json) | 文件名 | [Dropbox Live](../connectors/dropbox-live/README.md) · 授权根目录文件 |
-| [Eventbrite](../connectors/cloud-apps/providers/eventbrite.json) | 组织 | [Eventbrite](../connectors/eventbrite/README.md) · 个人活动订单 |
 | [Exist](../connectors/cloud-apps/providers/exist.json) | 我的资料 | [Exist](../connectors/exist/README.md) · 近期个人指标 |
-| [Fathom](../connectors/cloud-apps/providers/fathom.json) | 会议 | [Fathom](../connectors/fathom/README.md) · 本人录制的会议摘要 |
 | [Figma](../connectors/cloud-apps/providers/figma.json) | 我的资料 | [Figma](../connectors/figma/README.md) · 指定文件评论 |
 | [GitHub](../connectors/cloud-apps/providers/github.json) | 仓库 | [GitHub](../connectors/github/README.md) · 本人创建或被分配的 Issue 和 PR |
 | [GitLab](../connectors/cloud-apps/providers/gitlab.json) | 项目 | [GitLab](../connectors/gitlab/README.md) · GitLab.com 或自建 HTTPS 实例上分配给本人的 Issue，以及本人发起或被指定评审的合并请求 |
-| [Gmail](../connectors/cloud-apps/providers/gmail.json) | 收件箱邮件标题 | [Gmail](../connectors/gmail/README.md) · 收件箱主题、发件人和时间 |
+| [Gmail](../connectors/cloud-apps/providers/gmail.json) | 收件箱邮件标题 | [Gmail](../connectors/gmail/README.md) · 收件箱主题、收件时间、原邮件链接及可选的发件人 |
 | [Google Classroom](../connectors/cloud-apps/providers/google_classroom.json) | 课程 | [Google Classroom](../connectors/googleclassroom/README.md) · 指定课程的已发布作业 |
-| [Google Calendar](../connectors/cloud-apps/providers/googlecalendar.json) | 日程 | [Google Calendar](../connectors/googlecalendar/README.md) · 未来两周主日历 |
+| [Google Calendar](../connectors/cloud-apps/providers/googlecalendar.json) | 日程 | [Google Calendar](../connectors/googlecalendar/README.md) · 主日历中正在进行和未来 14 天的日程，含起止时间或全天日期范围 |
 | [Google Docs](../connectors/cloud-apps/providers/googledocs.json) | 文档标题 | [Google Docs](../connectors/googledocs/README.md) · 一个文档首个标签的顶层文字 |
-| [Google Drive](../connectors/cloud-apps/providers/googledrive.json) | 文件名 | [Google Drive](../connectors/googledrive/README.md) · 文件元数据 |
-| [Google Meet](../connectors/cloud-apps/providers/googlemeet.json) | 会议 | [Google Meet](../connectors/googlemeet/README.md) · 可见的会议起止时间，不能推断出席 |
 | [Google Sheets](../connectors/cloud-apps/providers/googlesheets.json) | 电子表格 | [Google Sheets](../connectors/googlesheets/README.md) · 指定单元格范围 |
 | [Google Slides](../connectors/cloud-apps/providers/googleslides.json) | 无样例 | [Google Slides](../connectors/googleslides/README.md) · 指定文件的顶层形状文字 |
 | [Google Tasks](../connectors/cloud-apps/providers/googletasks.json) | 任务清单 | [Google Tasks](../connectors/googletasks/README.md) · 尚未完成的任务 |
 | [Harvest](../connectors/cloud-apps/providers/harvest.json) | 项目 | [Harvest](../connectors/harvest/README.md) · 个人工时 |
-| [Hugging Face](../connectors/cloud-apps/providers/hugging_face.json) | 每日论文 | [Hugging Face](../connectors/huggingface/README.md) · 个人收藏集 |
 | [Jira](../connectors/cloud-apps/providers/jira.json) | 项目 | [Jira](../connectors/jira/README.md) · 分配给本人的工作项 |
 | [Linear](../connectors/cloud-apps/providers/linear.json) | 任务 | [Linear](../connectors/linear/README.md) · 本人工单 |
 | [Linkhut](../connectors/cloud-apps/providers/linkhut.json) | 书签 | [Linkhut](../connectors/linkhut/README.md) · 近期书签 |
-| [Microsoft 365](../connectors/cloud-apps/providers/microsoft_365.json) | 我的资料 | [Microsoft 365](../connectors/microsoft-365/README.md) · 按需勾选八类摘要，统一登录 |
-| [Microsoft Planner](../connectors/cloud-apps/providers/microsoft_planner.json) | 我的计划 | [Microsoft 365](../connectors/microsoft-365/README.md) · 分配给本人的任务 |
-| [Microsoft Teams](../connectors/cloud-apps/providers/microsoft_teams.json) | 我的资料 | [Microsoft 365](../connectors/microsoft-365/README.md) · 指定聊天的文字，限工作或学校账号 |
-| [Microsoft To Do](../connectors/cloud-apps/providers/microsoft_todo.json) | 任务清单 | [Microsoft 365](../connectors/microsoft-365/README.md) · 默认列表任务 |
-| [Monday](../connectors/cloud-apps/providers/monday.json) | 工作区 | [monday.com](../connectors/monday/README.md) · 一个看板的人员列 |
 | [Notion](../connectors/cloud-apps/providers/notion.json) | 最近查看的页面 | [Notion](../connectors/notion/README.md) · 共享给集成的页面摘要 |
-| [OneDrive](../connectors/cloud-apps/providers/one_drive.json) | 云盘 | [Microsoft 365](../connectors/microsoft-365/README.md) · 根目录文件名和修改时间 |
-| [Microsoft OneNote](../connectors/cloud-apps/providers/onenote.json) | 笔记页面 | [Microsoft 365](../connectors/microsoft-365/README.md) · 页面标题和时间 |
-| [Outlook](../connectors/cloud-apps/providers/outlook.json) | 收件箱邮件标题 | [Microsoft 365](../connectors/microsoft-365/README.md) · 收件箱主题、发件人和日程 |
-| [PagerDuty](../connectors/cloud-apps/providers/pagerduty.json) | 事件 | [PagerDuty](../connectors/pagerduty/README.md) · 美国区本人未解决事件 |
-| [Pipedrive](../connectors/cloud-apps/providers/pipedrive.json) | 销售流程 | [Pipedrive](../connectors/pipedrive/README.md) · 本人负责的活动 |
-| [Pushbullet](../connectors/cloud-apps/providers/pushbullet.json) | 会话 | [Pushbullet](../connectors/pushbullet/README.md) · 本人发给自己的文字和链接 |
 | [Sentry](../connectors/cloud-apps/providers/sentry.json) | 组织 | [Sentry](../connectors/sentry/README.md) · 指定组织分配给我的问题 |
-| [Slack](../connectors/cloud-apps/providers/slack.json) | 公开频道 | [Slack Live](../connectors/slack-live/README.md) · 获准频道的近期消息 |
 | [Splitwise](../connectors/cloud-apps/providers/splitwise.json) | 支出分类 | [Splitwise](../connectors/splitwise/README.md) · 个人参与的分账和本人份额 |
-| [TickTick](../connectors/cloud-apps/providers/ticktick.json) | 项目 | [TickTick](../connectors/ticktick/README.md) · 当前待办和近七天的完成记录。共享清单只保留明确分配给本人的任务 |
 | [Todoist](../connectors/cloud-apps/providers/todoist.json) | 项目 | [Todoist](../connectors/todoist/README.md) · 本人负责的任务 |
 | [Trello](../connectors/cloud-apps/providers/trello.json) | 看板 | [Trello](../connectors/trello/README.md) · 本人参与的卡片 |
 | [WakaTime](../connectors/cloud-apps/providers/wakatime.json) | 目标 | [WakaTime](../connectors/wakatime/README.md) · 本人一周编程时长与语言分布 |
-| [Webex](../connectors/cloud-apps/providers/webex.json) | 团队 | [Webex](../connectors/webex/README.md) · 本人主持的已结束会议 |
-| [Wrike](../connectors/cloud-apps/providers/wrike.json) | 账号 | [Wrike](../connectors/wrike/README.md) · 本人负责的任务 |
-| [Zoho Calendar](../connectors/cloud-apps/providers/zoho_calendar.json) | 日历 | [Zoho Mail & Calendar](../connectors/zoho-office/README.md) · 美国区默认日历 |
-| [Zoho Mail](../connectors/cloud-apps/providers/zoho_mail.json) | 书签 | [Zoho Mail & Calendar](../connectors/zoho-office/README.md) · 美国区主邮箱、个人任务与笔记 |
-| [Zoom](../connectors/cloud-apps/providers/zoom.json) | 会议 | [Zoom](../connectors/zoom/README.md) · 本人主持的预定会议 |
 
 ## 重复入口
 
 | 旧入口 | 旧版预览 | 现在的处理 |
 | --- | --- | --- |
-| [Discord Bot](../connectors/cloud-apps/providers/discordbot.json) | 服务器 | [Discord Live](../connectors/discord-live/README.md) · 共用授权范围，不计为新插件 |
 | [Google Super](../connectors/cloud-apps/providers/googlesuper.json) | Google Contacts 联系人姓名 | [Google Contacts](../connectors/googlecontacts/README.md) · 共用授权范围，不计为新插件 |
-| [Slackbot](../connectors/cloud-apps/providers/slackbot.json) | 公开频道 | [Slack Live](../connectors/slack-live/README.md) · 共用授权范围，不计为新插件 |
 
 ## 需要自行导出
 
@@ -106,6 +58,43 @@
 | --- | --- | --- |
 | [WhatsApp](../connectors/cloud-apps/providers/whatsapp.json) | 商务账号消息模板 | [WhatsApp](../connectors/whatsapp/README.md) · 只处理用户自行导出的记录 |
 | [YouTube](../connectors/cloud-apps/providers/youtube.json) | 我的频道 | [YouTube](../connectors/youtube/README.md) · 只处理用户自行导出的记录 |
+
+## 已下架
+
+| 旧入口 | 旧版预览 | 原插件与覆盖范围 |
+| --- | --- | --- |
+| [Airtable](../connectors/cloud-apps/providers/airtable.json) | 数据库 | [Airtable](../connectors/airtable/README.md) · 指定表近期新建的记录 |
+| [Attio](../connectors/cloud-apps/providers/attio.json) | 对象类型 | [Attio](../connectors/attio/README.md) · 指定工作区成员的个人任务 |
+| [Box](../connectors/cloud-apps/providers/box.json) | 我的资料 | [Box Live](../connectors/box-live/README.md) · 最近访问的项目 |
+| [Cal](../connectors/cloud-apps/providers/cal.json) | 日程类型 | [Cal.com](../connectors/calcom/README.md) · 本人主持的预约 |
+| [Confluence](../connectors/cloud-apps/providers/confluence.json) | 空间 | [Confluence](../connectors/confluence/README.md) · 本人创建的页面标题和片段 |
+| [Discord Bot](../connectors/cloud-apps/providers/discordbot.json) | 服务器 | [Discord Live](../connectors/discord-live/README.md) · 共用授权范围，不计为新插件 |
+| [Discord](../connectors/cloud-apps/providers/discord.json) | 服务器 | [Discord Live](../connectors/discord-live/README.md) · 已授权机器人的指定服务器频道 |
+| [Dropbox](../connectors/cloud-apps/providers/dropbox.json) | 文件名 | [Dropbox Live](../connectors/dropbox-live/README.md) · 授权根目录文件 |
+| [Eventbrite](../connectors/cloud-apps/providers/eventbrite.json) | 组织 | [Eventbrite](../connectors/eventbrite/README.md) · 个人活动订单 |
+| [Fathom](../connectors/cloud-apps/providers/fathom.json) | 会议 | [Fathom](../connectors/fathom/README.md) · 本人录制的会议摘要 |
+| [Google Drive](../connectors/cloud-apps/providers/googledrive.json) | 文件名 | [Google Drive](../connectors/googledrive/README.md) · 文件元数据 |
+| [Google Meet](../connectors/cloud-apps/providers/googlemeet.json) | 会议 | [Google Meet](../connectors/googlemeet/README.md) · 可见的会议起止时间，不能推断出席 |
+| [Hugging Face](../connectors/cloud-apps/providers/hugging_face.json) | 每日论文 | [Hugging Face](../connectors/huggingface/README.md) · 个人收藏集 |
+| [Microsoft 365](../connectors/cloud-apps/providers/microsoft_365.json) | 我的资料 | [Microsoft 365](../connectors/microsoft-365/README.md) · 按需勾选八类摘要，统一登录 |
+| [Microsoft OneNote](../connectors/cloud-apps/providers/onenote.json) | 笔记页面 | [Microsoft 365](../connectors/microsoft-365/README.md) · 页面标题和时间 |
+| [Microsoft Planner](../connectors/cloud-apps/providers/microsoft_planner.json) | 我的计划 | [Microsoft 365](../connectors/microsoft-365/README.md) · 分配给本人的任务 |
+| [Microsoft Teams](../connectors/cloud-apps/providers/microsoft_teams.json) | 我的资料 | [Microsoft 365](../connectors/microsoft-365/README.md) · 指定聊天的文字，限工作或学校账号 |
+| [Microsoft To Do](../connectors/cloud-apps/providers/microsoft_todo.json) | 任务清单 | [Microsoft 365](../connectors/microsoft-365/README.md) · 默认列表任务 |
+| [Monday](../connectors/cloud-apps/providers/monday.json) | 工作区 | [monday.com](../connectors/monday/README.md) · 一个看板的人员列 |
+| [OneDrive](../connectors/cloud-apps/providers/one_drive.json) | 云盘 | [Microsoft 365](../connectors/microsoft-365/README.md) · 根目录文件名和修改时间 |
+| [Outlook](../connectors/cloud-apps/providers/outlook.json) | 收件箱邮件标题 | [Microsoft 365](../connectors/microsoft-365/README.md) · 收件箱主题、发件人和日程 |
+| [PagerDuty](../connectors/cloud-apps/providers/pagerduty.json) | 事件 | [PagerDuty](../connectors/pagerduty/README.md) · 美国区本人未解决事件 |
+| [Pipedrive](../connectors/cloud-apps/providers/pipedrive.json) | 销售流程 | [Pipedrive](../connectors/pipedrive/README.md) · 本人负责的活动 |
+| [Pushbullet](../connectors/cloud-apps/providers/pushbullet.json) | 会话 | [Pushbullet](../connectors/pushbullet/README.md) · 本人发给自己的文字和链接 |
+| [Slack](../connectors/cloud-apps/providers/slack.json) | 公开频道 | [Slack Live](../connectors/slack-live/README.md) · 获准频道的近期消息 |
+| [Slackbot](../connectors/cloud-apps/providers/slackbot.json) | 公开频道 | [Slack Live](../connectors/slack-live/README.md) · 共用授权范围，不计为新插件 |
+| [TickTick](../connectors/cloud-apps/providers/ticktick.json) | 项目 | [TickTick](../connectors/ticktick/README.md) · 当前待办和近七天的完成记录。共享清单只保留明确分配给本人的任务 |
+| [Webex](../connectors/cloud-apps/providers/webex.json) | 团队 | [Webex](../connectors/webex/README.md) · 本人主持的已结束会议 |
+| [Wrike](../connectors/cloud-apps/providers/wrike.json) | 账号 | [Wrike](../connectors/wrike/README.md) · 本人负责的任务 |
+| [Zoho Calendar](../connectors/cloud-apps/providers/zoho_calendar.json) | 日历 | [Zoho Mail & Calendar](../connectors/zoho-office/README.md) · 美国区默认日历 |
+| [Zoho Mail](../connectors/cloud-apps/providers/zoho_mail.json) | 书签 | [Zoho Mail & Calendar](../connectors/zoho-office/README.md) · 美国区主邮箱、个人任务与笔记 |
+| [Zoom](../connectors/cloud-apps/providers/zoom.json) | 会议 | [Zoom](../connectors/zoom/README.md) · 本人主持的预定会议 |
 
 ## 仍未接入
 

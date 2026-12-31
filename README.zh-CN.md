@@ -61,7 +61,7 @@
       <br><sub>Mac · 单次导入</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/weflow/README.md#中文指南"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
+      <p><a href="connectors/weflow/README.md#中文指南"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a> <sub>· 个人贡献 <a href="https://github.com/zhangjunmengyang">@zhangjunmengyang</a></sub></p>
       <p>同步选定的微信会话，也可以导入 WeFlow 导出的聊天记录。
       <br><sub>Mac · 定时同步或单次导入</sub></p>
     </td>
@@ -76,7 +76,7 @@
 
 ### 本机应用与目录
 
-选定范围后，以下 13 个插件直接读取本机数据，无需云端令牌或重复导出。
+选定范围后，以下插件直接读取本机数据，无需云端令牌或重复导出。
 
 | 来源 | 选择范围 |
 | --- | --- |
@@ -86,7 +86,6 @@
 | [calibre](connectors/calibre/) | 私人书库、桌面阅读位置和批注计数 |
 | [KOReader](connectors/koreader/) | 阅读统计所在目录或同步副本，按天和书统计 |
 | [VNote TODO](connectors/vnote/) | 任务文件夹中的待办、截止日期和已完成任务 |
-| [Gadgetbridge](connectors/gadgetbridge/) | 小米手环 1–6 的每日步数，需 Android 自动备份并镜像到 Mac |
 | [Logseq](connectors/logseq/) | 文件图谱中的 Markdown 或 Org 日记、页面和任务状态 |
 | [Obsidian](connectors/obsidian/) | 一个仓库里近期编辑的 Markdown 笔记 |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | 授权后自动配置本机钩子，接收各工作区的新对话 |
@@ -108,46 +107,33 @@
 
 | 用途 | 采集器 |
 | --- | --- |
-| 自建服务 | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
-| 学习、稍后读与社区 | [WaniKani](connectors/wanikani/) · [简悦](connectors/simpread/) · [V2EX 回复与提及提醒](connectors/v2ex/) |
+| 自建服务 | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) |
+| 学习与稍后读 | [WaniKani](connectors/wanikani/) · [简悦](connectors/simpread/) |
 | 办公与会议 · 本机 CLI | [飞书](connectors/feishu/) · [钉钉](connectors/dingtalk/) · [企业微信](connectors/wecom/) · [腾讯会议](connectors/tencent-meeting/) |
 | 笔记与学习 · 本机 API | [思源笔记](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
-| 清单与完成记录 | [滴答清单](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| 笔记与创作 | [语雀文档更新标题](connectors/yuque/) · [flomo（实验性）](connectors/flomo/) · [知乎](connectors/zhihu/) |
-| 聊天与文件 | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Pushbullet](connectors/pushbullet/) |
-| Microsoft 与 Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive 文件动态](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Classroom](connectors/googleclassroom/) |
+| 笔记与创作 | [知乎](connectors/zhihu/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Classroom](connectors/googleclassroom/) |
 | Google 文档编辑 | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
-| 日程与会议 | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom 主持会议的计划时间](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
-| 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
+| 日程与会议 | [Calendly](connectors/calendly/) |
+| 日常任务 | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [Dart](connectors/dart/) |
 | 计划与习惯 | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
-| 代码与评审 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
-| 工单与值班 | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) |
-| 文档与协作 | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) |
-| 客户管理 | [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| 代码与评审 | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) |
+| 工单与错误跟踪 | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) |
+| 文档与协作 | [Notion](connectors/notion/) · [Figma](connectors/figma/) |
+| 客户管理 | [Capsule CRM](connectors/capsulecrm/) |
 | 阅读与研究 | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
-| 书签与收藏 | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
-| 写作与发布 | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
+| 书签与收藏 | [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| 写作与发布 | [Mastodon.social](connectors/mastodon/) |
 | 音乐、影音与游戏 | [ListenBrainz](connectors/listenbrainz/) · [Bangumi](connectors/bangumi/) · [Lichess](connectors/lichess/) |
-| 时间分配 | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
-| 运动与健康 | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) |
+| 时间分配 | [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
+| 运动与健康 | [Exist](connectors/exist/) |
 | 共同开支 | [Splitwise](connectors/splitwise/) |
-
-### 补充记录
-
-以下三项只提供有限的线索。在 Mac 上可按名称搜索，已安装的版本仍可使用。
-
-| 来源 | 实际保存内容 |
-| --- | --- |
-| [Google Meet](connectors/googlemeet/) | 可见会议的空间标识和起止时间，无法确认本人是否出席 |
-| [Dropbox](connectors/dropbox-live/) | 根目录文件名、标识和服务器修改时间，修改者可能是协作者 |
-| [Box](connectors/box-live/) | 每个最近访问文件的名称、最后一种操作及时间，评论只记录动作 |
 
 ## 文件导入
 
 <img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> 按 <kbd>⌘</kbd> <kbd>I</kbd> 打开[文件导入](connectors/file-import/README.md#中文指南)，保存邮件、备忘录和日历前可预览新增、更新和重复的记录。
 
-这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。Slack 和 Discord 新消息可使用上方的频道直连。
+这些插件读取已导出的记录。要获取新记录，需要再次导出，或自行提供自动更新文件的程序。
 
 [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
 
@@ -166,13 +152,9 @@
 | [字幕与逐字稿](connectors/transcript-exports/README.md#中文指南) | VTT · SRT | Zoom、Microsoft Teams、Webex |
 | [表格导出文件](connectors/table-exports/README.md#中文指南) | CSV · TSV | Google 表格、Excel、Todoist 等 |
 
-## 定时任务
-
-[定时任务采集器](connectors/task-feed/README.md#中文指南)接收已授权的命令行工具、Agent 或定时作业写入的结构化记录。凭据留在原工具中，PersonOS 每分钟检查一次专用文件夹。
-
 ## 自定义保留的记录
 
-想只留邮件主题，或自动筛掉推广邮件？用一个 Python 函数编写[本地筛选规则](docs/customize.md#中文指南)，打包后在客户端安装 ZIP。登录和翻页沿用原采集器。Mac 构建版 24 支持连接预览及 Gmail、Microsoft 365 和 Zoho Office 收件箱的断点续传。
+想只留邮件主题，或自动筛掉推广邮件？用一个 Python 函数编写[本地筛选规则](docs/customize.md#中文指南)，打包后在客户端安装 ZIP。登录和翻页沿用原采集器。
 
 ## 构建自己的市场
 

@@ -61,7 +61,7 @@ Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonO
       <br><sub>Mac · One-time import</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/weflow/README.md"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a></p>
+      <p><a href="connectors/weflow/README.md"><img src="docs/images/weflow.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>WeFlow</strong></a> <sub>· Contributed by <a href="https://github.com/zhangjunmengyang">@zhangjunmengyang</a></sub></p>
       <p>Sync selected WeChat conversations or import a WeFlow export.
       <br><sub>Mac · Scheduled sync or import</sub></p>
     </td>
@@ -76,7 +76,7 @@ Use **Mac build 22 or later** for the new [connection forms](docs/format.md#conn
 
 ### Local apps and folders
 
-Choose what to follow on this Mac. These thirteen connectors read local data without a cloud token or recurring exports.
+Choose what to follow on this Mac. These connectors read local data without a cloud token or recurring exports.
 
 | Source | What to select |
 | --- | --- |
@@ -86,7 +86,6 @@ Choose what to follow on this Mac. These thirteen connectors read local data wit
 | [calibre](connectors/calibre/) | Private library, desktop reading positions and annotation counts |
 | [KOReader](connectors/koreader/) | The statistics directory or a synced copy for daily reading by book |
 | [VNote TODO](connectors/vnote/) | Open tasks, due dates and completions in a selected planner folder |
-| [Gadgetbridge](connectors/gadgetbridge/) | Mi Band 1–6 daily steps from an automatic Android backup mirrored to the Mac |
 | [Logseq](connectors/logseq/) | A file graph for Markdown or Org journals, pages and tasks |
 | [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Allow PersonOS to register a local hook for new conversations across workspaces |
@@ -108,46 +107,33 @@ Check each guide for permissions, limits and any API charges. Tests use syntheti
 
 | Purpose | Connectors |
 | --- | --- |
-| Self-hosted services | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) · [linkding](connectors/linkding/) · [Home Assistant](connectors/home-assistant/) |
-| Study, reading and community | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) · [V2EX reply and mention alerts](connectors/v2ex/) |
+| Self-hosted services | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) |
+| Study and reading | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) |
 | Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
 | Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
-| Tasks and completions | [Dida (滴答清单)](connectors/dida/) · [TickTick](connectors/ticktick/) |
-| Personal writing | [Yuque document title updates](connectors/yuque/) · [flomo (experimental)](connectors/flomo/) · [Zhihu](connectors/zhihu/) |
-| Messaging and files | [Slack Live](connectors/slack-live/) · [Discord Live](connectors/discord-live/) · [Pushbullet](connectors/pushbullet/) |
-| Microsoft and Zoho | [Microsoft 365](connectors/microsoft-365/) · [Zoho Mail & Calendar](connectors/zoho-office/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Drive file metadata](connectors/googledrive/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Chat](connectors/googlechat/) · [Google Classroom](connectors/googleclassroom/) |
+| Personal writing | [Zhihu](connectors/zhihu/) |
+| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Classroom](connectors/googleclassroom/) |
 | Google editors | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
-| Scheduling and meetings | [Cal.com](connectors/calcom/) · [Calendly](connectors/calendly/) · [Zoom hosted meeting schedules](connectors/zoom/) · [Webex](connectors/webex/) · [Fathom](connectors/fathom/) · [Eventbrite](connectors/eventbrite/) |
-| Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [monday.com](connectors/monday/) · [Wrike](connectors/wrike/) · [Dart](connectors/dart/) |
+| Scheduling and meetings | [Calendly](connectors/calendly/) |
+| Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [Dart](connectors/dart/) |
 | Planning and habits | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
-| Code and reviews | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) · [Hugging Face](connectors/huggingface/) |
-| Issues and on-call | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) · [PagerDuty](connectors/pagerduty/) |
-| Documents and teams | [Notion](connectors/notion/) · [Confluence](connectors/confluence/) · [Airtable](connectors/airtable/) · [Figma](connectors/figma/) |
-| Customer relationships | [Attio](connectors/attio/) · [Pipedrive](connectors/pipedrive/) · [Capsule CRM](connectors/capsulecrm/) |
+| Code and reviews | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) |
+| Issues and errors | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) |
+| Documents and teams | [Notion](connectors/notion/) · [Figma](connectors/figma/) |
+| Customer relationships | [Capsule CRM](connectors/capsulecrm/) |
 | Reading and research | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
-| Bookmarks | [Raindrop.io](connectors/raindrop/) · [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
-| Writing and publishing | [DEV.to](connectors/devto/) · [Mastodon.social](connectors/mastodon/) · [WordPress.com](connectors/wordpress/) |
+| Bookmarks | [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
+| Writing and publishing | [Mastodon.social](connectors/mastodon/) |
 | Music, media and games | [ListenBrainz](connectors/listenbrainz/) · [Bangumi](connectors/bangumi/) · [Lichess](connectors/lichess/) |
-| Time tracking | [RescueTime](connectors/rescuetime/) · [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
-| Exercise and health | [Hevy](connectors/hevy/) · [Exist](connectors/exist/) |
+| Time tracking | [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
+| Exercise and health | [Exist](connectors/exist/) |
 | Shared expenses | [Splitwise](connectors/splitwise/) |
-
-### Supplementary records
-
-These sources provide limited metadata. Search by name on Mac or manage an existing installation in **Installed**.
-
-| Source | What gets saved |
-| --- | --- |
-| [Google Meet](connectors/googlemeet/) | Space IDs and times for visible conferences. Visibility does not establish attendance. |
-| [Dropbox](connectors/dropbox-live/) | Root file names, IDs and server modification times, including changes by collaborators. |
-| [Box](connectors/box-live/) | File name, last interaction and time per recent file. A comment records the action only. |
 
 ## File imports
 
 <img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> Press <kbd>⌘</kbd> <kbd>I</kbd> to open [File import](connectors/file-import/README.md). Preview new, changed and duplicate records from mail, notes and calendars before saving.
 
-The following packages need a new export for new records or a separate program that keeps the file current. Use the channel connectors above for new Slack and Discord messages.
+The following packages need a new export for new records or a separate program that keeps the file current.
 
 [Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
 
@@ -166,13 +152,9 @@ Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS
 | [Transcript exports](connectors/transcript-exports/README.md) | VTT · SRT | Zoom, Microsoft Teams, Webex |
 | [Table exports](connectors/table-exports/README.md) | CSV · TSV | Sheets, Excel, Todoist and other CSV exports |
 
-## Scheduled tasks
-
-[Task feed](connectors/task-feed/README.md) imports records produced by an authorized CLI or scheduled job. The job retains its own credentials. PersonOS reads a dedicated local folder once a minute.
-
 ## Customize what gets saved
 
-Keep just the subject of each email or filter promotions with a [local record policy](docs/customize.md). Edit one Python function and install the resulting ZIP. The original collector still handles login and pagination. Mac build 24 adds collection previews and resumable inbox sync for Gmail, Microsoft 365 and Zoho Office.
+Keep just the subject of each email or filter promotions with a [local record policy](docs/customize.md). Edit one Python function and install the resulting ZIP. The original collector still handles login and pagination.
 
 ## Build your own market
 

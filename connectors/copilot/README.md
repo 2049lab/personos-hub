@@ -2,7 +2,7 @@
 
 Collect visible prompt and reply pairs from one local Copilot folder on a schedule. No GitHub token, model request, hook or export is needed. This connector sees local conversations only.
 
-1. Install **GitHub Copilot** in PersonOS Hub on Mac 0.2.0 (22) and choose **Connect**. In the folder picker use **⇧⌘G** to enter a path.
+1. Install **GitHub Copilot** in PersonOS Hub on Mac 0.2.0 (22) and choose **Connect**. Choose a detected session folder and confirm access. To choose another folder, use **⇧⌘G** in the folder picker.
 2. Select [Copilot CLI session state](https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices) at `~/.copilot/session-state`, or the corresponding folder in a custom Copilot home. This includes sessions created in VS Code when they use the same CLI store.
 3. Alternatively, select a single VS Code workspace's `chatSessions` directory under `~/Library/Application Support/Code/User/workspaceStorage/<workspace-id>/`. The selected folder replaces the prior selection. Only saved requests explicitly attributed to the GitHub Copilot extension are eligible. Remote-only sessions and unrecognized editor formats are outside this scope.
 
@@ -16,7 +16,7 @@ Review the [manifest](connector.json), [entry point](collect.py), [directory che
 
 定时读取一个本地 Copilot 目录里的提问与回复。无需 GitHub 令牌、模型调用、Hook 或手动导出。
 
-1. 在 Mac 版 PersonOS 0.2.0（22）的插件市场安装 **GitHub Copilot**，点击「连接」，在目录选择器按 **⇧⌘G** 输入路径。
+1. 在 Mac 版 PersonOS 0.2.0（22）的插件市场安装 **GitHub Copilot**，点击「连接」，核对检测出的会话目录并确认授权。也可在目录选择器按 **⇧⌘G** 输入其他路径。
 2. 选择 [Copilot CLI 会话目录](https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices) `~/.copilot/session-state`，自定义主目录时选择其下的同名目录。VS Code 写入同一 CLI 目录的会话也在范围内。
 3. 也可选择某个 VS Code 工作区的 `~/Library/Application Support/Code/User/workspaceStorage/<工作区标识>/chatSessions`。新选择会替换原目录。只读取明确标有 GitHub Copilot 扩展身份的请求，不覆盖纯云端对话和无法识别的编辑器格式。
 

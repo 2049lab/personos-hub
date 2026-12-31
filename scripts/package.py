@@ -8,7 +8,7 @@ import sys
 from zipfile import ZipFile, ZipInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog import manifest, payload
+from catalog import manifest, payload, unlisted_for
 
 
 def build(root: Path, output: Path, slug: str) -> Path:
@@ -37,6 +37,8 @@ if __name__ == "__main__":
     parser.add_argument("ids", nargs="+")
     args = parser.parse_args()
     try:
+        if unlisted_for(args.root).intersection(args.ids):
+            raise ValueError("A requested collector is no longer published by this Hub.")
         for slug in args.ids:
             print(build(args.root, args.output, slug))
     except (OSError, ValueError) as exc:

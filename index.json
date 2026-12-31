@@ -42,38 +42,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "airtable",
-      "kind": "collector",
-      "manifest": "connectors/airtable/connector.json",
-      "name": "Airtable",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
-          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "airtable"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "amazingmarvin",
       "kind": "collector",
       "manifest": "connectors/amazingmarvin/connector.json",
@@ -208,38 +176,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "attio",
-      "kind": "collector",
-      "manifest": "connectors/attio/connector.json",
-      "name": "Attio",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "attio"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "bangumi",
       "kind": "collector",
       "manifest": "connectors/bangumi/connector.json",
@@ -330,38 +266,6 @@
     },
     {
       "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "box-live",
-      "kind": "collector",
-      "manifest": "connectors/box-live/connector.json",
-      "name": "Box Live",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
-          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "box-live"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
         "clip",
         "sync"
       ],
@@ -386,38 +290,6 @@
         "dia"
       ],
       "version": "0.5.3"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "calcom",
-      "kind": "collector",
-      "manifest": "connectors/calcom/connector.json",
-      "name": "Cal.com",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "calcom"
-      ],
-      "version": "0.1.0"
     },
     {
       "capabilities": [
@@ -683,38 +555,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "confluence",
-      "kind": "collector",
-      "manifest": "connectors/confluence/connector.json",
-      "name": "Confluence",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/teamdocs/collect.py": "c06be2e924b21a03c51cff80d1c8e0820ad12ad18527a0286a080957725f4a57",
-          "shared/teamdocs/teamdocs.py": "1078477aec595f684b9ca3f3bfb383fbdd4492336435135d741062adb822428c"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "confluence"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "contact-exports",
       "kind": "collector",
       "manifest": "connectors/contact-exports/connector.json",
@@ -780,38 +620,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "devto",
-      "kind": "collector",
-      "manifest": "connectors/devto/connector.json",
-      "name": "DEV.to",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "devto"
-      ],
-      "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "discord",
       "kind": "collector",
       "manifest": "connectors/discord/connector.json",
@@ -844,102 +652,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "discord-live",
-      "kind": "collector",
-      "manifest": "connectors/discord-live/connector.json",
-      "name": "Discord Live",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
-          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "discord-live"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "dropbox-live",
-      "kind": "collector",
-      "manifest": "connectors/dropbox-live/connector.json",
-      "name": "Dropbox Live",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
-          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "dropbox-live"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "eventbrite",
-      "kind": "collector",
-      "manifest": "connectors/eventbrite/connector.json",
-      "name": "Eventbrite",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
-          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "eventbrite"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "exist",
       "kind": "collector",
       "manifest": "connectors/exist/connector.json",
@@ -961,38 +673,6 @@
       },
       "sources": [
         "exist"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "fathom",
-      "kind": "collector",
-      "manifest": "connectors/fathom/connector.json",
-      "name": "Fathom",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "fathom"
       ],
       "version": "0.1.0"
     },
@@ -1209,7 +889,7 @@
       ],
       "runtime": {
         "files": {
-          "connectors/gmail/collect.py": "91f7e5e3003b4063c99f7ef4341a58f605cb6e9e16ae35c7b98df9fc3bfe7fae",
+          "connectors/gmail/collect.py": "045e1e18a56a5e8250761e8e2fd943bbe7bdbee1d56d42794f03df46784ba5f1",
           "shared/mail/mail_cursor.py": "89736d4b3ec7c1c40aa0a8bc6589e92d6f7e95968a3e4a3ed8b9c91aae9a1d83",
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9"
         },
@@ -1218,7 +898,7 @@
       "sources": [
         "gmail"
       ],
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "capabilities": [
@@ -1241,7 +921,7 @@
       ],
       "runtime": {
         "files": {
-          "connectors/googlecalendar/collect.py": "fbc28375455bfff740c651e0f05e641b752287c3f9ec96e9acb79d4ca5e77193",
+          "connectors/googlecalendar/collect.py": "066d96ef3219cb26f558caa0463531234cb5386fa0e4200347bdb818f061e4d5",
           "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9"
         },
         "type": "python-worker-v1"
@@ -1250,40 +930,7 @@
         "googlecalendar",
         "google-calendar"
       ],
-      "version": "0.2.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "googlechat",
-      "kind": "collector",
-      "manifest": "connectors/googlechat/connector.json",
-      "name": "Google Chat",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
-          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "googlechat"
-      ],
-      "version": "0.1.1"
+      "version": "0.3.0"
     },
     {
       "capabilities": [
@@ -1381,72 +1028,6 @@
       },
       "sources": [
         "googledocs"
-      ],
-      "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "googledrive",
-      "kind": "collector",
-      "manifest": "connectors/googledrive/connector.json",
-      "name": "Google Drive",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
-          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
-          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "googledrive"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "googlemeet",
-      "kind": "collector",
-      "manifest": "connectors/googlemeet/connector.json",
-      "name": "Google Meet",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/google.py": "0822aed0daa7077f230436adaefab175f660aa6a59bb968ab1d88eb1f63a4cd9",
-          "shared/snapshots/google_extra.py": "d8169dbd43985b6384d444163705cf785b839e4b0504e2e66cfbbfa96982f9c9",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workspace/collect.py": "1662a0236580c701590512216b3c427a242f387a5c868e562c48406ebcd856a3"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "googlemeet"
       ],
       "version": "0.1.1"
     },
@@ -1644,71 +1225,6 @@
         "harvest"
       ],
       "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "hevy",
-      "kind": "collector",
-      "manifest": "connectors/hevy/connector.json",
-      "name": "Hevy",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
-          "shared/wellness/wellness.py": "659172b04577e23b2f64a15046a2f342e2ca0350cfd9af3331e18ac6a3815d27"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "hevy"
-      ],
-      "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "huggingface",
-      "kind": "collector",
-      "manifest": "connectors/huggingface/connector.json",
-      "name": "Hugging Face",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
-          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "hugging_face",
-        "huggingface"
-      ],
-      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -2029,45 +1545,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "microsoft-365",
-      "kind": "collector",
-      "manifest": "connectors/microsoft-365/connector.json",
-      "name": "Microsoft 365",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/graph/collect.py": "6424ff289c85fd4fffc4d6f293a084693803033b0211fde0da69fa3aa2b12edb",
-          "shared/mail/mail_cursor.py": "89736d4b3ec7c1c40aa0a8bc6589e92d6f7e95968a3e4a3ed8b9c91aae9a1d83",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "microsoft_365",
-        "microsoft_teams",
-        "outlook",
-        "one_drive",
-        "onenote",
-        "microsoft_todo",
-        "microsoft_planner",
-        "microsoft-365"
-      ],
-      "version": "0.2.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "miniflux",
       "kind": "collector",
       "manifest": "connectors/miniflux/connector.json",
@@ -2090,38 +1567,6 @@
         "miniflux"
       ],
       "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "monday",
-      "kind": "collector",
-      "manifest": "connectors/monday/connector.json",
-      "name": "monday.com",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "monday"
-      ],
-      "version": "0.1.0"
     },
     {
       "capabilities": [
@@ -2197,38 +1642,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "pagerduty",
-      "kind": "collector",
-      "manifest": "connectors/pagerduty/connector.json",
-      "name": "PagerDuty",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "pagerduty"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "pinboard",
       "kind": "collector",
       "manifest": "connectors/pinboard/connector.json",
@@ -2250,102 +1663,6 @@
       },
       "sources": [
         "pinboard"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "pipedrive",
-      "kind": "collector",
-      "manifest": "connectors/pipedrive/connector.json",
-      "name": "Pipedrive",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "pipedrive"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "pushbullet",
-      "kind": "collector",
-      "manifest": "connectors/pushbullet/connector.json",
-      "name": "Pushbullet",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/personal/collect.py": "b08c731f2bfb25d162b929b81ee3ed2f51a56b7ce9a3926e504c2103935c1a08",
-          "shared/personal/personal.py": "02ee510805a4e4e0ff84f00da8718dd63c9a996fa5d09d277c91b8aae26f1d80",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "pushbullet"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "raindrop",
-      "kind": "collector",
-      "manifest": "connectors/raindrop/connector.json",
-      "name": "Raindrop.io",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/services/collect.py": "ba973abaafbff086b7409de8343b4c02156a3f693a9585ff5d7c8fe7632b7aff",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/snapshots/services.py": "7e53516625e4710b26ea87ff32efe81567cfa0c94de829fe506f9ac8814ec82b"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "raindrop"
       ],
       "version": "0.1.0"
     },
@@ -2412,38 +1729,6 @@
         "readwisereader"
       ],
       "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "rescuetime",
-      "kind": "collector",
-      "manifest": "connectors/rescuetime/connector.json",
-      "name": "RescueTime",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/wellness/collect.py": "96beb497def5c3cc0e931ccc8d41a3b3b36c76d504dc63b858d823a1d1eb57de",
-          "shared/wellness/wellness.py": "659172b04577e23b2f64a15046a2f342e2ca0350cfd9af3331e18ac6a3815d27"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "rescuetime"
-      ],
-      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -2539,38 +1824,6 @@
       },
       "sources": [
         "slack"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "slack-live",
-      "kind": "collector",
-      "manifest": "connectors/slack-live/connector.json",
-      "name": "Slack Live",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/directmedia/collect.py": "9663f8594254af2a518f8d9e0a2b43c833f5bd62873293662d1dedd858a44633",
-          "shared/directmedia/directmedia.py": "f79ad80bcb3c17eacd525af8639ecfef81cfac17f26d4b0959e8c88bed529dd3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "slack-live"
       ],
       "version": "0.1.0"
     },
@@ -2709,35 +1962,6 @@
         "jira",
         "harvest",
         "ynab"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "task-feed",
-      "kind": "collector",
-      "manifest": "connectors/task-feed/connector.json",
-      "name": "Scheduled task feed",
-      "permissions": [
-        "selected-files"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "extensions": [
-          "posfeed"
-        ],
-        "type": "file-profile-v1"
-      },
-      "sources": [
-        "scheduled_tasks"
       ],
       "version": "0.1.0"
     },
@@ -2910,37 +2134,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "v2ex",
-      "kind": "collector",
-      "manifest": "connectors/v2ex/connector.json",
-      "name": "V2EX",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "connectors/v2ex/collect.py": "729c8ff8ff66b48bc13bcc02bd22e0d3365045abe30bedfc10c9529686f770c3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "v2ex"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "wakatime",
       "kind": "collector",
       "manifest": "connectors/wakatime/connector.json",
@@ -2994,38 +2187,6 @@
       },
       "sources": [
         "wanikani"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "webex",
-      "kind": "collector",
-      "manifest": "connectors/webex/connector.json",
-      "name": "Webex",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
-          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "webex"
       ],
       "version": "0.1.0"
     },
@@ -3102,70 +2263,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "wordpress",
-      "kind": "collector",
-      "manifest": "connectors/wordpress/connector.json",
-      "name": "WordPress.com",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "wordpress"
-      ],
-      "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "wrike",
-      "kind": "collector",
-      "manifest": "connectors/wrike/connector.json",
-      "name": "Wrike",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/workaccounts/collect.py": "71ba6b096a3221efa18f348757dba7b036123112688395f5fdc5d4f5d76e4473",
-          "shared/workaccounts/workaccounts.py": "04ba1758abdb59f91a58c2b110f67d25e6d2414a24b75e7759ba1dd511f39769"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "wrike"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "youtube",
       "kind": "collector",
       "manifest": "connectors/youtube/connector.json",
@@ -3188,77 +2285,6 @@
       },
       "sources": [
         "youtube"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "zoho-office",
-      "kind": "collector",
-      "manifest": "connectors/zoho-office/connector.json",
-      "name": "Zoho Mail & Calendar",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/mail/mail_cursor.py": "89736d4b3ec7c1c40aa0a8bc6589e92d6f7e95968a3e4a3ed8b9c91aae9a1d83",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0",
-          "shared/zoho/collect.py": "54c436b68c90bc31453fd8c4c6c0f7f23389156fe774914951e1bc5fd39594f0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "zoho_mail",
-        "zoho_calendar",
-        "zoho_tasks",
-        "zoho_notes",
-        "zohomail",
-        "zohocalendar",
-        "zohotasks",
-        "zohonotes"
-      ],
-      "version": "0.2.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "zoom",
-      "kind": "collector",
-      "manifest": "connectors/zoom/connector.json",
-      "name": "Zoom",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/morework/collect.py": "c1c600e95c2a712227683a70126f79ad2f77549d1af3cf5556096446a8e18aaf",
-          "shared/morework/morework.py": "6501fdd2bfb8072d93cbe114fd421cf5b37cf6b7d5a2697aef9c6fe7eb23b4b8",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "zoom"
       ],
       "version": "0.1.0"
     },
@@ -3300,11 +2326,6 @@
       "reads": "定期读取所选智能体的本机会话，也可手动导入对话文件",
       "saves": "会话标题、双方发言正文、角色和时间"
     },
-    "airtable": {
-      "example": "需求名称为模板预览 · 优先级高 · 本周评审",
-      "reads": "所选表中所有成员近 7 天新建的记录，取最新 100 条",
-      "saves": "创建时间和按名称排序的前 20 个文本、数字或开关字段，每个值最多 1000 字符"
-    },
     "amazingmarvin": {
       "example": "周二计划 · 整理访谈提纲 · 周四截止 · 已完成",
       "reads": "当天计划里的任务和项目",
@@ -3340,11 +2361,6 @@
       "reads": "各工作区中分配给我的未完成任务，合计最多 100 项",
       "saves": "任务名、到期日、修改时间、任务链接和最多 4096 字符的备注正文"
     },
-    "attio": {
-      "example": "整理试用反馈 · 明天下午截止 · 待完成",
-      "reads": "指定工作区成员名下最近创建的 100 项任务",
-      "saves": "指定成员的任务正文、完成状态、创建时间和截止时间"
-    },
     "audiobookshelf": {
       "example": "播客《慢行笔记》· 海边散步 · 收听 18 分钟",
       "reads": "当前账号近 30 天开始的有声书和播客播放记录，按更新时间最多查 150 条",
@@ -3370,20 +2386,10 @@
       "reads": "指定仓库中我发起的合并请求，按更新时间取最近 50 条",
       "saves": "仓库名、请求编号、标题、状态和更新时间"
     },
-    "box-live": {
-      "example": "周三上午 · 预览《季度调研报告》",
-      "reads": "当前账号最近访问列表中每个文件的最后一次操作，最多 100 项",
-      "saves": "文件名、操作类型和时间，评论仅记操作类型"
-    },
     "browser": {
       "example": "网页剪藏 · 城市公园里的候鸟观察笔记",
       "reads": "手动剪藏的网页、选文、截图和对话。可单独开启自动保存对话和新增书签。",
       "saves": "网页内容、原文链接、批注、标签、对话及新增书签的标题和网址"
-    },
-    "calcom": {
-      "example": "周三下午 2 点至 2 点半 · 使用访谈 · 已确认",
-      "reads": "过去 7 天至未来 7 天内由我主持的预约，从首批 100 项中筛选",
-      "saves": "预约标题、起止时间和状态"
     },
     "calendar-exports": {
       "example": "周四上午 10 点 · 设计周会 · 每周重复 · 二楼会议室",
@@ -3430,11 +2436,6 @@
       "reads": "当前工作区中我近 7 天内开始并结束的计时记录，最多 200 条",
       "saves": "工作描述、起止时间和计时秒数"
     },
-    "confluence": {
-      "example": "上线检查表 · 摘要提到回滚步骤和监控负责人",
-      "reads": "我创建的页面中最近修改的 25 页，限定当前版本及活跃空间",
-      "saves": "页面标题、最近修改时间及可用的搜索摘要，最多 2000 字符"
-    },
     "contact-exports": {
       "example": "社区图书馆 · 咨询台 · 湖畔路 18 号",
       "reads": "所选文件夹中通讯录导出文件里的每张联系人名片",
@@ -3455,16 +2456,6 @@
       "reads": "分配给我的任务，按更新时间取最近 100 项",
       "saves": "任务标题、所属看板、状态和更新时间"
     },
-    "devto": {
-      "example": "《如何排查重复通知》· 标签为开发工具 · 简介讲解事件去重",
-      "reads": "当前账号已发布文章列表中的前 30 篇",
-      "saves": "文章标题、发布时间、标签和最多 1024 字符的文章简介"
-    },
-    "dida": {
-      "example": "预订返程车票 · 周四截止 · 周三已完成",
-      "reads": "收集箱及最多 20 个清单中的个人待办、我负责的共享任务和近 7 天已完成的任务",
-      "saves": "标题、状态、开始和截止时间。未完成记录即使无变化也会移到最新采集日零点，完成后按实际完成时间另存"
-    },
     "dingtalk": {
       "example": "周四下午 4 点 · 提交活动排期 · 待完成",
       "reads": "所选账号过去 3 天、今天及未来 7 天内开始的主日历日程和到期的本人待办",
@@ -3475,30 +2466,10 @@
       "reads": "所选频道聊天导出文件中由成员发送的普通文字消息和回复",
       "saves": "频道名、发言者昵称、消息正文和发送时间"
     },
-    "discord-live": {
-      "example": "活动频道 · 组织者通知周六集合点改到东门",
-      "reads": "通过机器人读取指定文字或公告频道最近 100 条消息中的成员发言和回复",
-      "saves": "频道名、发言者用户名、消息正文和发送时间"
-    },
-    "dropbox-live": {
-      "example": "年度预算表.xlsx · 服务器修改时间 5 月 18 日 16:20",
-      "reads": "授权根目录下最近修改的 100 个文件，限当前层级",
-      "saves": "文件名、文件标识和服务器修改时间。修改者可能是其他协作者"
-    },
-    "eventbrite": {
-      "example": "周二报名《城市自然观察》· 活动周六上午开始",
-      "reads": "当前账号订单列表的第一页及其关联活动",
-      "saves": "活动名称或编号、订单状态、下单时间和活动开始时间"
-    },
     "exist": {
       "example": "周二 · 睡眠 438 分钟",
       "reads": "账号所在时区近 7 天的步数、睡眠和心情指标",
       "saves": "日期、每日步数、睡眠分钟数和心情评分，按指标分别记录"
-    },
-    "fathom": {
-      "example": "产品评审 · 摘要提到本周先完成导入预览",
-      "reads": "指定录制者近 7 天创建且已结束的会议录制，取首批最多 10 场",
-      "saves": "会议标题、录制起止时间和可用的会议摘要"
     },
     "feishu": {
       "example": "校对会议纪要 · 今天上午已完成 · 原定周五截止",
@@ -3514,16 +2485,6 @@
       "example": "导入邮件 · 会议室调整 · 正文写明下午改到二楼",
       "reads": "每次选择的邮件、短信、笔记、书签、日历、联系人、转写、健康或表格文件",
       "saves": "按格式保留邮件收发人及正文、短信或笔记正文、书签链接、日程、联系信息、转写文本、每日健康汇总或表格行"
-    },
-    "flomo": {
-      "example": "随手记 · 周末整理散步时拍到的植物照片",
-      "reads": "搜索今天和前 6 天创建的笔记，取前 20 条",
-      "saves": "创建时间和最多 2048 字符的纯文本正文，前 100 字符用作标题"
-    },
-    "gadgetbridge": {
-      "example": "6 月 8 日 · 8,320 步 · 912 次采样 · 最后采样 21:16",
-      "reads": "从安卓设备自动同步的步数记录，覆盖小米手环 1 至 6 代标准版近 7 天",
-      "saves": "按世界时逐日汇总步数、有效采样次数和最后采样时间"
     },
     "git-activity": {
       "example": "阅读器 · 修复滚动定位 · 3 个文件 · 新增 28 行，删除 9 行",
@@ -3546,19 +2507,14 @@
       "saves": "标题、类型、我的角色、状态、更新时间和合并时间"
     },
     "gmail": {
-      "example": "周五评审改到下午 · 09:42",
+      "example": "周五评审改到下午 · 09:42 · 打开原邮件",
       "reads": "收件箱近 7 天的邮件和后续新邮件",
-      "saves": "主题和收件时间，可选发件人"
+      "saves": "主题、收件时间和原邮件链接，可选发件人"
     },
     "googlecalendar": {
-      "example": "6 月 10 日 14:30 · 产品原型评审",
+      "example": "6 月 10 日 14:30–15:30 · 产品原型评审",
       "reads": "主日历中正在进行和未来 14 天的日程，含重复和全天日程",
-      "saves": "日程标题、开始时间或全天日期"
-    },
-    "googlechat": {
-      "example": "10:26 · 小林 · 新版原型已上传，下午一起看",
-      "reads": "所选聊天空间最近 50 条消息中的文字消息",
-      "saves": "消息正文、发送时间，以及接口提供的发送者显示名（如有）"
+      "saves": "日程标题、起止时间或全天日期范围"
     },
     "googleclassroom": {
       "example": "自然观察作业 · 连续一周记录幼苗高度",
@@ -3574,16 +2530,6 @@
       "example": "调研笔记 · 受访者更常使用快捷键切换项目",
       "reads": "所选文档首个标签页的正文段落",
       "saves": "文档名、段落正文和修改时间"
-    },
-    "googledrive": {
-      "example": "昨日 16:20 · 发布计划表 · 电子表格",
-      "reads": "账号可见的最近修改的 100 个文件，包括他人修改的共享文件",
-      "saves": "文件名、文件类型、打开链接和修改时间"
-    },
-    "googlemeet": {
-      "example": "spaces/abc · 09:00 至 09:45",
-      "reads": "当前账号可查看的最近 50 场视频会议，无法判断本人是否出席",
-      "saves": "会议空间标识和起止时间。会议可见不代表本人出席"
     },
     "googlesheets": {
       "example": "季度预算 · 差旅表第 2 行 · 交通费 380 元",
@@ -3614,21 +2560,6 @@
       "example": "6 月 8 日 · 阅读器改版 · 原型评审 · 1.5 小时",
       "reads": "令牌授权的各 Harvest 账号中，本人近 7 个 UTC 自然日已结束的工时记录，每个账号最多 200 条",
       "saves": "项目、任务、工作日期、工时和备注正文，按最后更新时间显示"
-    },
-    "hevy": {
-      "example": "18:40 开始 · 训练 46 分钟 · 5 个动作 · 18 组",
-      "reads": "当前账号最近 10 次训练",
-      "saves": "训练开始时间、持续时长、动作数量和总组数"
-    },
-    "home-assistant": {
-      "example": "22:15 · 书房台灯 · 关闭",
-      "reads": "所选的环境或能耗传感器、灯和风扇，最多 8 个，每个取近 24 小时最后 48 次变化",
-      "saves": "设备标识、传感器读数或开关状态、变化时间"
-    },
-    "huggingface": {
-      "example": "植物分类 · 模型 · 花叶识别精简版",
-      "reads": "我最近更新的 20 个收藏集，含可访问的私有收藏，每个集合最多预览 4 项",
-      "saves": "收藏集标题、简介正文、更新时间、条目类型和标识"
     },
     "instapaper": {
       "example": "《城市里的微气候》 · 阅读进度 42%",
@@ -3665,11 +2596,6 @@
       "reads": "分配给我的工单，按更新时间取最近 100 项",
       "saves": "编号、标题、状态、链接、更新时间和说明正文前 4096 字"
     },
-    "linkding": {
-      "example": "数据可视化入门 · 收藏 · 待读",
-      "reads": "所选站点近 30 天内修改的个人书签，收藏和归档各最多 300 条",
-      "saves": "书签标题、网站域名、收藏或归档状态、待读标记和修改时间"
-    },
     "linkhut": {
       "example": "徒步路线图 · 标签「户外」 · 记得提前下载离线地图",
       "reads": "当前账号最近添加的 50 条网页书签",
@@ -3705,20 +2631,10 @@
       "reads": "所选站点近 14 天我更新的个人顶层笔记，含私密、受保护和公开笔记",
       "saves": "首行生成的标题、笔记正文和更新时间"
     },
-    "microsoft-365": {
-      "example": "周四 10:00 至 10:30 · 新功能体验会",
-      "reads": "可选收件箱近 7 天及新增邮件、未来两周日程、联系人姓名、网盘根目录文件名、笔记标题、任务和指定聊天最近 50 条消息",
-      "saves": "邮件主题和可选发件人、日程标题和时间、联系人姓名、文件名、笔记标题、任务名称和进度、聊天发送者与正文及对应时间"
-    },
     "miniflux": {
       "example": "园艺周刊 · 阳台种植指南 · 已读",
       "reads": "云端最近变更的 150 篇星标订阅文章",
       "saves": "文章标题、订阅源、作者、链接、已读状态和变更时间"
-    },
-    "monday": {
-      "example": "看板 36 · 整理用户访谈 · 今日 14:50 更新",
-      "reads": "所选看板第一个人员列中直接分配给我的前 100 个条目",
-      "saves": "看板编号、条目名称和更新时间"
     },
     "note-exports": {
       "example": "菜园观察 · 今天第一棵番茄开花了",
@@ -3735,30 +2651,10 @@
       "reads": "所选本地库及子目录中最近修改的 100 篇 Markdown 笔记，每篇最多 256 千字节",
       "saves": "笔记在库内的相对路径、笔记正文和修改时间"
     },
-    "pagerduty": {
-      "example": "支付服务 · 请求超时 · 高紧急度 · 已确认",
-      "reads": "美国区近 30 天创建、仍指派给我的最近 100 起已触发或已确认的事件",
-      "saves": "事件标题、服务名、创建时间、处理状态和紧急程度"
-    },
     "pinboard": {
       "example": "街区散步地图 · 标签「周末」 · 从河边入口出发",
       "reads": "当前账号最近收藏的 50 条网页书签",
       "saves": "标题、网页链接、标签、备注正文和收藏时间"
-    },
-    "pipedrive": {
-      "example": "回访试用客户 · 电话 · 待完成 · 5 月 18 日到期",
-      "reads": "Pipedrive 中由我负责、最近更新的 100 项销售活动",
-      "saves": "活动主题、类型、完成状态、到期日和更新时间"
-    },
-    "pushbullet": {
-      "example": "09:20 · 周末路线 · 从东门进，沿湖走到观景台",
-      "reads": "Pushbullet 最近 50 条有效推送中，我发给自己的明文笔记和链接",
-      "saves": "标题、笔记正文、链接和发送时间"
-    },
-    "raindrop": {
-      "example": "城市徒步地图 · #旅行 · 记得下载离线版",
-      "reads": "Raindrop 最近 50 条网页收藏，按添加者筛选本人记录，缺少添加者时按所有者筛选",
-      "saves": "网页标题、链接、标签、备注和收藏时间"
     },
     "readwise": {
       "example": "“让反馈提前发生” · #设计 · 下次先试纸面原型",
@@ -3769,11 +2665,6 @@
       "example": "《如何做用户访谈》 · 稍后读 · 下周访谈前重看",
       "reads": "Readwise Reader 近 7 天更新的文章，最多 100 篇",
       "saves": "标题、作者、原文链接、所在列表、个人笔记和收藏时间"
-    },
-    "rescuetime": {
-      "example": "5 月 18 日 · 记录 7.5 小时 · 效率 82 分 · 高效 71%",
-      "reads": "RescueTime 过去 14 个完整自然日的时间汇总",
-      "saves": "日期、记录总时长、效率评分、高效和分心时间占比"
     },
     "safari": {
       "example": "5 月 18 日 · 把《城市观鸟手册》加入阅读列表",
@@ -3800,11 +2691,6 @@
       "reads": "所选 Slack 频道导出文件中的成员文字消息",
       "saves": "频道、发送者编号、消息正文和发送时间"
     },
-    "slack-live": {
-      "example": "设计讨论 · 成员乙 · 11:20 · 新版首页已提交评审",
-      "reads": "所选 Slack 频道最近 15 条消息中的成员文字消息",
-      "saves": "频道、发送者编号、消息正文和发送时间"
-    },
     "splitwise": {
       "example": "5 月 18 日 · 聚餐 · 我支付 240 元，应摊 80 元",
       "reads": "Splitwise 最近 50 笔账单中我付款或参与分摊的账单",
@@ -3825,11 +2711,6 @@
       "reads": "所选文件夹顶层的 CSV 和 TSV 表格，逐行读取",
       "saves": "每行的全部列名和单元格内容，以及可识别的日期"
     },
-    "task-feed": {
-      "example": "阳台花园 · 07:30 · 薄荷已浇水，盆土湿度 54%",
-      "reads": "所选文件夹顶层由自动化任务写入的 .posfeed 记录文件",
-      "saves": "来源、标题、记录正文和事件时间"
-    },
     "telegram": {
       "example": "读书会 · 成员甲 · 18:30 · 本周读到第四章",
       "reads": "Telegram 单个会话的普通文字消息。选择完整导出时会读取聊天列表中除验证码专用会话外的所有会话",
@@ -3844,11 +2725,6 @@
       "example": "预订车票 · 5 月 18 日截止 · 5 月 17 日 19:20 完成",
       "reads": "本机 Things 所选项目中最近修改的 100 项任务",
       "saves": "任务标题、状态、截止日期、完成时间和修改时间"
-    },
-    "ticktick": {
-      "example": "提交周报 · 5 月 18 日 18:00 到期 · 17:42 完成",
-      "reads": "TickTick 收件箱和最多 20 个项目中，我的未完成任务及近 7 天完成的任务",
-      "saves": "标题、状态、开始和截止时间。未完成记录即使无变化也会移到最新采集日零点，完成后按实际完成时间另存"
     },
     "todoist": {
       "example": "整理访谈笔记 · 标出重复出现的需求 · 5 月 20 日到期",
@@ -3875,11 +2751,6 @@
       "reads": "Trello 中我参与且最近有活动的 100 张未归档卡片",
       "saves": "标题、说明前 4096 字、截止时间、到期完成状态、卡片链接和最近活动时间"
     },
-    "v2ex": {
-      "example": "10:25 · 在《如何整理桌面线材》中收到回复",
-      "reads": "V2EX 最新一页通知中，回复我或提及我的主题提醒",
-      "saves": "提醒类型、主题标题或编号、主题链接和通知时间，不含回复正文或发件人资料"
-    },
     "vnote": {
       "example": "整理旅行相册 · 重要 · 5 月 18 日列入我的一天 · 20:30 完成",
       "reads": "所选文件夹顶层 VNote 计划表中的未完成任务和近 30 天完成的任务",
@@ -3894,11 +2765,6 @@
       "example": "汉字「雨」 · 释义累计答对 8 次，读音答对 6 次、答错 2 次",
       "reads": "WaniKani 近 7 天复习统计有更新的汉字、部首和词汇，最多 100 项",
       "saves": "学习项名称、类型、释义和读音各自累计答对与答错次数、更新时间"
-    },
-    "webex": {
-      "example": "产品复盘 · 5 月 18 日 15:00 至 15:42",
-      "reads": "Webex 近 7 天的首批 100 场会议中，我主持且已结束的会议",
-      "saves": "会议标题、实际开始和结束时间"
     },
     "wecom": {
       "example": "提交月报 · 分派给我 · 进行中 · 5 月 20 日截止",
@@ -3915,40 +2781,15 @@
       "reads": "所选 WhatsApp 聊天导出文件中的文字消息，按连接时 Mac 的时区和所选日期顺序解析",
       "saves": "会话名称、发送者、消息正文和发送时间"
     },
-    "wordpress": {
-      "example": "5 月 18 日 · 《第一次徒步》 · 从三公里短线开始适应山路",
-      "reads": "授权的 WordPress 站点中，我最近发布且可直接阅读的 20 篇文章",
-      "saves": "文章标题、纯文本摘要和发布时间"
-    },
-    "wrike": {
-      "example": "准备季度复盘 · 进行中 · 高优先级 · 16:20 更新",
-      "reads": "Wrike 中由我负责、最近更新的 100 项任务",
-      "saves": "任务标题、状态、重要程度和更新时间"
-    },
     "youtube": {
       "example": "20:35 · 山野厨房 · 《第一次用铸铁锅烤面包》",
       "reads": "所选 YouTube 观看历史导出文件中带视频链接的观看记录",
       "saves": "视频标题、频道名、视频链接和观看时间"
     },
-    "yuque": {
-      "example": "《用户访谈提纲》 · 5 月 18 日 14:25 更新",
-      "reads": "所选语雀知识库近 7 天更新的前 100 篇文档中，由我最后编辑的已发布文档",
-      "saves": "文档标题和正文更新时间，按文档 ID 更新记录，不含正文或编辑历史"
-    },
     "zhihu": {
       "example": "5 月 18 日 · 《怎样整理读书笔记》 · 先用问题把摘录串起来",
       "reads": "知乎上我最近发布的 50 条回答、提问、文章、想法和视频",
       "saves": "标题、内容摘要、原文链接和发布时间"
-    },
-    "zoho-office": {
-      "example": "邮件 · 评审改到周五下午 · 09:42 收到",
-      "reads": "按选择读取 Zoho 收件箱、默认日历前 7 天至后 14 天的日程、个人任务和笔记",
-      "saves": "各项标题和时间、可选的邮件发件人、日程起止时间、任务状态与截止日、任务说明和笔记正文"
-    },
-    "zoom": {
-      "example": "周例会 · 5 月 18 日 10:00 · 计划 30 分钟",
-      "reads": "Zoom 近 7 天的首批 100 条过往日程中，主持人是我的预约会议和固定时间的周期会议",
-      "saves": "会议主题、计划开始时间和预定时长，无法确认会议是否召开或我是否出席"
     },
     "zotero": {
       "example": "城市交通研究 · #出行 · 短途骑行比例在春季上升",
@@ -4198,38 +3039,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "dida",
-      "kind": "collector",
-      "manifest": "connectors/dida/connector.json",
-      "name": "滴答清单",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/dida/account_scope.py": "9fea95e5b338876499ad4c33bdf83c5bfc63e4985b9711287ccc42ec30a5a005",
-          "shared/dida/collect.py": "5cb988676f6f58f64c167dd83bc30037203032573d6d7116698374bc186a991c",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "dida"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "dingtalk",
       "kind": "collector",
       "manifest": "connectors/dingtalk/connector.json",
@@ -4284,104 +3093,6 @@
       },
       "sources": [
         "feishu"
-      ],
-      "version": "0.1.1"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "flomo",
-      "kind": "collector",
-      "manifest": "connectors/flomo/connector.json",
-      "name": "flomo",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
-          "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
-          "shared/cnnotes/flomo_notes.py": "1173e6a64019082549246e759d9b200562764531f7fbff05407f216033d52aab",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "flomo"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "gadgetbridge",
-      "kind": "collector",
-      "manifest": "connectors/gadgetbridge/connector.json",
-      "name": "Gadgetbridge",
-      "permissions": [
-        "local-client",
-        "selected-files"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "connectors/gadgetbridge/collect.py": "fec4f1fc3856b13b2d8c65241aae873d8c349d6c960800f4aafe16d53f8d154c",
-          "connectors/gadgetbridge/directory_scope.py": "c9611849bf11640f50d9665693c9f491926d500585bf0b8b6279223994d4ff83",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "gadgetbridge"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "home-assistant",
-      "kind": "collector",
-      "manifest": "connectors/home-assistant/connector.json",
-      "name": "Home Assistant",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "connectors/home-assistant/account_scope.py": "41ac56d744274c0b252d49b35d420f708fe0401dca9fa4416c1d3a481b21eba6",
-          "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "home-assistant"
       ],
       "version": "0.1.1"
     },
@@ -4448,39 +3159,6 @@
         "koreader"
       ],
       "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "linkding",
-      "kind": "collector",
-      "manifest": "connectors/linkding/connector.json",
-      "name": "linkding",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "connectors/linkding/account_scope.py": "39dabe62e7a11a04aff9f5f8098e749adc75aa2a9dbdd6157a37a2b7942a1108",
-          "shared/instances/collect.py": "d09e94389de6c16af200f051658c34917fb221765cafab58a1f6c4e7b6beb3cf",
-          "shared/instances/endpoint.py": "68246ab6e513436b9529af1de2d2eb8cfe14af628df88089938cf7c1c32359f3",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "linkding"
-      ],
-      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -4715,38 +3393,6 @@
         "scheduled"
       ],
       "format": 1,
-      "id": "ticktick",
-      "kind": "collector",
-      "manifest": "connectors/ticktick/connector.json",
-      "name": "TickTick",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/dida/account_scope.py": "9fea95e5b338876499ad4c33bdf83c5bfc63e4985b9711287ccc42ec30a5a005",
-          "shared/dida/collect.py": "5cb988676f6f58f64c167dd83bc30037203032573d6d7116698374bc186a991c",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "ticktick"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
       "id": "trae",
       "kind": "collector",
       "manifest": "connectors/trae/connector.json",
@@ -4835,38 +3481,6 @@
       },
       "sources": [
         "wecom"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "yuque",
-      "kind": "collector",
-      "manifest": "connectors/yuque/connector.json",
-      "name": "语雀",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/cnnotes/account_scope.py": "52b32b8734b4c43dd226c26750b7307e29f84e5dca9687d06551d034ac49b7c6",
-          "shared/cnnotes/collect.py": "2cf7e45766e4b7a3f738d2a6a333d8743fbbe3d8eb899061aafde0b960f3e08d",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "yuque"
       ],
       "version": "0.1.0"
     },

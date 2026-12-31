@@ -6,6 +6,10 @@
 
 You review fixes and publish releases in your GitHub repository. Hub maintainers review each version for the default market. For personal or team use, you can [share a ZIP or run your own Hub](develop.md#share) directly. Send changes to official packages through [a Hub PR](../CONTRIBUTING.md).
 
+One repository can contain multiple collectors in separate `connectors/<id>/` directories. Each has its own version, distribution permission and review. To keep development private, submit only the files intended for public distribution from a public release repository. Never put private credentials or private links in a listing.
+
+A bundled integration such as [WeFlow](../connectors/weflow/README.md) uses host-specific code. Its public source is reviewed here and its personal contributor is credited in the bundled catalog. It cannot be installed from a private repository through the public listing workflow.
+
 ## Author checklist
 
 1. [Create a Hub](develop.md#first-collector) at the repository root or in a subdirectory. Each collector needs an unused, stable ID, a manifest and a [connection preview](format.md#connection-preview).

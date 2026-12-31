@@ -10,6 +10,25 @@ import re
 import sys
 import unicodedata
 
+# Reviewed authorship for native packages shipped with the host. Never read this from a remote index.
+BUNDLED_CONTRIBUTORS = {"weflow": "zhangjunmengyang"}
+
+# Keep compatibility sources and tests in-tree. The Mac also applies this list to old official feeds.
+OFFICIAL_UNLISTED = frozenset({
+    "airtable", "attio", "box-live", "calcom", "confluence", "devto", "dida", "discord-live",
+    "dropbox-live", "eventbrite", "fathom", "flomo", "gadgetbridge", "googlechat", "googledrive",
+    "googlemeet", "hevy", "home-assistant", "huggingface", "linkding", "microsoft-365", "monday",
+    "pagerduty", "pipedrive", "pushbullet", "raindrop", "rescuetime", "slack-live", "task-feed",
+    "ticktick", "v2ex", "webex", "wordpress", "wrike", "yuque", "zoho-office", "zoom",
+})
+OFFICIAL_ROOT = Path(__file__).resolve().parents[1]
+
+
+def unlisted_for(root: Path) -> frozenset[str]:
+    """A separate market can have its own package with the same ID."""
+    return OFFICIAL_UNLISTED if root.resolve() == OFFICIAL_ROOT else frozenset()
+
+
 FIELDS = {"kind", "collection", "format", "id", "name", "version", "platforms", "capabilities", "permissions", "sources"}
 VOCAB = {
     "platforms": {"macos", "ios"},
@@ -264,7 +283,9 @@ def listing_files(root: Path) -> Iterator[Path]:
             yield path
 
 
-def catalog(root: Path) -> bytes:
+def catalog(root: Path, *, source: Path | None = None) -> bytes:
+    """Validate all sources, using the original market policy for staged updates."""
+    unlisted = unlisted_for(source or root)
     packages = root / "connectors"
     if packages.is_symlink() or not packages.is_dir():
         raise ValueError("Missing connectors directory or unexpected symlink")
@@ -285,9 +306,13 @@ def catalog(root: Path) -> bytes:
                 if row["kind"] != "collector" or not preview.is_file() or preview.stat().st_size > 4096:
                     raise ValueError("Expected a regular collector preview up to 4 KiB")
                 content = json.loads(preview.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-                index.setdefault("disclosures", {})[row["id"]] = validate_disclosure(content)
+                validate_disclosure(content)
+                if row["id"] not in unlisted:
+                    index.setdefault("disclosures", {})[row["id"]] = content
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
+        if row["id"] in unlisted:
+            continue
         if row["kind"] != "collector":
             group = "support"
         elif scope_marker(row.get("runtime", {}).get("files", {})):
@@ -309,7 +334,7 @@ def catalog(root: Path) -> bytes:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=OFFICIAL_ROOT)
     parser.add_argument("--require", nargs="+", default=[], metavar="ID",
                         help="require source packages selected by the host")
     parser.add_argument("--write", action="store_true", help="regenerate index.json")

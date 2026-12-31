@@ -30,7 +30,7 @@ python3 -IB google.py grant calendar "$folder" --account you@example.invalid
 python3 -IB google.py run calendar "$folder"
 ```
 
-Inspect the output locally. In PersonOS install **Scheduled task feed** and select this dedicated directory.
+Inspect the output locally. If **Scheduled task feed** is already installed in PersonOS, select this dedicated directory.
 
 Use your existing scheduler for the `run` command only. The script does not install a scheduler. Use absolute paths to Python, the script and the folder. Give the job the same user, trusted `PATH` and CLI configuration. For a command-only Agent job, disable model processing and keep the output local.
 

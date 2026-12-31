@@ -76,7 +76,12 @@ def community_fixtures(index, cases, only=None):
 
 def inventory(only=None):
     index = json.loads((ROOT / "index.json").read_bytes())
-    rows = index["connectors"] + index.get("scoped", [])
+    rows = catalog.collectors(index)
+    # Keep full replay, denial and archive checks for earlier installations.
+    unlisted = catalog.unlisted_for(ROOT)
+    if unlisted.intersection(row["id"] for row in rows):
+        raise AssertionError("Unlisted collector in the public catalog")
+    rows.extend(catalog.manifest(ROOT / "connectors" / slug / "connector.json") for slug in sorted(unlisted))
     if only is not None:
         selected = next((row for row in rows if row["id"] == only), None)
         if selected is None:
@@ -277,6 +282,10 @@ if __name__ == "__main__":
     try:
         cases = inventory(args.only)
         if args.feeds:
+            if not args.only:
+                # The host imports the feeds corresponding to its current catalog.
+                for slug in catalog.unlisted_for(ROOT):
+                    cases.pop(slug, None)
             args.feeds.mkdir()
     except (FileExistsError, ValueError) as error:
         parser.error(str(error))

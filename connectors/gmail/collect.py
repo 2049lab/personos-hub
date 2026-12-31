@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import time
+from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import google
@@ -63,7 +64,7 @@ def items(data, key):
 
 def identifier(message):
     value = message["id"]
-    if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", value):
+    if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", value):
         raise ValueError("Invalid message ID.")
     return value
 
@@ -143,15 +144,20 @@ def read_message(address, key, entered, state):
         if error.code == 404:  # Permanently deleted since listing.
             return None, False
         raise
-    if data["id"] != key:
+    if identifier(data) != key:
         raise ValueError("Unexpected Gmail message.")
     received = int(data["internalDate"]) // 1000
     if "after" in state and received < state["after"]:
         return None, True
     headers = {h["name"].lower(): h["value"] for h in items(data["payload"], "headers")}
     title = google.label(headers.get("subject", ""), "(No subject)")
+    detail = title if mail_cursor.subject_only() else "From: " + google.label(headers.get("from", ""), "Unknown")
+    # Let Google select the account without persisting an email address or assuming browser slot zero.
+    # An inbox message can be archived after arrival. All Mail still resolves its immutable ID.
+    target = "https://mail.google.com/mail/#all/" + key
+    link = "https://accounts.google.com/AccountChooser?" + urlencode({"continue": target})
     row = dict(source="gmail", account=google.account(address), id=google.digest(key),
-               title=title, text=title if mail_cursor.subject_only() else "From: " + google.label(headers.get("from", ""), "Unknown"),
+               title=title, text=detail + "\n" + link,
                timestamp=google.timestamp(datetime.fromtimestamp(received, timezone.utc)))
     return row, False
 

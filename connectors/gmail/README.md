@@ -2,7 +2,9 @@
 
 # Gmail
 
-PersonOS saves the **subject and received time, with optional sender** of messages that enter your Inbox.
+PersonOS saves the **subject, received time and Gmail link** of messages that enter your Inbox. You can choose to include the sender. Message bodies, previews and attachments stay in Gmail.
+
+Open a saved link and select the Google account you connected. The link includes the [message ID](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages) and omits your account address. Gmail may show the message in its conversation. Permanently deleted messages are unavailable.
 
 1. Sign in to the [Google Workspace CLI](https://github.com/googleworkspace/cli) on your Mac. The [Gmail metadata permission](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get) is enough.
 2. In **Connectors → PersonOS Hub**, install **Gmail**, choose **Connect** and enter the primary email address of that account.
@@ -12,7 +14,9 @@ PersonOS resumes from the last saved [Gmail change](https://developers.google.co
 
 ## 中文指南
 
-邮件进入收件箱后，PersonOS 会保存**主题和收件时间，可选保存发件人**。
+邮件进入收件箱后，PersonOS 会保存**主题、收件时间和原邮件链接**。你可以选择同时保存发件人。正文、摘要和附件留在 Gmail。
+
+打开记录中的链接，选择连接时使用的 Google 账号。链接包含[邮件 ID](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages)，不含你的账号邮箱。Gmail 可能会展开邮件所在的会话。永久删除的邮件无法打开。
 
 1. 在 Mac 上登录 [Google Workspace CLI](https://github.com/googleworkspace/cli)，授权读取 [Gmail 邮件元数据](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get)。
 2. 在「连接器 → PersonOS Hub」安装 **Gmail**，点「连接」，填写该账号的主邮箱地址。

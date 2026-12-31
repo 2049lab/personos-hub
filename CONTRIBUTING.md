@@ -25,13 +25,13 @@ Send fixes upstream. After the publisher releases a new stable version, Hub prep
 
 For a documentation change, run `python3.11 -IB scripts/check_docs.py` and open a PR. If you edited a connection preview (`disclosure.json`), regenerate the index with `python3.11 -IB scripts/catalog.py --write` first.
 
-For an official collector, use Python 3.11+, Node.js 22+ and Git 2.30+ on macOS or Linux. The Git Activity tests use `/usr/bin/git`. This example changes the V2EX worker in a fork. Add the upstream remote once.
+For an official collector, use Python 3.11+, Node.js 22+ and Git 2.30+ on macOS or Linux. The Git Activity tests use `/usr/bin/git`. This example changes the WaniKani worker in a fork. Add the upstream remote once.
 
 ```sh
 git remote add upstream https://github.com/2049lab/personos-hub.git
 git fetch upstream main
-git switch --no-track -c fix/v2ex-replay upstream/main
-python3.11 -IB tests/test_worker_contract.py --only v2ex
+git switch --no-track -c fix/wanikani-replay upstream/main
+python3.11 -IB tests/test_worker_contract.py --only wanikani
 ```
 
 ### Add a collector
@@ -41,10 +41,10 @@ Look for an [existing package](connectors/) or [open proposal](https://github.co
 | Path in your fork | What to contribute |
 | --- | --- |
 | `connectors/<id>/connector.json` | [Manifest](docs/format.md), stable ID, version, trigger, sources, minimum permissions and any runtime files. |
-| `connectors/<id>/collect.py` | For a scheduled Python worker, read the granted input and emit [six-field records](connectors/task-feed/README.md). Compare [V2EX](connectors/v2ex/) for an account, [KOReader](connectors/koreader/) for a directory, [Gmail](connectors/gmail/) for a host-supported checkpoint. |
+| `connectors/<id>/collect.py` | For a scheduled Python worker, read the granted input and emit [six-field records](connectors/task-feed/README.md). Compare [WaniKani](connectors/wanikani/) for an account, [KOReader](connectors/koreader/) for a directory, [Gmail](connectors/gmail/) for a host-supported checkpoint. |
 | `connectors/<id>/disclosure.json` | Describe what the worker reads and saves in the [connection preview](docs/format.md#connection-preview). Use `reads`, `saves` and a fictional `example` with only the saved fields. |
 | `connectors/<id>/README.md` | Describe connection, prerequisites, saved fields, schedule, window, pagination, edits, disconnect and any provider fees. For an unofficial interface, explain how to reproduce a read and detect a session change. |
-| `tests/cases_<group>.py` | Add one entry to `cases()` for every scheduled worker. See [a single service](tests/cases_v2ex.py) and [a group](tests/cases_media.py). Put edge cases in `tests/test_<group>.py`. |
+| `tests/cases_<group>.py` | Add one entry to `cases()` for every scheduled worker. See [a single service](tests/cases_wanikani.py) and [a group](tests/cases_media.py). Put edge cases in `tests/test_<group>.py`. |
 | [English](README.md) and [Chinese](README.zh-CN.md) homepages | Link the guide in both. For `network` packages add the directory link exactly once in each account table. Put manual exports under file imports. Update [legacy coverage](docs/coverage.zh-CN.md) only when a legacy entry changes. |
 
 If you used the [standalone tutorial](docs/develop.md), copy the worker, declared modules, preview and guide into your fork. Reuse the [shared publisher](shared/snapshots/publish.py) where possible. Generate the index in your fork. Leave out the tutorial index, personal records, credentials and ZIPs.
@@ -56,22 +56,22 @@ Bump the version of each installable package whose behavior changes, including p
 ```sh
 python3.11 -IB scripts/connector.py update .
 python3.11 -IB scripts/submit.py verify --base "$(git rev-parse upstream/main)"
-python3.11 -IB tests/test_worker_contract.py --only v2ex
+python3.11 -IB tests/test_worker_contract.py --only wanikani
 mkdir -p .build/preview
-python3.11 -IB scripts/connector.py pack . v2ex --output .build/preview
+python3.11 -IB scripts/connector.py pack . wanikani --output .build/preview
 python3.11 -IB scripts/checks.py
 git status --short
 ```
 
-Replace `v2ex` with your collector ID. Like [PR checks](.github/workflows/checks.yml), `verify` reviews the catalog against the target commit. It fetches upstream sources only for changed community listings. For an exact rerun use the base SHA from the failing job. The [single-package test](docs/develop.md#try-the-public-package-test) builds and exercises the ZIP using synthetic inputs.
+Replace `wanikani` with your collector ID. Like [PR checks](.github/workflows/checks.yml), `verify` reviews the catalog against the target commit. It fetches upstream sources only for changed community listings. For an exact rerun use the base SHA from the failing job. The [single-package test](docs/develop.md#try-the-public-package-test) builds and exercises the ZIP using synthetic inputs.
 
 Try the ZIP in a disposable library when you have a compatible Mac. Report any device checks you skipped. Check that `origin` points to your fork. Stage the implementation, helpers, guide, tests and regenerated index as applicable.
 
 ```sh
-git add -- connectors/v2ex tests/cases_v2ex.py index.json
+git add -- connectors/wanikani tests/cases_wanikani.py index.json
 git diff --cached --check
 git diff --cached
-git commit -m "fix(v2ex): keep record IDs stable across retries"
+git commit -m "fix(wanikani): keep record IDs stable across retries"
 git push -u origin HEAD
 ```
 

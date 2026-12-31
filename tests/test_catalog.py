@@ -16,7 +16,7 @@ sys.path.insert(0, str(SCRIPTS))
 import check_docs
 import connector
 from bundle import bundle
-from catalog import catalog, collectors, validate
+from catalog import OFFICIAL_UNLISTED, catalog, collectors, validate
 from package import build
 
 
@@ -60,6 +60,46 @@ class CatalogTest(unittest.TestCase):
     def test_official_previews_cover_all_collectors(self):
         index = json.loads((SCRIPTS.parent / "index.json").read_bytes())
         self.assertEqual(set(index["disclosures"]), {r["id"] for r in collectors(index)})
+
+    def test_unlisted_packages_keep_their_sources_out_of_the_public_market(self):
+        root = SCRIPTS.parent
+        index = json.loads(catalog(root))
+        published = {r["id"] for r in collectors(index) + index["support"]}
+        sources = {p.parent.name for p in (root / "connectors").glob("*/connector.json")}
+        self.assertEqual(sources - published, OFFICIAL_UNLISTED)
+        self.assertTrue({"googlemeet", "gadgetbridge", "task-feed"} <= OFFICIAL_UNLISTED)
+        self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index["disclosures"]))
+        self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index.get("listings", {})))
+
+    def test_public_release_archives_exclude_unlisted_collectors(self):
+        root = SCRIPTS.parent
+        output = self.root / "release"
+        index = json.loads((root / "index.json").read_bytes())
+        expected = {f"{row['id']}-{row['version']}.zip" for row in collectors(index) if "runtime" in row}
+        self.assertEqual(bundle(root, output), len(expected))
+        self.assertEqual({p.name for p in output.glob("*.zip")}, expected)
+        result = subprocess.run([sys.executable, "-IB", SCRIPTS / "package.py", "--output", output, "task-feed"],
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("no longer published", result.stderr)
+        self.assertFalse(list(output.glob("task-feed-*.zip")))
+
+    def test_staged_updates_preserve_unlisting_without_affecting_independent_markets(self):
+        folder = self.root / "connectors/task-feed"
+        folder.mkdir()
+        row = dict(self.row, id=folder.name, collection=["scheduled"], capabilities=["sync"],
+                   runtime=dict(type="file-profile-v1", extensions=["posfeed"]))
+        (folder / "connector.json").write_text(json.dumps(row))
+        preview = folder / "disclosure.json"
+        preview.write_text(json.dumps(dict(reads="Events", saves="Title", example="Gardening")))
+        self.assertIn(folder.name, json.loads(catalog(self.root))["disclosures"])
+        with patch("catalog.OFFICIAL_ROOT", self.root.resolve()):
+            connector.update(self.root.resolve())
+            self.assertEqual(set(connector.check(self.root.resolve())), {self.row["id"]})
+            self.assertNotIn(folder.name, json.loads((self.root / "index.json").read_bytes()).get("disclosures", {}))
+            preview.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "reads"):
+                catalog(self.root)
 
     def test_host_selection(self):
         self.cli("--write")

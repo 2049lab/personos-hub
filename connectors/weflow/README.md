@@ -2,6 +2,8 @@
 
 # WeFlow
 
+Personal contribution by [@zhangjunmengyang](https://github.com/zhangjunmengyang), distributed through PersonOS Hub. This directory contains the reviewed source used by the Mac app.
+
 Save selected WeChat conversations from WeFlow Lite on the same Mac. For a one-time import, choose **WeChat** in PersonOS and select a WeFlow JSON v1 export folder.
 
 ## Get started
@@ -17,6 +19,8 @@ PersonOS keeps message text, timestamps, sender information and available voice 
 [Sync worker](worker/wechat_sync.py) · [Local reader](worker/wechat_reader.py) · [Offline import](mac/WeChatImport.swift)
 
 ## 中文指南
+
+由 [@zhangjunmengyang](https://github.com/zhangjunmengyang) 个人维护，PersonOS Hub 收录。此目录提供 Mac 客户端使用的公开源码。
 
 ### 开始同步
 

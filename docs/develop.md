@@ -74,12 +74,12 @@ Install Garden Calendar and select `../my-calendar/fixtures/garden-calendar/`, w
 
 | Task | Contract | Example |
 | --- | --- | --- |
-| Make a package installable | [Manifest](format.md#hub-catalog-v1) · [Runtimes](format.md#installable-packages) | [V2EX manifest](../connectors/v2ex/connector.json) |
-| Read an account on a schedule | [Workers](format.md#scheduled-snapshot-workers) · [Triggers](format.md#what-starts-collection) | [V2EX worker](../connectors/v2ex/collect.py) · [Offline tests](../tests/cases_v2ex.py) |
+| Make a package installable | [Manifest](format.md#hub-catalog-v1) · [Runtimes](format.md#installable-packages) | [WaniKani manifest](../connectors/wanikani/connector.json) |
+| Read an account on a schedule | [Workers](format.md#scheduled-snapshot-workers) · [Triggers](format.md#what-starts-collection) | [WaniKani worker](../connectors/wanikani/collect.py) · [Offline tests](../tests/cases_wanikani.py) |
 | Read a selected folder | [Connection forms](format.md#connection-forms-in-mac-build-22) | [KOReader](../connectors/koreader/) |
 | Reuse a file parser | [File profiles](format.md#installable-packages) | [Calendar exports](../connectors/calendar-exports/connector.json) |
 | Write records | [Six-field snapshots](../connectors/task-feed/README.md) | [Writer and validator](../shared/snapshots/publish.py) |
-| Explain what gets saved | [Connection preview](format.md#connection-preview) | [V2EX preview](../connectors/v2ex/disclosure.json) |
+| Explain what gets saved | [Connection preview](format.md#connection-preview) | [WaniKani preview](../connectors/wanikani/disclosure.json) |
 | Distribute updates | [Index](format.md#index) · [Versions](format.md#compatibility-and-versioning) | [Community publishing](publishing.md) |
 
 ## Describe the connection
