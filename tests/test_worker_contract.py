@@ -256,7 +256,8 @@ def verify(test, save=None, *, cases=None):
     with ThreadPoolExecutor(max_workers=4) as pool:
         runs = {slug: pool.submit(exercise, slug, case, save) for slug, case in sorted(cases.items())}
         for slug, run in runs.items():
-            with test.subTest(package=slug):
+            rerun = f"python3.11 -IB tests/test_worker_contract.py --only {catalog.validate_slug(slug)}"
+            with test.subTest(package=slug, rerun=rerun):
                 total += run.result()
     return len(cases), total
 

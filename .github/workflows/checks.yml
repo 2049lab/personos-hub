@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Review collector changes against the target branch
+        id: review
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -36,14 +37,44 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$result"
-      - run: python3 -IB scripts/checks.py
+      - name: Check catalog, documentation and offline fixtures
+        id: offline
+        run: python3 -IB scripts/checks.py
       - name: Parse Swift sources individually
+        id: swift
         shell: bash
         run: |
           git ls-files -z -- '*.swift' |
             xargs -0 -n 1 swiftc -frontend -parse -swift-version 5 -enable-bare-slash-regex
       - name: Build installable ZIPs and checksums
+        id: packages
         run: python3 -IB scripts/bundle.py --output .build/packages
+      - name: Show how to reproduce a failed check
+        if: failure()
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          if [[ "${{ steps.review.outcome }}" == failure ]]; then
+            command="python3.11 -IB scripts/submit.py verify --base $BASE_SHA"
+          elif [[ "${{ steps.offline.outcome }}" == failure ]]; then
+            command='python3.11 -IB scripts/checks.py'
+          elif [[ "${{ steps.swift.outcome }}" == failure ]]; then
+            command="git ls-files -z -- '*.swift' | xargs -0 -n 1 swiftc -frontend -parse -swift-version 5 -enable-bare-slash-regex"
+          elif [[ "${{ steps.packages.outcome }}" == failure ]]; then
+            command='python3.11 -IB scripts/bundle.py --output "$(mktemp -d)/packages"'
+          else
+            exit 0
+          fi
+          {
+            echo '### Reproduce from the Hub checkout'
+            echo '```sh'
+            echo "$command"
+            echo '```'
+            if [[ "${{ steps.offline.outcome }}" == failure ]]; then
+              echo 'For a failing snapshot ZIP, see the `--only` command in the test log.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep packages for this revision
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

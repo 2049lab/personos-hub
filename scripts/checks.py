@@ -1,4 +1,4 @@
-"""Check a source checkout offline with Python 3.11+, Bash and Node.js 20+."""
+"""Check a source checkout offline with Python 3.11+, Bash and Node.js 22+."""
 from __future__ import annotations
 
 import json

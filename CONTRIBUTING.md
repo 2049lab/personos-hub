@@ -6,7 +6,7 @@ You can open issues and pull requests in English or Chinese. Keep the two projec
 
 | I want to… | Start here |
 | --- | --- |
-| Publish my own collector | [Prepare a release](docs/publishing.md) and [submit it for review](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml). |
+| Build my own collector | [Create and test a sample](docs/develop.md#first-collector) on Linux or macOS with Git and Python 3.11+. To join the default market, [publish a release](docs/publishing.md) and [submit it for review](https://github.com/2049lab/personos-hub/issues/new?template=publish.yml). |
 | Fix a community collector or report missing records | Send the issue or PR to the publisher’s repository, linked in the collector details. Hub generates its copy from a release. |
 | Improve an official collector, guide or test | [Fork the Hub](https://github.com/2049lab/personos-hub/fork) and [open a PR](https://github.com/2049lab/personos-hub/compare) against `main`. An issue is optional. |
 | Offer a new collector for official maintenance | Open a Hub PR and propose how you and the PersonOS team would share maintenance. |
@@ -55,7 +55,7 @@ Bump the version of each installable package whose behavior changes, including p
 
 ```sh
 python3.11 -IB scripts/connector.py update .
-python3.11 -IB scripts/review_changes.py --base "$(git rev-parse upstream/main)"
+python3.11 -IB scripts/submit.py verify --base "$(git rev-parse upstream/main)"
 python3.11 -IB tests/test_worker_contract.py --only v2ex
 mkdir -p .build/preview
 python3.11 -IB scripts/connector.py pack . v2ex --output .build/preview
@@ -63,7 +63,9 @@ python3.11 -IB scripts/checks.py
 git status --short
 ```
 
-Replace `v2ex` with your collector ID. [Test the ZIP](docs/develop.md#try-the-public-package-test) in a disposable library. Check that `origin` points to your fork. Stage the implementation, helpers, guide, tests and regenerated index as applicable.
+Replace `v2ex` with your collector ID. Like [PR checks](.github/workflows/checks.yml), `verify` reviews the catalog against the target commit. It fetches upstream sources only for changed community listings. For an exact rerun use the base SHA from the failing job. The [single-package test](docs/develop.md#try-the-public-package-test) builds and exercises the ZIP using synthetic inputs.
+
+Try the ZIP in a disposable library when you have a compatible Mac. Report any device checks you skipped. Check that `origin` points to your fork. Stage the implementation, helpers, guide, tests and regenerated index as applicable.
 
 ```sh
 git add -- connectors/v2ex tests/cases_v2ex.py index.json
