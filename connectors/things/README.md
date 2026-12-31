@@ -2,7 +2,7 @@
 
 Track planned and completed tasks in **one Things 3 project**.
 
-1. Install **Things** from PersonOS Hub on your Mac. Choose **Connect**, then **Select**.
+1. Install **Things** from PersonOS Hub on your Mac. Click **Choose a Things Project**.
 2. When macOS asks, allow [Automation](https://support.apple.com/guide/mac-help/mchl07817563/mac) access to Things. Pick one project by name from the list. PersonOS keeps the project ID for you.
 3. Review the collection preview and allow collection.
 
@@ -16,7 +16,7 @@ Review the [manifest](connector.json), [scope](local_scope.py), [worker](../../s
 
 查看 **Things 3 单个项目**中计划和完成的待办。
 
-1. 在 Mac 的 PersonOS Hub 安装 **Things**，点「连接」，再点「选择」。
+1. 在 Mac 的 PersonOS Hub 安装 **Things**，点「选择 Things 项目」。
 2. 按系统提示允许通过 [macOS 自动化](https://support.apple.com/zh-cn/guide/mac-help/mchl07817563/mac)访问 Things，然后在列表中按名称选择一个项目。无需复制项目链接或手填 ID。
 3. 核对采集范围，点「允许采集」。
 
