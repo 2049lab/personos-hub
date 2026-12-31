@@ -151,6 +151,30 @@ def starter_preview(extensions):
     return dict(reads=f"{formats} files in the selected folder (top level)", saves=saves, example=example)
 
 
+def starter_checks(slug, extensions):
+    tool = "python3.11 -IB ../personos-hub/scripts/connector.py"
+    intro = ("## Try the sample\n\n"
+             "Run these commands from this directory with Python 3.11 or newer. "
+             "Replace `../personos-hub` with the path to your trusted "
+             "[Hub checkout](https://github.com/2049lab/personos-hub).\n\n")
+    if extensions:
+        return (intro + f"```sh\n{tool} check .\n{tool} pack . {slug}\n```\n\n"
+                "The ZIP contains a file profile. To try the built-in parser, install the ZIP "
+                f"in a disposable Mac library and select `fixtures/{slug}/`, which contains "
+                f"`fixtures/{slug}/sample.{extensions[0]}`. Disconnect after the import.\n\n")
+    return (intro + "Check the catalog and expected record without running the worker.\n\n"
+            f"```sh\n{tool} check .\n{tool} fixture fixtures/{slug}/expected.posfeed\n```\n\n"
+            f"Review `connectors/{slug}/collect.py` and `shared/publish.py` first. "
+            "The test runs this code with your full user permissions.\n\n"
+            f"```sh\n{tool} test . {slug} --trust-worker\n```\n\n"
+            f"Expect one record with title **{EXAMPLE['title']}** and text **{EXAMPLE['text']}** "
+            "on both reads. When the temporary input disappears, the worker must exit "
+            "with status 1 and publish no feed. Package the verified collector in `dist/`.\n\n"
+            f"```sh\n{tool} pack . {slug}\n```\n\n"
+            "After changing code, bump the manifest version, review the declared files "
+            f"and run `{tool} update .` before repeating the checks.\n\n")
+
+
 def init(root, slug, extensions):
     official = json.loads((TOOLS.parent / "index.json").read_bytes())
     if any(item["id"] == slug for item in catalog.collectors(official) + official["support"]):
@@ -187,6 +211,7 @@ def init(root, slug, extensions):
     files["README.md"] = (f"# {row['name']}\n\n"
                           f"[Source](connectors/{slug}/) · [Manifest](connectors/{slug}/connector.json) · "
                           f"[Connection preview](connectors/{slug}/disclosure.json) · [Catalog](index.json)\n\n"
+                          f"{starter_checks(slug, extensions)}"
                           "Keep the preview and synthetic fixtures in sync with the collector. "
                           "Document how to connect, verify a record and disconnect before sharing.\n\n"
                           "## Optional community submission\n\n"
@@ -294,7 +319,10 @@ def test_worker(root, row):
             (work / Path(name).name).write_bytes(data)
         source = work / "input.json"
         source.write_bytes(read(folder / "input.json"))
-        for attempt in (1, 2):
+        for attempt in ("first", "replay", "denied"):
+            if attempt == "denied":
+                # Match the selected-file case in tests/test_worker_contract.py.
+                source.unlink()
             output = work / f"out-{attempt}"
             output.mkdir()
             request = dict(id=slug, account="demo", input=str(source), output=str(output))
@@ -302,9 +330,14 @@ def test_worker(root, row):
                                     cwd=output, input=encode(request), timeout=30,
                                     env={"HOME": str(work), "PATH": os.defpath},
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            emitted = [f for f in output.glob("*.posfeed") if not f.name.startswith(".")]
-            if result.returncode or len(emitted) != 1 or fixture(emitted[0]) != expected:
-                raise ValueError("Worker failed or output differs from the expected fixture.")
+            emitted = list(output.glob("*.posfeed"))
+            if attempt == "denied":
+                if result.returncode != 1 or emitted:
+                    raise ValueError("For missing input, exit with status 1 and publish no .posfeed files.")
+            elif (result.returncode or len(emitted) != 1 or emitted[0].name.startswith(".")
+                  or fixture(emitted[0]) != expected):
+                raise ValueError(f"Worker {attempt} failed or output differs from expected.posfeed.")
+    return len(expected)
 
 
 def main():
@@ -321,12 +354,14 @@ def main():
             sub.add_argument("--output", type=Path)
         elif command == "test":
             sub.add_argument("--trust-worker", action="store_true", required=True,
-                             help="Execute reviewed Python code twice with your full user permissions.")
+                             help="Run reviewed code with full user permissions for first read, replay and missing input.")
     args = parser.parse_args()
     try:
         root = safe_path(args.path)
         if args.command == "init":
             init(root, args.slug, args.extensions)
+            print("init OK. See the new project's README.md for sample checks.")
+            return
         elif args.command == "update":
             update(root)
         elif args.command == "fixture":
@@ -340,7 +375,10 @@ def main():
                 print(pack(root, args.slug, args.output))
                 return
             if args.command == "test":
-                test_worker(root, rows[args.slug])
+                count = test_worker(root, rows[args.slug])
+                unit = "record" if count == 1 else "records"
+                print(f"PASS {args.slug}, {count} synthetic {unit}, stable replay and no feed for missing input")
+                return
         print(f"{args.command} OK")
     except (OSError, ValueError, RecursionError, RuntimeError, subprocess.TimeoutExpired) as exc:
         sys.exit(str(exc))

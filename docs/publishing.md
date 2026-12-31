@@ -43,7 +43,7 @@ After a maintainer merges the PR, users can refresh the default market, install 
 
 Use fictional data. Show the first capture, an unchanged replay and a denied read. Test interrupted pages and account switches where relevant. For live trials, report only the version, environment and redacted counts.
 
-- **Selected file** — The [starter](develop.md#first-collector) includes an optional `connectors/<id>/example.json` for the ZIP runner. Provide a plain data filename, an input string and a short marker expected in the title or text. Keep the file within 64 KiB. After reviewing the worker, run `python3.11 -IB scripts/connector.py test ../my-hub garden-log --trust-worker` from a trusted Hub checkout.
+- **Selected file** — The [starter](develop.md#first-collector) includes an optional `connectors/<id>/example.json` for the ZIP runner. Provide a plain data filename, an input string and a short marker expected in the title or text. Keep the file within 64 KiB. After reviewing the worker, run the [three local checks](develop.md#optional-execution-test) and include the PASS line. Report device permission tests separately.
 - **Network, directory or CLI** — Share synthetic responses so a maintainer can add a reviewed case to the [Hub test suite](../tests/test_worker_contract.py) with the PR. Automation never copies upstream test programs.
 - **File profile** — Include a sample the host parser accepts and demonstrate the import in a disposable library. For a new native bridge, start with a [design proposal](https://github.com/2049lab/personos-hub/issues/new?template=design.yml).
 

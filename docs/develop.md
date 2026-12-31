@@ -26,7 +26,25 @@ python3.11 -IB scripts/connector.py fixture ../my-hub/fixtures/garden-log/expect
 python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 ```
 
-`fixture` validates the expected records. None of these commands runs the worker. Review `../my-hub/connectors/garden-log/collect.py` and `../my-hub/shared/publish.py` before [running it locally](#optional-execution-test) or installing it.
+`fixture` validates the expected record. `pack` prints the path to `garden-log-0.1.0.zip`. These commands leave the worker unexecuted. The generated `../my-hub/README.md` gives the equivalent commands from inside your project.
+
+### Optional execution test
+
+Review `../my-hub/connectors/garden-log/collect.py` and `../my-hub/shared/publish.py` before testing or installing. The test runs the code with your **full user permissions**. It needs no Mac app or account.
+
+```sh
+python3.11 -IB scripts/connector.py test ../my-hub garden-log --trust-worker
+```
+
+Expect `PASS garden-log, 1 synthetic record, stable replay and no feed for missing input`. The runner copies verified modules and `fixtures/garden-log/input.json` into a temporary directory. Each run uses account `demo`, a fresh output directory and a 30-second timeout.
+
+| Run | Expected result |
+| --- | --- |
+| First read | One visible file matching `fixtures/garden-log/expected.posfeed` with **Window garden** and **Plant basil.** |
+| Same input | The same six fields and values, including the record ID |
+| Temporary input removed | Exit status 1 and no `.posfeed` file |
+
+Removing the copy simulates a lost input. Test actual permission changes on the target device separately. For directories, network services and repositories, use the [package tests](#try-the-public-package-test) with a matching case. File profiles use the [built-in parser](#use-a-built-in-parser).
 
 <a name="本地试装与升级"></a>
 
@@ -104,18 +122,6 @@ python3.11 -IB scripts/connector.py pack ../my-hub garden-log
 
 Refresh the original market or manually select the new local ZIP. Confirm the update and reconnect. To switch sources for the same ID, uninstall the old package first. Previously saved records stay in PersonOS.
 
-### Optional execution test
-
-After reviewing the worker and its dependencies, run this test with synthetic data. It executes the worker twice with your full user permissions.
-
-```sh
-python3.11 -IB scripts/connector.py test ../my-hub garden-log --trust-worker
-```
-
-The runner copies verified files and `fixtures/garden-log/input.json` into a temporary directory. It uses account `demo` and allows 30 seconds per run. Each run must produce one file matching `fixtures/garden-log/expected.posfeed`.
-
-Test network workers, directory readers, repository readers and file profiles separately. For [Git Activity](format.md#selected-git-repositories), run `python3.11 -IB tests/test_worker_contract.py --only git-activity` from the public Hub root to test the ZIP against temporary repositories.
-
 ## Try the public package test
 
 Use a disposable fork to practice the **official package** tests. Independent publishers can [submit directly](publishing.md).
@@ -133,7 +139,7 @@ python3.11 -IB scripts/connector.py update .
 python3.11 -IB tests/test_worker_contract.py --only garden-log
 ```
 
-Expect one record, identical replay and no output on a denied read. Adapt the case to your source. For HTTP and CLI fixtures, see the [account examples](../tests/cases_google.py). To propose official maintenance, include a working integration, guide, homepage links and [test evidence](../CONTRIBUTING.md#verify-and-submit).
+Expect one record, identical replay and no output on a denied read. Adapt the case to your source. For HTTP and CLI fixtures, see the [account examples](../tests/cases_google.py). For [Git Activity](format.md#selected-git-repositories), use `--only git-activity` to test the ZIP against temporary repositories. To propose official maintenance, include a working integration, guide, homepage links and [test evidence](../CONTRIBUTING.md#verify-and-submit).
 
 <a name="发布与协作"></a>
 

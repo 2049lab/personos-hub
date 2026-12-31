@@ -52,7 +52,10 @@ class StandaloneHubTests(unittest.TestCase):
         self.init()
         self.cli("check", self.root)
         self.cli("fixture", self.expected)
-        self.cli("test", self.root, self.slug, "--trust-worker")
+        result = self.cli("test", self.root, self.slug, "--trust-worker")
+        self.assertIn("1 synthetic record", result)
+        self.assertIn("stable replay", result)
+        self.assertIn("missing input", result)
         archive = Path(self.cli("pack", self.root, self.slug))
         before = archive.read_bytes()
         self.cli("pack", self.root, self.slug)
@@ -74,6 +77,43 @@ class StandaloneHubTests(unittest.TestCase):
         self.cli("update", self.root)
         next_zip = Path(self.cli("pack", self.root, self.slug, "--output", self.work / "packages"))
         self.assertEqual(next_zip.name, "demo-garden-0.1.1.zip")
+
+    def test_missing_input_must_fail_without_publishing(self):
+        self.init()
+        # Return a valid feed for both reads, then simulate a broken error handler.
+        worker = ("import json, sys\nfrom pathlib import Path\n"
+                  "request = json.load(sys.stdin)\n"
+                  "if Path(request['input']).exists():\n"
+                  f"    Path('record.posfeed').write_bytes({self.expected.read_bytes()!r})\n"
+                  "    sys.exit(0)\n"
+                  "print('SENSITIVE', file=sys.stderr)\n")
+        for action in [
+            "sys.exit(0)",
+            "sys.exit(2)",
+            "Path('stale.posfeed').touch()",
+            "Path('.hidden.posfeed').touch()",
+        ]:
+            with self.subTest(action=action):
+                self.worker.write_text(worker + action + "\nsys.exit(1)\n")
+                self.cli("update", self.root)
+                message = self.cli("test", self.root, self.slug, "--trust-worker", ok=False)
+                self.assertIn("missing input", message)
+                self.assertNotIn("SENSITIVE", message)
+                self.assertTrue(self.expected.with_name("input.json").is_file())
+
+    def test_generated_guide_runs_from_the_new_project(self):
+        self.init()
+        guide = (self.root / "README.md").read_text()
+        self.assertIn("Window garden", guide)
+        self.assertIn("Plant basil.", guide)
+        self.assertIn("full user permissions", guide)
+        self.assertNotIn(str(self.work), guide)
+        self.assertNotIn(str(TOOL.parent), guide)
+        for args in [("check", "."), ("fixture", f"fixtures/{self.slug}/expected.posfeed"),
+                     ("test", ".", self.slug, "--trust-worker"), ("pack", ".", self.slug)]:
+            self.assertIn("python3.11 -IB ../personos-hub/scripts/connector.py " + " ".join(args), guide.splitlines())
+            self.cli(*args, cwd=self.root)
+        self.assertTrue((self.root / "dist" / f"{self.slug}-0.1.0.zip").is_file())
 
     def test_documented_sibling_hub_and_preview_updates(self):
         tools = self.work / "tools"
@@ -141,6 +181,11 @@ class StandaloneHubTests(unittest.TestCase):
 
     def test_profile_has_no_python_payload(self):
         self.init("--extensions", "csv", "tsv")
+        guide = (self.root / "README.md").read_text()
+        self.assertIn(f"fixtures/{self.slug}/sample.csv", guide)
+        self.assertIn(f"pack . {self.slug}", guide)
+        self.assertNotIn("--trust-worker", guide)
+        self.assertNotIn("expected.posfeed", guide)
         self.assertFalse(self.worker.exists())
         self.assertTrue((self.source / "PERSONOS.example.json").exists())
         self.assertFalse((self.source / "PERSONOS.json").exists())
