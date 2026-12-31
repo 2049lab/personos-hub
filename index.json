@@ -489,38 +489,6 @@
     },
     {
       "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "trello",
-      "kind": "collector",
-      "manifest": "connectors/trello/connector.json",
-      "name": "Trello",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/snapshots/apps.py": "776fa1c06d720b55ac5e4131a7f4814d523b31fdcbce3ab41b93dca6589b1596",
-          "shared/snapshots/collect.py": "7b64a73cd902d30b639ef819ba7b42b86e8f2b1219cd20181354d22939f7ec2e",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "trello"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
         "sync",
         "import"
       ],
@@ -678,11 +646,6 @@
       "example": "项目复盘 · 第 3 分 10 秒至 3 分 14 秒 · 下周先做小范围测试",
       "reads": "所选文件夹顶层的 SRT 和 WebVTT 字幕文件",
       "saves": "文件名、逐段字幕正文和每段在音视频中的起止时间"
-    },
-    "trello": {
-      "example": "发布清单 · 校对帮助文档 · 5 月 20 日到期 · 待完成",
-      "reads": "Trello 中我参与且最近有活动的 100 张未归档卡片",
-      "saves": "标题、说明前 4096 字、截止时间、到期完成状态、卡片链接和最近活动时间"
     },
     "weflow": {
       "example": "项目讨论群 · 14:15 · 我 · 我来准备周五的演示",

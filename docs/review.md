@@ -26,6 +26,8 @@ Anyone can reproduce a change. Publishers choose fixes and releases. Hub maintai
 
 Trace one fictional event through the code and compare it with the connection preview. Can a user tell whose record it is, when it happened, what starts capture and which fields reach PersonOS?
 
+- For official account connections, test the browser authorization with the actual requested scopes. A read-only collector must work without write permissions, a separately configured CLI or manually copied keys. If the provider requires broader access, keep the package out of the default market. Preserve the existing worker and fixtures for compatibility.
+- For official Mac app connections, check that users can choose a project or folder by name after granting system access. Keep the selected ID internal and verify the worker stays within that selection.
 - Scheduled and triggered collectors must save useful records without a chat prompt. Classify manual exports as file imports and label the time window of a bounded snapshot. Keep login demos, sample responses and proposed integrations in issues until capture works.
 - Prefer extending an existing package for the same account and record family. Give distinct integrations their own stable IDs. Check authorship, dependencies and [license notices](credits.md).
 - Before running code, inspect declared files, shared modules, installer inputs, network destinations, credential handling, subprocesses and logs. Compare the granted scope with actual reads and saved fields. Verify how users stop capture. Use fictional inputs in a disposable library.

@@ -76,7 +76,7 @@ Review the requested access and the code before installation. Python collectors 
 
 ### Local apps and folders
 
-Choose what to follow on this Mac. These connectors read local data without a cloud token or recurring exports.
+Choose what to follow on this Mac. These connectors read local data without a cloud token or recurring exports. For Apple Notes and Things, choose **Select**, allow macOS Automation when prompted, then pick one private folder or project by name.
 
 | Source | What to select |
 | --- | --- |
@@ -99,7 +99,6 @@ On a Mac with browser sign-in support, install a collector from the default mark
 
 | Service | What gets saved |
 | --- | --- |
-| [Trello](connectors/trello/) | Unarchived cards you belong to, including their descriptions, due dates and links |
 | [Mastodon.social](connectors/mastodon/) | Your original public posts on mastodon.social and their publication times |
 | [Lichess](connectors/lichess/) | Your last 50 puzzle attempts, including time, outcome, rating, themes and practice link |
 

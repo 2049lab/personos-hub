@@ -19,7 +19,7 @@ OFFICIAL_COLLECTORS = frozenset({
     "browser", "calendar-exports", "calibre", "contact-exports", "copilot", "cursor",
     "file-import", "git-activity", "lichess", "local-folder", "logseq", "mail-exports",
     "mastodon", "note-exports", "obsidian", "table-exports", "things", "trae",
-    "transcript-exports", "trello", "weflow", "zotero-local",
+    "transcript-exports", "weflow", "zotero-local",
 })
 
 # Keep compatibility sources and tests in-tree. The Mac also applies this list to old official feeds.
@@ -36,7 +36,7 @@ OFFICIAL_UNLISTED = frozenset({
     "monday", "notion", "pagerduty", "pinboard", "pipedrive", "pushbullet", "raindrop",
     "readwise", "readwisereader", "rescuetime", "safari", "sentry", "simpread", "siyuan", "slack",
     "slack-live", "splitwise", "spotify", "strava", "task-feed", "telegram", "tencent-meeting",
-    "ticktick", "todoist", "toggl", "v2ex", "vnote", "wakatime", "wanikani", "webex", "wecom",
+    "ticktick", "todoist", "toggl", "trello", "v2ex", "vnote", "wakatime", "wanikani", "webex", "wecom",
     "whatsapp", "wordpress", "wrike", "youtube", "yuque", "zhihu", "zoho-office", "zoom",
     "zotero",
 })

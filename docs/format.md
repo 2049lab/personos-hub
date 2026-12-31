@@ -103,7 +103,7 @@ Bridge workers use a host-specific calling convention and need a matching host i
 
 ### Scheduled snapshot workers
 
-On supported Mac versions, the official Trello, Mastodon.social and Lichess packages open browser sign-in. The user reviews the collection scope before starting sync. Mastodon.social and Lichess use the authorized token with the worker. Browser-connected Trello uses the Mac’s Trello MCP client. Its credentials stay out of the REST worker. Local ZIPs and custom markets cannot request these browser flows by reusing an ID.
+On supported Mac versions, the official Mastodon.social and Lichess packages open browser sign-in. The user reviews the collection scope before starting sync. The Mac passes the authorized token to the corresponding worker. Local ZIPs and custom markets cannot request these browser flows by reusing an ID.
 
 A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]` and `capabilities` to `["sync"]`. Standard snapshots use `["local-client", "selected-files"]` or `["local-client", "network"]`. The [local form](#connection-forms-in-mac-build-22) uses only `local-client`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
 

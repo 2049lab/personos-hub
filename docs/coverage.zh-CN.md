@@ -6,17 +6,10 @@
 
 | 旧入口的处理 | 数量 | 口径 |
 | --- | ---: | --- |
-| 仍可直接连接 | 1 | Trello 可在浏览器中授权 |
-| 已下架 | 61 | 保留旧包用于兼容和回归测试，公开目录不再提供安装 |
+| 已下架 | 62 | 保留旧包用于兼容和回归测试，公开目录不再提供安装 |
 | 仍未接入 | 96 | 下表逐项说明待验证或需补足的部分 |
 
 这张表只统计旧版入口。多个入口可能共用一个插件，部分[当前账号直连服务](../README.zh-CN.md#账号直连)未列入旧目录。
-
-## 已实现直连
-
-| 旧入口 | 旧版预览 | 现在的处理 |
-| --- | --- | --- |
-| [Trello](../connectors/cloud-apps/providers/trello.json) | 看板 | [Trello](../connectors/trello/README.md) · 本人参与的卡片 |
 
 ## 已下架
 
@@ -77,6 +70,7 @@
 | [Splitwise](../connectors/cloud-apps/providers/splitwise.json) | 支出分类 | [Splitwise](../connectors/splitwise/README.md) · 个人参与的分账和本人份额 |
 | [TickTick](../connectors/cloud-apps/providers/ticktick.json) | 项目 | [TickTick](../connectors/ticktick/README.md) · 当前待办和近七天的完成记录。共享清单只保留明确分配给本人的任务 |
 | [Todoist](../connectors/cloud-apps/providers/todoist.json) | 项目 | [Todoist](../connectors/todoist/README.md) · 本人负责的任务 |
+| [Trello](../connectors/cloud-apps/providers/trello.json) | 看板 | [Trello](../connectors/trello/README.md) · 本人参与的卡片 |
 | [WakaTime](../connectors/cloud-apps/providers/wakatime.json) | 目标 | [WakaTime](../connectors/wakatime/README.md) · 本人一周编程时长与语言分布 |
 | [Webex](../connectors/cloud-apps/providers/webex.json) | 团队 | [Webex](../connectors/webex/README.md) · 本人主持的已结束会议 |
 | [WhatsApp](../connectors/cloud-apps/providers/whatsapp.json) | 商务账号消息模板 | [WhatsApp](../connectors/whatsapp/README.md) · 只处理用户自行导出的记录 |
