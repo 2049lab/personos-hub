@@ -11,15 +11,32 @@ from catalog import OFFICIAL_UNLISTED, collectors
 
 
 class CoverageTest(unittest.TestCase):
-    def test_planner_uses_two_sources_in_one_builtin_mac_collector(self):
-        packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
-        [planner] = [row for row in packages if row["id"] == "apple-planner"]
-        self.assertEqual(planner["sources"], ["calendar", "reminders"])
-        self.assertEqual(planner["platforms"], ["macos"])
-        self.assertEqual(planner["collection"], ["scheduled"])
-        self.assertEqual(planner["capabilities"], ["sync"])
-        self.assertEqual(planner["permissions"], ["local-client"])
-        self.assertNotIn("runtime", planner)
+    def test_native_mac_collectors_declare_local_sync_without_a_runtime(self):
+        index = json.loads((ROOT / "index.json").read_bytes())
+        packages = {row["id"]: row for row in index["connectors"]}
+        for slug, name, sources in (
+            ("apple-planner", "Calendar & Reminders", ["calendar", "reminders"]),
+            ("apple-mail", "Mail", ["mail"]),
+            ("apple-contacts", "Contacts", ["contacts"]),
+        ):
+            with self.subTest(slug=slug):
+                self.assertIn(slug, packages)
+                entry = packages[slug]
+                self.assertEqual(entry["name"], name)
+                self.assertEqual(entry["sources"], sources)
+                self.assertEqual(entry["platforms"], ["macos"])
+                self.assertEqual(entry["collection"], ["scheduled"])
+                self.assertEqual(entry["capabilities"], ["sync"])
+                self.assertEqual(entry["permissions"], ["local-client"])
+                self.assertNotIn("runtime", entry)
+                self.assertNotIn(slug, index.get("listings", {}))
+
+    def test_personal_fields_are_optional_in_native_collection_previews(self):
+        previews = json.loads((ROOT / "index.json").read_bytes())["disclosures"]
+        self.assertIn("7 天", previews["apple-mail"]["reads"])
+        self.assertEqual(previews["apple-mail"]["saves"], "主题、收件时间、可用时的原邮件链接，可选发件人")
+        self.assertIn("分组", previews["apple-contacts"]["reads"])
+        self.assertEqual(previews["apple-contacts"]["saves"], "姓名和组织，可分别选择电话和邮箱")
 
     def test_routing(self):
         providers = {p.stem for p in (ROOT / "connectors/cloud-apps/providers").glob("*.json")}
@@ -48,7 +65,7 @@ class CoverageTest(unittest.TestCase):
     def test_mac_display_names_and_offline_sources(self):
         index = json.loads((ROOT / "index.json").read_bytes())
         published = {row["id"]: row for row in collectors(index) if row["id"] not in index.get("listings", {})}
-        for slug, title in (("apple-notes", "Apple Notes"), ("apple-planner", "Calendar & Reminders"), ("things", "Things")):
+        for slug, title in (("apple-notes", "Apple Notes"), ("things", "Things")):
             self.assertEqual(published[slug]["name"], title)
         self.assertEqual({slug for slug, row in published.items() if "network" in row["permissions"]}, set())
 

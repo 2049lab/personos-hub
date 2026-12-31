@@ -27,7 +27,7 @@ Anyone can reproduce a change. Publishers choose fixes and releases. Hub maintai
 Trace one fictional event through the code and compare it with the connection preview. Can a user tell whose record it is, when it happened, what starts capture and which fields reach PersonOS?
 
 - For official account connections, test the browser authorization with the actual requested scopes. A read-only collector must work without write permissions, a separately configured CLI or manually copied keys. If the provider requires broader access, keep the package out of the default market. Preserve the existing worker and fixtures for compatibility.
-- For official Mac app connections, check that users can choose a project or folder by name after granting system access. Keep the selected ID internal and verify the worker stays within that selection.
+- For Mac app connections, check that users can select items by name after granting system access. Keep IDs internal. Verify that an empty selection collects nothing and that the reader stays within scope. For Mail and Contacts, check that optional fields stay out of the default records and that changing permissions limits subsequent reads.
 - Scheduled and triggered collectors must save useful records without a chat prompt. Classify manual exports as file imports and label the time window of a bounded snapshot. Keep login demos, sample responses and proposed integrations in issues until capture works.
 - Prefer extending an existing package for the same account and record family. Give distinct integrations their own stable IDs. Check authorship, dependencies and [license notices](credits.md).
 - Before running code, inspect declared files, shared modules, installer inputs, network destinations, credential handling, subprocesses and logs. Compare the granted scope with actual reads and saved fields. Verify how users stop capture. Use fictional inputs in a disposable library.
@@ -73,6 +73,7 @@ Review the index, fixtures, homepages and host dependencies together in the remo
 | Catalog, browser core, agent clients, WeFlow, cloud icons | `python3.11 -IB scripts/checks.py` from this checkout |
 | Local agent reader | `python3.11 connectors/agent-sessions/build.py` on macOS with Git, Xcode and Go 1.27.3+ |
 | Browser integration | [Build the extension](../connectors/browser/README.md#build-from-source) and test the [temporary Chrome profile and native bridge](../connectors/browser/tests/browser.mjs) |
+| Mail and Contacts | Run the reader and permission tests in the [Mac host](https://github.com/2049lab/PersonOS/tree/main/Tests). Hub checks only the native manifests and collection previews. |
 | Swift imports and local sync | `bash Tests/run.sh --imports` and `bash Tests/run.sh` from the PersonOS checkout |
 | Cloud and Sayver | `bash Tests/run.sh --cloud` from PersonOS. The host stages Node adapters with locked dependencies and a mock endpoint. |
 | Agent approval | `bash Tests/run.sh --access` and `bash Tests/run.sh --trust` from PersonOS |

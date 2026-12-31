@@ -56,6 +56,18 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <p><a href="connectors/apple-mail/README.md#中文指南"><img src="docs/images/apple-mail.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>邮件</strong></a></p>
+      <p>同步主题、收件时间和可用的原邮件链接，可选发件人。
+      <br><sub>Mac · 开启后每 15 分钟同步</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/apple-contacts/README.md#中文指南"><img src="docs/images/apple-contacts.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>通讯录</strong></a></p>
+      <p>按来源、分组或联系人同步姓名和组织，电话和邮箱可分别开启。
+      <br><sub>Mac · 开启后每 15 分钟同步</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <p><a href="connectors/file-import/README.md#中文指南"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>文件导入</strong></a></p>
       <p>保存前预览新增、更新和重复的记录。
       <br><sub>Mac · 单次导入</sub></p>

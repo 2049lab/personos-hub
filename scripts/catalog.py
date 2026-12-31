@@ -15,8 +15,8 @@ BUNDLED_CONTRIBUTORS = {"weflow": "zhangjunmengyang"}
 
 # The public catalog admits reviewed collectors and separately verified community releases.
 OFFICIAL_COLLECTORS = frozenset({
-    "agent-sessions", "app-activity", "apple-health", "apple-notes", "apple-planner",
-    "browser", "calendar-exports", "calibre", "contact-exports", "copilot", "cursor",
+    "agent-sessions", "app-activity", "apple-contacts", "apple-health", "apple-mail", "apple-notes",
+    "apple-planner", "browser", "calendar-exports", "calibre", "contact-exports", "copilot", "cursor",
     "file-import", "git-activity", "local-folder", "logseq", "mail-exports",
     "note-exports", "obsidian", "table-exports", "things", "trae",
     "transcript-exports", "weflow", "zotero-local",

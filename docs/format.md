@@ -34,6 +34,11 @@ Use `import` for explicit input, `sync` for ongoing collection and `clip` for br
 
 A native `local-client` collector can expose multiple independently authorized sources. [Calendar & Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection returns no items. The catalog declares no executable runtime for this integration.
 
+[Mail](../connectors/apple-mail/README.md) (`apple-mail`, source `mail`) and [Contacts](../connectors/apple-contacts/README.md) (`apple-contacts`, source `contacts`) are separate native Mac collectors. Both declare `scheduled`, `sync` and `local-client` with no `runtime`. The Mac app owns the readers, system permission prompts, selection and 15-minute schedule. Updating the catalog alone cannot enable either reader on an older Mac build.
+
+- Mail starts with the last seven days in the selected mailboxes and follows new messages. It saves subjects, receipt times and links back to Mail when available. Sender is optional. Message bodies and attachments are excluded.
+- Contacts checks the selected sources, groups or individual cards. It saves names and organizations. Phone numbers and email addresses have separate opt-ins. Contacts from different accounts keep distinct identities.
+
 ## Index
 
 Run `python3.11 -IB scripts/catalog.py --write` to regenerate `index.json`. The top-level `format` stays at 1. The generator groups packages by their declared runtime files. Each row repeats the manifest fields and adds the relative `manifest` path. Each array is ordered by ID, and an ID may occur only once in the entire index.

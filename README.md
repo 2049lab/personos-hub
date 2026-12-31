@@ -56,6 +56,18 @@ Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonO
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <p><a href="connectors/apple-mail/README.md"><img src="docs/images/apple-mail.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Mail</strong></a></p>
+      <p>Sync subjects, receipt times and available links back to Mail. Senders are optional.
+      <br><sub>Mac · Every 15 minutes when enabled</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="connectors/apple-contacts/README.md"><img src="docs/images/apple-contacts.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Contacts</strong></a></p>
+      <p>Sync names and organizations for selected contacts. Phone numbers and email addresses are optional.
+      <br><sub>Mac · Every 15 minutes when enabled</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <p><a href="connectors/file-import/README.md"><img src="docs/images/file-import.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>File import</strong></a></p>
       <p>Preview new, changed and duplicate items before saving.
       <br><sub>Mac · One-time import</sub></p>

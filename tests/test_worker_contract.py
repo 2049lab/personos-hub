@@ -105,8 +105,8 @@ def inventory(only=None):
         return {only: cases[only]}
 
     # These go through separate host tests. A new or reclassified entry must have a test owner.
-    native = {"agent-sessions", "app-activity", "apple-health", "apple-planner",
-              "browser", "file-import", "local-folder"}
+    native = {"agent-sessions", "app-activity", "apple-contacts", "apple-health", "apple-mail",
+              "apple-planner", "browser", "file-import", "local-folder"}
     profiles = {"calendar-exports", "contact-exports", "mail-exports", "note-exports",
                 "table-exports", "task-feed", "transcript-exports"} | listed_profiles
     expected = {slug: None for slug in native} | {slug: "file-profile-v1" for slug in profiles}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "apple-contacts",
+  "name": "Contacts",
+  "version": "0.1.0",
+  "kind": "collector",
+  "collection": [
+    "scheduled"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "capabilities": [
+    "sync"
+  ],
+  "permissions": [
+    "local-client"
+  ],
+  "sources": [
+    "contacts"
+  ]
+}

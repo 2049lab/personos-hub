@@ -65,6 +65,29 @@
         "scheduled"
       ],
       "format": 1,
+      "id": "apple-contacts",
+      "kind": "collector",
+      "manifest": "connectors/apple-contacts/connector.json",
+      "name": "Contacts",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "contacts"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
       "id": "apple-health",
       "kind": "collector",
       "manifest": "connectors/apple-health/connector.json",
@@ -77,6 +100,29 @@
       ],
       "sources": [
         "apple-health"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": [
+        "sync"
+      ],
+      "collection": [
+        "scheduled"
+      ],
+      "format": 1,
+      "id": "apple-mail",
+      "kind": "collector",
+      "manifest": "connectors/apple-mail/connector.json",
+      "name": "Mail",
+      "permissions": [
+        "local-client"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "sources": [
+        "mail"
       ],
       "version": "0.1.0"
     },
@@ -468,10 +514,20 @@
       "reads": "从开启时起统计这台电脑的前台应用，连续空闲 5 分钟后暂停",
       "saves": "日期、应用名称、应用标识和每天累计的前台时长"
     },
+    "apple-contacts": {
+      "example": "林青 · 海湾书店",
+      "reads": "所选来源、分组或单独选中的联系人",
+      "saves": "姓名和组织，可分别选择电话和邮箱"
+    },
     "apple-health": {
       "example": "晨跑 · 7 点 20 分开始 · 持续 32 分钟",
       "reads": "手机健康中你授权的类型，首次同步历史数据，之后按类型接收变化",
       "saves": "测量值、单位、起止时间、来源和设备，按授权包含个人资料、运动路线及心电图采样"
+    },
+    "apple-mail": {
+      "example": "周五评审改到下午 · 09:42",
+      "reads": "所选邮箱中最近 7 天的邮件和后续新邮件",
+      "saves": "主题、收件时间、可用时的原邮件链接，可选发件人"
     },
     "apple-notes": {
       "example": "搬家清单 · 周末量一下书桌和门框的宽度",
