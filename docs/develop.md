@@ -74,12 +74,12 @@ Install Garden Calendar and select `../my-calendar/fixtures/garden-calendar/`, w
 
 | Task | Contract | Example |
 | --- | --- | --- |
-| Make a package installable | [Manifest](format.md#hub-catalog-v1) · [Runtimes](format.md#installable-packages) | [WaniKani manifest](../connectors/wanikani/connector.json) |
-| Read an account on a schedule | [Workers](format.md#scheduled-snapshot-workers) · [Triggers](format.md#what-starts-collection) | [WaniKani worker](../connectors/wanikani/collect.py) · [Offline tests](../tests/cases_wanikani.py) |
-| Read a selected folder | [Connection forms](format.md#connection-forms-in-mac-build-22) | [KOReader](../connectors/koreader/) |
+| Make a package installable | [Manifest](format.md#hub-catalog-v1) · [Runtimes](format.md#installable-packages) | [Logseq manifest](../connectors/logseq/connector.json) |
+| Read local notes on a schedule | [Workers](format.md#scheduled-snapshot-workers) · [Triggers](format.md#what-starts-collection) | [Logseq worker](../connectors/logseq/collect.py) · [Offline tests](../tests/cases_logseq.py) |
+| Read a selected folder | [Connection forms](format.md#connection-forms-in-mac-build-22) | [calibre](../connectors/calibre/) |
 | Reuse a file parser | [File profiles](format.md#installable-packages) | [Calendar exports](../connectors/calendar-exports/connector.json) |
 | Write records | [Six-field snapshots](../connectors/task-feed/README.md) | [Writer and validator](../shared/snapshots/publish.py) |
-| Explain what gets saved | [Connection preview](format.md#connection-preview) | [WaniKani preview](../connectors/wanikani/disclosure.json) |
+| Explain what gets saved | [Connection preview](format.md#connection-preview) | [Logseq preview](../connectors/logseq/disclosure.json) |
 | Distribute updates | [Index](format.md#index) · [Versions](format.md#compatibility-and-versioning) | [Community publishing](publishing.md) |
 
 ## Describe the connection
@@ -126,7 +126,7 @@ Refresh the original market or manually select the new local ZIP. Confirm the up
 
 Use a disposable fork to practice the **official package** tests. Independent publishers can [submit directly](publishing.md).
 
-Copy only `../my-hub/connectors/garden-log` into `connectors/garden-log`. In its manifest, change `shared/publish.py` to the Hub's existing `shared/snapshots/publish.py`. Add this synthetic case to `tests/cases_garden.py`.
+Copy only `../my-hub/connectors/garden-log` into `connectors/garden-log`. In its manifest, change `shared/publish.py` to the Hub's existing `shared/snapshots/publish.py`. In this practice fork, add `"garden-log"` to `OFFICIAL_COLLECTORS` in [scripts/catalog.py](../scripts/catalog.py) so the public catalog check can verify the new ID. Add this synthetic case to `tests/cases_garden.py`.
 
 ```python
 def cases():

@@ -48,7 +48,9 @@ Older Mac clients can ignore `scoped` and keep reading `connectors`. Newer clien
 
 Pass a repository root with `--root PATH`. A host can require packages across all three arrays with `--require browser agent-access`. A missing ID fails validation. No network, scripts from package directories or personal data are needed. Commit the generated index with the manifests.
 
-The public Hub keeps some worker sources for existing installations and offline regression tests. The IDs in `OFFICIAL_UNLISTED` in [catalog.py](../scripts/catalog.py) are omitted from the generated index, connection previews and release bundles. The Mac applies the same local list to cached and refreshed official feeds. Independent markets keep their own catalogs.
+The public Hub admits the official collectors in [`OFFICIAL_COLLECTORS`](../scripts/catalog.py) and community releases with validated listings. A change to the official set requires a corresponding review of the list. Access clients and adapters remain in `support`. Independent markets choose their own collectors.
+
+`OFFICIAL_UNLISTED` reserves IDs and keeps their sources available for compatibility and offline regression tests. The public index, connection previews and release bundles omit those IDs. The Mac applies the same policy to cached and refreshed official feeds.
 
 ## Community listings
 
@@ -101,6 +103,8 @@ Bridge workers use a host-specific calling convention and need a matching host i
 
 ### Scheduled snapshot workers
 
+On supported Mac versions, the official Trello, Mastodon.social and Lichess packages open browser sign-in. The user reviews the collection scope before starting sync. Mastodon.social and Lichess use the authorized token with the worker. Browser-connected Trello uses the Mac’s Trello MCP client. Its credentials stay out of the REST worker. Local ZIPs and custom markets cannot request these browser flows by reusing an ID.
+
 A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]` and `capabilities` to `["sync"]`. Standard snapshots use `["local-client", "selected-files"]` or `["local-client", "network"]`. The [local form](#connection-forms-in-mac-build-22) uses only `local-client`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
 
 After installation the user must grant collection separately. The host launches Python 3.11 with `-IB` and sends one JSON object on stdin. Fields include `id` and an absolute `output` directory. A single-file worker receives `input` and an opaque `account` label. A network worker receives the fields for its connection form. Never echo credentials. Write complete [task snapshots](../connectors/task-feed/README.md) into output as visible, regular `.posfeed` files. Exit zero for success, including an empty result, and nonzero to discard the run. Do not start background jobs. A run has 180 seconds. Reuse stable record IDs.
@@ -109,9 +113,9 @@ A network snapshot can use an existing local CLI session. Declare both `connecto
 
 For connectors with extra setup requirements, check the package guide for the required Mac version and supported fields. The generic network form sends a token. Channel, workspace and document selection require a matching setup form.
 
-[GitLab](../connectors/gitlab/README.md) 0.3.0 includes `gitlab_instance.py`. It remains in `connectors` because an omitted or empty `instance` uses GitLab.com with the original account and record IDs. For a self-managed instance, the host must bind an HTTPS base URL to the token and send both together. Never pass a self-managed token to an older worker or host that lacks the instance field.
+Legacy [GitLab](../connectors/gitlab/README.md) 0.3.0 installations include `gitlab_instance.py`. An omitted or empty `instance` uses GitLab.com with the original account and record IDs. For a self-managed instance, the host must bind an HTTPS base URL to the token and send both together. Never pass a self-managed token to an older worker or host that lacks the instance field.
 
-Some forms send both `token` and `account`. For [Habitica](../connectors/habitica/README.md), `account` is the service's user ID. For [Habitify](../connectors/habitify/README.md), the response lacks a stable account ID. The user supplies a unique label for each account and keeps it across key rotations. A label separates records but cannot verify the signed-in user. Never derive a record ID from a credential.
+Some legacy forms send both `token` and `account`. For [Habitica](../connectors/habitica/README.md), `account` is the service's user ID. For [Habitify](../connectors/habitify/README.md), the response lacks a stable account ID. The user supplies a unique label for each account and keeps it across key rotations. A label separates records but cannot verify the signed-in user. Never derive a record ID from a credential.
 
 Only explicitly supported OAuth workers receive a private stdout pipe. When the provider replaces a refresh token, emit exactly one ASCII JSON line containing only `refreshToken` and flush before reading data. The host limits this line to 8 KiB, replaces the matching Keychain entry and never imports the line. Keep stdout empty otherwise. Microsoft device sign-in and renewal stay with the host. Its worker only receives the short-lived access token, identity pin and selected scope.
 
@@ -132,7 +136,9 @@ The four helpers are mutually exclusive. A worker using one of them cannot also 
 
 ### Instance connections
 
-[Memos](../connectors/memos/) and [Audiobookshelf](../connectors/audiobookshelf/) are account workers. The last two examples below document earlier installations. In build 23 the user enters a base HTTPS address and, where required, a separate scope. Changing the address clears the token. For build 22, supply the combined value in the account field.
+The following examples describe legacy installations and independent markets.
+
+[Memos](../connectors/memos/) and [Audiobookshelf](../connectors/audiobookshelf/) are account workers. In build 23 the user enters a base HTTPS address and, where required, a separate scope. Changing the address clears the token. For build 22, supply the combined value in the account field.
 
 | Package | Example of the `account` field sent to the worker |
 | --- | --- |
@@ -174,7 +180,7 @@ A scheduled worker can apply a [record policy](customize.md) to each six-field r
 
 ## Mail progress for Mac build 24 and later
 
-The host sets `PERSONOS_MAIL_CURSOR=1` for Gmail and legacy Microsoft 365 and Zoho Office packages that declare `shared/mail/mail_cursor.py`. Gmail 0.3.0 saves the subject, receipt time and a link to the original message by default. It sets `PERSONOS_MAIL_SUBJECT_ONLY=1` to omit sender details. In this mode the Gmail text field contains the title and link. The optional sender setting, existing grants and locally customized policies use the original metadata feed. With mail selected, the worker reads the last accepted `.mail-state.json` in the private output folder, if present, and writes `.mail-next.json` on success, including empty batches. Each file is a JSON object with integer `version` 1, an opaque account identifier `owner`, an object `state` and boolean `more`, up to 160 KiB. Use only paging state, IDs and timestamps. Keep credentials out of progress files.
+For legacy Gmail, Microsoft 365 and Zoho Office installations, the host sets `PERSONOS_MAIL_CURSOR=1` on packages that declare `shared/mail/mail_cursor.py`. Gmail 0.3.0 saves the subject, receipt time and a link to the original message by default. It sets `PERSONOS_MAIL_SUBJECT_ONLY=1` to omit sender details. In this mode the Gmail text field contains the title and link. The optional sender setting, existing grants and locally customized policies use the original metadata feed. With mail selected, the worker reads the last accepted `.mail-state.json` in the private output folder, if present, and writes `.mail-next.json` on success, including empty batches. Each file is a JSON object with integer `version` 1, an opaque account identifier `owner`, an object `state` and boolean `more`, up to 160 KiB. Use only paging state, IDs and timestamps. Keep credentials out of progress files.
 
 The host accepts progress after all visible feeds import successfully under the same grant. If a run fails, replay from the last accepted progress using the same record identities. A backlog schedules another check after 30 seconds. Normal checks run every 15 minutes. A new grant starts a fresh seven-day mail window. Older hosts use the existing snapshot interface.
 

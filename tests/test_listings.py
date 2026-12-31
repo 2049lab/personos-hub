@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import catalog
@@ -37,6 +38,29 @@ class ListingTests(unittest.TestCase):
         self.path = self.root / "listings" / "garden.json"
         self.path.parent.mkdir()
         self.path.write_text(json.dumps(listing(PROFILE)))
+
+    def test_official_catalog_admits_reviewed_community_and_support_separately(self):
+        adapter = self.root / "connectors/helper"
+        adapter.mkdir()
+        row = dict(PROFILE, id="helper", kind="adapter", capabilities=[], collection=[])
+        row.pop("runtime")
+        (adapter / "connector.json").write_text(json.dumps(row))
+
+        with patch.object(catalog, "OFFICIAL_ROOT", self.root), patch.object(catalog, "OFFICIAL_COLLECTORS", set()):
+            index = json.loads(catalog.catalog(self.root))
+            self.assertEqual(set(index["listings"]), {"garden"})
+            self.assertEqual([row["id"] for row in index["support"]], ["helper"])
+            self.path.unlink()
+            with self.assertRaisesRegex(ValueError, "reviewed catalog: garden"):
+                catalog.catalog(self.root)
+        self.assertEqual([row["id"] for row in catalog.collectors(json.loads(catalog.catalog(self.root)))], ["garden"])
+
+    def test_publication_cannot_take_over_a_reviewed_official_id(self):
+        with patch.object(catalog, "OFFICIAL_ROOT", self.root), patch.object(catalog, "OFFICIAL_COLLECTORS", {"garden"}):
+            with self.assertRaisesRegex(ValueError, "reviewed catalog: garden"):
+                catalog.catalog(self.root)
+            self.path.unlink()
+            self.assertEqual(json.loads(catalog.catalog(self.root))["connectors"][0]["id"], "garden")
 
     def test_listing_is_separate_from_the_unchanged_manifest(self):
         item = listing(PROFILE)

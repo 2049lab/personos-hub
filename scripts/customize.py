@@ -31,8 +31,7 @@ def customize(root: Path, slug: str, policy: Path, output: Path, version: str | 
     manifest = root / "connectors" / slug / "connector.json"
     if not slug or slug in (".", "..") or Path(slug).name != slug or manifest.resolve() != manifest:
         raise ValueError("Expected a package ID and a regular package directory.")
-    if slug in catalog.unlisted_for(root):
-        raise ValueError("The collector is no longer published by this Hub.")
+    catalog.require_published(root, [slug])
     row = catalog.manifest(manifest)
     files = catalog.payload(root, row)
     names = {Path(path).name: path for path in files}

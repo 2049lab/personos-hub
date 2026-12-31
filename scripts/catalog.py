@@ -13,13 +13,32 @@ import unicodedata
 # Reviewed authorship for native packages shipped with the host. Never read this from a remote index.
 BUNDLED_CONTRIBUTORS = {"weflow": "zhangjunmengyang"}
 
+# The public catalog admits reviewed collectors and separately verified community releases.
+OFFICIAL_COLLECTORS = frozenset({
+    "agent-sessions", "app-activity", "apple-health", "apple-notes", "apple-planner", "bear",
+    "browser", "calendar-exports", "calibre", "contact-exports", "copilot", "cursor",
+    "file-import", "git-activity", "lichess", "local-folder", "logseq", "mail-exports",
+    "mastodon", "note-exports", "obsidian", "table-exports", "things", "trae",
+    "transcript-exports", "trello", "weflow", "zotero-local",
+})
+
 # Keep compatibility sources and tests in-tree. The Mac also applies this list to old official feeds.
 OFFICIAL_UNLISTED = frozenset({
-    "airtable", "attio", "box-live", "calcom", "confluence", "devto", "dida", "discord-live",
-    "dropbox-live", "eventbrite", "fathom", "flomo", "gadgetbridge", "googlechat", "googledrive",
-    "googlemeet", "hevy", "home-assistant", "huggingface", "linkding", "microsoft-365", "monday",
-    "pagerduty", "pipedrive", "pushbullet", "raindrop", "rescuetime", "slack-live", "task-feed",
-    "ticktick", "v2ex", "webex", "wordpress", "wrike", "yuque", "zoho-office", "zoom",
+    "airtable", "amazingmarvin", "anki", "asana", "attio", "audiobookshelf", "bangumi",
+    "beeminder", "bitbucket", "box-live", "calcom", "calendly", "capsulecrm", "chatgpt", "chrome",
+    "claude", "clickup", "clockify", "confluence", "dart", "devto", "dida", "dingtalk", "discord",
+    "discord-live", "dropbox-live", "eventbrite", "exist", "fathom", "feishu", "figma", "flomo",
+    "gadgetbridge", "github", "githubnotifications", "gitlab", "gmail", "googlecalendar",
+    "googlechat", "googleclassroom", "googlecontacts", "googledocs", "googledrive", "googlemeet",
+    "googlesheets", "googleslides", "googletasks", "habitica", "habitify", "harvest", "hevy",
+    "home-assistant", "huggingface", "instapaper", "jira", "joplin", "karakeep", "koreader",
+    "linear", "linkding", "linkhut", "listenbrainz", "memos", "microsoft-365", "miniflux",
+    "monday", "notion", "pagerduty", "pinboard", "pipedrive", "pushbullet", "raindrop",
+    "readwise", "readwisereader", "rescuetime", "safari", "sentry", "simpread", "siyuan", "slack",
+    "slack-live", "splitwise", "spotify", "strava", "task-feed", "telegram", "tencent-meeting",
+    "ticktick", "todoist", "toggl", "v2ex", "vnote", "wakatime", "wanikani", "webex", "wecom",
+    "whatsapp", "wordpress", "wrike", "youtube", "yuque", "zhihu", "zoho-office", "zoom",
+    "zotero",
 })
 OFFICIAL_ROOT = Path(__file__).resolve().parents[1]
 
@@ -329,7 +348,20 @@ def catalog(root: Path, *, source: Path | None = None) -> bytes:
             raise ValueError(f"{listing}: expected a mirrored collector and connection preview")
         value = json.loads(listing.read_bytes(), object_pairs_hook=unique_object)
         index.setdefault("listings", {})[slug] = validate_listing(value, by_id[slug])
+    if (source or root).resolve() == OFFICIAL_ROOT:
+        official = by_id.keys() - index.get("listings", {}).keys()
+        if official != OFFICIAL_COLLECTORS:
+            changed = ", ".join(sorted(official ^ OFFICIAL_COLLECTORS))
+            raise ValueError(f"Official collectors differ from the reviewed catalog: {changed}")
     return (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+
+
+def require_published(root: Path, slugs: list[str]) -> None:
+    """Check the public catalog before producing a ZIP for distribution."""
+    if root.resolve() == OFFICIAL_ROOT:
+        available = {row["id"] for row in collectors(json.loads(catalog(root)))}
+        if not set(slugs) <= available:
+            raise ValueError("A requested collector is no longer published by this Hub.")
 
 
 def main() -> None:

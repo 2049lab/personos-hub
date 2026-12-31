@@ -2,7 +2,7 @@
 
 See which local projects you worked on, including commits you have yet to push. No hosting account, access token or recurring export is required.
 
-In **PersonOS Hub**, search for **Git** or open **GitHub**, **GitLab** or **Bitbucket**. Install **Local commits** (formerly **Git Activity**), choose **Connect**, select 1–12 local repository roots and enter your commit author email. Use a Mac client with the Git repository picker and a working `/usr/bin/git`. All three hosts use the same local installation. Stopping it in **Installed** stops local collection for all hosts. Existing records remain.
+In **PersonOS Hub**, search for **Git**. Install **Local commits** (formerly **Git Activity**), choose **Connect**, select 1–12 local repository roots and enter your commit author email. Use a Mac client with the Git repository picker and a working `/usr/bin/git`. Stop collection for the selected repositories in **Installed**. Existing records remain.
 
 If your personal and work commits use different addresses, enter up to five separated by commas, for example `writer@example.invalid, writer+work@example.invalid`. This requires Git Activity 0.2.0 or later and a Mac client with multiple-email support. One address still works. Only the addresses you enter are matched. Use ASCII addresses up to 254 bytes each. Matching ignores case and surrounding spaces. Duplicate, empty or invalid entries cancel the entire run.
 
@@ -16,7 +16,7 @@ Python workers run with your user permissions. Review [the manifest](connector.j
 
 查看自己最近在哪些本地项目提交了代码，也能看到尚未推送的工作。无需托管平台账号、令牌或定期导出。
 
-在「PersonOS Hub」搜索 **Git**，或打开 **GitHub**、**GitLab**、**Bitbucket** 任一入口。在「本地提交」安装 Git Activity，点击「连接」，选择 1 至 12 个本地仓库的根目录，确认提交时使用的作者邮箱。需使用支持选择 Git 仓库的 Mac 客户端和可用的系统 Git。所有平台共用同一份本地配置。在「已安装」中停止后，所有平台的本地采集都会暂停，已保存的记录会保留。
+在「PersonOS Hub」搜索 **Git**。在「本地提交」安装 Git Activity，点击「连接」，选择 1 至 12 个本地仓库的根目录，确认提交时使用的作者邮箱。需使用支持选择 Git 仓库的 Mac 客户端和可用的系统 Git。在「已安装」中停止后，所选仓库的本地采集都会暂停，已保存的记录会保留。
 
 如果个人和工作提交使用不同的邮箱，可输入最多 5 个邮箱，用英文逗号分隔，例如 `writer@example.invalid, writer+work@example.invalid`。此功能需要 Git Activity 0.2.0 或更高版本和支持多邮箱的 Mac 客户端。原有单邮箱配置仍可用。插件只匹配明确填写的邮箱，不自动推断其他地址。每个邮箱限 ASCII 字符，最长 254 字节。匹配时忽略大小写和前后空格，遇到重复、空白或格式错误的条目时整轮不写入。
 

@@ -72,7 +72,7 @@ Sharing excerpts with an agent requires [separate approval](connectors/agent-acc
 
 ## Install from PersonOS Hub
 
-Use **Mac build 22 or later** for the new [connection forms](docs/format.md#connection-forms-in-mac-build-22) and self-managed GitLab. Review each Python worker before installation. It runs with your Mac user permissions.
+Review the requested access and the code before installation. Python collectors run with your Mac user permissions.
 
 ### Local apps and folders
 
@@ -84,8 +84,6 @@ Choose what to follow on this Mac. These connectors read local data without a cl
 | [Things](connectors/things/) | One Things 3 project for planned and completed tasks |
 | [Zotero Local](connectors/zotero-local/) | Local library, authors, annotation counts and available last-read times |
 | [calibre](connectors/calibre/) | Private library, desktop reading positions and annotation counts |
-| [KOReader](connectors/koreader/) | The statistics directory or a synced copy for daily reading by book |
-| [VNote TODO](connectors/vnote/) | Open tasks, due dates and completions in a selected planner folder |
 | [Logseq](connectors/logseq/) | A file graph for Markdown or Org journals, pages and tasks |
 | [Obsidian](connectors/obsidian/) | One vault for recent Markdown notes |
 | [Cursor](connectors/cursor/) · [TRAE IDE](connectors/trae/) | Allow PersonOS to register a local hook for new conversations across workspaces |
@@ -93,55 +91,25 @@ Choose what to follow on this Mac. These connectors read local data without a cl
 
 ### Git projects
 
-[Git Activity](connectors/git-activity/README.md) scans up to 12 selected repositories every 15 minutes. With build 23 and Git Activity 0.2, select up to five author addresses. It matches the author email and includes commits you have yet to push. Open **GitHub**, **GitLab** or **Bitbucket** to connect a hosting account independently.
-
-GitLab.com is selected by default. For **GitLab Self-Managed**, choose the self-managed option, then enter the instance’s HTTPS root before adding its token. If the server picker is missing, update the Mac app first.
+The [Local commits](connectors/git-activity/README.md) collector checks up to 12 local repositories every 15 minutes. Select your repositories and confirm up to five author email addresses. See your commits from the last 30 days, including work you have yet to push. No hosting account is required.
 
 ### Scheduled account connections
 
-The packages below check for updates while PersonOS runs. Most run every 15 minutes. Zhihu requires billing consent and runs at most once every 24 hours. Connect once with a token, OAuth or an existing CLI login. SiYuan, Joplin, SimpRead and Anki use the network permission only for `127.0.0.1`. Keep the corresponding local service running.
+On a Mac with browser sign-in support, install a collector from the default market and choose **Connect**. Sign in and authorize access in your browser. Return to PersonOS, review the collection preview and allow collection. PersonOS checks for updates every 15 minutes while running.
 
-Check each guide for permissions, limits and any API charges. Tests use synthetic data. Live account access varies by plan and organization.
-
-[Review of 158 legacy entries](docs/coverage.zh-CN.md) · [Runtime and permissions](docs/format.md#installable-packages)
-
-| Purpose | Connectors |
+| Service | What gets saved |
 | --- | --- |
-| Self-hosted services | [Audiobookshelf](connectors/audiobookshelf/) · [Memos](connectors/memos/) |
-| Study and reading | [WaniKani](connectors/wanikani/) · [SimpRead](connectors/simpread/) |
-| Work calendars and meetings via CLI | [Feishu](connectors/feishu/) · [DingTalk](connectors/dingtalk/) · [WeCom](connectors/wecom/) · [Tencent Meeting](connectors/tencent-meeting/) |
-| Notes and study via local API | [SiYuan](connectors/siyuan/) · [Joplin](connectors/joplin/) · [Anki](connectors/anki/) |
-| Personal writing | [Zhihu](connectors/zhihu/) |
-| Google Workspace | [Gmail](connectors/gmail/) · [Google Calendar](connectors/googlecalendar/) · [Google Tasks](connectors/googletasks/) · [Google Contacts](connectors/googlecontacts/) · [Google Classroom](connectors/googleclassroom/) |
-| Google editors | [Google Docs](connectors/googledocs/) · [Google Sheets](connectors/googlesheets/) · [Google Slides](connectors/googleslides/) |
-| Scheduling and meetings | [Calendly](connectors/calendly/) |
-| Tasks | [Todoist](connectors/todoist/) · [Trello](connectors/trello/) · [Asana](connectors/asana/) · [ClickUp](connectors/clickup/) · [Dart](connectors/dart/) |
-| Planning and habits | [Amazing Marvin](connectors/amazingmarvin/) · [Beeminder](connectors/beeminder/) · [Habitify](connectors/habitify/) · [Habitica](connectors/habitica/) |
-| Code and reviews | [GitHub](connectors/github/) · [GitHub Notifications](connectors/githubnotifications/) · [GitLab](connectors/gitlab/) · [Bitbucket Cloud](connectors/bitbucket/) |
-| Issues and errors | [Linear](connectors/linear/) · [Jira](connectors/jira/) · [Sentry](connectors/sentry/) |
-| Documents and teams | [Notion](connectors/notion/) · [Figma](connectors/figma/) |
-| Customer relationships | [Capsule CRM](connectors/capsulecrm/) |
-| Reading and research | [Readwise](connectors/readwise/) · [Readwise Reader](connectors/readwisereader/) · [Instapaper](connectors/instapaper/) · [Miniflux Hosting](connectors/miniflux/) · [Zotero](connectors/zotero/) |
-| Bookmarks | [Karakeep Cloud](connectors/karakeep/) · [Linkhut](connectors/linkhut/) · [Pinboard](connectors/pinboard/) |
-| Writing and publishing | [Mastodon.social](connectors/mastodon/) |
-| Music, media and games | [ListenBrainz](connectors/listenbrainz/) · [Bangumi](connectors/bangumi/) · [Lichess](connectors/lichess/) |
-| Time tracking | [WakaTime](connectors/wakatime/) · [Harvest](connectors/harvest/) · [Toggl Track](connectors/toggl/) · [Clockify](connectors/clockify/) |
-| Exercise and health | [Exist](connectors/exist/) |
-| Shared expenses | [Splitwise](connectors/splitwise/) |
+| [Trello](connectors/trello/) | Unarchived cards you belong to, including their descriptions, due dates and links |
+| [Mastodon.social](connectors/mastodon/) | Your original public posts on mastodon.social and their publication times |
+| [Lichess](connectors/lichess/) | Your last 50 puzzle attempts, including time, outcome, rating, themes and practice link |
 
 ## File imports
 
 <img src="docs/images/file-import.svg" width="20" height="20" align="absmiddle" alt=""> Press <kbd>⌘</kbd> <kbd>I</kbd> to open [File import](connectors/file-import/README.md). Preview new, changed and duplicate records from mail, notes and calendars before saving.
 
-The following packages need a new export for new records or a separate program that keeps the file current.
-
-[Telegram](connectors/telegram/) · [Slack](connectors/slack/) · [Discord](connectors/discord/) · [WhatsApp](connectors/whatsapp/) · [ChatGPT](connectors/chatgpt/) · [Claude](connectors/claude/)
-
-[Spotify](connectors/spotify/) · [YouTube](connectors/youtube/) · [Chrome](connectors/chrome/) · [Safari](connectors/safari/) · [Strava](connectors/strava/)
-
 ### Import a folder by format
 
-Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS checks matching files directly inside it every minute while running. You provide the exports. These profiles have no cloud login or network permission.
+Choose a format in **File imports**, install the profile and select a dedicated folder. PersonOS checks matching files directly inside it every minute while running. You provide the exports. These profiles have no cloud login or network permission.
 
 | Profile | Files | Example sources |
 | --- | --- | --- |
@@ -154,7 +122,7 @@ Install a profile in the Mac marketplace and choose a dedicated folder. PersonOS
 
 ## Customize what gets saved
 
-Keep just the subject of each email or filter promotions with a [local record policy](docs/customize.md). Edit one Python function and install the resulting ZIP. The original collector still handles login and pagination.
+Use a [local record policy](docs/customize.md) to keep only the titles of your Logseq pages, for example. Edit one Python function and install the resulting ZIP.
 
 ## Build your own market
 
@@ -178,4 +146,4 @@ To improve a community collector, send changes to its publisher's repository. Fo
 
 ---
 
-[MIT license](LICENSE) · [Third-party notices](docs/credits.md) · [Legacy cloud accounts](connectors/cloud-apps/README.md)
+[MIT license](LICENSE) · [Third-party notices](docs/credits.md) · [Legacy catalog review](docs/coverage.zh-CN.md)

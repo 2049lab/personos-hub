@@ -16,7 +16,7 @@ sys.path.insert(0, str(SCRIPTS))
 import check_docs
 import connector
 from bundle import bundle
-from catalog import OFFICIAL_UNLISTED, catalog, collectors, validate
+from catalog import OFFICIAL_COLLECTORS, OFFICIAL_UNLISTED, catalog, collectors, validate
 from package import build
 
 
@@ -67,6 +67,8 @@ class CatalogTest(unittest.TestCase):
         published = {r["id"] for r in collectors(index) + index["support"]}
         sources = {p.parent.name for p in (root / "connectors").glob("*/connector.json")}
         self.assertEqual(sources - published, OFFICIAL_UNLISTED)
+        self.assertTrue(OFFICIAL_COLLECTORS.isdisjoint(OFFICIAL_UNLISTED))
+        self.assertEqual({row["id"] for row in collectors(index)} - index.get("listings", {}).keys(), OFFICIAL_COLLECTORS)
         self.assertTrue({"googlemeet", "gadgetbridge", "task-feed"} <= OFFICIAL_UNLISTED)
         self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index["disclosures"]))
         self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index.get("listings", {})))
@@ -93,7 +95,7 @@ class CatalogTest(unittest.TestCase):
         preview = folder / "disclosure.json"
         preview.write_text(json.dumps(dict(reads="Events", saves="Title", example="Gardening")))
         self.assertIn(folder.name, json.loads(catalog(self.root))["disclosures"])
-        with patch("catalog.OFFICIAL_ROOT", self.root.resolve()):
+        with patch("catalog.OFFICIAL_ROOT", self.root.resolve()), patch("catalog.OFFICIAL_COLLECTORS", {self.row["id"]}):
             connector.update(self.root.resolve())
             self.assertEqual(set(connector.check(self.root.resolve())), {self.row["id"]})
             self.assertNotIn(folder.name, json.loads((self.root / "index.json").read_bytes()).get("disclosures", {}))

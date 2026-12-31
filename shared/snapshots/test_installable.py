@@ -9,6 +9,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from catalog import manifest
 
 
 class InstallableTests(unittest.TestCase):
@@ -40,9 +42,10 @@ class InstallableTests(unittest.TestCase):
         self.assertEqual(row["source"], "telegram")
 
     def test_modules_are_self_contained(self):
-        index = json.loads((ROOT / "index.json").read_bytes())
+        # Previously installed workers still need their declared modules after delisting.
         seen = set()
-        for row in index["connectors"] + index.get("scoped", []):
+        for path in sorted((ROOT / "connectors").glob("*/connector.json")):
+            row = manifest(path)
             files = row.get("runtime", {}).get("files", {})
             if not any(path.endswith("/collect.py") for path in files):
                 continue
@@ -53,4 +56,4 @@ class InstallableTests(unittest.TestCase):
                             "import sys;sys.path.insert(0,sys.argv[1]);import " + ",".join(modules), base],
                            check=True, timeout=10, cwd=base / "out")
             seen.add(name)
-        self.assertTrue({"github", "telegram", "googlecalendar", "spotify"} <= seen)
+        self.assertTrue({"github", "telegram", "googlecalendar", "spotify", "trello", "logseq"} <= seen)
