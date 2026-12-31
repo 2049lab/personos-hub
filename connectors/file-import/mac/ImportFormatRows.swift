@@ -121,6 +121,7 @@ extension ImportFormat {
                               : ["FN", "N", "ORG", "TEL", "EMAIL", "ADR"]
         var stack: [String] = [], values: [String: [String]] = [:], records: [ImportedRecord] = []
         var start: Date?, pending = "", bytes = 0
+        var components = 0, cancelCalendar = false, cancelled = false
         func consume(_ line: String) throws {
             guard !line.isEmpty else { return }
             guard let colon = line.firstIndex(of: ":") else { throw ImportFormatError() }
@@ -132,7 +133,11 @@ extension ImportFormat {
             if key == "BEGIN" {
                 let name = value.uppercased()
                 guard stack.count < 16, !name.isEmpty else { throw ImportFormatError() }
+                if calendar && name == "VCALENDAR" { cancelCalendar = false }
                 if name == target {
+                    components += 1
+                    guard components <= Self.maxRecords else { throw Self.tooLarge }
+                    cancelled = cancelCalendar
                     guard stack == (calendar ? ["VCALENDAR"] : []) else { throw ImportFormatError() }
                     values = [:]; start = nil; bytes = 0
                 }
@@ -142,7 +147,7 @@ extension ImportFormat {
             if key == "END" {
                 guard stack.popLast() == value.uppercased() else { throw ImportFormatError() }
                 guard value.uppercased() == target else { return }
-                guard records.count < Self.maxRecords else { throw Self.tooLarge }
+                if cancelled { return }
                 let title = values[calendar ? "SUMMARY" : "FN"]?.first ?? values["N"]?.first ?? values["ORG"]?.first ?? self.title
                 let lines = fields.flatMap { field in (values[field] ?? []).map { "\(field): \($0)" } }
                 let text = lines.joined(separator: "\n")
@@ -157,6 +162,14 @@ extension ImportFormat {
                 }
                 records.append(try record(title, text, date: start, identity: key))
                 return
+            }
+            // A cancellation can carry only a UID. Never publish it as an event
+            // or use it to erase records from an earlier export.
+            if calendar && stack == ["VCALENDAR"] && key == "METHOD" && value.importTrim.uppercased() == "CANCEL" {
+                cancelCalendar = true
+            }
+            if calendar && stack.last == target && key == "STATUS" && value.importTrim.uppercased() == "CANCELLED" {
+                cancelled = true
             }
             guard stack.last == target, fields.contains(key) || key == "UID", !value.isEmpty else { return }
             guard !property.uppercased().contains("ENCODING=") else {
@@ -185,7 +198,7 @@ extension ImportFormat {
             else { try consume(pending); pending = String(raw) }
         }
         try consume(pending)
-        guard stack.isEmpty else { throw ImportFormatError() }
+        guard stack.isEmpty, components > 0 else { throw ImportFormatError() }
         return records
     }
 }

@@ -70,7 +70,7 @@ enum ImportFormat: String, CaseIterable, Sendable {
             let name = file.deletingPathExtension().lastPathComponent
             switch self {
             case .sms, .table: records = try parseRows(input, tab: ext == "tsv")
-            case .calendar, .contacts: records = try parseCards(input)
+            case .calendar, .contacts: return try parseCards(input)
             case .transcript: records = try parseCaptions(input, name: name, web: ext == "vtt")
             case .bookmarks: records = try parseBookmarks(input)
             case .notes:

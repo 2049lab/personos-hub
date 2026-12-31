@@ -15,24 +15,24 @@ BUNDLED_CONTRIBUTORS = {"weflow": "zhangjunmengyang"}
 
 # The public catalog admits reviewed collectors and separately verified community releases.
 OFFICIAL_COLLECTORS = frozenset({
-    "agent-sessions", "app-activity", "apple-health", "apple-notes", "apple-planner", "bear",
+    "agent-sessions", "app-activity", "apple-health", "apple-notes", "apple-planner",
     "browser", "calendar-exports", "calibre", "contact-exports", "copilot", "cursor",
-    "file-import", "git-activity", "lichess", "local-folder", "logseq", "mail-exports",
-    "mastodon", "note-exports", "obsidian", "table-exports", "things", "trae",
+    "file-import", "git-activity", "local-folder", "logseq", "mail-exports",
+    "note-exports", "obsidian", "table-exports", "things", "trae",
     "transcript-exports", "weflow", "zotero-local",
 })
 
 # Keep compatibility sources and tests in-tree. The Mac also applies this list to old official feeds.
 OFFICIAL_UNLISTED = frozenset({
-    "airtable", "amazingmarvin", "anki", "asana", "attio", "audiobookshelf", "bangumi",
+    "airtable", "amazingmarvin", "anki", "asana", "attio", "audiobookshelf", "bangumi", "bear",
     "beeminder", "bitbucket", "box-live", "calcom", "calendly", "capsulecrm", "chatgpt", "chrome",
     "claude", "clickup", "clockify", "confluence", "dart", "devto", "dida", "dingtalk", "discord",
     "discord-live", "dropbox-live", "eventbrite", "exist", "fathom", "feishu", "figma", "flomo",
     "gadgetbridge", "github", "githubnotifications", "gitlab", "gmail", "googlecalendar",
     "googlechat", "googleclassroom", "googlecontacts", "googledocs", "googledrive", "googlemeet",
     "googlesheets", "googleslides", "googletasks", "habitica", "habitify", "harvest", "hevy",
-    "home-assistant", "huggingface", "instapaper", "jira", "joplin", "karakeep", "koreader",
-    "linear", "linkding", "linkhut", "listenbrainz", "memos", "microsoft-365", "miniflux",
+    "home-assistant", "huggingface", "instapaper", "jira", "joplin", "karakeep", "koreader", "lichess",
+    "linear", "linkding", "linkhut", "listenbrainz", "mastodon", "memos", "microsoft-365", "miniflux",
     "monday", "notion", "pagerduty", "pinboard", "pipedrive", "pushbullet", "raindrop",
     "readwise", "readwisereader", "rescuetime", "safari", "sentry", "simpread", "siyuan", "slack",
     "slack-live", "splitwise", "spotify", "strava", "task-feed", "telegram", "tencent-meeting",

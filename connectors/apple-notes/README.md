@@ -1,8 +1,8 @@
-# Apple Notes
+# Notes
 
 Collect recent notes from **one private folder**.
 
-1. Install **Apple Notes** from PersonOS Hub on your Mac. Click **Choose a Notes Folder**.
+1. Install **Notes** from PersonOS Hub on your Mac. Click **Choose a Notes Folder**.
 2. When macOS asks, allow [Automation](https://support.apple.com/guide/mac-help/mchl07817563/mac) access to Notes. Pick one private folder by name from the list. PersonOS keeps its ID for you.
 3. Review the collection preview and allow collection.
 
@@ -16,7 +16,7 @@ Review the [manifest](connector.json), [scope](local_scope.py), [worker](../../s
 
 从**一个私人文件夹**采集最近修改的备忘录。
 
-1. 在 Mac 的 PersonOS Hub 安装 **Apple Notes**，点「选择备忘录文件夹」。
+1. 在 Mac 的 PersonOS Hub 安装**备忘录**，点「选择备忘录文件夹」。
 2. 按系统提示允许通过 [macOS 自动化](https://support.apple.com/zh-cn/guide/mac-help/mchl07817563/mac)访问备忘录，然后在列表中按名称选择一个私人文件夹，无需手填 ID。
 3. 核对采集范围，点「允许采集」。
 

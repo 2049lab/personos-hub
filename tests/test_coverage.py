@@ -26,7 +26,6 @@ class CoverageTest(unittest.TestCase):
         packages = collectors(json.loads((ROOT / "index.json").read_bytes()))
         network = {p["id"] for p in packages if "network" in p["permissions"]}
         review = (ROOT / "docs/coverage.zh-CN.md").read_text()
-        self.assertTrue(network)
         seen = set()
         for line in review.splitlines():
             if line.startswith("## "):
@@ -46,6 +45,13 @@ class CoverageTest(unittest.TestCase):
             self.assertEqual(match.group(1) in network, section in {"已实现直连", "重复入口"}, slug)
         self.assertEqual(providers, seen)
 
+    def test_mac_display_names_and_offline_sources(self):
+        index = json.loads((ROOT / "index.json").read_bytes())
+        published = {row["id"]: row for row in collectors(index) if row["id"] not in index.get("listings", {})}
+        for slug, title in (("apple-notes", "Apple Notes"), ("apple-planner", "Calendar & Reminders"), ("things", "Things")):
+            self.assertEqual(published[slug]["name"], title)
+        self.assertEqual({slug for slug, row in published.items() if "network" in row["permissions"]}, set())
+
     def test_installation_tables_only_link_accounts(self):
         index = json.loads((ROOT / "index.json").read_bytes())
         packages = collectors(index)
@@ -60,7 +66,9 @@ class CoverageTest(unittest.TestCase):
             ("README.zh-CN.md", "账号直连"),
         ]:
             text = (ROOT / name).read_text()
-            listing = text.split("### " + section + "\n", 1)[1].split("\n## ", 1)[0]
+            heading = "### " + section + "\n"
+            self.assertEqual(text.count(heading), int(bool(network)))
+            listing = text.partition(heading)[2].split("\n## ", 1)[0]
             for slug in community:
                 self.assertEqual(text.count(f"](connectors/{slug}/)"), 1, slug)
             links = re.findall(r"\]\(connectors/([a-z0-9-]+)/\)", listing)

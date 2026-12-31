@@ -69,7 +69,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(sources - published, OFFICIAL_UNLISTED)
         self.assertTrue(OFFICIAL_COLLECTORS.isdisjoint(OFFICIAL_UNLISTED))
         self.assertEqual({row["id"] for row in collectors(index)} - index.get("listings", {}).keys(), OFFICIAL_COLLECTORS)
-        self.assertTrue({"googlemeet", "gadgetbridge", "task-feed", "trello"} <= OFFICIAL_UNLISTED)
+        self.assertTrue({"googlemeet", "gadgetbridge", "task-feed", "trello", "bear", "lichess", "mastodon"} <= OFFICIAL_UNLISTED)
         self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index["disclosures"]))
         self.assertTrue(OFFICIAL_UNLISTED.isdisjoint(index.get("listings", {})))
 

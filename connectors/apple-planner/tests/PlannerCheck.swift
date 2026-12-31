@@ -7,6 +7,11 @@ import Foundation
     }
 
     @MainActor static func main() async throws {
+        let labels = PlannerCalendar.distinguish([
+            (id: "a", title: "Team", account: "Work"), (id: "b", title: "Team", account: "Home"),
+            (id: "c", title: "Errands", account: "Home"), (id: "d", title: "Team", account: "Work")
+        ])
+        precondition(Set(labels.map(\.name)) == ["Team · Home", "Team · Work (1)", "Team · Work (2)", "Errands"])
         let now = date("2026-03-09T10:00:00Z")
         let window = try PlannerWindow(ids: ["sample", "other"], now: now, zone: TimeZone(identifier: "America/Los_Angeles")!)
         precondition(window.start == date("2026-03-02T08:00:00Z"))

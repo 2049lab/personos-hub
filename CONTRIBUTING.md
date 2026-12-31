@@ -41,12 +41,12 @@ Look for an [existing package](connectors/) or [open proposal](https://github.co
 | Path in your fork | What to contribute |
 | --- | --- |
 | `connectors/<id>/connector.json` | [Manifest](docs/format.md), stable ID, version, trigger, sources, minimum permissions and any runtime files. |
-| `connectors/<id>/collect.py` | For a scheduled Python worker, read the granted input and emit [six-field records](connectors/task-feed/README.md). See [Logseq](connectors/logseq/) for a directory and [Lichess](connectors/lichess/) for an account. |
+| `connectors/<id>/collect.py` | For a scheduled Python worker, read the granted input and emit [six-field records](connectors/task-feed/README.md). See [Logseq](connectors/logseq/) for a directory and [Notes](connectors/apple-notes/) for a Mac app. |
 | `connectors/<id>/disclosure.json` | Describe what the worker reads and saves in the [connection preview](docs/format.md#connection-preview). Use `reads`, `saves` and a fictional `example` with only the saved fields. |
 | `connectors/<id>/README.md` | Describe connection, prerequisites, saved fields, schedule, window, pagination, edits, disconnect and any provider fees. For an unofficial interface, explain how to reproduce a read and detect a session change. |
 | `tests/cases_<group>.py` | Add one entry to `cases()` for every scheduled worker. See [one local reader](tests/cases_logseq.py) and [a group](tests/cases_media.py). Put edge cases in `tests/test_<group>.py`. |
 | [Public catalog](scripts/catalog.py) | Include a proposed official ID in `OFFICIAL_COLLECTORS` for review. When retiring a collector, move its ID to `OFFICIAL_UNLISTED` and keep its source and fixtures. Community releases follow the [listing process](docs/publishing.md). |
-| [English](README.md) and [Chinese](README.zh-CN.md) homepages | Link the guide in both. For `network` packages add the directory link exactly once in each account table. Put manual exports under file imports. Update [legacy coverage](docs/coverage.zh-CN.md) only when a legacy entry changes. |
+| [English](README.md) and [Chinese](README.zh-CN.md) homepages | Link the guide in both. Include the account table only when there are official `network` packages, with one directory link per package. Put manual exports under file imports. Update [legacy coverage](docs/coverage.zh-CN.md) only when a legacy entry changes. |
 
 If you used the [standalone tutorial](docs/develop.md), copy the worker, declared modules, preview and guide into your fork. Reuse the [shared publisher](shared/snapshots/publish.py) where possible. Generate the index in your fork. Leave out the tutorial index, personal records, credentials and ZIPs.
 

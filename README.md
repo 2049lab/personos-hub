@@ -15,7 +15,7 @@
 
 Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonOS/tree/main). The public catalog is built in. You can also add a trusted Git repository or drop a [local ZIP](docs/format.md#installable-packages) to review it before installation.
 
-[Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [Account connections](#scheduled-account-connections) · [File imports](#file-imports) · [Build a market](#build-your-own-market) · [Catalog](index.json)
+[Local apps](#local-apps-and-folders) · [Git projects](#git-projects) · [File imports](#file-imports) · [Build a market](#build-your-own-market) · [Catalog](index.json)
 
 <table>
   <tr>
@@ -49,7 +49,7 @@ Open **Connectors → PersonOS Hub** on [Mac](https://github.com/2049lab/PersonO
       <br><sub>iPhone · Syncs in the foreground</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/apple-planner/README.md"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple Calendar and Reminders</strong></a></p>
+      <p><a href="connectors/apple-planner/README.md"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Calendar &amp; Reminders</strong></a></p>
       <p>Sync events and tasks from selected calendars and lists.
       <br><sub>Mac · Every 15 minutes when enabled</sub></p>
     </td>
@@ -76,12 +76,12 @@ Review the requested access and the code before installation. Python collectors 
 
 ### Local apps and folders
 
-Choose what to follow on this Mac. These connectors read local data without a cloud token or recurring exports. For Apple Notes and Things, choose **Select**, allow macOS Automation when prompted, then pick one private folder or project by name.
+Choose what to follow on this Mac. These connectors read local data without a cloud token or recurring exports. Click **Choose a Notes Folder** or **Choose a Things Project**, allow macOS Automation when prompted, then pick one private folder or project by name.
 
 | Source | What to select |
 | --- | --- |
-| [Apple Notes](connectors/apple-notes/) · [Bear](connectors/bear/) | One private Notes folder or one exact Bear tag |
-| [Things](connectors/things/) | One Things 3 project for planned and completed tasks |
+| [Notes](connectors/apple-notes/) | One private folder |
+| [Things](connectors/things/) | One project for planned and completed tasks |
 | [Zotero Local](connectors/zotero-local/) | Local library, authors, annotation counts and available last-read times |
 | [calibre](connectors/calibre/) | Private library, desktop reading positions and annotation counts |
 | [Logseq](connectors/logseq/) | A file graph for Markdown or Org journals, pages and tasks |
@@ -92,15 +92,6 @@ Choose what to follow on this Mac. These connectors read local data without a cl
 ### Git projects
 
 The [Local commits](connectors/git-activity/README.md) collector checks up to 12 local repositories every 15 minutes. Select your repositories and confirm up to five author email addresses. See your commits from the last 30 days, including work you have yet to push. No hosting account is required.
-
-### Scheduled account connections
-
-On a Mac with browser sign-in support, install a collector from the default market and choose **Connect**. Sign in and authorize access in your browser. Return to PersonOS, review the collection preview and allow collection. PersonOS checks for updates every 15 minutes while running.
-
-| Service | What gets saved |
-| --- | --- |
-| [Mastodon.social](connectors/mastodon/) | Your original public posts on mastodon.social and their publication times |
-| [Lichess](connectors/lichess/) | Your last 50 puzzle attempts, including time, outcome, rating, themes and practice link |
 
 ## File imports
 

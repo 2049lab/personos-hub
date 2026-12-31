@@ -1,12 +1,12 @@
 [PersonOS Hub](../../README.md) · [Manifest](connector.json) · [简体中文](#中文指南)
 
-# Apple Calendar and Reminders
+# Calendar & Reminders
 
 Bring upcoming events and recently completed tasks into PersonOS from the calendars and reminder lists you already use on your Mac. The collector ships with compatible Mac builds and is off by default. No developer account, API key or file export is required.
 
 ## Choose what to sync
 
-1. Open **Connectors → PersonOS Hub** and select **Apple Calendar and Reminders**.
+1. Open **Connectors → PersonOS Hub** and select **Calendar & Reminders**.
 2. Grant access to Calendars, Reminders or both. macOS asks separately for each. The reader uses full access to read items and never changes them.
 3. Select the calendars or reminder lists to include. An empty selection collects nothing. Check the titles in shared calendars before including them.
 
@@ -35,9 +35,9 @@ rm "$dir/check" && rmdir "$dir"
 
 ## 中文指南
 
-### Apple 日历与提醒事项
+### 日历与提醒事项
 
-在 Mac 上打开「连接器 → PersonOS Hub」，选择「Apple 日历与提醒事项」。支持此功能的 Mac 客户端已内置采集器，默认关闭。无需开发者账号、密钥或导出文件。
+在 Mac 上打开「连接器 → PersonOS Hub」，选择「日历与提醒事项」。支持此功能的 Mac 客户端已内置采集器，默认关闭。无需开发者账号、密钥或导出文件。
 
 日历和提醒事项分别授权，可以只开其中一项。系统要求授予完全访问权限，采集器只读取，不修改原有日程或提醒。授权后选择要同步的日历或清单，未选择就不会采集。共享日历的标题也可能包含敏感信息。
 

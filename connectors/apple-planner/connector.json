@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "apple-planner",
-  "name": "Apple Calendar and Reminders",
+  "name": "Calendar & Reminders",
   "version": "0.1.0",
   "kind": "collector",
   "collection": [

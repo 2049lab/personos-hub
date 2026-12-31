@@ -91,7 +91,7 @@
       "id": "apple-planner",
       "kind": "collector",
       "manifest": "connectors/apple-planner/connector.json",
-      "name": "Apple Calendar and Reminders",
+      "name": "Calendar & Reminders",
       "permissions": [
         "local-client"
       ],
@@ -264,38 +264,6 @@
         "sync"
       ],
       "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "lichess",
-      "kind": "collector",
-      "manifest": "connectors/lichess/connector.json",
-      "name": "Lichess",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/leisure/collect.py": "d7744481653325bc043fc8cad49d4a4dca4fae10d4df03938c8a9dda22e426f4",
-          "shared/leisure/leisure.py": "623a0b9b131e69f28816dc82c915bc7066d1488df3cac29cbd62d9666c9455e8",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "lichess"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
         "continuous",
         "scheduled"
       ],
@@ -347,38 +315,6 @@
         "zoho_mail"
       ],
       "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "mastodon",
-      "kind": "collector",
-      "manifest": "connectors/mastodon/connector.json",
-      "name": "Mastodon.social",
-      "permissions": [
-        "local-client",
-        "network"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "shared/creation/collect.py": "8dd9881885ce4fa4e670a8d6a67d844642a5a699b79eb2a7909d7d0c948efbad",
-          "shared/creation/creation.py": "53d61a9c04a207ff70fe3f3f077fdd9c21d6f973652f9eafd59b613ff390335b",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "mastodon"
-      ],
-      "version": "0.1.1"
     },
     {
       "capabilities": [
@@ -547,11 +483,6 @@
       "reads": "所选日历和提醒清单中过去 7 天、今天及未来 14 天的项目，每类取距现在最近的 500 项",
       "saves": "标题、日程起止时间和全天标记，提醒的状态及到期或完成时间"
     },
-    "bear": {
-      "example": "读书摘记 · 把本章的问题改写成三张复习卡片",
-      "reads": "按指定标签精确匹配本机笔记，从前 30 条结果中读取未锁定的私人笔记",
-      "saves": "标题、修改时间和笔记正文，每篇正文最多 32 千字节"
-    },
     "browser": {
       "example": "网页剪藏 · 城市公园里的候鸟观察笔记",
       "reads": "手动剪藏的网页、选文、截图和对话。可单独开启自动保存对话和新增书签。",
@@ -592,11 +523,6 @@
       "reads": "所选仓库本地分支中近 30 天匹配作者邮箱的提交，每库最多 100 条",
       "saves": "仓库名、提交标题、提交标识、作者提交时间、改动文件数和增删行数"
     },
-    "lichess": {
-      "example": "20:35 · 双重攻击 · 难度 1450 · 答错",
-      "reads": "当前账号最近 50 次国际象棋战术练习",
-      "saves": "题号、答题时间、对错、题目评分、战术主题和复习链接"
-    },
     "local-folder": {
       "example": "产品规划文件夹 · 保存新版《春季路线图》演示文稿",
       "reads": "所选文件夹及子目录中新增或修改的文档、图片和源代码，单个文件最多 64 兆字节",
@@ -611,11 +537,6 @@
       "example": "上课通知 · 6 月 12 日 · 周五课程改到图书馆二楼",
       "reads": "所选文件夹中的 EML 单封邮件和 MBOX 邮件归档文件",
       "saves": "邮件主题、发件人、收件人、邮件日期和文字正文"
-    },
-    "mastodon": {
-      "example": "今天 08:40 · 试着沿河走到车站，路上看到了两只白鹭",
-      "reads": "主站账号最近 40 条独立发帖中公开、无敏感标记和内容提示的原创文字帖",
-      "saves": "发帖时间和帖子纯文字正文，最多 2048 字"
     },
     "note-exports": {
       "example": "菜园观察 · 今天第一棵番茄开花了",
@@ -688,37 +609,6 @@
       },
       "sources": [
         "apple-notes"
-      ],
-      "version": "0.1.0"
-    },
-    {
-      "capabilities": [
-        "sync"
-      ],
-      "collection": [
-        "scheduled"
-      ],
-      "format": 1,
-      "id": "bear",
-      "kind": "collector",
-      "manifest": "connectors/bear/connector.json",
-      "name": "Bear",
-      "permissions": [
-        "local-client"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "runtime": {
-        "files": {
-          "connectors/bear/local_scope.py": "24fddbc1513bf8a204ef3aa0508db7cb9bfb5e69f13b205aacf0bc69249b3e10",
-          "shared/macnotes/collect.py": "6dcb511e372dc39699cbde300b2b958ffc4ad13c4c86b262d7e6a654e5d9c890",
-          "shared/snapshots/publish.py": "08faff31e77105ab5945cd373b8d0b1fe6528075304950fe9573173eba6f55b0"
-        },
-        "type": "python-worker-v1"
-      },
-      "sources": [
-        "bear"
       ],
       "version": "0.1.0"
     },

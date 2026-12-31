@@ -128,6 +128,17 @@ import Foundation
         let events = try ImportFormat.calendar.parse(fixture("event.ics", ics))
         precondition(events[0].title == "Projectmeeting" && events[0].date?.timeIntervalSince1970 == 1704153600)
         precondition(events[0].text.contains("One\nTwo") && !events[0].text.contains("Hidden"))
+        let cancelled = "BEGIN:VEVENT\nUID:old@example.invalid\nstatus:cancelled\nEND:VEVENT"
+        let mixed = ics.replacingOccurrences(of: "BEGIN:VEVENT", with: cancelled + "\nBEGIN:VEVENT")
+            .replacingOccurrences(of: "BEGIN:VALARM", with: "BEGIN:VALARM\nSTATUS:CANCELLED")
+        let remaining = try ImportFormat.calendar.parse(fixture("mixed.ics", mixed))
+        precondition(remaining.count == 1 && remaining.first?.identifier == events.first?.identifier)
+        for (n, text) in [ics.replacingOccurrences(of: "BEGIN:VEVENT", with: "BEGIN:VEVENT\nSTATUS:CANCELLED"),
+                          ics.replacingOccurrences(of: "BEGIN:VCALENDAR", with: "BEGIN:VCALENDAR\nMETHOD:CANCEL")].enumerated() {
+            let skipped = try ImportFormat.calendar.parse(fixture("cancel-\(n).ics", text))
+            precondition(skipped.isEmpty)
+        }
+        reject { try ImportFormat.calendar.parse(fixture("no-cards.ics", "BEGIN:VCALENDAR\nEND:VCALENDAR")) }
         let changed = try ImportFormat.calendar.parse(fixture("updated.ics", ics.replacingOccurrences(of: "Project", with: "Updated")))
         let unrelated = try ImportFormat.calendar.parse(fixture("other.ics", ics.replacingOccurrences(of: "event@", with: "other@")))
         precondition(changed[0].identifier == events[0].identifier && unrelated[0].identifier != events[0].identifier)

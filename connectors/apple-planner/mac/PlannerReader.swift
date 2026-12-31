@@ -11,6 +11,23 @@ enum PlannerKind: String, CaseIterable, Sendable {
 struct PlannerCalendar: Identifiable, Sendable {
     let id: String
     let name: String
+
+    // Account titles disambiguate the picker only. Selection still uses the
+    // calendar identifier, and account names never enter collected records.
+    static func distinguish(_ calendars: [(id: String, title: String, account: String)]) -> [Self] {
+        let titles = Dictionary(grouping: calendars, by: \.title)
+        let labels = calendars.map { row in
+            (titles[row.title]?.count ?? 0) > 1 && !row.account.isEmpty
+                ? row.title + " · " + row.account : row.title
+        }
+        let counts = Dictionary(grouping: labels, by: { $0 }).mapValues(\.count)
+        var seen = [String: Int]()
+        return zip(calendars, labels).map { row, label in
+            seen[label, default: 0] += 1
+            let name = counts[label] == 1 ? label : "\(label) (\(seen[label, default: 0]))"
+            return Self(id: row.id, name: name)
+        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
 }
 
 struct PlannerRecord: Sendable, Equatable {
@@ -179,9 +196,9 @@ private actor PlannerQuery {
 
     func calendars(_ kind: PlannerKind) -> [PlannerCalendar] {
         guard authorized(kind) else { return [] }
-        return store.calendars(for: kind.entity).map {
-            PlannerCalendar(id: $0.calendarIdentifier, name: $0.title)
-        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        return PlannerCalendar.distinguish(store.calendars(for: kind.entity).map {
+            (id: $0.calendarIdentifier, title: $0.title, account: $0.source?.title ?? "")
+        })
     }
 
     func read(_ kind: PlannerKind, ids: Set<String>, now: Date) async throws -> [PlannerRecord] {

@@ -32,7 +32,7 @@ A collector can use multiple modes. For example, a folder watcher with a periodi
 
 Use `import` for explicit input, `sync` for ongoing collection and `clip` for browser capture. Access clients may signal the host with `notify`. Always declare `request-read` and `approved-excerpts` together. The manifest describes the access a package needs. It grants no permissions. Only the host can release approved excerpts.
 
-A native `local-client` collector can expose multiple independently authorized sources. [Apple Calendar and Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection returns no items. The catalog declares no executable runtime for this integration.
+A native `local-client` collector can expose multiple independently authorized sources. [Calendar & Reminders](../connectors/apple-planner/README.md) declares `calendar` and `reminders` in one Mac package. The host requests each system permission separately and restricts reads to the calendars or lists the user selects. An empty selection returns no items. The catalog declares no executable runtime for this integration.
 
 ## Index
 
@@ -103,7 +103,7 @@ Bridge workers use a host-specific calling convention and need a matching host i
 
 ### Scheduled snapshot workers
 
-On supported Mac versions, the official Mastodon.social and Lichess packages open browser sign-in. The user reviews the collection scope before starting sync. The Mac passes the authorized token to the corresponding worker. Local ZIPs and custom markets cannot request these browser flows by reusing an ID.
+The default catalog currently offers local sources and file imports. Existing installations and independent markets may still use the network contracts below. A package ID alone cannot request browser sign-in from the host.
 
 A scheduled collector can ship a new integration without a client rebuild. See [Telegram](../connectors/telegram/connector.json) and [the entry point](../shared/snapshots/collect.py). Only the fixed name `collect.py` is executed. Set `collection` to `["scheduled"]` and `capabilities` to `["sync"]`. Standard snapshots use `["local-client", "selected-files"]` or `["local-client", "network"]`. The [local form](#connection-forms-in-mac-build-22) uses only `local-client`. Use unique basenames. Verified files are staged flat in a private temporary directory for each run.
 
@@ -119,7 +119,7 @@ Some legacy forms send both `token` and `account`. For [Habitica](../connectors/
 
 Only explicitly supported OAuth workers receive a private stdout pipe. When the provider replaces a refresh token, emit exactly one ASCII JSON line containing only `refreshToken` and flush before reading data. The host limits this line to 8 KiB, replaces the matching Keychain entry and never imports the line. Keep stdout empty otherwise. Microsoft device sign-in and renewal stay with the host. Its worker only receives the short-lived access token, identity pin and selected scope.
 
-Mac checks a selected export every minute and runs connected accounts and selected repositories every 15 minutes while the host is available. Updating or removing a plugin revokes its grant. A Python worker is **not sandboxed**. Review all files, permissions and provenance before trusting a worker. A checksum alone cannot authenticate the author.
+While running, the Mac checks selected exports and directory snapshots about once a minute. Local app snapshots such as Notes and Things, along with selected Git repositories, run about every 15 minutes. Updating or removing a plugin revokes its grant. A Python worker is **not sandboxed**. Review all files, permissions and provenance before trusting a worker. A checksum alone cannot authenticate the author.
 
 ### Connection forms in Mac build 22
 

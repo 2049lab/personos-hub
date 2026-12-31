@@ -10,7 +10,7 @@ Find books you added to your personal library and see where the desktop viewer l
 
 ## What you can find
 
-Each run updates one record per book for up to 200 titles with the newest library dates, saved desktop positions or annotation updates. An old book can reappear after a new highlight. Times are converted to UTC.
+PersonOS checks the selected library about once a minute while running. Each run updates one record per book for up to 200 titles with the newest library dates, saved desktop positions or annotation updates. An old book can reappear after a new highlight. Times are converted to UTC.
 
 - Each record includes the title, up to eight authors, up to 16 tags and the [catalogue date](https://github.com/kovidgoyal/calibre/blob/master/src/calibre/db/cache.py) when available. That date can be edited in calibre.
 - The latest [desktop viewer position](https://github.com/kovidgoyal/calibre/blob/master/src/calibre/gui2/viewer/integration.py) includes its save time, format and percentage. Only calibre's [local desktop identifier](https://github.com/kovidgoyal/calibre/blob/master/src/calibre/db/constants.py) qualifies. A position can change when you skip ahead. It cannot establish time spent or completion.
@@ -32,7 +32,7 @@ The database must be a regular file of at most 128 MiB. The reader rejects links
 2. 选择本人书库中直接包含 `metadata.db` 的根目录。请保持目录在本机可用。不要选择多个书库的上级目录、单本书的文件夹或数据库文件。
 3. 确认目录即可，无需密码、云账号或启动 calibre。请使用私人书库，共用书库可能包含其他人的活动。
 
-每次定时同步最多更新 200 本书，按入库日期、最近保存位置时间、最近批注更新时间中的最新值排序，每本书一条记录。给旧书新增高亮也能让它再次进入同步范围。时间统一转换为 UTC。没有有效日期的记录会跳过。
+PersonOS 运行期间约每分钟检查一次所选书库。每次最多更新 200 本书，按入库日期、最近保存位置时间、最近批注更新时间中的最新值排序，每本书一条记录。给旧书新增高亮也能让它再次进入同步范围。时间统一转换为 UTC。没有有效日期的记录会跳过。
 
 - 书名、最多 8 位作者、16 个标签和可用的入库日期。calibre 允许编辑这个日期。
 - 仅在有[桌面阅读器记录](https://github.com/kovidgoyal/calibre/blob/master/src/calibre/gui2/viewer/integration.py)时，补充最近保存位置的时间、格式和百分比。跳页也会改变位置，无法据此判断阅读时长或是否读完。

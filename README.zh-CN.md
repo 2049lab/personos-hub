@@ -15,7 +15,7 @@
 
 在 [Mac 客户端](https://github.com/2049lab/PersonOS/tree/main)打开「连接器 → PersonOS Hub」。公开源已内置，也可以添加信任的 Git 仓库，或拖入[本地 ZIP](docs/format.md#installable-packages) 查看详情后安装。
 
-[本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [账号直连](#账号直连) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场) · [采集目录](index.json)
+[本机应用](#本机应用与目录) · [Git 项目](#git-项目) · [文件导入](#文件导入) · [构建自己的市场](#构建自己的市场) · [采集目录](index.json)
 
 <table>
   <tr>
@@ -49,7 +49,7 @@
       <br><sub>iPhone · 前台定时同步</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><a href="connectors/apple-planner/README.md#中文指南"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>Apple 日历与提醒事项</strong></a></p>
+      <p><a href="connectors/apple-planner/README.md#中文指南"><img src="docs/images/apple-planner.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; <strong>日历与提醒事项</strong></a></p>
       <p>同步所选日历的日程和所选清单的提醒事项。
       <br><sub>Mac · 开启后每 15 分钟同步</sub></p>
     </td>
@@ -76,12 +76,12 @@
 
 ### 本机应用与目录
 
-选定范围后，以下插件直接读取本机数据，无需云端令牌或重复导出。连接 Apple 备忘录或 Things 时，点「选择」，按系统提示允许自动化访问，再按名称选择一个私人文件夹或项目。
+选定范围后，以下插件直接读取本机数据，无需云端令牌或重复导出。点「选择备忘录文件夹」或「选择 Things 项目」，按系统提示允许自动化访问，再按名称选择一个私人文件夹或项目。
 
 | 来源 | 选择范围 |
 | --- | --- |
-| [Apple 备忘录](connectors/apple-notes/) · [Bear](connectors/bear/) | 一个未共享的备忘录文件夹，或一个精确匹配的 Bear 标签 |
-| [Things](connectors/things/) | 一个 Things 3 项目的待办和完成记录 |
+| [备忘录](connectors/apple-notes/) | 一个未共享的私人文件夹 |
+| [Things](connectors/things/) | 一个项目的待办和完成记录 |
 | [Zotero Local](connectors/zotero-local/) | 本机个人书目、作者、批注计数和已有的最近阅读时间 |
 | [calibre](connectors/calibre/) | 私人书库、桌面阅读位置和批注计数 |
 | [Logseq](connectors/logseq/) | 文件图谱中的 Markdown 或 Org 日记、页面和任务状态 |
@@ -92,15 +92,6 @@
 ### Git 项目
 
 [本地提交](connectors/git-activity/README.md#中文指南)每 15 分钟检查最多 12 个本地仓库。选择仓库并确认本人提交时使用的邮箱，最多可填 5 个。可查看近 30 天的提交，包括尚未推送的工作。无需登录代码托管平台。
-
-### 账号直连
-
-在支持浏览器授权的 Mac 客户端上，从默认市场安装插件并点「连接」。在浏览器登录并授权，回到 PersonOS 核对采集范围，再点「允许采集」。客户端运行时每 15 分钟检查一次。
-
-| 服务 | 会保存什么 |
-| --- | --- |
-| [Mastodon.social](connectors/mastodon/) | 本人在 mastodon.social 发布的公开原创帖及发布时间 |
-| [Lichess](connectors/lichess/) | 最近 50 次战术练习的作答时间、对错、难度、主题和复习链接 |
 
 ## 文件导入
 

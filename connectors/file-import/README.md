@@ -11,9 +11,15 @@ Turn an export into individual records on your Mac. Supported sources include ma
 
 ## What gets saved
 
-Each format has its own rules. Mail imports skip attachments. Tables include every column, so remove sensitive fields before importing. Your original file stays in place. Cancelling a running import keeps records already saved. PersonOS reads the export once. Select it again to import later changes.
+- **Mail** saves the readable body and skips attachments. Use a regular `.mbox` file with one or more messages. If any message has no readable body, including an attachment-only message, or fails to parse, PersonOS skips the entire MBOX file.
+- **Calendar** skips events marked `STATUS:CANCELLED` in an ICS file. Later cancellations or omissions leave previously saved records in place.
+- **Tables** include every column. Remove sensitive fields before importing.
 
-[Supported formats](mac/ImportFormat.swift) · [Parser tests](tests/ImportFormatCheck.swift) · [Local folders](../local-folder/README.md)
+These exports are limited to 20 MiB per file, including attachments, and 2,000 records per file. Health XML has a separate file limit of 128 MiB. Each record can hold up to 512 KiB of text. A whole SRT or WebVTT transcript counts as one record.
+
+PersonOS reads the export once and leaves your original file unchanged. Cancelling an import keeps records already saved. To import later exports automatically, [choose a folder by format](../../README.md#import-a-folder-by-format). To save copies of the files themselves, use [Local folders](../local-folder/README.md).
+
+[Supported formats](mac/ImportFormat.swift) · [Parser tests](tests/ImportFormatCheck.swift)
 
 ## 中文指南
 
@@ -24,6 +30,12 @@ Each format has its own rules. Mail imports skip attachments. Tables include eve
 
 ### 保存与停止
 
-邮件导入跳过附件。表格导入会读取所有列，请先移除敏感信息。取消导入后，已经写入的记录会保留，原文件不变。导入结束后不会继续监听，持续跟踪目录请用[本地文件夹](../local-folder/README.md#中文指南)。
+- **邮件**保留可读正文，跳过附件。请选择包含一封或多封邮件的 `.mbox` 普通文件。只要有一封邮件仅含附件、没有可读正文或解析失败，整份 MBOX 文件都会跳过。
+- **日历**跳过 ICS 中标记为 `STATUS:CANCELLED` 的日程。后续取消或移除日程不会自动删除已保存的记录。
+- **表格**会读取所有列，请先移除敏感信息。
+
+上述导出文件连同附件每份不超过 20 MiB，最多 2,000 条记录。健康数据 XML 的文件上限为 128 MiB。每条记录的文字上限为 512 KiB，整份 SRT 或 WebVTT 字幕算一条记录。
+
+文件只读取一次，原文件不变。取消导入后，已经写入的记录会保留。后续导出想自动拆分成记录，可[按格式导入文件夹](../../README.zh-CN.md#按格式导入文件夹)。需要保存文件副本时，请用[本地文件夹](../local-folder/README.md#中文指南)。
 
 [返回采集器目录](../../README.zh-CN.md)
